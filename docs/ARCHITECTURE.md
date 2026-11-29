@@ -352,7 +352,13 @@ timeout it writes one diagnostic-log line with the in-flight step, the network t
 recheck of the host; `phase=dns` only when that recheck fails, `dns-recheck=timeout` when it could not finish. The
 report runs in the background AFTER the original exception is rethrown unchanged, so the caller's error and its
 timing do not depend on the diagnostic; with the diagnostic log off (`DiagnosticLogger.isEnabled()`) nothing is
-looked up. A process that dies right after the failure can lose the line. A TLS handshake failure on the provider
+looked up. The two paths that end the process or isolate right after a scan wait for that report first:
+`ImapConnectDiagnostics.flush()` runs before `exit()` in the Windows Task Scheduler background run (`main.dart`,
+success and exception branches) and before the Android WorkManager task returns
+(`android_background_scan_worker.dart`). It waits at most 3 s, never throws, and returns at once when nothing is
+pending (Sprint 86 7.7.1 M-2). A report still running after 3 s, or a process killed outright, can still lose the
+line. A connect whose own `SocketException` says the name lookup failed is labeled `phase=dns` even when the later
+recheck passes (7.7.1 M4). A TLS handshake failure on the provider
 path and a greeting hang that ends in the provider's own timer are not split from `tcp+tls`.
 
 **One timeout ends the session** (7.7.1 Q2 and Q1, Harold): every command with a limit (SELECT, UID SEARCH, UID
@@ -711,10 +717,12 @@ diagnostic log (Sprint 84 7.7.1: the log write can hold its lock for 2 seconds a
 process may die). The reason shown in Scan History is "The phone stopped this
 background scan before it finished. The next scan will try again.", or, for the
 AndroidX raw stop reason 1 (`CANCELLED_BY_APP`: background scanning turned off),
-"Background scanning was turned off while this scan ran." F346 (Sprint 86): after the
-row close and before the log write, the handler reads the device state and the stop
-line ends `powerSave=<v> deviceIdle=<v> thermal=<v>` (`unknown` when a value cannot be
-read; the read is bounded to 500 ms and never throws). The read goes through a LOCAL
+"Background scanning was turned off while this scan ran." F346 (Sprint 86): the handler
+starts the device-state read beside the row close (so it does not delay the close, 7.7.1
+M5), and the stop line ends `powerSave=<v> deviceIdle=<v> thermal=<v>` (`unknown` when a
+value cannot be read; the read is bounded to 500 ms and never throws). With the diagnostic
+log off the read does not run and the line ends `deviceState=not-read (diagnostic log off)`;
+a log check that throws still reads the state (7.7.1 Copilot). The read goes through a LOCAL
 plugin, `mobile-app/packages/spamfilter_device_state/` (Kotlin `DeviceStatePlugin`,
 channel `com.myemailspamfilter/device_state`), not through MainActivity: the stop
 handler runs in the WorkManager background engine, which the plugin creates itself

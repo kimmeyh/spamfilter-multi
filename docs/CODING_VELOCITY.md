@@ -359,6 +359,7 @@ Every Item that is implemented gets ONE row here the moment it is picked up -- s
 | Task 13: Manual Validation decisions follow-up (no card; register q11-q13) | 86 | DONE | 10-15 | 10-15 | 2 | 2 | Task clock (F363): started 2026-11-24 16:25, finished 2026-11-24 16:26, 1 segment(s). Opus 5.5 main session. |
 | Task 15: MV-2 F347 `phase=` line proved on the Android emulator (Manual Validation; Harold 2026-11-24) | 86 | DONE | 20-40 | 20-40 | 18 | 18 | Task clock (F363): started 2026-11-24 23:20, finished 2026-11-24 23:37, 1 segment(s). Opus 5.5 main session. |
 | Task 14: Default account set during a session is used at once (Manual Validation finding; register q14 = 1) | 86 | DONE | 30-60 | 30-60 | 23 | 23 | Task clock (F363): started 2026-11-24 23:14, finished 2026-11-24 23:37, 1 segment(s). Opus 5.5 main session. |
+| Task 16: Phase 7.7.1 improvement-review fixes (no card; Sprint 86 retro i6) | 86 | DONE | 20-40 | 20-40 | 6 | 6 | Task clock (F363): started 2026-11-29 18:45, finished 2026-11-29 18:50, 1 segment(s). Opus 5.5 main session. silent-failure-hunter F1-F8 docs fixes |
 
 ## Can the missing sprints (48-69) be reconstructed from git? -- TESTED 2026-09-19, answer: NO
 

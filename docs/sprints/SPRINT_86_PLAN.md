@@ -684,6 +684,15 @@ was already proved on the emulator (F359 case 1). The F347 line had only a host 
 **Executed-by**: Opus 5.5 main session -- 18 min (task clock 2026-11-24 23:20 to 2026-11-24 23:37, 1 segment(s))
 **Est-Effort**: 20-40m
 
+### Task 16 -- Phase 7.7.1 improvement-review fixes (no card; Sprint 86 retro i6)
+
+Fixes for the 7.7.1 improvement-review findings on commits 8f73ddd5..1fe5dbb4 (code-reviewer and
+silent-failure-hunter, 2026-11-29), made without asking (docs only, under the size limit). The first sprint task
+clocked under i6. The 7.7.1 fixes before it (8f73ddd5) are "time not recorded".
+**Model**: Opus main session -- *why not Haiku*: process-doc edits in the session that holds the review context.
+**Executed-by**: Opus 5.5 main session -- 6 min (task clock 2026-11-29 18:45 to 2026-11-29 18:50, 1 segment(s)); silent-failure-hunter F1-F8 docs fixes
+**Est-Effort**: 20-40m
+
 ## Execution order
 
 1. Task 10 F363 (if kept), so every later task is clocked.

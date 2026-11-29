@@ -14,13 +14,19 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 - **Full text**: each entry holds what it decides, every option with its pros and cons, the recommendation, and
   later Harold's verbatim answer and the date. A message that needs an answer copies the full entry from here.
 - **Close an item**: add `- **Answer (Harold, <date>)**: "<verbatim>"` and what was done, then move its line from
-  Open to Closed in the index. Never delete an entry.
+  Open to Closed in the index. Never delete an entry. An improvement answered "e" (skip, track) also gets a line,
+  with its trigger, in the Tracked list, which Phase 7.5 checks every sprint.
 
 ## Index
 
 ### Open
 
 - none
+
+### Tracked (answered "e": checked against each sprint's findings at Phase 7.5)
+
+- i5. Count every caller file before calling a shared-helper fix "under the size limit" -- trigger: a 7.7.1 or 5.1.2
+  fix again edits 4 or more code files (callers included) without asking first -> propose again (Sprint 86)
 
 ### Closed
 
