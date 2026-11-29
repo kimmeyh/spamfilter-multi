@@ -271,6 +271,33 @@ register q11 = 1 (keep NON-TRADER) and q12 = 1 (all four cards). F369: register 
   is read by `lib/` (Sprint 86 Task 12).
 - Depends on: none.
 
+**F370. Task clock robustness: ledger write race and failed Agent launches (~60-90m) Priority 46 -- NEW 2026-11-28 (Harold, register q16 = a)**
+- Phase: Process
+- Platform: development tooling only (`.claude/hooks/`, `scripts/task-clock.py`); no app code
+- Stress test first: 20 processes append segments to one ledger at once through `lib/task_clock.py`; add a lock
+  file around the read-modify-write ONLY if a segment is lost (record the count). Sprint 86 evidence: four agent
+  launches within 11 s and four Task 12 agents within 39 s lost no segment; whether Claude Code runs hooks
+  concurrently is unverified.
+- Register `PostToolUseFailure` for the Agent tool in `.claude/settings.json` and close the pending segment, so a
+  launch that fails does not keep counting minutes until `finish`. A permission DENIAL fires neither PostToolUse nor
+  PostToolUseFailure (https://code.claude.com/docs/en/hooks), so the denied-launch case stays a known gap; name it
+  in the gate docstring. Sprint 86 7.7.1 already stops such a segment from opening the edit gate (M-1).
+- Tests: hook cases for the failure event, and the stress test in `.claude/hooks/tests/test_task_clock.py`.
+- Depends on: none.
+
+**F371. Time limit on the IMAP server greeting for AOL, Gmail (IMAP), Yahoo and iCloud (~45-60m) Priority 46 -- NEW 2026-11-28 (Harold, register q17 = a)**
+- Phase: Core
+- Platform: All (shared Dart, `generic_imap_adapter.dart`)
+- enough_mail 2.1.7 waits for the greeting with no timeout (`client_base.dart:117-121`), and `onConnectionError`
+  (`imap_client.dart:331-336`) never completes that wait. A server that accepts the connection and never greets,
+  or closes during the greeting, leaves the connect waiting with no exception and no F347 line. Predates Sprint 86;
+  no such stall is known in the Fold logs; the adapter comment names it (Sprint 86 7.7.1 L8).
+- Add a 20 s timeout around the greeting wait in the adapter, map it the same way as the connect timeout, and give
+  the F347 line a `phase=greeting` value.
+- Tests: a local test server that accepts and never greets, and one that closes during the greeting; both must end
+  in the mapped timeout within the limit. Re-read the enough_mail source at the version `pubspec.lock` resolves.
+- Depends on: none.
+
 ### Backlog from the Sprint 85 Phase 8 cycle (Harold, 2026-11-22)
 
 **F364. Analyze the Google Play policy and Console changes and their impact on this repository; then propose backlog cards to bring it into compliance (~60-120m analysis, estimate unverified) Priority 30 -- NEW 2026-11-23, SPRINT 86 (Harold, register d4: "add to backlog for next sprint")**

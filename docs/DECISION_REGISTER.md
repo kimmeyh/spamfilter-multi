@@ -20,12 +20,18 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### Open
 
-- q15. F349 Task Scheduler test timeouts: fix in Sprint 86 or keep in the backlog
-- q16. Task clock: ledger lock and failed-agent minutes (7.7.1 L4 and M-1 rest): backlog card or now
-- q17. Provider IMAP greeting with no timeout (7.7.1 L8): backlog card, now, or leave
+- i1. Every new gate has an "input empty or missing" test beside its block test
+- i2. A card that adds a diagnostic line states what happens to it at exit and with the log off
+- i3. A fix task added after 5.1.2 runs the 5.1.2 class 6 question on its own diff
+- i4. A port or rename greps every doc for the old name and the old behavior
+- i5. Count every caller file before calling a shared-helper fix "under the size limit"
+- i6. Clock the 7.7.1 fix work
 
 ### Closed
 
+- q15. F349 test timeouts -- answered "skip for this sprint" (option 1), F349 stays in the backlog (Harold, 2026-11-28)
+- q16. Task clock ledger lock and failed-agent minutes -- answered a (option 1), backlog card F370 (Harold, 2026-11-28)
+- q17. Provider IMAP greeting timeout -- answered a (option 1), backlog card F371 (Harold, 2026-11-28)
 - q14. Default account set during a session -- answered 1, fix in Sprint 86 as Task 14 (Harold, 2026-11-24)
 - q11. Play trader status -- answered 1, keep NON-TRADER (Harold, 2026-11-24)
 - q12. F364 proposed cards -- answered 1, all four (F365-F368) to the backlog (Harold, 2026-11-24)
@@ -275,6 +281,8 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
      for an unverified race, and a settings.json change late in the sprint.
   3. Leave as is (no card). Pro: no work. Con: the gaps are only in this register.
 - **Recommendation**: 1.
+- **Answer (Harold, 2026-11-28)**: "q16. a". Read as the first option, 1: backlog card F370 added to
+  `docs/ALL_SPRINTS_MASTER_PLAN.md`.
 
 ### q17. Provider IMAP greeting with no timeout (7.7.1 L8): backlog card, now, or leave
 
@@ -295,6 +303,8 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
      Validation, so Phase 5 would run again.
   3. Leave it (the comment documents it). Pro: no work. Con: a stall stays silent.
 - **Recommendation**: 1.
+- **Answer (Harold, 2026-11-28)**: "q17. a". Read as the first option, 1: backlog card F371 added to
+  `docs/ALL_SPRINTS_MASTER_PLAN.md`.
 
 ### q15. F349 Task Scheduler test timeouts: fix in Sprint 86 or keep in the backlog
 
@@ -318,6 +328,8 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
      About 30-45 min, 1 test file. Pro: the tests become fast and no longer depend on this machine. Con: they no
      longer prove the real query; more work in Phase 7.
 - **Recommendation**: 2.
+- **Answer (Harold, 2026-11-28)**: "q15. skip for this sprint". Read as option 1: F349 stays in the backlog, not
+  fixed in Sprint 86. The F349 card already holds the 2026-11-25 evidence (f8bccdaa).
 
 ### q14. Default account set during a session: apply it at once, backlog it, or keep "next start"?
 
@@ -406,6 +418,151 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ## Improvements
 
-None open. Sprint 85 improvements i1-i8 were decided on 2026-11-21 and are recorded in
-`docs/sprints/SPRINT_85_RETROSPECTIVE.md`; from Sprint 86 on, each retrospective improvement gets an `i<n>` entry
-here.
+Sprint 85 improvements i1-i8 were decided on 2026-11-21 and are recorded in `docs/sprints/SPRINT_85_RETROSPECTIVE.md`
+(their own numbering). From Sprint 86 on, each retrospective improvement gets an `i<n>` entry here.
+
+### i1. Every new gate has an "input empty or missing" test beside its block test
+
+- **Asked**: Sprint 86 Phase 7.5, 2026-11-28. **Status**: OPEN.
+- **What it is**: the card template's Definition of Done gains a line for any card that adds or changes a gate
+  (hook, close-out check, policy test, script check): `Empty-input case: <test or hook case name>`, a case where the
+  input the gate reads is empty, absent or unreadable, and the gate must BLOCK or report "did not run".
+- **Source**: 7.7.1 finding class "a gate that passes because it saw nothing" (Claude team, Category 2).
+- **What it prevents and/or catches**: a gate that reads green because its input was empty. Sprint 86: M1 (`py -3.14`
+  that cannot start lets every hook fail open), M2 (empty card map), M3 (zero card headings), L6 (minutes matched in
+  any shape), code M-1 (orphan agent segment).
+- **Prevention or control**: prevention (sprint card stage).
+- **Extends**: the `SPRINT_PLANNING.md` card template DoD, and CLAUDE.md "Verify the FAILURE path" question 3
+  (unhappy input), which names "empty" but is not tied to a card line.
+- **Long-term value**: every new gate is tested in the one state that makes it silently useless.
+- **Evidence**: RECURRING. Sprint 69 F210 (gate green because nothing matched), Sprint 85 7.7.1 class B ("exit 0 when
+  nothing was checked", 8 findings), Sprint 86 7.7.1 (5 findings). Each Sprint 86 finding cost a fix, a test and a
+  mutation in Phase 7 (about 15-30 min each) that a card line would have moved into Phase 4.
+- **Effort**: about 10 min, 1 file (`SPRINT_PLANNING.md`). Test time added: +0 (a template line; the cases it asks
+  for are written with each future card).
+- **Options**:
+  - a. (Recommendation) Add the DoD line now. 10 min. Pro: prevention at the card, cheap. Con: relies on the card
+    being followed; no mechanical check.
+  - b. Add the line now AND a close-out check that every Sprint 87+ card touching `.claude/hooks/` names an
+    empty-input case (backlog, about 45 min, 2 files, +1-2 s to the hook suite, estimated). Pro: enforced. Con: more
+    work; text-shape gate of its own.
+  - e. Skip for this sprint, track if it repeats. Pro: no work. Con: it has already repeated three times.
+  - f. Skip.
+
+### i2. A card that adds a diagnostic line states what happens to it at exit and with the log off
+
+- **Asked**: Sprint 86 Phase 7.5, 2026-11-28. **Status**: OPEN.
+- **What it is**: the card template's NFR section gains, for any card that adds a log or diagnostic line:
+  `Diagnostic line: reaches the file at process exit: <how>; with the log off: <not computed | computed, not written>;
+  a failed read inside it: <text>`.
+- **Source**: 7.7.1 finding class "a diagnostic that is lost, mislabeled or blocks" (Claude team, Category 2 and 4).
+- **What it prevents and/or catches**: Sprint 86 M-2 (the F347 line was lost when the background process exited),
+  M5 (the device-state read delayed the stop line), L7 (a failed read gave no reason), Copilot (the read ran with the
+  log off), and 5.1.2 C6-1 (a failed connect waited up to about 6 s on the diagnostic with the log off).
+- **Prevention or control**: prevention (sprint card stage).
+- **Extends**: the `SPRINT_PLANNING.md` NFR lines and Sprint 81 retro IMP-1 ("the diagnostic log is evidence for
+  Claude, not visibility for the user").
+- **Long-term value**: diagnostic work (F346, F347 style) delivers lines that actually arrive, which is its whole value.
+- **Evidence**: RECURRING. Sprint 85 class A (3 findings), Sprint 86 5.1.2 (1) and 7.7.1 (5). Six Sprint 86 findings
+  from two cards whose criteria described only WHAT to log.
+- **Effort**: about 10 min, 1 file (`SPRINT_PLANNING.md`). Test time added: +0.
+- **Options**:
+  - a. (Recommendation) Add the NFR line now. 10 min. Pro: puts the three questions at the card, before code. Con: a
+    template line only.
+  - c. Instead, add the three questions to the 5.1.2 class 6 checklist. 10 min. Pro: checked on the diff. Con: later
+    (Phase 5), so the fixes still land late.
+  - e. Skip for this sprint, track. Con: repeated twice already.
+  - f. Skip.
+
+### i3. A fix task added after 5.1.2 runs the 5.1.2 class 6 question on its own diff
+
+- **Asked**: Sprint 86 Phase 7.5, 2026-11-28. **Status**: OPEN.
+- **What it is**: a code task added during Manual Validation (Sprint 86 Tasks 14 and 15) runs the 5.1.2 class 6
+  question ("for every new catch or skip: where does the USER learn of this?") and the class 3 claim trace on its own
+  diff before the rebuild for Harold, and records the result on its card.
+- **Source**: 7.7.1 finding class "a failure the user does not see" (L9), traced to its origin.
+- **What it prevents and/or catches**: L9. The unreadable-default catch in `account_selection_screen.dart` came from
+  Task 14 (0a2c3235), the ONLY Sprint 86 commit to that file before 7.7.1. Task 14 was written after 5.1.2 had run,
+  so the 5.1.2 class 6 question never saw it; only the 7.7.1 review did.
+- **Prevention or control**: prevention (development stage, before the MV rebuild).
+- **Extends**: `SPRINT_EXECUTION_WORKFLOW.md` 5.1.2 and the Phase 5.3 MV-fix steps; `SPRINT_CHECKLIST.md` Phase 5.
+- **Long-term value**: MV-phase fixes are the least-reviewed code in every sprint (no 5.1.2, only 7.7.1); this closes
+  that gap without another full review.
+- **Evidence**: RECURRING class (Sprint 81 IMP-1, Sprint 85 class A, Sprint 86 L9). The MV-phase gap is first seen
+  here: 1 finding.
+- **Effort**: about 15 min, 2 files. Test time added: +0.
+- **Options**:
+  - a. (Recommendation) Add the step now. 15 min. Pro: targets the exact gap L9 came through. Con: a process step
+    that relies on being followed.
+  - c. Run a full 5.1.2 reviewer agent on every MV fix. Pro: thorough. Con: about 20-40 min of agent time per MV fix
+    round.
+  - e. Skip for this sprint, track. Con: the class has repeated.
+  - f. Skip.
+
+### i4. A port or rename greps every doc for the old name and the old behavior
+
+- **Asked**: Sprint 86 Phase 7.5, 2026-11-28. **Status**: OPEN.
+- **What it is**: the 5.1.2 class 3 step gains: for every file ported, renamed or removed, and every behavior a card
+  changes, grep `*.md`, code comments and console text for the old name and the old behavior, and record
+  `<term>: <hits fixed> / none found`.
+- **Source**: 7.7.1 finding class "docs that describe behavior the code does not have" (Claude team, Category 8).
+- **What it prevents and/or catches**: Sprint 86 L-3 (`DIAGNOSTIC_CHECKLIST.md` setup lines after the Task 3 ports),
+  L11 (export-tokens console text named Credential Manager), L-1 (agent clocking in CLAUDE.md and the workflow),
+  L-2 and L8 (doc comments).
+- **Prevention or control**: control (testing stage); prevention is not practical because the stale text is in
+  files the card does not name.
+- **Extends**: `SPRINT_EXECUTION_WORKFLOW.md` 5.1.2 class 3 (CHANGELOG and Help claim trace) and Sprint 85 i2.
+- **Long-term value**: fewer doc findings at 7.7.1; docs stay trustworthy after each Python port batch.
+- **Evidence**: RECURRING. Sprint 84 7.7.1, Sprint 85 7.7.1 (code L-3, L-4, L-5), Sprint 86 7.7.1 (6 findings).
+- **Effort**: about 10 min, 2 files (workflow, checklist). Test time added: +0.
+- **Options**:
+  - a. (Recommendation) Add the grep step now. 10 min. Pro: cheap; the grep takes seconds per term. Con: still
+    catches late (Phase 5).
+  - b. Backlog: a script that lists every removed or renamed path in the sprint diff and greps the repo for it
+    (about 45 min, 1 script plus tests, +2-3 s to the script tests, estimated). Pro: mechanical. Con: catches
+    names only, not behavior.
+  - e. Skip for this sprint, track.
+  - f. Skip.
+
+### i5. Count every caller file before calling a shared-helper fix "under the size limit"
+
+- **Asked**: Sprint 86 Phase 7.5, 2026-11-28. **Status**: OPEN.
+- **What it is**: the 7.7.1 size rule (4 or more code files or 600 or more lines is asked first) states that the
+  count is every code file the fix EDITS, including callers of a changed helper, and is taken from the planned edit
+  list before the first edit.
+- **Source**: Claude team, Category 9 (process issue).
+- **What it prevents and/or catches**: Sprint 86 M6 and L10: I counted one helper module (`android_support.py`) and
+  edited three callers too (4 code files, about 90 lines) without asking first.
+- **Prevention or control**: prevention.
+- **Extends**: the CLAUDE.md "Fixes are made WITHOUT asking" rule and `SPRINT_EXECUTION_WORKFLOW.md` 7.7.1.
+- **Long-term value**: the ask-first threshold works as Harold set it.
+- **Evidence**: 1 occurrence (Sprint 86). Cost: none in code (the fix is tested and KILLED), but a decision that was
+  Harold's was taken without him.
+- **Effort**: about 5 min, 2 files. Test time added: +0.
+- **Options**:
+  - a. (Recommendation) Add the sentence now. 5 min. Pro: removes the ambiguity that caused it. Con: none of note.
+  - e. Skip for this sprint, track if it repeats. Pro: a single occurrence. Con: the cost of the fix is lower than
+    tracking it.
+  - f. Skip.
+
+### i6. Clock the 7.7.1 fix work
+
+- **Asked**: Sprint 86 Phase 7.5, 2026-11-28. **Status**: OPEN.
+- **What it is**: the 7.7.1 fix work gets a no-card task heading in the plan ("Task N -- Phase 7.7.1 final review
+  fixes"), like Task 12 for 5.1.2, and is clocked with `scripts/task-clock.py start` and `finish`.
+- **Source**: Claude team, Categories 3 and 9 (the task clock gate covers Phases 4-5 only).
+- **What it prevents and/or catches**: Sprint 86's largest Phase 7 effort (the 7.7.1 fixes, several hours) has no
+  measured number, so effort accuracy for review fixes cannot be judged.
+- **Prevention or control**: prevention (a recording gap).
+- **Extends**: F363 task clock, `SPRINT_EXECUTION_WORKFLOW.md` 3.2.2.3 and 7.7.1.
+- **Long-term value**: review-fix effort becomes measurable across sprints, which tells whether earlier gates
+  (i1-i4) shrink it.
+- **Evidence**: 1 sprint (the first with the clock). The 7.7.1 time for Sprint 86 is "not recorded".
+- **Effort**: about 10 min, 2 files. Test time added: +0. Close-out 3d-3 already accepts a no-card task (Task 12).
+- **Options**:
+  - a. (Recommendation) Add the step now (docs only). 10 min. Pro: measures the effort with no new gate. Con: relies
+    on the step being followed.
+  - b. Backlog: extend the task-clock edit gate to Phase 7.7.1 (hook change, about 60 min, 2 files plus cases, +1-2 s
+    to the hook suite, estimated). Pro: enforced. Con: retrospective doc edits would also need an open task.
+  - e. Skip for this sprint, track.
+  - f. Skip.
