@@ -20,14 +20,16 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### Open
 
-- i1. Every new gate has an "input empty or missing" test beside its block test
-- i2. A card that adds a diagnostic line states what happens to it at exit and with the log off
-- i3. A fix task added after 5.1.2 runs the 5.1.2 class 6 question on its own diff
-- i4. A port or rename greps every doc for the old name and the old behavior
-- i5. Count every caller file before calling a shared-helper fix "under the size limit"
-- i6. Clock the 7.7.1 fix work
+- none
 
 ### Closed
+
+- i1. Every new gate has an "input empty or missing" test beside its block test -- answered a, done (Harold, 2026-11-29)
+- i2. A card that adds a diagnostic line states what happens to it at exit and with the log off -- answered a, done (Harold, 2026-11-29)
+- i3. A fix task added after 5.1.2 runs the 5.1.2 class 6 question on its own diff -- answered a, done (Harold, 2026-11-29)
+- i4. A port or rename greps every doc for the old name and the old behavior -- answered a, done (Harold, 2026-11-29)
+- i5. Count every caller file before calling a shared-helper fix "under the size limit" -- answered e, tracked, not built (Harold, 2026-11-29)
+- i6. Clock the 7.7.1 fix work -- answered a, done (Harold, 2026-11-29)
 
 - q15. F349 test timeouts -- answered "skip for this sprint" (option 1), F349 stays in the backlog (Harold, 2026-11-28)
 - q16. Task clock ledger lock and failed-agent minutes -- answered a (option 1), backlog card F370 (Harold, 2026-11-28)
@@ -423,7 +425,8 @@ Sprint 85 improvements i1-i8 were decided on 2026-11-21 and are recorded in `doc
 
 ### i1. Every new gate has an "input empty or missing" test beside its block test
 
-- **Asked**: Sprint 86 Phase 7.5, 2026-11-28. **Status**: OPEN.
+- **Asked**: Sprint 86 Phase 7.5, 2026-11-28. **Status**: CLOSED.
+- **Answer (Harold, 2026-11-29)**: "A" (option a). Done: `SPRINT_PLANNING.md` card template DoD line `Empty-input case:`.
 - **What it is**: the card template's Definition of Done gains a line for any card that adds or changes a gate
   (hook, close-out check, policy test, script check): `Empty-input case: <test or hook case name>`, a case where the
   input the gate reads is empty, absent or unreadable, and the gate must BLOCK or report "did not run".
@@ -451,7 +454,8 @@ Sprint 85 improvements i1-i8 were decided on 2026-11-21 and are recorded in `doc
 
 ### i2. A card that adds a diagnostic line states what happens to it at exit and with the log off
 
-- **Asked**: Sprint 86 Phase 7.5, 2026-11-28. **Status**: OPEN.
+- **Asked**: Sprint 86 Phase 7.5, 2026-11-28. **Status**: CLOSED.
+- **Answer (Harold, 2026-11-29)**: "A" (option a). Done: `SPRINT_PLANNING.md` card template NFR line `Diagnostic line:`.
 - **What it is**: the card template's NFR section gains, for any card that adds a log or diagnostic line:
   `Diagnostic line: reaches the file at process exit: <how>; with the log off: <not computed | computed, not written>;
   a failed read inside it: <text>`.
@@ -476,7 +480,8 @@ Sprint 85 improvements i1-i8 were decided on 2026-11-21 and are recorded in `doc
 
 ### i3. A fix task added after 5.1.2 runs the 5.1.2 class 6 question on its own diff
 
-- **Asked**: Sprint 86 Phase 7.5, 2026-11-28. **Status**: OPEN.
+- **Asked**: Sprint 86 Phase 7.5, 2026-11-28. **Status**: CLOSED.
+- **Answer (Harold, 2026-11-29)**: "A" (option a). Done: `SPRINT_EXECUTION_WORKFLOW.md` 5.4 step and a `SPRINT_CHECKLIST.md` Phase 5 line.
 - **What it is**: a code task added during Manual Validation (Sprint 86 Tasks 14 and 15) runs the 5.1.2 class 6
   question ("for every new catch or skip: where does the USER learn of this?") and the class 3 claim trace on its own
   diff before the rebuild for Harold, and records the result on its card.
@@ -501,7 +506,8 @@ Sprint 85 improvements i1-i8 were decided on 2026-11-21 and are recorded in `doc
 
 ### i4. A port or rename greps every doc for the old name and the old behavior
 
-- **Asked**: Sprint 86 Phase 7.5, 2026-11-28. **Status**: OPEN.
+- **Asked**: Sprint 86 Phase 7.5, 2026-11-28. **Status**: CLOSED.
+- **Answer (Harold, 2026-11-29)**: "A" (option a). Done: `SPRINT_EXECUTION_WORKFLOW.md` 5.1.2 class 3 sub-step and the `SPRINT_CHECKLIST.md` 5.1.2 line.
 - **What it is**: the 5.1.2 class 3 step gains: for every file ported, renamed or removed, and every behavior a card
   changes, grep `*.md`, code comments and console text for the old name and the old behavior, and record
   `<term>: <hits fixed> / none found`.
@@ -526,7 +532,9 @@ Sprint 85 improvements i1-i8 were decided on 2026-11-21 and are recorded in `doc
 
 ### i5. Count every caller file before calling a shared-helper fix "under the size limit"
 
-- **Asked**: Sprint 86 Phase 7.5, 2026-11-28. **Status**: OPEN.
+- **Asked**: Sprint 86 Phase 7.5, 2026-11-28. **Status**: CLOSED (tracked).
+- **Answer (Harold, 2026-11-29)**: "e" (option e, skip for this sprint, track). Not built. Track: if a 7.7.1 or 5.1.2
+  fix again edits 4 or more code files (callers included) without asking first, propose i5 again.
 - **What it is**: the 7.7.1 size rule (4 or more code files or 600 or more lines is asked first) states that the
   count is every code file the fix EDITS, including callers of a changed helper, and is taken from the planned edit
   list before the first edit.
@@ -547,7 +555,9 @@ Sprint 85 improvements i1-i8 were decided on 2026-11-21 and are recorded in `doc
 
 ### i6. Clock the 7.7.1 fix work
 
-- **Asked**: Sprint 86 Phase 7.5, 2026-11-28. **Status**: OPEN.
+- **Asked**: Sprint 86 Phase 7.5, 2026-11-28. **Status**: CLOSED.
+- **Answer (Harold, 2026-11-29)**: "a" (option a). Done: `SPRINT_EXECUTION_WORKFLOW.md` 3.2.2.3 and 7.7.1, a
+  `SPRINT_CHECKLIST.md` Phase 7 line, and the CLAUDE.md task-clock rule.
 - **What it is**: the 7.7.1 fix work gets a no-card task heading in the plan ("Task N -- Phase 7.7.1 final review
   fixes"), like Task 12 for 5.1.2, and is clocked with `scripts/task-clock.py start` and `finish`.
 - **Source**: Claude team, Categories 3 and 9 (the task clock gate covers Phases 4-5 only).

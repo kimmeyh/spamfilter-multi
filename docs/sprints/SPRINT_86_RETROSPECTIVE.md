@@ -161,7 +161,17 @@ disposition: `SPRINT_86_PLAN.md` "Phase 7 evidence".
 ## Improvement Decisions
 
 Proposals i1-i6 presented 2026-11-28, written in full to `docs/DECISION_REGISTER.md` (Improvements). Harold's
-answers: PENDING.
+answers (2026-11-29, verbatim per item): i1 "A", i2 "A", i3 "A", i4 "A", i5 "e", i6 "a".
+
+- i1: a -- `Empty-input case:` DoD line in the `SPRINT_PLANNING.md` card template. Applied.
+- i2: a -- `Diagnostic line:` NFR line (exit, log off, failed read) in the card template. Applied.
+- i3: a -- a fix added after 5.1.2 runs classes 6 and 3 on its own diff before the MV rebuild
+  (`SPRINT_EXECUTION_WORKFLOW.md` 5.4, `SPRINT_CHECKLIST.md` Phase 5). Applied.
+- i4: a -- repo-wide old name and old behavior search in 5.1.2 class 3 (workflow and checklist). Applied.
+- i5: e -- skip this sprint, track. Not built. Track: if a 7.7.1 or 5.1.2 fix again edits 4 or more code files
+  (callers included) without asking first, propose i5 again.
+- i6: a -- the 7.7.1 fix work is clocked as a no-card task (workflow 3.2.2.3 and 7.7.1, checklist Phase 7,
+  CLAUDE.md task-clock rule). Applied.
 
 ## Completeness Validation (Phase 7.3/7.4 exit gate)
 
