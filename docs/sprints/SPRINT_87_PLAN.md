@@ -176,7 +176,7 @@ CODING_VELOCITY step-type bands (DOCS and SVC-EDIT at the low end per the Sprint
 **Tests to write**: none new; T-1 (AC-1) runs the three gates.
 **Definition of Done**: default DoD.
 **Model**: Haiku -- mechanical.
-**Executed-by**: (filled at completion)
+**Executed-by**: Opus 5.5 main session -- 3 min (task clock 2026-11-30 13:03 to 2026-11-30 13:05, 1 segment(s)); not Haiku as assigned: a three-line bump took less time in the main session than a sub-agent brief; version 0.26.1+25, STORE_VERSION_STATUS rows, provisional 0.26.1 notes; 3 gates 12/12
 **Step-types**: DOCS
 **Est-Effort**: 10-20m
 
