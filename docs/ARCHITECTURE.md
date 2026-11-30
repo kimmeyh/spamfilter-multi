@@ -359,7 +359,19 @@ success and exception branches) and before the Android WorkManager task returns
 pending (Sprint 86 7.7.1 M-2). A report still running after 3 s, or a process killed outright, can still lose the
 line. A connect whose own `SocketException` says the name lookup failed is labeled `phase=dns` even when the later
 recheck passes (7.7.1 M4). A TLS handshake failure on the provider
-path and a greeting hang that ends in the provider's own timer are not split from `tcp+tls`.
+path is not split from `tcp+tls`.
+
+**Sprint 87 F371 provider greeting limit**: the provider path builds a `GreetingAwareImapClient` and calls
+`connectAndAwaitGreeting` (`imap_certificate_trust.dart`), which keeps `connectToServer` (library connect limit
+20 s, normal platform certificate validation; splitting it into `Socket.connect` plus `SecureSocket.secure` hung
+integration tests in Sprint 86) and then bounds the greeting with `greetingReceived.timeout`
+(`GenericIMAPAdapter.providerGreetingTimeout`, default `kImapGreetingTimeout` = 20 s; tests shorten it). Before this,
+enough_mail 2.1.7 `connectToServer` waited for the greeting with no limit (`client_base.dart:117-121`) and a close
+during it never ended that wait (`imap_client.dart:331-336`), so a server that accepted the connection and never greeted
+stalled the account with no error and no F347 line. Now a stall is a `TimeoutException` (the socket is closed first)
+and a close is `SocketException('IMAP connection closed before the greeting')`; both are mapped in
+`loadCredentials` like a connect timeout (`ConnectionException: Network connection failed`) and the F347 line says
+`phase=greeting`. Shared Dart: identical on Windows, Android and iPhone (ADR-0042, no exception).
 
 **One timeout ends the session** (7.7.1 Q2 and Q1, Harold): every command with a limit (SELECT, UID SEARCH, UID
 FETCH, UID STORE, LIST, UID MOVE) goes through `GenericIMAPAdapter._endSessionOnTimeout`. A response timeout (`ImapException('timeout')`)

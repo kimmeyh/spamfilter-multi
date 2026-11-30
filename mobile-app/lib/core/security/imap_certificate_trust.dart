@@ -242,6 +242,10 @@ const Duration kImapResponseTimeout = Duration(seconds: 120);
 /// `defaultWriteTimeout`); same reasoning as [kImapResponseTimeout].
 const Duration kImapWriteTimeout = Duration(seconds: 60);
 
+/// How long a provider connect waits for the server greeting (F371); the same
+/// 20 seconds as the connect default of enough_mail and the Custom IMAP path.
+const Duration kImapGreetingTimeout = Duration(seconds: 20);
+
 /// An `ImapClient` whose greeting can be awaited.
 ///
 /// `ClientBase.connect(socket, ...)` returns nothing to await, and a command
@@ -260,6 +264,58 @@ class GreetingAwareImapClient extends ImapClient {
 
   /// Completes once the server greeting has been processed.
   Future<void> get greetingReceived => _greeting.future;
+
+  final Completer<void> _socketConnected = Completer<void>();
+
+  /// Completes when the library has taken over a connected socket (after the
+  /// TCP connect and, for SSL/TLS, the handshake) and before the greeting.
+  Future<void> get socketConnected => _socketConnected.future;
+
+  @override
+  void connect(Socket socket, {ConnectionInfo? connectionInformation}) {
+    super.connect(socket, connectionInformation: connectionInformation);
+    if (!_socketConnected.isCompleted) _socketConnected.complete();
+  }
+
+  /// F371 (Sprint 87): connect with `connectToServer` (normal platform
+  /// certificate validation, the 20 s connect limit of the library) and bound
+  /// the wait for the greeting by [greetingTimeout].
+  ///
+  /// enough_mail 2.1.7 `connectToServer` returns the greeting future with no
+  /// timeout (`client_base.dart:117-121`), and a connection that closes during
+  /// the greeting never completes it (`imap_client.dart:331-336` only fires an
+  /// event). This waits on [greetingReceived] instead, which fails on a close.
+  ///
+  /// [onGreetingStart] runs once the socket is connected, before the greeting
+  /// wait, so the caller can mark the diagnostic phase.
+  ///
+  /// Throws `TimeoutException` (no greeting in time; the socket is closed
+  /// first), the connect's own `TimeoutException` or `SocketException`, or the
+  /// `SocketException` of [onConnectionError] when the server closes first.
+  Future<void> connectAndAwaitGreeting(
+    String host,
+    int port, {
+    required Duration greetingTimeout,
+    void Function()? onGreetingStart,
+  }) async {
+    // Not awaited on its own: it completes with the greeting, which this
+    // method awaits through [greetingReceived]. Awaiting it here would hide
+    // the greeting stall again. Future.any listens to it, so a failure of the
+    // TCP/TLS connect (before the socket exists) surfaces below.
+    final connected = connectToServer(host, port, isSecure: true);
+    await Future.any<void>(<Future<void>>[socketConnected, connected]);
+    onGreetingStart?.call();
+    try {
+      await greetingReceived.timeout(greetingTimeout);
+    } catch (_) {
+      try {
+        await disconnect();
+      } catch (_) {
+        // Abandoning the socket; the original error is what matters.
+      }
+      rethrow;
+    }
+  }
 
   @override
   FutureOr<void> onConnectionEstablished(
