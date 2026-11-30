@@ -18,7 +18,7 @@ Sprint 86 Scope should include the below items. Please complete sprint planning 
   - F359. Android emulator integration test for the paths only a phone found (~120-180m) Priority 40
   - F340. Audit the .claude/scripts/ memory scripts and the retired memory-restore skill (~20-40m, estimate unverified) Priority 40
   - F344. Prompts: rewrite the deterministic ones as Python tools; shared helpers for the rest (~60-120m audit, estimate unverified) Priority 39
-
+i
   Candidates at a glance
 
   - F67a. iOS prerequisites: Apple Developer enrollment, build machine, test iPhone, iOS OAuth client (~45-90m plus Apple lead time) Priority 2
