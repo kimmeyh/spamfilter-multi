@@ -31,6 +31,7 @@ Format: `- **type**: Description (Issue #N)` where type is feat|fix|chore|docs
 - **fix**: The "How to create a Gmail App Password" help panel is readable in dark and light mode: its panel, headings, links, warning box and step numbers now take their colors from the theme (dark-mode step text measured 1.18:1, now 9.47:1). The text-contrast gate now also checks helper methods called inside a pinned-color surface (Issue #601)
 - **fix**: AOL, Gmail (IMAP), Yahoo and iCloud sign-in no longer waits forever when a server accepts the connection and never sends its greeting: the wait now ends after 20 seconds with the same connection-failure message as a connect timeout (Issue #596)
 - **test**: Task Scheduler logic tests use a fake runner and no longer create or delete real Windows scheduled tasks (Issue #597)
+- **chore**: Task clock: ledger writes are locked (concurrent agent launches lost 12 of 20 writes without it) and retried on a Windows "access denied" replace; a failed Agent launch now stops its clock segment (Issue #599)
 - **test**: Hook test cases that read sprint state now run against fixture folders, never the live repo, so the hook suite result no longer depends on the current sprint; the runner fails a state-reading case whose folder is outside the fixtures (Issue #598)
 - **chore**: version 0.26.1+25 (Issue #591)
 - **docs**: Trader status: Play procedure to re-decide before adding an EEA or UK country, a price, purchases or ads; a store pre-release check; the Apple declaration step (Issue #592)

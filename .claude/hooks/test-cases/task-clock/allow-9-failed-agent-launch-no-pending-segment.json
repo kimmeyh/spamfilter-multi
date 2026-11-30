@@ -1,0 +1,9 @@
+{
+  "hook_event_name": "PostToolUseFailure",
+  "tool_name": "Agent",
+  "cwd": "D:/Data/Harold/github/spamfilter-multi/.claude/hooks/test-cases/fixtures/taskclock-phase4-task1-open",
+  "tool_input": {"description": "Sprint 86 Task 9 -- never started", "prompt": "do it"},
+  "error": "launch failed",
+  "is_interrupt": false,
+  "session_id": "task-clock-allow-9-failed-agent-launch-no-pending-segment"
+}

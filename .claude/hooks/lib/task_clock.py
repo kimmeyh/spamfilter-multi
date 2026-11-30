@@ -26,11 +26,14 @@ it is an empty ledger (no task has started yet).
 """
 from __future__ import annotations
 
+import contextlib
+import hashlib
 import json
 import math
 import os
 import re
 import tempfile
+import time
 from datetime import datetime
 from pathlib import Path
 
@@ -170,7 +173,16 @@ def save(root: Path, sprint: int, ledger: dict) -> None:
         fd, tmp = tempfile.mkstemp(dir=str(path.parent), prefix=path.name, suffix=".tmp")
         with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
             handle.write(text)
-        os.replace(tmp, path)
+        for attempt in range(40):
+            try:
+                os.replace(tmp, path)
+                break
+            except PermissionError:
+                # Windows refuses to replace a file another process has open for an instant (a reader, a virus
+                # scanner): WinError 5. Seen in the F370 stress test; a retry succeeds within milliseconds.
+                if attempt == 39:
+                    raise
+                time.sleep(0.025)
     except OSError as exc:
         if tmp is not None:
             # A stray *.tmp would be swept into a commit by `git add -A`.
@@ -179,6 +191,48 @@ def save(root: Path, sprint: int, ledger: dict) -> None:
             except OSError:
                 pass
         raise LedgerError(f"{path.name} could not be written ({exc})") from exc
+
+
+LOCK_WAIT_SECONDS = 8.0     # under the 15 s hook timeout
+LOCK_STALE_SECONDS = 30.0   # a holder runs for milliseconds; an older lock file belongs to a crashed process
+
+
+@contextlib.contextmanager
+def locked(root: Path, sprint: int):
+    """Hold the ledger's lock around one load -> change -> save (F370, Sprint 87).
+
+    Why: the hooks and `scripts/task-clock.py` each load the whole file, change it and write it back. Two that
+    overlap lose one write (Sprint 87 stress test: 20 parallel processes each added one segment and 8 of 20
+    survived; Sprint 87 Task 6's agent id was lost the same way, so its segment never closed). The lock is an
+    exclusive-create file in the system temp folder (never in the repo, so a crash cannot leave a file for
+    `git add -A`), keyed by the ledger path. Not reentrant. A lock older than LOCK_STALE_SECONDS is taken over.
+    Raises LedgerError when the lock cannot be had within LOCK_WAIT_SECONDS (hooks report it and allow)."""
+    key = hashlib.sha1(str(ledger_path(root, sprint).resolve()).encode("utf-8")).hexdigest()[:16]
+    lock = Path(tempfile.gettempdir()) / f"task-clock-{key}.lock"
+    deadline = time.monotonic() + LOCK_WAIT_SECONDS
+    while True:
+        try:
+            os.close(os.open(str(lock), os.O_CREAT | os.O_EXCL | os.O_WRONLY))
+            break
+        except (FileExistsError, PermissionError):
+            try:
+                if time.time() - lock.stat().st_mtime > LOCK_STALE_SECONDS:
+                    lock.unlink()
+                    continue
+            except OSError:
+                continue  # released or taken over between the two calls: try again
+            if time.monotonic() > deadline:
+                raise LedgerError(f"the ledger lock {lock.name} stayed busy for {LOCK_WAIT_SECONDS:.0f} s")
+            time.sleep(0.01)
+        except OSError as exc:
+            raise LedgerError(f"the ledger lock {lock} could not be created ({exc})") from exc
+    try:
+        yield
+    finally:
+        try:
+            lock.unlink()
+        except OSError:
+            pass
 
 
 def now_text(now: datetime | None = None) -> str:

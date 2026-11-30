@@ -565,7 +565,7 @@ handler reuses their segment-close function.
 
 **Model**: Sonnet -- *why not Haiku*: concurrency and a new hook event.
 **Delegation checklist included in the sub-agent prompt**: yes
-**Executed-by**: (filled at completion)
+**Executed-by**: Sonnet sub-agent (lock, failure event, tests, investigation); Opus 5.5 main session (review) -- 52 min (task clock 2026-11-30 15:45 to 2026-11-30 16:40, 2 segment(s))
 **Step-types**: HOOK, TEST-UNIT
 **Est-Effort**: 60-90m
 
@@ -817,11 +817,14 @@ Windows and Android builds are never run at the same time.
 
 ## Execution notes (retrospective input)
 
-- **Task clock: background-agent segments did not close at handback (2026-11-30).** All four sub-agent tasks
-  (5, 6, 7, 11) kept their agent segment open after the agent's final report; `task-clock.py status` at 15:15 showed
-  Task 6 "running (agent)" for 141 min although its agent reported before 14:15. `task-clock-gate.py:33` names the
-  gap ("a background agent whose SubagentStop never fires"). Effect: the ledger minutes for Tasks 7 and 11, and later
-  5 and 6, include idle time up to `finish`, so they overstate the work. Not corrected by hand (times are never
-  typed). Candidate for a 7.5 prevention proposal: close the agent segment from the handback event, or record the
-  agent's last tool time.
+- **Task clock: one background-agent segment did not close at handback (2026-11-30).** `task-clock.py status` at
+  15:15 showed Task 6 "running (agent)" for 141 min although its agent reported before 14:15. First written here as
+  "all four agent tasks"; the Task 8 investigation CORRECTED that: SubagentStop closed Tasks 5, 7, 9 and 11 at the
+  right times (ledger `agents` map ids matched). Only Task 6's segment has `agent_id: null`: its PostToolUse
+  `async_launched` write never landed. Probable cause (circumstantial, no hook log): a lost update when Tasks 5, 6, 7
+  and 11 launched within one minute (13:07-13:08) and each hook did an unlocked load-change-save of the ledger; the
+  Task 8 stress test showed 8 of 20 concurrent writes surviving without a lock. Fixed by Task 8 (lock plus a
+  Windows `os.replace` retry, 20 of 20). Task 6's minutes include the idle span up to its `finish`; not corrected
+  by hand (times are never typed). Lesson for 7.5: I wrote "all four" from one status line without reading the
+  ledger -- a claim about a recorded state is read from the record.
 - **Task 11 R-1 corrected in execution:** the kept orange step circles failed AC-1 (2.70:1); see the card.
