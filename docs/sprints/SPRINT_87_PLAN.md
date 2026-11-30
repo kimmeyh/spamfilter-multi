@@ -485,7 +485,7 @@ Effort for test time: about -60 to -90 s off the local full suite (three real Po
 
 **Model**: Sonnet -- *why not Haiku*: a cause-unknown slowness and a new seam in a service with five callers.
 **Delegation checklist included in the sub-agent prompt**: yes
-**Executed-by**: (filled at completion)
+**Executed-by**: Sonnet sub-agent (powerShellRunner seam, fake-runner tests); Opus 5.5 main session (AC-1 suite runs) -- 310 min (task clock 2026-11-30 13:07 to 2026-11-30 18:16, 3 segment(s)); agent segment stayed open until finish (lost write, agent_id null; F370 fixed the cause); minutes include that idle span
 **Step-types**: TEST-UNIT, SVC-EDIT
 **Est-Effort**: 60-90m
 
@@ -828,3 +828,15 @@ Windows and Android builds are never run at the same time.
   by hand (times are never typed). Lesson for 7.5: I wrote "all four" from one status line without reading the
   ledger -- a claim about a recorded state is read from the record.
 - **Task 11 R-1 corrected in execution:** the kept orange step circles failed AC-1 (2.70:1); see the card.
+- **Task 6 AC-1 met, but the full suite was red in all three runs (2026-11-30).** Three back-to-back
+  `flutter test --concurrency=4` runs (15:44-16:55, 16:55-17:42, 17:42-18:09) had 0 failures in the two card files
+  (`windows_task_scheduler_service_test`, `powershell_script_generator_test`; also 0 in
+  `windows_task_scheduler_exclusive_test` and `background_scan_scheduler_test`). Other files failed: 111, 56 and 17 tests,
+  almost all `Test timed out after 30 seconds` or `database is locked`, plus `PathAccessException: Access is
+  denied` deleting test temp folders. Only one test failed in all three runs (`f245_export_dedup_test` T-4, a
+  timeout); that file passes alone with its tests done in 4 s. Earlier sprints at the same flag had only the
+  F349 failures (Sprint 84: 3). The counts fell as the runs got shorter (71, 47, 27 min), and run 1 overlapped the
+  Go/Rust installs and the startup benchmark (process-start floor: `cmd /c exit` 1,179 ms). Cause **unverified**:
+  machine load and a file-holding process on `%TEMP%` (Norton is installed) fit the evidence; a code cause is not
+  excluded until the Phase 5.2 suite runs on a quiet machine. Settles it: the Phase 5.2 run green, or a red run
+  whose failures repeat by name. Logs: scratchpad `t6_suite1-3.txt` (UTF-16).

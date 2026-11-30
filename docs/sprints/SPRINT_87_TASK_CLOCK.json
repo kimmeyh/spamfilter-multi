@@ -59,12 +59,12 @@
       ]
     },
     "6": {
-      "finished": null,
+      "finished": "2026-11-30T18:16:52",
       "segments": [
         {
           "agent_id": null,
           "by": "agent",
-          "end": null,
+          "end": "2026-11-30T18:16:52",
           "start": "2026-11-30T13:07:38"
         },
         {
@@ -76,7 +76,7 @@
         {
           "agent_id": null,
           "by": "main",
-          "end": null,
+          "end": "2026-11-30T18:16:52",
           "start": "2026-11-30T15:44:08"
         }
       ]
