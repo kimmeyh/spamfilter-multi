@@ -440,7 +440,7 @@ T-4 must fail); `ios.yml` run on the branch green (shared Dart on iPhone).
 
 **Model**: Sonnet -- *why not Haiku*: the connect path every provider account uses, with a TLS test server.
 **Delegation checklist included in the sub-agent prompt**: yes
-**Executed-by**: (filled at completion)
+**Executed-by**: Sonnet sub-agent (greeting limit, tests, mutation); Opus 5.5 main session (review, IMAP test set, iOS CI run 46509590294 green) -- 57 min (task clock 2026-11-30 13:07 to 2026-11-30 17:00, 1 segment(s))
 **Step-types**: IMAP, TEST-UNIT
 **Est-Effort**: 60-90m
 

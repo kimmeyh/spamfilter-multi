@@ -366,6 +366,7 @@ Every Item that is implemented gets ONE row here the moment it is picked up -- s
 | Task 11: F374: Gmail App Password help panel is unreadable in the dark theme (#601) | 87 | DONE | 60-90 | 60-90 | 108 | 108 | Task clock (F363): started 2026-11-30 13:08, finished 2026-11-30 15:04, 2 segment(s). Sonnet sub-agent (panel, gate, tests); Opus 5.5 main session (step circles, 10 min). |
 | Task 7: F372: Hook test cases that read the live repo instead of a fixture (#598) | 87 | DONE | 45-75 | 45-75 | 82 | 82 | Task clock (F363): started 2026-11-30 13:07, finished 2026-11-30 15:17, 2 segment(s). Sonnet sub-agent (fixtures, runner check, tests); Opus 5.5 main session (review, suite runs). |
 | Task 8: F370: Task clock robustness: ledger write race and failed Agent launches (#599) | 87 | DONE | 60-90 | 60-90 | 52 | 52 | Task clock (F363): started 2026-11-30 15:45, finished 2026-11-30 16:40, 2 segment(s). Sonnet sub-agent (lock, failure event, tests, investigation); Opus 5.5 main session (review). |
+| Task 5: F371: Time limit on the IMAP server greeting for AOL, Gmail (IMAP), Yahoo and iCloud (#596) | 87 | DONE | 60-90 | 60-90 | 57 | 57 | Task clock (F363): started 2026-11-30 13:07, finished 2026-11-30 17:00, 1 segment(s). Sonnet sub-agent (greeting limit, tests, mutation); Opus 5.5 main session (review, IMAP test set, iOS CI run 46509590294 green). |
 
 ## Can the missing sprints (48-69) be reconstructed from git? -- TESTED 2026-09-19, answer: NO
 
