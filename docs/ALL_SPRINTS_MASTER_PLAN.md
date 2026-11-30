@@ -495,6 +495,16 @@ Source: `docs/research/R76-3_HEURISTICS_ML_GENAI_SPAM_IDENTIFICATION.md` (Issue 
 - AC: `git ls-files '*.ps1'` lists only the kept files, each with its reason in ADR-0051; the caller grep shows no
   call to a converted or deleted script; the policy test is green and mutation-checked.
 - Depends on: none. F369 (Sprint 87) deletes two Python helpers and does not touch these files.
+- Input, process start-up cost measured 2026-11-30 on the dev PC (Harold asked which language is fastest; median of
+  11 timed runs of an EMPTY program after 1 warm-up, from PowerShell): Go 378 ms, C++ (MSVC /O2) 407 ms, Rust 418 ms,
+  Dart compiled exe 466 ms, pwsh 7 `-NoProfile` 917 ms, Python 3 `-I` 1,075 ms, PowerShell 5.1 `-NoProfile`
+  1,244 ms, `dart run` (JIT) 24,635 ms. Go, C++ and Rust are tied within run-to-run noise. This PC's process-start
+  floor is high (an empty C++ exe 342 ms through `Process.Start`; `cmd /c exit` 1,179 ms; cause unverified, security
+  software is a candidate). Use: a converted script that runs ONCE per command costs Python about 0.2 s more than
+  pwsh 7 and less than PowerShell 5.1, so start-up time is no reason to keep a `.ps1`. Where start-up cost does add
+  up is the HOOKS (`py -3.14` per tool call, several hooks per call): a compiled hook runner would save about 0.7 s
+  per launch. That is a separate decision, not part of this card. Toolchains installed for the measurement: Go
+  1.27.4, Rust 1.100.1. Script: session scratchpad `startup_bench.ps1` (not kept).
 
 **F337. Windows-bound scripts: decide per file, add thin Python entry points where useful (~90-150m, estimate unverified) Priority 38 -- NEW 2026-11-01 (Sprint 83 Task 10, F321 R-6) -- RUNS AS PART OF F375 (2026-11-30)**
 - Phase: Process / Tooling
