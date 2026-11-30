@@ -827,7 +827,9 @@ Windows and Android builds are never run at the same time.
   Final WinWright sweep at bef5f1fd 3/3 PASS. PR #577 set ready 2026-11-29; CI run 2 46332227860 (ready_for_review on
   03d69fea) all three jobs success. Close-out check 3d-4 (first sprint it runs) blocked on the Task 3 "Port of
   existing code" line, still at its template text since 2026-11-24 although the card's Result paragraph held the
-  facts; the line now records them with file:line, and the hook allows.
+  facts; the line now records them with file:line, and the hook allows. Head e19b63ff CI run 46334283052 success.
+  Merged by Harold 2026-11-29: develop 3a6870a7 (PR #577), main c5786cab (PR #589); #568 and #578-#588 closed by
+  the merge (verified 2026-11-29 23:06).
 
 ## Standing facts (Harold)
 

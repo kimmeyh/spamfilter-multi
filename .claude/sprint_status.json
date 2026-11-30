@@ -4,40 +4,21 @@
     "_usage": "Read this file after context compaction to restore sprint approval state and progress.",
     "_staleness_note": "This file had drifted 15 sprints (last updated at Sprint 35, 2026-04-19) before being refreshed at Sprint 50 close-out. It is a Phase 7.7 checklist item -- update it at every sprint close-out, not opportunistically.",
     "current_sprint": {
-        "number": 86,
-        "branch": "feature/20261122_Sprint_86",
-        "status": "Phase 7.7 Final PR Gate -- PR ready, awaiting Harold's approval",
-        "status_detail": "Manual Validation complete 2026-11-25 (MV-1 PASS, MV-4 PASS, MV-2 emulator PASS with the Fold check after the 0.26.0 closed test, MV-3 none). 7.7.1 final reviews started with the retrospective prompt; PR #577 DRAFT. Plan APPROVED 2026-11-24 00:55 (Harold: q7 = 1, q8 = 1, q9 = 2 and track, q10 = 2). 3.7.0b bump to 0.26.0+24 done; 'Last uploaded to Play' 0.25.0 (23). 11 tasks; Task 10 F363 first.",
-        "plan_approved": true,
-        "pr_number": 577,
-        "version": "0.26.0+24",
-        "task_status": {
-            "1": "DONE",
-            "4": "DONE",
-            "8": "DONE",
-            "10": "DONE",
-            "11": "DONE",
-            "2": "DONE",
-            "9": "DONE",
-            "3": "DONE",
-            "6": "DONE",
-            "5": "DONE",
-            "7": "DONE",
-            "0": "DONE",
-            "12": "DONE",
-            "13": "DONE",
-            "15": "DONE",
-            "14": "DONE",
-            "16": "DONE",
-            "17": "DONE"
-        }
+        "number": 87,
+        "branch": "feature/20261129_Sprint_87",
+        "status": "Phase 8.2 Backlog Refinement pass 1 (completeness sweep)",
+        "status_detail": "Sprint 86 cycle Phase 8. Branch opened from the Sprint 86 branch 2026-11-29 23:05 (6.6). Harold asked: pass 1, then the next 20 in priority order with the recommendation first, then the Microsoft Store and Google Play 0.26.0 release prep, before scope selection (pass 2).",
+        "plan_approved": false,
+        "pr_number": null,
+        "version": "0.26.0+24 (bump for Sprint 87 at its 3.7.0b)",
+        "task_status": {}
     },
     "previous_sprint": {
-        "number": 85,
-        "branch": "feature/20261108_Sprint_85",
-        "pr_number": 559,
-        "result": "Merged to develop 328f6e29 (PR #559) and main 8f2e6f5c (PR #576) on 2026-11-22 by Harold. CI run 2 retry 44887869324 green. Closed by the merge: #560-#567, #569-#575. Open as intended: #568 (F307, Sprint 86 by Harold q1) and #509 #510 #523 (Apple).",
-        "docs": "docs/sprints/SPRINT_85_PLAN.md, SPRINT_85_RETROSPECTIVE.md, SPRINT_85_SUMMARY.md"
+        "number": 86,
+        "branch": "feature/20261122_Sprint_86",
+        "pr_number": 577,
+        "result": "Merged to develop 3a6870a7 (PR #577, 2026-11-30 04:02 UTC) and main c5786cab (PR #589, 04:03 UTC) by Harold. CI run 2 46332227860 green; head e19b63ff run 46334283052 green. Closed by the merge: #568, #578-#588 (verified 2026-11-29). Open as intended: #509 #510 #523 (Apple).",
+        "docs": "docs/sprints/SPRINT_86_PLAN.md, SPRINT_86_RETROSPECTIVE.md, SPRINT_86_SUMMARY.md"
     },
     "github_issues": {
         "sprint_73": "#428 (open, MV74-1), #422 (open, MV74-3), #430 closed, #434 (open, MV74-2), #431 closed, #432 closed, #433 (open, MV74-3). Also closed in pass 1: #426 (superseded by #428), #427 (leftover captured as F236).",
@@ -56,7 +37,8 @@
         "sprint_83": "Task 0 #535, Task 1 #524 + #527 (reused), Task 2 #536, Task 3 #537, Task 4 #538, Task 5 #539, Task 6 #540, Task 7 #541, Task 8 #542, Task 9 #543, Task 10 #544, Task 11 #545, Task 12 #546",
         "sprint_84": "Task 0 #549, Task 1 #550, Task 2 #551, Task 3 #552, Task 4 #553, Task 5 #554, Task 6 #555, Task 7 #556, Task 8 #557",
         "sprint_84_close": "PR #548 body: Closes #549-#557. #550 (MV-3c carried to the Sprint 85 stub) and #553 (remainder on F341) close with the merge; their open work is tracked in the stub and the master plan. Open as intended: #509 #510 #523 (Apple).",
-        "sprint_86": "PR #577 (draft). Task 0 #578 (version), Task 1 #579 (F362), Task 2 #568 (F307, reused), Task 3 #580 (F336), Task 4 #581 (F361), Task 5 #582 (F346), Task 6 #583 (F347), Task 7 #584 (F359), Task 8 #585 (F340), Task 9 #586 (F344), Task 10 #587 (F363), Task 11 #588 (F364).",
+        "sprint_86_close": "All 12 closed by the PR #577 merge (verified 2026-11-29 23:06): #568, #578-#588.",
+        "sprint_86": "PR #577. Task 0 #578 (version), Task 1 #579 (F362), Task 2 #568 (F307, reused), Task 3 #580 (F336), Task 4 #581 (F361), Task 5 #582 (F346), Task 6 #583 (F347), Task 7 #584 (F359), Task 8 #585 (F340), Task 9 #586 (F344), Task 10 #587 (F363), Task 11 #588 (F364).",
         "sprint_85": "Task 0 #560, Task 1 #561, Task 2 #562 (F350), Task 3 #563 (F352), Task 4 #564 (F354), Task 5 #565 (F355), Task 6 #566 (F357), Task 7 #567 (F341), Task 8 #568 (F307), Task 9 #569 (F329), Task 10 #570 (F330), Task 11 #571 (F331), Task 12 #572 (F332), Task 13 #573 (F333), Task 14 #574 (F334), Task 15 #575 (F335)"
     },
     "_github_issues_note": "Sprint 66 cards created at Phase 3.3.1 (2026-09-07): #387 GP-19, #388 GP-4. Close by hand at Post-Merge Cleanup.",
