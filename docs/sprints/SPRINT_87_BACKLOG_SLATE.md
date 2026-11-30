@@ -339,7 +339,6 @@ If Harold prefers strict priority order instead, the first unblocked cards are F
 - Source: found 2026-09-11 while verifying Google's current wording for F211 R-2. Sources:
   developers.googleblog.com "Improving user safety in OAuth flows through new OAuth Custom URI
   scheme restrictions"; developers.google.com/identity/protocols/oauth2/native-app.
-- Source: (NEW, 2026-09-11 -- found while fixing F211)
 
 **F316. Make the fallback export folder visible (~45-90m) Priority 41**
 - Phase: Core App Quality
