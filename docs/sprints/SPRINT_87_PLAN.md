@@ -526,7 +526,7 @@ regression.
 
 **Model**: Sonnet -- *why not Haiku*: deciding which hooks read repo state and building fixtures for each state.
 **Delegation checklist included in the sub-agent prompt**: yes
-**Executed-by**: (filled at completion)
+**Executed-by**: Sonnet sub-agent (fixtures, runner check, tests); Opus 5.5 main session (review, suite runs) -- 82 min (task clock 2026-11-30 13:07 to 2026-11-30 15:17, 2 segment(s))
 **Step-types**: HOOK, TEST-UNIT
 **Est-Effort**: 45-75m
 
@@ -814,3 +814,14 @@ Windows and Android builds are never run at the same time.
   `*UsageDescription` keys), 60-90m.
 - Total with all answers: 555-960m for Tasks 0-11, plus Task 12 90-180m and a 120m signing box, plus Task 13
   30-60m: **675-1200m plus the signing box**.
+
+## Execution notes (retrospective input)
+
+- **Task clock: background-agent segments did not close at handback (2026-11-30).** All four sub-agent tasks
+  (5, 6, 7, 11) kept their agent segment open after the agent's final report; `task-clock.py status` at 15:15 showed
+  Task 6 "running (agent)" for 141 min although its agent reported before 14:15. `task-clock-gate.py:33` names the
+  gap ("a background agent whose SubagentStop never fires"). Effect: the ledger minutes for Tasks 7 and 11, and later
+  5 and 6, include idle time up to `finish`, so they overstate the work. Not corrected by hand (times are never
+  typed). Candidate for a 7.5 prevention proposal: close the agent segment from the handback event, or record the
+  agent's last tool time.
+- **Task 11 R-1 corrected in execution:** the kept orange step circles failed AC-1 (2.70:1); see the card.

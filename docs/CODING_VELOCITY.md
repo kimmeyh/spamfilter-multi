@@ -364,6 +364,7 @@ Every Item that is implemented gets ONE row here the moment it is picked up -- s
 | Task 0: Version bump 0.26.1+25 and its release notes (3.7.0b) (#591) (#591) | 87 | DONE | 10-20 | 10-20 | 3 | 3 | Task clock (F363): started 2026-11-30 13:03, finished 2026-11-30 13:05, 1 segment(s). Opus 5.5 main session. version 0.26.1+25, STORE_VERSION_STATUS rows, provisional 0.26.1 notes; 3 gates 12/12 |
 | Task 9: F369: Retire `setup-android-oauth.py` and `export-tokens-for-android.py` (#600) | 87 | DONE | 20-40 | 20-40 | 33 | 33 | Task clock (F363): started 2026-11-30 13:25, finished 2026-11-30 14:01, 1 segment(s). Haiku sub-agent. two scripts and their tests deleted; ADR-0051 dated note; Playground guidance moved to OAUTH_SETUP.md; old-name hits left only in historical records; tests 69 passed 1 skipped, missing-scripts gate 6/6 with the deletion staged |
 | Task 11: F374: Gmail App Password help panel is unreadable in the dark theme (#601) | 87 | DONE | 60-90 | 60-90 | 108 | 108 | Task clock (F363): started 2026-11-30 13:08, finished 2026-11-30 15:04, 2 segment(s). Sonnet sub-agent (panel, gate, tests); Opus 5.5 main session (step circles, 10 min). |
+| Task 7: F372: Hook test cases that read the live repo instead of a fixture (#598) | 87 | DONE | 45-75 | 45-75 | 82 | 82 | Task clock (F363): started 2026-11-30 13:07, finished 2026-11-30 15:17, 2 segment(s). Sonnet sub-agent (fixtures, runner check, tests); Opus 5.5 main session (review, suite runs). |
 
 ## Can the missing sprints (48-69) be reconstructed from git? -- TESTED 2026-09-19, answer: NO
 
