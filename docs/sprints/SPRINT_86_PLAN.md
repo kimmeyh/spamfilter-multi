@@ -790,7 +790,7 @@ Windows and Android builds are never run at the same time.
 
 ## Phase 7 evidence
 
-- **7.7.1 final code reviews**: started 2026-11-25 00:21 on 9d99d8d8 with the retrospective prompt, PR #577 DRAFT.
+- **7.7.1 final code reviews**: started 2026-11-25 00:21 on 9d99d8d8 with the retrospective prompt, PR #577 DRAFT; improvement review 2026-11-29 on 8f73ddd5..1fe5dbb4: 0 C / 0 H, 6 M / 6 L, all fixed (Tasks 16, 17); CI run 1 46324048900 success.
   Copilot requested by hand (GraphQL, verified in reviewRequests and the timeline), reviewed 05:28Z: 1 MEDIUM.
   code-reviewer: 0 CRITICAL / 0 HIGH / 2 MEDIUM / 4 LOW, files given 148 / confirmed read 125.
   silent-failure-hunter: 0 CRITICAL / 0 HIGH / 6 MEDIUM / 12 LOW, files given 148 / confirmed read 52 (the 96 not
@@ -814,6 +814,12 @@ Windows and Android builds are never run at the same time.
   case added), round 2 6/6 KILLED. Two existing tests caught my own regressions before commit (the L1 regex matched
   `-Force` inside a quoted message; `test_register_decision_excuses_gap` needed a register). Full suite before the
   fixes: 3 known F349 failures (register q15). Copilot thread answered after the push.
+  Improvement review (one pass, 2026-11-29, range 8f73ddd5..1fe5dbb4, files given 9 / confirmed read 9 by each):
+  silent-failure-hunter 0 C / 0 H / 4 M / 3 L + 1 note (F1-F8), fixed in 78f6163b (Task 16, 6 min); code-reviewer
+  0 C / 0 H / 2 M / 3 L, M1 and L1 already covered by Task 16, the rest fixed in 4de4e75c (Task 17, 6 min). All docs,
+  under the size limit; not reviewed again (no second pass). Found while testing: 14 hook cases read the live repo
+  (backlog F372). CI run 1 46324048900 (workflow_dispatch on 1fe5dbb4): Analyze and Test, Windows Build, Android
+  Build all success. `flutter analyze` 2026-11-29: no issues.
 
 ## Standing facts (Harold)
 
