@@ -1,7 +1,7 @@
 # Sprint 87 Plan
 
 **Status**: DRAFT, awaiting Phase 3.7 approval. Written 2026-11-30. Open questions: register q18-q20 (below).
-**Branch**: `feature/20261129_Sprint_87` (from the Sprint 86 branch). **PR**: draft, to `develop` (3.3.1).
+**Branch**: `feature/20261129_Sprint_87` (from the Sprint 86 branch). **PR**: #590 (draft, to `develop`).
 **Cards**: created at 3.7.0 after approval, because q19 and q20 can change the task list. F67a reuses open card #509.
 **Version**: 0.26.1+25 planned at 3.7.0b (PATCH: no card adds a user-facing feature; F371 is a fix). "Last uploaded
 to Play" moves to 0.26.0 (versionCode 24) in the same commit only if q18 reports the upload.

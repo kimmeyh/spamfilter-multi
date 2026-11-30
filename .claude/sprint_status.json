@@ -9,7 +9,7 @@
         "status": "Phase 3 Sprint Planning -- SPRINT_87_PLAN.md drafted, awaiting Phase 3.7 approval",
         "status_detail": "Harold selected scope 2026-11-30 (pass 2): F365, F366, F367, F373, F371, F349, F372, F370, F369, F67a. Plan drafted with the 3.2.2.1 findings; open register q18 (0.26.0 upload status), q19 (add F304), q20 (F367 parity gates). Cards created at 3.7.0 after approval; F67a reuses #509. 0.26.0 MSIX and AAB built and verified 2026-11-29, upload not yet reported.",
         "plan_approved": false,
-        "pr_number": null,
+        "pr_number": 590,
         "version": "0.26.0+24 (bump for Sprint 87 at its 3.7.0b)",
         "task_status": {}
     },
