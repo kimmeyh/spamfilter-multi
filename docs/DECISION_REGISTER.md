@@ -21,7 +21,9 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### Open
 
-- none
+- q18. 0.26.0 upload status: what has been uploaded to Partner Center and the Play Console (Sprint 87 Phase 3)
+- q19. Add F304 (iPhone signing and the first TestFlight build) to Sprint 87 (Sprint 87 Phase 3)
+- q20. F367 parity gates: Windows MSIX capabilities and iPhone usage descriptions (Sprint 87 Phase 3)
 
 ### Tracked (answered "e": checked against each sprint's findings at Phase 7.5)
 
@@ -291,6 +293,57 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 - **Recommendation**: 1.
 - **Answer (Harold, 2026-11-28)**: "q16. a". Read as the first option, 1: backlog card F370 added to
   `docs/ALL_SPRINTS_MASTER_PLAN.md`.
+
+### q20. F367 parity gates: Windows MSIX capabilities and iPhone usage descriptions
+
+- **Asked**: Sprint 87 Phase 3 (plan approval), 2026-11-30. **Status**: OPEN.
+- **What it decides**: whether Task 4 (F367) also gets the Windows and iPhone versions of "a new permission cannot
+  ship without notice", as Harold's parity rule asks (Windows app, Android app and iPhone app the same unless a
+  platform cannot). This is sprint scope (+15-30 min).
+- **Evidence**: F367 gates the Android bundle only. No test pins the Windows MSIX capabilities
+  (`mobile-app/pubspec.yaml:160`: `internetClient, internetClientServer, privateNetworkClientServer`), so a restricted
+  capability added there ships unnoticed. The iPhone `ios/Runner/Info.plist` has no `NS*UsageDescription` key today
+  and no test that would notice one.
+- **Options**:
+  1. Add both (Recommendation): one policy test, `test/policy/platform_permissions_test.dart`. The MSIX capabilities
+     must equal today's three, and Info.plist may hold no usage-description key outside an allowed set (empty
+     today). Pro: the same protection on all three platforms, and it runs in CI. Con: +15-30 min; a deliberate new
+     permission needs a one-line test edit.
+  2. Android only, as the card is written. Pro: smallest change. Con: Windows and iPhone are left without the gate,
+     against the parity rule.
+  3. Backlog card for the Windows and iPhone gates. Pro: keeps this sprint as selected. Con: the gap stays open.
+- **Recommendation**: 1.
+
+### q19. Add F304 (iPhone signing and the first TestFlight build) to Sprint 87
+
+- **Asked**: Sprint 87 Phase 3 (plan approval), 2026-11-30. **Status**: OPEN.
+- **What it decides**: sprint scope. F67a (Task 10) sets up the Apple account, the iOS OAuth client, the API key and
+  the six GitHub secrets, but nothing in the selected scope USES them. F304 (Priority 4, card #510) is the job that
+  signs the build and uploads it to TestFlight; F67b's device check (#523) waits on that build.
+- **Evidence**: Harold, 2026-11-30: "I believe I am all set with the Apple Developer enrollment". The unsigned
+  `macos-26` compile job already works (run 40012148625; last `ios.yml` run 42916648939 on 2026-11-10, success).
+- **Options**:
+  1. Add F304, to start only after Task 10 R-1 confirms the enrollment (Recommendation): +90-180 min plus a 120 min
+     time-boxed signing setup. Pro: the first TestFlight build, and so the iPhone device check, comes a sprint
+     earlier; the secrets are proved the same sprint they are made. Con: the sprint grows by about a third; signing
+     setup is discovery work.
+  2. Keep F304 for Sprint 88. Pro: Sprint 87 stays as selected. Con: the secrets stay unproven for a sprint, and the
+     iPhone build waits another cycle.
+  3. Add F304 and the F67b device check. Pro: the fastest path to an iPhone running the app. Con: +180-300 min more,
+     and the device check needs a TestFlight build that may not exist in time.
+- **Recommendation**: 1.
+
+### q18. 0.26.0 upload status: what has been uploaded to Partner Center and the Play Console
+
+- **Asked**: Sprint 87 Phase 3 (plan approval), 2026-11-30. **Status**: OPEN.
+- **What it decides**: what the 3.7.0b version-bump commit records ("Last uploaded to Play" moves to 0.26.0,
+  versionCode 24, only if the bundle was uploaded), and when the carried Fold check of 0.26.0 can run (after the
+  closed-test release).
+- **Evidence**: both packages were built and verified 2026-11-29 and handed over with full paths; no upload has been
+  reported. Claude cannot open Partner Center or the Play Console.
+- **Options**:
+  1. Both uploaded and submitted. 2. MSIX only. 3. AAB only. 4. Neither yet.
+- **Recommendation**: none (a fact only Harold has).
 
 ### q17. Provider IMAP greeting with no timeout (7.7.1 L8): backlog card, now, or leave
 

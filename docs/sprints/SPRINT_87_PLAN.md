@@ -1,40 +1,647 @@
-# Sprint 87 Plan -- STUB (carry-ins from Sprint 86)
+# Sprint 87 Plan
 
-**Status**: STUB, not approved. Scope is selected at Phase 8.4 (Backlog Refinement pass 2) and planned at
-Phase 3; this stub only records what Sprint 86 carried in.
+**Status**: DRAFT, awaiting Phase 3.7 approval. Written 2026-11-30. Open questions: register q18-q20 (below).
+**Branch**: `feature/20261129_Sprint_87` (from the Sprint 86 branch). **PR**: draft, to `develop` (3.3.1).
+**Cards**: created at 3.7.0 after approval, because q19 and q20 can change the task list. F67a reuses open card #509.
+**Version**: 0.26.1+25 planned at 3.7.0b (PATCH: no card adds a user-facing feature; F371 is a fix). "Last uploaded
+to Play" moves to 0.26.0 (versionCode 24) in the same commit only if q18 reports the upload.
 
-## Start of sprint
+## Scope source
 
-- **0.26.0 store updates** (Phase 8.3 of the Sprint 86 cycle) -- the Microsoft Store MSIX and the Google Play
-  closed-test AAB for 0.26.0+24 (`docs/store-assets/RELEASE_NOTES_0.26.0_*.md`). Build both from HEAD of `main`
-  after the merge. Serialize the Windows and Android builds. Store state before this sprint: 0.25.0 submitted and
-  in rollout (Harold, 2026-11-23), not yet confirmed live.
-- **Fold check of 0.26.0** (Sprint 86 MV-2, Harold 2026-11-24): after the closed-test release, a Fold log shows the
-  F346 stop line with real device-state values and an F347 connect-failure line. MV-2 passed on the emulator.
+- **Harold, 2026-11-30 (verbatim)**: "Sprint 87 Scope should include the below items. Please complete sprint
+  planning (/docs/sprint_planning.md) for the below items and present for approval. Note that everything needs to
+  take into account the Windows App, Android app and the iPhone app with the ADR stating that everything should be
+  functionally and UI the same unless it cannot be - and where it cannot be it should be implemented as a platform
+  exception for what is needed -- this applies to all backend code, frontend code, data, architecture, development,
+  security, testing, deployment." Items: F365, F366, F367, F373, F371, F349, F372, F370, F369, F67a. On F67a: "I
+  believe I am all set with the Apple Developer enrollment".
+- The 280-420m in the recommendation covered eight cards. F373 and F67a are added by Harold's list, and the 3.2.2.1
+  checks below raised five estimates, so the total is larger (see Estimates).
 
-## Manual Validation carried from Sprint 86
+## Carried in from the Sprint 86 stub
 
-- **iPhone (F67a #509, F304 #510, F67b #523)**: waits on Apple's approval of enrollment `R6QG2A9SHS` (stopping
-  criterion 2).
-- The Fold check above. None else: MV-1 and MV-4 passed, MV-3 had no steps (Harold, 2026-11-25).
+- **0.26.0 store updates** (Phase 8.3 of the Sprint 86 cycle): MSIX 0.26.0.0 and AAB 0.26.0+24 BUILT and VERIFIED
+  2026-11-29, not yet reported uploaded (register q18). Paths: `D:\Data\Harold\github\spamfilter-multi-prod\mobile-app\build\windows\x64\runner\Release\my_email_spam_filter.msix`
+  and `D:\Data\Harold\github\spamfilter-multi\mobile-app\dist\android-0.26.0+24\app-prod-release.aab`.
+- **Fold check of 0.26.0** (Sprint 86 MV-2): after the closed-test release, a Fold log shows the F346 stop line with
+  real device-state values and an F347 connect-failure line. Carried to this sprint's Manual Validation.
+- **iPhone**: F67a is in scope (Task 10). F304 #510 and F67b #523 are not selected (register q19).
+- **Sprint 86 retrospective carry-ins (Harold, 2026-11-29)**:
+  - i1 (live): a card that adds or changes a gate has the DoD line `Empty-input case: <test or hook case name>`.
+  - i2 (live): a card that adds a log or diagnostic line has the NFR line `Diagnostic line:` (exit, log off, failed
+    read).
+  - i3 (live): a code fix added after 5.1.2 runs classes 6 and 3 on its own diff before the MV rebuild; 5.1.2
+    records `precheck-head: <hash>`, and 5.4 lists the later commits from it.
+  - i4 (live): 5.1.2 class 3 searches the whole repo for every old name and old behavior, one line per term, or
+    `Old name/behavior search: N/A -- <reason>`.
+  - i5 (tracked): if a 7.7.1 or 5.1.2 fix again edits 4 or more code files (callers included) without asking
+    first, propose it again. Checked at 7.5 from the register's Tracked list.
+  - i6 (live): the 7.7.1 fix work is a no-card task in the Task 12 shape, clocked with `task-clock.py`, `finish`
+    before the fix commit; improvement-review fixes get their own number.
 
-## Carry-ins from the Sprint 86 retrospective (Harold, 2026-11-29)
+## Sprint objective
 
-- Category 13: none (Harold); Claude: none.
-- **i1 (live)**: a card that adds or changes a gate has the DoD line `Empty-input case: <test or hook case name>`.
-- **i2 (live)**: a card that adds a log or diagnostic line has the NFR line `Diagnostic line:` (exit, log off, failed
-  read).
-- **i3 (live)**: a code fix added after 5.1.2 runs classes 6 and 3 on its own diff before the MV rebuild; 5.1.2
-  records `precheck-head: <hash>`, and 5.4 lists the later commits from it.
-- **i4 (live)**: 5.1.2 class 3 searches the whole repo for every old name and old behavior, one line per term, or
-  `Old name/behavior search: N/A -- <reason>`.
-- **i5 (tracked)**: if a 7.7.1 or 5.1.2 fix again edits 4 or more code files (callers included) without asking
-  first, propose it again. Checked at 7.5 from the register's Tracked list.
-- **i6 (live)**: the 7.7.1 fix work is a no-card task in the Task 12 shape, clocked with `task-clock.py`, `finish`
-  before the fix commit; improvement-review fixes get their own number.
+Meet the two Google Play deadlines (trader status F365, memory vitals F366) and close the Play compliance group
+(F367 permission gate, F373 build toolchain); fix the silent IMAP greeting stall on all three platforms (F371); make
+the local test and hook suites give the same answer every run (F349, F372, F370); retire two dead Android helper
+scripts (F369); and finish the Apple prerequisites so the iPhone build can sign (F67a).
 
-## Backlog created in Sprint 86 (for Phase 8.4 scope selection)
+## Platform parity (ADR-0042, ADR-0050) -- applies to every card
 
-F365-F368 Google Play compliance cards (from F364); F369 retire two Android helper scripts; F370 task clock
-robustness (ledger lock, failed-launch minutes; Priority 46); F371 IMAP greeting timeout (Priority 46); F372 hook
-cases that read the live repo (Priority 46). Still open from before: F349 local Task Scheduler test timeouts (q15).
+Every card names its effect on the **Windows app, the Android app and the iPhone app**. Shared Dart is the default
+and behaves the same on all three. A difference is allowed only where the platform cannot do the same thing, and
+then it is a declared platform exception (ADR-0042; iOS exceptions in ADR-0050) with both branches tested. Cards
+that change only development tooling (scripts, hooks, docs) say so; tooling runs on the Windows development PC, and
+the iPhone build runs on the GitHub `macos-26` runner (`ios.yml`, last run 42916648939 on 2026-11-10, success).
+
+Per card: F371 is shared Dart (all three, no exception). F365 and F366 are store-console work with a store step per
+platform where one exists. F367 and F373 are Android build artifacts by necessity; their Windows and iPhone
+equivalents are named in each card (F367 parity gates are register q20). F349 is Windows-only by nature (Task
+Scheduler; Android uses WorkManager and iPhone BGTaskScheduler, whose tests do not have this defect). F369, F370,
+F372 are development tooling. F67a is iPhone prerequisites.
+
+## Model assignment summary (cheapest first)
+
+- Haiku: Task 0 (version), Task 2 (F366 recording), Task 4 (F367), Task 9 (F369), Task 1 docs part (F365).
+- Sonnet: Task 3 (F373), Task 5 (F371), Task 6 (F349), Task 7 (F372), Task 8 (F370).
+- Opus main session: Task 10 (F67a) and the Harold-console parts of Tasks 1 and 2 -- *why not Haiku*: Harold works
+  the consoles live in the main session, and each result is an external-state claim read from his screen.
+- Sub-agent tasks run on their assigned tier with the delegation checklist. Main-session work runs on the session
+  model; each `Executed-by` line names the model that ran it.
+
+## Estimates
+
+CODING_VELOCITY step-type bands (DOCS and SVC-EDIT at the low end per the Sprint 49 note), adjusted by 3.2.2.2:
+
+- Task 0 10-20m; Task 1 F365 20-30m -> 30-45m (3.2.2.1: Apple requires a trader declaration even without EU
+  distribution, so an iPhone step is added); Task 2 F366 20-30m; Task 3 F373 60-120m -> 90-180m [estimate unverified]
+  (3.2.2.1: AGP 9 makes built-in Kotlin the default and the local `spamfilter_device_state` Kotlin plugin also
+  builds under it); Task 4 F367 45-60m (60-90m with q20 = 1); Task 5 F371 45-60m -> 60-90m (3.2.2.1: the test
+  server must finish TLS and then stay silent, and the limit must be injectable); Task 6 F349 45-60m -> 60-90m
+  (3.2.2.1: the "existing seam" does not exist); Task 7 F372 30-60m -> 45-75m (3.2.2.1: 15 cases, not 14, and the
+  runner rule must exempt 95 command-text cases); Task 8 F370 60-90m; Task 9 F369 15-30m -> 20-40m (30 hits in 11
+  files); Task 10 F67a 45-90m plus Harold's console time.
+- **Total: 480-840m** (with q20 = 1: 495-870m). The eight recommended cards alone: 335-565m.
+- With q19 = 1 (add F304): plus 90-180m and a 120m time-boxed signing setup.
+
+## Phase 3.2.2.1 plan-to-branch verification (2026-11-30)
+
+- **F365**: no trader text in `docs/STORE_RELEASE_PROCESS.md` or `docs/GOOGLE_PLAY_RELEASE_PROCESS.md`, and NO
+  country-change procedure exists in either (grep "countr": 0 hits). R-2 therefore creates the procedure. Apple's App
+  Store Connect help ("Manage EU Digital Services Act compliance information", developer.apple.com, read 2026-11-30):
+  "Even if you don't distribute apps in the EU, you'll still need to declare a trader status." Microsoft Partner
+  Center equivalent: unverified. Not done.
+- **F366**: Play Console only; nothing in the repo. Not done.
+- **F367**: `verify-aab-play-requirements.py` reads `uses-permission` (:162) and fails only on AD_ID (:207); its
+  self-test cases are in the script (:307-315). The kept 0.26.0+24 bundle requests 9 permissions: ACCESS_NETWORK_STATE,
+  FOREGROUND_SERVICE, FOREGROUND_SERVICE_SHORT_SERVICE, INTERNET, POST_NOTIFICATIONS, RECEIVE_BOOT_COMPLETED,
+  VIBRATE, WAKE_LOCK, and the app's own DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION. **None is on the card's list, so the
+  gate passes on today's bundle (fires on 0 of 9).** No `BIND_ACCESSIBILITY_SERVICE` and no
+  `android.accessibilityservice` meta-data. The manifest has a `NotificationListenerService` intent filter
+  (`AndroidManifest.xml:177`); whether Play needs a declaration for it is checked in R-2. No Windows MSIX capability
+  gate exists (`pubspec.yaml:160` `internetClient, internetClientServer, privateNetworkClientServer`, no test), and
+  the iOS `Info.plist` has no `*UsageDescription` key and no gate (register q20). Not done.
+- **F373**: `gradle-wrapper.properties:5` `gradle-8.14-all.zip`; `settings.gradle.kts:22` AGP `8.11.1`, `:23` Kotlin
+  `2.2.20`; `.fvmrc` Flutter 3.47.4. The 0.26.0 MSIX build log has no "soon be dropped" warning; the AAB log has
+  all three (lines 126, 132, 138). Flutter's "Migrating Flutter Android projects to built-in Kotlin"
+  (docs.flutter.dev, read 2026-11-30): built-in Kotlin is the default in AGP 9, a build that applies the
+  `kotlin-android` plugin fails, the migrator adds `android.builtInKotlin=false` and `android.newDsl=false` as a
+  temporary bridge, and `android.builtInKotlin=true` needs Flutter 3.47 or later. The local plugin
+  `mobile-app/packages/spamfilter_device_state/` (Kotlin, F346) builds under the same rules. Not done.
+- **F371**: enough_mail 2.1.7 (`pubspec.lock:228`); `connectToServer` returns `_greetingsCompleter.future` with no
+  timeout (`client_base.dart:117-121` in the pub cache). The Custom IMAP path ALREADY bounds the greeting
+  (`imap_certificate_trust.dart:430-431`, `GreetingAwareImapClient` at :251), so the card is the provider path
+  only (`generic_imap_adapter.dart:431` plain `ImapClient`, :456 `connectToServer`). Not done.
+- **F349**: the three tests call the real service (`windows_task_scheduler_service_test.dart:108`, :121, :134; each
+  first runs `deleteScheduledTask()` for the legacy name). **The card's "existing seam" does not exist**: every call
+  runs `Process.run('powershell.exe', ...)` at `windows_task_scheduler_service.dart:517`; the only seam is
+  `slotReader` (:242). Not done.
+- **F372**: 223 cases carry a `cwd`; 110 point outside `test-cases/fixtures/`. Of those, **15** read repo state
+  from it: top-level `allow-1`, `allow-3` to `allow-10`, `violation-4-phase4-plan-exists` (the card missed this one;
+  `allow-4` points at the parent folder `D:/Data/Harold/github`), and `closeout/allow-1` to `allow-3`, `violation-1`,
+  `violation-2`. The other 95 are command-text guards that read nothing from `cwd` (heredoc, staging and stash guards:
+  0 `cwd` reads) or use the runner's placeholders (`{{LOCK_*}}`, `{{REPO_*}}`, `Z:/velocity-warn-no-repo`). One
+  JSON file did not parse: `fixtures/taskclock-phase4-corrupt-ledger/.../SPRINT_86_TASK_CLOCK.json`, a deliberately
+  corrupt fixture, not a case. Not done.
+- **F370**: `task-clock-gate.py` is registered for PreToolUse (`.claude/settings.json:51`, :61), PostToolUse (:67-73)
+  and SubagentStop (:79-84); no `PostToolUseFailure`. The official hooks reference (code.claude.com/docs/en/hooks,
+  search 2026-11-30) lists `PostToolUseFailure`; re-read its input fields at task start. Stress test absent from
+  `.claude/hooks/tests/test_task_clock.py`. Not done.
+- **F369**: both scripts exist; 30 hits in 11 files (CHANGELOG.md 1, ALL_SPRINTS_MASTER_PLAN.md 1,
+  DECISION_REGISTER.md 4, ADR-0051 1, SPRINT_85_PLAN.md 1, SPRINT_86_BACKLOG_SLATE.md 1, SPRINT_86_PLAN.md 7, the two
+  scripts 7, `test_android_helpers.py` 6, `test_no_runs_of_missing_scripts.py` 1). Not done.
+- **F67a**: `docs/IOS_SETUP.md` "Results" (:120-126) is unfilled for Parts A-D. Enrollment `R6QG2A9SHS` approval is
+  Harold's statement ("I believe I am all set"), not yet read from the Membership page. Card #509 is open.
+
+## Architecture impact check (3.6.1)
+
+- F371 changes the provider connect: `docs/ARCHITECTURE.md` F347 paragraph gets the greeting limit and
+  `phase=greeting` on the provider path.
+- F373 changes the Android build toolchain: `docs/ARCHITECTURE.md` build section (near :978) and
+  `mobile-app/NEW_DEVELOPER_SETUP.md` name the new Gradle, AGP and Kotlin versions and the JDK if it changes.
+- F369 deletes two scripts: ADR-0051's classification line gets a dated note naming the deletion.
+- F370 adds a hook registration: CLAUDE.md task-clock paragraph and the gate docstring name it.
+- No new ADR. No new platform exception (F349 is Windows-only by nature; no shared code changes).
+
+## Tasks
+
+### Task 0 -- Version bump 0.26.1+25 and its release notes (3.7.0b)
+
+**Value**: This lets a tester tell the Sprint 87 build from the 0.26.0 store build.
+
+**Requirements**:
+- R-1: `pubspec.yaml` `version: 0.26.1+25` and `msix_config.msix_version: 0.26.1.0`.
+- R-2: provisional `docs/store-assets/RELEASE_NOTES_0.26.1_windows.md` and `_play.md` (shape of the 0.26.0 files).
+- R-3: "Last uploaded to Play" in `docs/STORE_VERSION_STATUS.md` moves to 0.26.0 (24) only if q18 reports the upload.
+
+**Acceptance criteria**: AC-1: `version_consistency_test`, `dev_version_ahead_test`, `release_notes_test` pass.
+**Tests to write**: none new; T-1 (AC-1) runs the three gates.
+**Definition of Done**: default DoD.
+**Model**: Haiku -- mechanical.
+**Executed-by**: (filled at completion)
+**Step-types**: DOCS
+**Est-Effort**: 10-20m
+
+### Task 1 -- F365: Trader status: record the declarations and gate EEA/UK distribution (Priority 22; DEADLINE 2027-02-01)
+
+**Value**: This keeps the Play listing lawful under the non-trader choice and prevents an EEA or UK country from being
+added without re-deciding trader status.
+
+**Requirements**:
+- R-1 (Harold, Play Console): open the trader declaration screen and the country list of every track (production,
+  closed testing, internal); Claude records each verbatim in `docs/STORE_VERSION_STATUS.md` with the date. The last
+  recorded list (US only) is from 0.14.1.
+- R-2: write the missing Play country-change procedure in `docs/GOOGLE_PLAY_RELEASE_PROCESS.md`, and a pre-release
+  check in `docs/STORE_RELEASE_PROCESS.md`: adding an EEA or UK country, a price, an in-app product or ads re-decides
+  trader status first (register q11 = 1: non-trader because nothing is charged). Read Google's page answer/17594752 in
+  the same turn and quote the non-trader condition.
+- R-3 (iPhone and Windows parity): Apple requires a trader declaration in App Store Connect (Business > Agreements >
+  Compliance) even without EU distribution (developer.apple.com help page, read 2026-11-30). After F67a Part A,
+  Harold declares non-trader there; Claude records it and adds the step to `docs/IOS_SETUP.md`. Microsoft Partner
+  Center: read Microsoft's own page; record the requirement, or "no equivalent found" with the pages read.
+
+**Affected components / files**: `docs/GOOGLE_PLAY_RELEASE_PROCESS.md`, `docs/STORE_RELEASE_PROCESS.md`,
+`docs/STORE_VERSION_STATUS.md`, `docs/IOS_SETUP.md`.
+
+**Platform**: store consoles only; no app code. Windows, Android and iPhone apps unchanged.
+
+**Dependencies / blockers**: Harold at the Play Console (R-1) and App Store Connect (R-3, after Task 10 Part A).
+
+**Acceptance criteria**:
+- AC-1: STORE_VERSION_STATUS.md holds the Play declaration and each track's country list, dated, as Harold read them.
+- AC-2: both release docs carry the trader re-decision step (grep shows each).
+- AC-3: the Apple declaration is recorded, and the Microsoft result is recorded with its source.
+
+**Tests to write**: T-1 (AC-2) grep. No code.
+
+**Definition of Done**: default DoD. Effort for test time (F361): +0.
+
+**Model**: Haiku for R-2 docs; Opus main session for R-1 and R-3 (Harold's console, live).
+**Executed-by**: (filled at completion)
+**Step-types**: DOCS
+**Est-Effort**: 30-45m
+
+### Task 2 -- F366: Android vitals memory check before February 2027 (Priority 42; DEADLINE before 2027-02-01)
+
+**Value**: This finds a memory problem before Google's February 2027 memory thresholds start to affect the listing.
+
+**Requirements**:
+- R-1 (Harold, same Play Console sitting as Task 1): Android vitals > overview > "Memory", and the App bundle
+  explorer. Claude records the 90th-percentile values per state and the optimization percentage, or "insufficient
+  data", in `docs/STORE_VERSION_STATUS.md` with the date.
+- R-2: read the threshold page (answer/17492799) in the same turn; if any value is within 20 percent of a threshold,
+  open a backlog fix card (shared Dart, all platforms).
+- R-3 (parity): Windows (Partner Center health reports) and iPhone (no App Store build yet) have no memory deadline;
+  record "N/A -- no store memory requirement found" with the page read, or the requirement if one is found.
+
+**Affected components / files**: `docs/STORE_VERSION_STATUS.md`; backlog card in `docs/ALL_SPRINTS_MASTER_PLAN.md`
+only if R-2 fires.
+
+**Platform**: Play Console only; a fix, if needed, is shared Dart and gets its own card.
+
+**Dependencies / blockers**: Harold at the Play Console.
+
+**Acceptance criteria**: AC-1: the values (or "insufficient data") and the threshold comparison are recorded, dated.
+**Tests to write**: none (no code).
+**Definition of Done**: default DoD. Effort for test time (F361): +0.
+**Model**: Haiku for the record; Opus main session reads with Harold.
+**Executed-by**: (filled at completion)
+**Step-types**: DOCS
+**Est-Effort**: 20-30m
+
+### Task 3 -- F373: Android build toolchain to Gradle 9.1.0, AGP 9.0.1 and Kotlin 2.3.20 (Priority 44)
+
+**Value**: This prevents an Android build from failing on the Flutter release that drops the current versions,
+which would block a Play release.
+
+**Requirements**:
+- R-1: re-read, in the same turn, Flutter's "Migrating Flutter Android projects to built-in Kotlin" (app developer
+  page), "Migrating ... to Android Gradle Plugin 9.0.0", and the AGP 9.0 release notes (JDK requirement). Record the
+  minimums and the JDK.
+- R-2: upgrade exactly these three in one commit: Gradle wrapper `gradle-9.1.0-all.zip` (or the newest 9.x the
+  pages require), AGP `9.0.1`, Kotlin `2.3.20` -- at least the versions the 0.26.0 build log names. No `pubspec`
+  dependency changes; if a plugin needs a newer version to build, STOP and surface it (an unplanned dependency
+  change is always-confirm).
+- R-3: migrate to built-in Kotlin (remove `org.jetbrains.kotlin.android` from the plugins blocks, `kotlinOptions` to
+  `kotlin { compilerOptions { ... } }`) in `android/app/build.gradle.kts`, `android/settings.gradle.kts` and
+  `packages/spamfilter_device_state/android/`. If a third-party plugin cannot build with built-in Kotlin, fall back
+  to `android.builtInKotlin=false` (and `android.newDsl=false` if needed) in `android/gradle.properties`, name the
+  plugin, and open a backlog card to remove the flag (Flutter states the bridge is temporary).
+- R-4: build with the scripts only: dev debug APK and prod release AAB through `build-with-secrets.py`; the release
+  build log has no "will soon be dropped" line; run `scripts/run-integration-tests.py` on the emulator (F359 cases).
+- R-5 (parity): Windows and iPhone builds do not use Gradle. Record that the 0.26.0 MSIX log had no toolchain
+  warning, and run `ios.yml` (workflow_dispatch) on the branch once and grep its log for a "soon be dropped" or
+  deprecation line; a hit becomes a backlog card.
+
+**Affected components / files**: `android/gradle/wrapper/gradle-wrapper.properties:5`, `android/settings.gradle.kts:22-23`,
+`android/app/build.gradle.kts`, `android/gradle.properties`, `packages/spamfilter_device_state/android/build.gradle*`,
+`docs/ARCHITECTURE.md` (build section), `mobile-app/NEW_DEVELOPER_SETUP.md`.
+
+**Existing behavior relied on**: the release build injects the OAuth client ID and signs with the upload key
+through `-P` properties (`docs/ARCHITECTURE.md:978-981`, `build.gradle.kts:70` SEC-9 gate) -- verified at task start
+that both still work after the upgrade (Task 4's script and `verify_aab.py`-style manifest check: versionName, no
+`.dev`, OAuth scheme present).
+
+**Old name search**: `8.11.1`, `2.2.20`, `gradle-8.14` -- hits recorded at completion.
+
+**Platform**: Android build only; Windows and iPhone builds unchanged (R-5).
+
+**Dependencies / blockers**: before Task 4 (the permission gate runs on the new bundle). Never at the same time as a
+Windows build, and no build-input edits while any build runs.
+
+**Acceptance criteria**:
+- AC-1: the release AAB builds with no "soon be dropped" warning; the manifest check passes (versionName, no `.dev`,
+  OAuth scheme present, targetSdk 36, AD_ID absent).
+- AC-2: the dev debug APK installs on the emulator and the integration tests pass.
+- AC-3: `flutter test` and `flutter analyze` unchanged (Dart is not touched).
+- AC-4: `ios.yml` run on the branch is green and its warning grep is recorded.
+
+**Tests to write**: T-1 (AC-1, AC-2) -- the build and emulator runs above; no new test file (Effort for test time:
++0 tests; one extra Android build, about 15 min).
+
+**Definition of Done**: default DoD; CHANGELOG `chore` line.
+
+**Model**: Sonnet -- *why not Haiku*: a Gradle major-version migration with plugin compatibility judgment and a
+fallback decision.
+**Delegation checklist included in the sub-agent prompt**: yes
+**Executed-by**: (filled at completion)
+**Step-types**: BUILD-TOOLCHAIN `[no-history]` (no taxonomy row: Gradle/AGP/Kotlin build config), DOCS
+**Est-Effort**: 90-180m [estimate unverified]
+
+_**Risk & rollback**_: risk: a plugin or the local Kotlin plugin does not build under AGP 9, or the signing or OAuth
+injection breaks silently. Mitigation: R-3 fallback flags and the AC-1 manifest check. Rollback: revert the one
+toolchain commit; the 0.26.0 bundle in `dist/` stays the shippable artifact.
+
+### Task 4 -- F367: Fail the bundle check on a Play-restricted permission (Priority 44)
+
+**Value**: This prevents a plugin upgrade from adding a Play-restricted permission that ships with no declaration.
+
+**Requirements**:
+- R-1: extend `mobile-app/scripts/verify-aab-play-requirements.py` to FAIL when the bundle requests a permission on
+  the restricted list: ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION, ACCESS_BACKGROUND_LOCATION, ACCESS_LOCAL_NETWORK,
+  READ_CONTACTS, WRITE_CONTACTS, MANAGE_CONTACTS (verify the name exists), the SMS and call-log groups (exact names
+  copied from Google's "Use of SMS or Call Log permission groups" page, read in the same turn), MANAGE_EXTERNAL_STORAGE,
+  READ_MEDIA_IMAGES, READ_MEDIA_VIDEO, QUERY_ALL_PACKAGES, USE_EXACT_ALARM, SCHEDULE_EXACT_ALARM. Each list entry
+  cites its Google page.
+- R-2: an accessibility service is a `<service>` with `android.permission.BIND_ACCESSIBILITY_SERVICE`, not a
+  `uses-permission`: the reader also collects service `permission` attributes and fails on that one. Check on Google's
+  pages whether a `NotificationListenerService` (present, `AndroidManifest.xml:177`) needs a Play declaration; record
+  the answer with its source (add it to the list only if it does, after asking Harold, since today's bundle has it).
+- R-3: the check names each restricted permission found; the existing AD_ID and "INTERNET not found = list not read"
+  rules stay.
+- R-4 (parity, register q20): if q20 = 1, add `test/policy/platform_permissions_test.dart`: the MSIX `capabilities`
+  in `pubspec.yaml` equal the allowed set (today's three), and the iOS `Info.plist` holds no `NS*UsageDescription` key
+  outside an allowed set (today empty), so a new Windows capability or iPhone permission fails the suite.
+
+**Affected components / files**: `mobile-app/scripts/verify-aab-play-requirements.py` (reader :146-164, check
+:192-211, self-test :307-315); `docs/GOOGLE_PLAY_RELEASE_PROCESS.md` Step 4 text; with q20 = 1 the new policy test.
+
+**Existing code reused**: `get_manifest_facts` and the in-script crafted-manifest cases (`build_manifest`, :259) --
+the new checks CALL them; no second manifest reader.
+
+**Signal fires on**: Fires when the bundle requests a listed permission or declares an accessibility service; on the
+kept 0.26.0+24 bundle it fires on 0 of 9 permissions (list in 3.2.2.1). Inputs that mean "could not check": a
+permission list that does not include INTERNET (existing rule: FAIL "the permission list was not read"), and a
+manifest that does not parse (FAIL, never pass).
+
+**Platform**: the bundle check is Android-only by necessity (it reads the Android manifest). Windows and iPhone
+equivalents: R-4 (q20).
+
+**Dependencies / blockers**: after Task 3 (run the check on the new bundle).
+
+**Acceptance criteria**:
+- AC-1: a crafted manifest with each listed permission FAILS, naming it; one with a BIND_ACCESSIBILITY_SERVICE
+  service FAILS.
+- AC-2: the 0.26.0+24 bundle and the Task 3 bundle PASS.
+- AC-3 (q20 = 1): the policy test fails when a capability or usage key is added (mutation-checked).
+
+**Tests to write**:
+- T-1 (AC-1) -- in-script cases at :307-315, one per list group plus the service case.
+- T-2 (AC-2) -- run the script on both bundles.
+- T-3 (AC-3) -- TEST-UNIT `test/policy/platform_permissions_test.dart`.
+
+**Definition of Done**: default DoD; mutation-checked (remove one list entry: its case must fail).
+- Empty-input case: the in-script case with NO permissions read (`crafted NO permissions read fails`, :312) still
+  fails, and a new case with an empty service list does not pass the accessibility check vacuously.
+
+**Model**: Haiku -- *the script extension and test are mechanical once the list is copied from Google's pages*.
+**Delegation checklist included in the sub-agent prompt**: yes
+**Executed-by**: (filled at completion)
+**Step-types**: HOOK (script gate), TEST-UNIT
+**Est-Effort**: 45-60m (60-90m with q20 = 1)
+
+### Task 5 -- F371: Time limit on the IMAP server greeting for AOL, Gmail (IMAP), Yahoo and iCloud (Priority 46)
+
+**Value**: This ends the silent wait when a mail server accepts the connection and never greets, so the scan fails
+fast with a reason instead of hanging on that account.
+
+**Requirements**:
+- R-1: on the provider path (`generic_imap_adapter.dart:431`), build a `GreetingAwareImapClient` instead of a plain
+  `ImapClient` (same constructor arguments), keep `connectToServer` (the Sprint 86 split into `Socket.connect` +
+  `SecureSocket.secure` hung 3-8 integration tests), and bound the greeting with `greetingReceived.timeout(limit)`.
+- R-2: the limit is 20 s (the connect default), injectable for tests (a `@visibleForTesting` parameter or static),
+  so tests do not wait 20 s.
+- R-3: a greeting timeout throws `TimeoutException`; a close during the greeting throws the existing
+  `SocketException('IMAP connection closed before the greeting')`. Both reach the existing mapping at
+  `generic_imap_adapter.dart:276` unchanged in type, so the user sees the same connect-failure text as a connect
+  timeout.
+- R-4: the F347 diagnostic line gets `phase=greeting` on the provider path (`ImapConnectDiagnostics.traceConnect`
+  already knows a `greeting` phase on the STARTTLS path).
+- R-5: on timeout, the abandoned socket is closed (`client.disconnect()` or the socket destroyed); a test proves no
+  open socket remains.
+- R-6: re-read enough_mail 2.1.7 `client_base.dart` and `imap_client.dart` in the pub cache at the version
+  `pubspec.lock` resolves, in the same turn, before editing; cite file:line in the commit.
+
+**Affected components / files**: `lib/adapters/email_providers/generic_imap_adapter.dart` (:431-456, the L8 comment at
+:446-451 rewritten); `lib/core/security/imap_connect_diagnostics.dart` (provider `phase`); tests beside
+`generic_imap_adapter` and `imap_connect_diagnostics_test.dart`; `docs/ARCHITECTURE.md` F347 paragraph.
+
+**Existing code reused**: `GreetingAwareImapClient` (`imap_certificate_trust.dart:251`) -- the adapter CALLS it; its
+`greetingReceived` already completes with an error on a close (:274-279). No copy of its completer logic.
+
+**Existing behavior relied on**: the Custom IMAP path already bounds the greeting (`imap_certificate_trust.dart:430-431`);
+`connectToServer` returns the library's greeting future and never completes it on a close (`client_base.dart:117-121`,
+`imap_client.dart:331-336`) -- verified 2026-11-25 (register q17) and re-read at R-6.
+
+**Callers of any guard being changed**: every AOL, Gmail-IMAP, Yahoo and iCloud connect, foreground and background,
+goes through this connect; a healthy server greets in well under 20 s, so their behavior is unchanged except that a
+stall now ends.
+- Tooling that launches or kills the same executable: N/A (no process change).
+- Catches between any NEW throw and the code meant to handle it: `generic_imap_adapter.dart:276` (`SocketException ||
+  TimeoutException` mapped as a connect failure); the scanner's per-account handling above it -- listed with file:line
+  at completion, and each confirmed to treat the greeting timeout like a connect timeout (not swallowed as an empty
+  folder, the Sprint 73 class).
+
+**User-reachable control**: N/A (no new control). **Observable behavior -- before / after**: BEFORE: a scan waits on an
+account whose server never greets, with no message, until the scan's own limits end it. AFTER: after 20 s that
+account fails with the same connect-failure message a connect timeout shows, and the scan continues.
+
+**Platform**: shared Dart, the same on Windows, Android and iPhone; no exception.
+
+**Non-functional requirements**:
+- Diagnostic line: reaches the file at process exit the same way as the F347 line (the Sprint 86 M-2 flush, which the
+  background worker already runs); with the log off: not computed (traceConnect reports after the rethrow and does
+  nothing with the log off, Sprint 86 C6-1); a failed read inside it: `network=unknown`, as today.
+- No email address or host secret in the line (`scripts/check-log-redaction.py`).
+
+**Dependencies / blockers**: none.
+
+**Acceptance criteria**:
+- AC-1: a local server that completes the TLS handshake and then stays silent ends in `TimeoutException` within the
+  injected limit, with a `phase=greeting` line (proves the greeting branch, not `tcp+tls`).
+- AC-2: a server that completes TLS and closes before greeting ends in the `SocketException` above at once.
+- AC-3: a server that greets connects normally (no regression).
+- AC-4: after AC-1, no socket stays open.
+
+**Tests to write**:
+- T-1..T-4 (AC-1..AC-4) -- TEST-INTEGRATION-style unit tests with a local TLS test server (self-signed, trusted in the
+  test) in `test/adapters/generic_imap_greeting_timeout_test.dart`.
+
+**Definition of Done**: default DoD; mutation-checked (remove the `.timeout`: T-1 must fail; skip the socket close:
+T-4 must fail); `ios.yml` run on the branch green (shared Dart on iPhone).
+
+**Model**: Sonnet -- *why not Haiku*: the connect path every provider account uses, with a TLS test server.
+**Delegation checklist included in the sub-agent prompt**: yes
+**Executed-by**: (filled at completion)
+**Step-types**: IMAP, TEST-UNIT
+**Est-Effort**: 60-90m
+
+### Task 6 -- F349: Windows Task Scheduler tests time out on the dev machine (Priority 44)
+
+**Value**: This makes the local full suite pass with no standing exception, so a red run means a real defect.
+
+**Requirements**:
+- R-1 (audit first): re-time a missing-task `Get-ScheduledTask` with and without a PowerShell start; record both.
+- R-2: time-box the cause hunt at 30 min (Task Scheduler service state, the event log, a COM query compared with the
+  cmdlet). Record the cause, or "cause unknown" plus what would settle it.
+- R-3: the three "task does not exist" tests (`windows_task_scheduler_service_test.dart:108`, :121, :134) test LOGIC
+  (a missing task gives `exists=false`, `null`, `false`), so they run against a new `@visibleForTesting` runner seam
+  around `_executePowerShellScript` (`windows_task_scheduler_service.dart:510-517`) that returns a "not found"
+  result, and they no longer delete or query real tasks.
+- R-4: the `powershell_script_generator_test` "real New-ScheduledTaskTrigger" test stays REAL (it proves the
+  PowerShell behavior); give it a timeout sized from the R-1 measurement, with the measurement and date in a comment.
+- R-5: no test touches the real per-account DEV tasks (checked: their names, before and after the run).
+
+**Affected components / files**: `lib/core/services/windows_task_scheduler_service.dart` (seam);
+`test/unit/services/windows_task_scheduler_service_test.dart`; `test/.../powershell_script_generator_test.dart`.
+
+**Existing abstraction checked**: `slotReader` (:242) is the only seam in the service; the new runner seam follows
+its shape (`@visibleForTesting static ... Function`, production default unchanged).
+
+**Callers of any guard being changed**: `_executePowerShellScript` has five callers (:140, :181, :271, :308, :490);
+the seam's default is the current `Process.run`, so none changes behavior.
+
+**Platform**: Windows-only by nature (Task Scheduler); no Android or iPhone code; shared Dart unchanged.
+
+**Dependencies / blockers**: none.
+
+**Acceptance criteria**:
+- AC-1: the full suite (`--concurrency=4`) on the dev machine has 0 failures in these files, three runs in a row.
+- AC-2: the three logic tests run in under 1 s each and call no real PowerShell (the seam records the calls).
+- AC-3: the real-trigger test passes with its measured timeout.
+
+**Tests to write**: T-1 (AC-2) -- the rewritten three tests; T-2 (AC-1, AC-3) -- the full-suite runs.
+
+**Definition of Done**: default DoD; mutation-checked (make the seam return "found": the three tests must fail).
+Effort for test time: about -60 to -90 s off the local full suite (three real PowerShell queries removed); +0 in CI.
+
+**Model**: Sonnet -- *why not Haiku*: a cause-unknown slowness and a new seam in a service with five callers.
+**Delegation checklist included in the sub-agent prompt**: yes
+**Executed-by**: (filled at completion)
+**Step-types**: TEST-UNIT, SVC-EDIT
+**Est-Effort**: 60-90m
+
+### Task 7 -- F372: Hook test cases that read the live repo instead of a fixture (Priority 46)
+
+**Value**: This makes the hook suite give the same result whatever the sprint state, so a red hook run is a real
+regression.
+
+**Requirements**:
+- R-1: point the 15 cases listed in 3.2.2.1 at fixtures under `test-cases/fixtures/` that hold the plan and
+  `sprint_status.json` shape each case needs (one fixture per distinct state, shared where the state is the same).
+- R-2: add a runner check in `run-test-cases.py`: a case for a hook that reads repo state from `cwd`
+  (sprint-auto-advance, verify-closeout-complete, require-sprint-cards, task-clock-gate; the list lives in the runner)
+  FAILS when its `cwd` is not under `test-cases/fixtures/` and is not a runner placeholder. The command-text guards
+  (heredoc, staging, stash; 0 `cwd` reads) are exempt by name.
+- R-3: before the change, capture the 5 cases that failed on 2026-11-29 by running the suite with a task open (the
+  live state then); record the names.
+
+**Affected components / files**: `.claude/hooks/test-cases/*.json` (15), `.claude/hooks/test-cases/fixtures/`,
+`.claude/hooks/run-test-cases.py`, `.claude/hooks/tests/test_run_test_cases.py`.
+
+**Existing abstraction checked**: the runner's placeholders (`{{REPO_*}}`, `{{LOCK_*}}`, :35-38) and its fixture rule
+(:33); the new check extends that rule rather than adding a second mechanism.
+
+**Platform**: development tooling only; no app code.
+
+**Dependencies / blockers**: before Task 8 (same folder).
+
+**Acceptance criteria**:
+- AC-1: `python .claude/hooks/run-test-cases.py` passes with a task open AND with none open (both states run).
+- AC-2: a case for a state-reading hook with `cwd` at the repo root FAILS the runner, naming the case.
+
+**Tests to write**: T-1 (AC-2) -- in `test_run_test_cases.py`; T-2 (AC-1) -- the two runs.
+
+**Definition of Done**: default DoD; hook suite run after the change (CLAUDE.md rule).
+- Empty-input case: a case file with no `cwd` key for a state-reading hook FAILS the new check (it would otherwise
+  run in the runner's working directory, the live repo).
+
+**Model**: Sonnet -- *why not Haiku*: deciding which hooks read repo state and building fixtures for each state.
+**Delegation checklist included in the sub-agent prompt**: yes
+**Executed-by**: (filled at completion)
+**Step-types**: HOOK, TEST-UNIT
+**Est-Effort**: 45-75m
+
+### Task 8 -- F370: Task clock robustness: ledger write race and failed Agent launches (Priority 46)
+
+**Value**: This keeps task minutes true when agents launch together or a launch fails.
+
+**Requirements**:
+- R-1: stress test first: 20 processes append segments to one ledger at once through `.claude/hooks/lib/task_clock.py`;
+  record segments written vs expected. Add a lock file around the read-modify-write ONLY if a segment is lost.
+- R-2: register `PostToolUseFailure` for the Agent tool in `.claude/settings.json` (re-read the event's input fields on
+  code.claude.com/docs/en/hooks in the same turn) and close the pending segment, so a failed launch stops counting.
+- R-3: a permission DENIAL fires neither PostToolUse nor PostToolUseFailure (docs); name that known gap in the gate
+  docstring.
+
+**Affected components / files**: `.claude/hooks/task-clock-gate.py`, `.claude/hooks/lib/task_clock.py`,
+`.claude/settings.json`, `.claude/hooks/tests/test_task_clock.py`, `.claude/hooks/test-cases/` (failure-event cases),
+CLAUDE.md task-clock paragraph.
+
+**Existing abstraction checked**: the gate's PostToolUse and SubagentStop handlers (`settings.json:67-84`); the failure
+handler reuses their segment-close function.
+
+**Platform**: development tooling only; no app code.
+
+**Dependencies / blockers**: after Task 7. The `.claude/settings.json` edit is shared tooling inside the plan.
+
+**Acceptance criteria**:
+- AC-1: the stress test reports 20 of 20 segments (with the lock if R-1 found a loss).
+- AC-2: a PostToolUseFailure payload for an Agent closes its pending segment (hook case).
+
+**Tests to write**: T-1 (AC-1) -- `test_task_clock.py` stress test; T-2 (AC-2) -- hook case under `test-cases/`.
+
+**Definition of Done**: default DoD; hook suite run.
+- Empty-input case: a PostToolUseFailure payload with no `tool_name` or no matching pending segment changes nothing
+  and exits 0 (never closes another task's segment).
+
+**Model**: Sonnet -- *why not Haiku*: concurrency and a new hook event.
+**Delegation checklist included in the sub-agent prompt**: yes
+**Executed-by**: (filled at completion)
+**Step-types**: HOOK, TEST-UNIT
+**Est-Effort**: 60-90m
+
+### Task 9 -- F369: Retire `setup-android-oauth.py` and `export-tokens-for-android.py` (Priority 46)
+
+**Value**: This removes two scripts whose premise is false (the app stores tokens in a DPAPI file, not Credential
+Manager; register q13) so no one follows them.
+
+**Requirements**:
+- R-1: delete both scripts and their tests (`SetupOauthTests` :382, `ExportTokensTests` :490 in
+  `scripts/tests/test_android_helpers.py`).
+- R-2: update every live reference (30 hits in 11 files, 3.2.2.1); historical sprint docs and the register are kept
+  as records; ADR-0051 gets a dated note naming the deletion.
+- R-3: move any still-true printed guidance to `docs/OAUTH_SETUP.md`.
+- R-4: keep the shared key constants in `android_support.py` and the Sprint 86 Task 12 test that every Gmail key in the
+  secrets templates is read by `lib/`.
+
+**Old name search**: `setup-android-oauth`, `export-tokens-for-android`, `setup_android_oauth`, `export_tokens_for_android`
+-- 30 hits in 11 files at planning; results with file:line recorded at completion.
+
+**Platform**: development scripts only; no app code.
+
+**Dependencies / blockers**: none.
+
+**Acceptance criteria**:
+- AC-1: the old-name grep shows only historical records (sprint docs, register, CHANGELOG history) and the ADR note.
+- AC-2: `test_no_runs_of_missing_scripts.py` and the remaining `test_android_helpers.py` tests pass.
+
+**Tests to write**: T-1 (AC-2) -- run both test files.
+
+**Definition of Done**: default DoD.
+**Model**: Haiku -- grep and delete.
+**Delegation checklist included in the sub-agent prompt**: yes
+**Executed-by**: (filled at completion)
+**Step-types**: DOCS
+**Est-Effort**: 20-40m
+
+### Task 10 -- F67a: iOS prerequisites remainder: enrollment confirmed, iOS OAuth client, API key, secrets (Priority 2) (#509)
+
+**Value**: This gives the iPhone build the Apple and Google identities it needs to be signed and to sign in to Gmail.
+
+**Requirements** (Harold performs each console step; Claude records results and never sees a secret value):
+- R-1 (Part A steps 5-6): Harold opens developer.apple.com/account > Membership details and reads: status, the
+  approval date, the seller name shown, and the Team ID. Claude records them in `docs/IOS_SETUP.md` "Results" (the
+  Team ID is an identifier, not a secret) and settles whether `LC644S5URF` is the Team ID.
+- R-2 (Part B): iOS OAuth client in Google Cloud Console, bundle ID `com.myemailspamfilter`; record the date and the
+  restricted-scope status shown.
+- R-3 (Part C): App Store Connect API key, name `GitHub iOS build`, role App Manager; record the date and role. The
+  `.p8` file is saved outside the repo.
+- R-4 (Part D): the six GitHub secrets; Claude verifies with `gh secret list` (names and dates only).
+- R-5: Apple trader declaration (Task 1 R-3) in the same App Store Connect sitting.
+- R-6: the walkthrough text for each part is re-presented in full in the message that asks Harold to do it.
+
+**Affected components / files**: `docs/IOS_SETUP.md` (Results), `docs/ALL_SPRINTS_MASTER_PLAN.md` (F67a status).
+
+**Platform**: iPhone prerequisites. Windows and Android unchanged (the Google Cloud project is shared, so the
+consent screen and its Test users are the same on all three, ADR-0029).
+
+**Dependencies / blockers**: Harold at Apple, Google Cloud and App Store Connect. If R-1 shows the enrollment is NOT
+approved, the task stops on stopping criterion 2 and the rest moves on.
+
+**Acceptance criteria**:
+- AC-1: IOS_SETUP.md "Results" Parts A-D filled with dates, no secret value written.
+- AC-2: `gh secret list` shows the six names.
+
+**Tests to write**: none (console work). F304 (not selected, q19) is what proves the secrets work.
+
+**Definition of Done**: default DoD; card #509 closed by the PR.
+**Model**: Opus main session -- *why not Haiku*: live console work with Harold, every result an external-state claim.
+**Executed-by**: (filled at completion)
+**Step-types**: DOCS
+**Est-Effort**: 45-90m plus Harold's console time
+
+## Execution order
+
+1. Task 0 (version), then Tasks 1, 2 and 10 R-1 in one Harold console sitting early (Play Console, then Apple).
+2. Tasks 7 then 8 (same hook folder), in parallel with Task 5 (F371) and Task 6 (F349) as sub-agents.
+3. Task 3 (F373) Android builds, alone on the build folder; then Task 4 (F367) on the new bundle.
+4. Task 9 (F369); Task 10 R-2 to R-5 when Harold is ready.
+Windows and Android builds are never run at the same time.
+
+## Manual Validation (Phase 5.3) -- drafted at 5.1.9
+
+- MV-1 (F371): no user-visible change on a healthy server; the scan still completes on all accounts (Windows DEV).
+- MV-2 (carried, Sprint 86): Fold log of the 0.26.0 closed-test build shows the F346 stop line and an F347 line.
+- MV-3 (F373): the Sprint 87 dev APK runs on the emulator (rehearsed by Claude; the phone takes no DEV build).
+- Steps are rehearsed at 5.1.9 and re-presented in full at handover.
+
+## Standing facts (Harold)
+
+- none yet this sprint.
+
+## Open questions (register)
+
+- q18. 0.26.0 upload status (decides the 3.7.0b "Last uploaded to Play" line and when the Fold check can run).
+- q19. Add F304 (signing and the first TestFlight build) to Sprint 87 once F67a Part A is confirmed.
+- q20. F367 parity gates for Windows MSIX capabilities and iPhone usage descriptions.
