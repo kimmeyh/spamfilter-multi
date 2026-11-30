@@ -466,7 +466,37 @@ Source: `docs/research/R76-3_HEURISTICS_ML_GENAI_SPAM_IDENTIFICATION.md` (Issue 
 - AC: with the probe forced to fail (`debugWritableOverride = false`), the diagnostic line is written and the Settings
   line shows the fallback path. Mutation-verified. Paths above are from the code; confirm on disk at card time.
 
-**F337. Windows-bound scripts: decide per file, add thin Python entry points where useful (~90-150m, estimate unverified) Priority 38 -- NEW 2026-11-01 (Sprint 83 Task 10, F321 R-6)**
+**F375. No PowerShell scripts in use: verify, convert or delete every remaining `.ps1`, and justify each exception (~150-240m, estimate unverified) Priority 38 -- target Sprint 88 -- NEW 2026-11-30 (Harold: "verify that all powershell scripts have been re-written in python and no powershell scripts are in use. Let me know the exceptions and if there is very good reason for any exceptions.")**
+- Phase: Process / Tooling
+- Platform: Development tooling on the Windows PC; no app code. Absorbs F337 and F338 (run as one card).
+- Inventory 2026-11-30 (`git ls-files '*.ps1'`, `archive/` excluded): 19 tracked `.ps1` files. The `.ps1` copies
+  under `.claude/worktrees/` are untracked leftovers of old agent worktrees; the card deletes those folders too.
+  - Windows-only API that Python's standard library cannot reach (ADR-0051: no pip installs), so a STRONG reason to
+    stay PowerShell: `scripts/pull-phone-screenshots.ps1` (MTP through the Windows Shell COM object),
+    `mobile-app/scripts/create-test-cert.ps1` (`New-SelfSignedCertificate` into the Windows certificate store),
+    `mobile-app/scripts/launch-msix.ps1` (`Add-AppxPackage`). A Python wrapper would only call PowerShell.
+  - Windows-bound but NO strong reason (Python can run the same tools): `build-windows.ps1` (flutter and the MSVC
+    build), `run-winwright-tests.ps1` (runs the WinWright exe), `winwright-db-snapshot.ps1` (file copies),
+    `generate-appinstaller.ps1` (writes XML), `check_task.ps1` (Task Scheduler: `schtasks.exe` works from Python),
+    `scripts/enable-crash-dumps.ps1` (registry: stdlib `winreg`).
+  - Deprecated: `build-msix.ps1` (CLAUDE.md: do not use). Delete and fix references.
+  - Wrappers of Dart tools: `mobile-app/tool/rule_eval/rule_eval.ps1` (F267), `tool/rule_miner/rule_miner.ps1`
+    (F268). Convert to `.py`.
+  - One-off fixes, last changed January to March 2026 and very likely dead: `create-github-issues.ps1` (repo root),
+    `mobile-app/fix_dangling_docs.ps1`, `fix_library_directives.ps1`, `fix_test_unused.ps1`, `fix_unused_imports.ps1`,
+    and (F338) `cleanup-url-body-rules.ps1`, `fix-header-patterns.ps1`. Delete if no caller.
+- "In use" also covers callers, not only files: grep `.claude/settings.json`, `.github/workflows/`, CLAUDE.md, the
+  skills, `docs/` and the Python scripts for `powershell`, `pwsh` and `.ps1`. Known caller outside the repo: the
+  status footer (`~/.claude/scripts/status-footer.ps1`, named in the user-level CLAUDE.md); the card records it and
+  proposes a Python version to Harold, because the user-level file is his.
+- Do: per file, convert (ADR-0051 port rules: review the original for defects first, real failing-command test),
+  delete (with the old-name search), or keep with a written reason in ADR-0051. Add a policy test that fails on a
+  NEW tracked `.ps1` not on the ADR's kept list (empty-input case: an empty kept list blocks every `.ps1`).
+- AC: `git ls-files '*.ps1'` lists only the kept files, each with its reason in ADR-0051; the caller grep shows no
+  call to a converted or deleted script; the policy test is green and mutation-checked.
+- Depends on: none. F369 (Sprint 87) deletes two Python helpers and does not touch these files.
+
+**F337. Windows-bound scripts: decide per file, add thin Python entry points where useful (~90-150m, estimate unverified) Priority 38 -- NEW 2026-11-01 (Sprint 83 Task 10, F321 R-6) -- RUNS AS PART OF F375 (2026-11-30)**
 - Phase: Process / Tooling
 - Platform: Windows only by nature (MSIX, WinWright, Windows Error Reporting, MTP through the Windows shell).
 - Files: `mobile-app/scripts/build-windows.ps1` (577), `build-msix.ps1` (238; DEPRECATED, CLAUDE.md says do not use:
@@ -479,7 +509,7 @@ Source: `docs/research/R76-3_HEURISTICS_ML_GENAI_SPAM_IDENTIFICATION.md` (Issue 
 - AC: every file has a recorded decision in the ADR-0051 classification; the deleted script has no remaining
   reference (grep).
 
-**F338. Audit the rule-data one-off scripts: delete, keep or convert (~45-90m, estimate unverified) Priority 38 -- NEW 2026-11-01 (Sprint 83 Task 10, F321 R-6)**
+**F338. Audit the rule-data one-off scripts: delete, keep or convert (~45-90m, estimate unverified) Priority 38 -- NEW 2026-11-01 (Sprint 83 Task 10, F321 R-6) -- RUNS AS PART OF F375 (2026-11-30)**
 - Phase: Process / Tooling
 - Platform: Development process.
 - Files: `mobile-app/scripts/cleanup-url-body-rules.ps1` (129), `fix-header-patterns.ps1` (42); Dart one-offs
