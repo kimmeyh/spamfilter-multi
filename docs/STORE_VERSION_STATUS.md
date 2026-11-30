@@ -27,6 +27,33 @@ Partner Center before saying anything about the Store version.
 | **Last uploaded to Play (any track)** | 0.25.0 (versionCode 23) | 2026-11-24 | Updated 2026-11-24 (Sprint 86 Phase 3.7.0b, in the bump commit to 0.26.0+24) from Harold's report that the 0.25.0 AAB is submitted and in rollout ("store and play are in rollout", 2026-11-23); the Fold screenshots of 2026-11-23 show 0.25.0 running. Previous: 0.24.1 (versionCode 22), updated 2026-11-10 (Sprint 85 Phase 3.7.0b, in the bump commit to 0.25.0+23) from Harold's report that 0.24.1 is submitted to Play ("store and play updates in process"). Previous: 0.24.0 (versionCode 21), updated 2026-11-06 (Sprint 84 Phase 3.7.0b, in the bump commit to 0.24.1+22) from Harold's report that 0.24.0 (versionCode 21) is uploaded to closed testing; the Fold screenshot of 2026-11-06 shows Version 0.24.0 installed. Previous: 0.23.0 (versionCode 20), updated 2026-11-05 from the 0.23.0 Fold screenshots. Previous update 2026-10-27 from Harold's 2026-10-24 report that 0.21.0 is installed from Play (an install proves the upload). The pubspec was already bumped to 0.22.0+19 at Sprint 81 3.7.0b, so this follows the bump, as required. 0.22.0 (versionCode 19) AAB built 2026-10-27, upload not yet reported. Closed testing (Alpha). Previous: 0.20.0 (versionCode 17). Sprint 76 retro IMP-2: Play refuses a versionCode it has already received on ANY track, so this row -- not the Live row -- is what the next build must exceed. UPDATE IT in the same commit that bumps `pubspec.yaml` after Harold reports an upload (never before the bump, or the suite goes red on the current build). Enforced by `dev_version_ahead_test` and by `build-with-secrets.py --output aab`. |
 | **Dev worktree** (authoritative -- mirrors `pubspec.yaml`) | 0.26.0+24 | 2026-11-24 | Bumped at Sprint 86 plan approval (Phase 3.7.0b). MINOR by Harold's choice (register q10 = 2): the "Create rule" page is removed (F307). versionCode 24. "Last uploaded to Play" moved to 0.25.0 (versionCode 23) in the same commit. Previous: 0.25.0+23, bumped at Sprint 85 plan approval (Phase 3.7.0b). MINOR: F352 (default email account) is a `feat` (Harold Q1 = 1). versionCode 23. "Last uploaded to Play" moved to 0.24.1 (versionCode 22) in the same commit. Previous: 0.24.1+22 (Sprint 84). Gates: `version_consistency_test`, `dev_version_ahead_test`. |
 
+## 0.26.0 -- Sprint 86 cycle Phase 8.3 (2026-11-29 / 2026-11-30)
+
+**BUILT + VERIFIED, NOT SUBMITTED.** Both packages wait for Harold's upload. The table rows above are unchanged:
+"Last uploaded to Play" moves to 0.26.0 (versionCode 24) only in the Sprint 87 bump commit, after Harold reports the
+upload. The Live rows are older than the 0.25.0 rollout (2026-11-23) and were not re-checked: Claude cannot open
+Partner Center or the Play Console.
+
+- **MSIX 0.26.0.0 -- BUILT + VERIFIED** (2026-11-29 23:23-23:38): prod worktree pulled (40 commits behind) to `main`
+  c5786cab (tag `v0.26.0`, annotated, pushed); release policy gates 26/26 (`msix_config_test`,
+  `version_consistency_test`, `dev_version_ahead_test`, `release_notes_test`); `secrets.prod.json` holds the 5
+  expected keys, none empty or malformed (names checked, no values printed); build log shows `flutter build windows
+  --dart-define=APP_ENV=prod --dart-define-from-file=secrets.prod.json`; `--release-self-test
+  --expected-version=0.26.0` RESULT: PASS (6/6); manifest Identity `Version="0.26.0.0"`; 17.8 MB.
+  `D:\Data\Harold\github\spamfilter-multi-prod\mobile-app\build\windows\x64\runner\Release\my_email_spam_filter.msix`.
+  Open: the Step 4.2 Gmail sign-in URL check on the installed Store build.
+- **AAB 0.26.0 (versionCode 24) -- BUILT + VERIFIED** (2026-11-29 23:43-23:59): dev worktree on
+  `feature/20261129_Sprint_87` at 5ff0eb02 (`git diff origin/main HEAD -- mobile-app` empty, so the app code is
+  identical to `main` c5786cab); the stale `GeneratedPluginRegistrant.java` (2 `integration_test` references from
+  the Sprint 86 emulator runs) deleted first; the script's IMP-2 check "versionCode 24 is above the last uploaded
+  (23)"; F204 checks targetSdkVersion 36 and `AD_ID` absent (9 permissions read); read from the artifact:
+  versionName 0.26.0, no `.dev` package, Gmail OAuth scheme present; 68.4 MB. Three toolchain warnings (Gradle,
+  Android Gradle Plugin, Kotlin support "will soon be dropped") filed as F373.
+  `D:\Data\Harold\github\spamfilter-multi\mobile-app\dist\android-0.26.0+24\app-prod-release.aab`.
+- Release notes: `docs/store-assets/RELEASE_NOTES_0.26.0_windows.md` and `_play.md` (both cover the changes after
+  0.25.0, the last version each store received); re-derived at Sprint 86 Phase 7.7, `release_notes_test.dart` passes
+  in the gate run above.
+
 ## 0.25.0 -- Sprint 85 cycle Phase 8.3 (2026-11-22)
 
 **SUBMITTED, IN ROLLOUT (Harold, 2026-11-23: "store and play are in rollout").** Both the MSIX 0.25.0.0 (Partner

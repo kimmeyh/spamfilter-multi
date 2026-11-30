@@ -1,12 +1,12 @@
 {
     "_description": "Sprint status file that persists across context compaction. Update after each phase/sub-phase completion.",
-    "_last_updated": "2026-11-29 20:10",
+    "_last_updated": "2026-11-30 00:00",
     "_usage": "Read this file after context compaction to restore sprint approval state and progress.",
     "_staleness_note": "This file had drifted 15 sprints (last updated at Sprint 35, 2026-04-19) before being refreshed at Sprint 50 close-out. It is a Phase 7.7 checklist item -- update it at every sprint close-out, not opportunistically.",
     "current_sprint": {
         "number": 87,
         "branch": "feature/20261129_Sprint_87",
-        "status": "Phase 8.2 Backlog Refinement pass 1 (completeness sweep)",
+        "status": "Phase 8.3 Store Release -- 0.26.0 MSIX and AAB built and verified, awaiting Harold's upload",
         "status_detail": "Sprint 86 cycle Phase 8. Branch opened from the Sprint 86 branch 2026-11-29 23:05 (6.6). Harold asked: pass 1, then the next 20 in priority order with the recommendation first, then the Microsoft Store and Google Play 0.26.0 release prep, before scope selection (pass 2).",
         "plan_approved": false,
         "pr_number": null,
@@ -52,11 +52,11 @@
         "ci": "CI run 1 46324048900 (workflow_dispatch on 1fe5dbb4): Analyze and Test, Windows Build, Android Build success; CI run 2 46332227860 (ready_for_review on 03d69fea) all three jobs success"
     },
     "store_release": {
-        "version": "0.25.0 (MSIX 0.25.0.0, AAB versionCode 23)",
-        "state": "SUBMITTED, IN ROLLOUT 2026-11-23 (Harold); not yet confirmed live",
+        "version": "0.26.0 (MSIX 0.26.0.0, AAB versionCode 24)",
+        "state": "BUILT + VERIFIED 2026-11-29 23:38 (MSIX) and 23:59 (AAB); NOT SUBMITTED -- waits on Harold's upload. Previous: 0.25.0 submitted, in rollout 2026-11-23, not confirmed live.",
         "msix": "D:\\Data\\Harold\\github\\spamfilter-multi-prod\\mobile-app\\build\\windows\\x64\\runner\\Release\\my_email_spam_filter.msix",
-        "aab": "D:\\Data\\Harold\\github\\spamfilter-multi\\mobile-app\\dist\\android-0.25.0+23\\app-prod-release.aab",
-        "notes": "docs/store-assets/RELEASE_NOTES_0.25.0_windows.md and _play.md; record in docs/STORE_VERSION_STATUS.md"
+        "aab": "D:\\Data\\Harold\\github\\spamfilter-multi\\mobile-app\\dist\\android-0.26.0+24\\app-prod-release.aab",
+        "notes": "docs/store-assets/RELEASE_NOTES_0.26.0_windows.md and _play.md; record in docs/STORE_VERSION_STATUS.md"
     },
     "environment_notes": [
         "RESOLVED 2026-07-29 (verified 07-30): the Store fault was an Acronis file-system filter blocking AppXSvc cleanup, fixed by an Acronis Protection exclusion. 23h uptime with ZERO Id-493 events vs a 176-file/6-min baseline; Store client self-updated 22606.1401.6.0 -> .10.0 (requires a working deployment pipeline). Filter drivers remain loaded -- backup protection was NOT disabled. See ALL_SPRINTS_MASTER_PLAN ENV-1 for the picker gotcha if it recurs.",
@@ -65,7 +65,7 @@
     ],
     "blocking_issues": [],
     "next_actions": [
-        "Phase 7.7: improvements applied (1fe5dbb4); improvement review fixed (Tasks 16, 17); CI run 1 green; 7b docs written (summary, master plan, CHANGELOG, release notes, Sprint 87 stub, ARCHITECTURE). Final sweep at bef5f1fd 3/3 PASS; PR #577 set ready 2026-11-29; CI run 2 46332227860 green; 7.7.5 announced 2026-11-29 20:10. Next: Harold approves and merges (Claude never merges); then Phase 6.6 opens the Sprint 87 branch from this branch, and Phase 8.",
+        "Sprint 86 cycle Phase 8: merged (develop 3a6870a7, main c5786cab); Sprint 87 branch open; pass 1 done (46def5c2); slate docs/sprints/SPRINT_87_BACKLOG_SLATE.md (next 20 + recommendation) presented 2026-11-30; tag v0.26.0; MSIX and AAB 0.26.0 built and verified. Next: Harold uploads both (Partner Center, Play closed testing) and reports; then pass 2 scope selection (Phase 8.4); then the Sprint 87 bump moves 'Last uploaded to Play' to 0.26.0 (24) and Phase 3 planning.",
         "Register: q15-q17 answered 2026-11-28; i1-i6 answered 2026-11-29; Open list empty; Tracked: i5."
     ],
     "next_sprint_targeted": {

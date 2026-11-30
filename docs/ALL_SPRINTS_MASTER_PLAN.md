@@ -317,6 +317,23 @@ register q11 = 1 (keep NON-TRADER) and q12 = 1 (all four cards). F369: register 
   passes because of the live state it happens to read).
 - Depends on: none.
 
+### Backlog from the Sprint 86 Phase 8.3 store builds (2026-11-30)
+
+**F373. Android build toolchain: Gradle, Android Gradle Plugin and Kotlin to the versions Flutter will require (~60-120m, estimate unverified) Priority 44 -- NEW 2026-11-30 (0.26.0 Play bundle build log)**
+- Phase: Release Readiness (Google Play)
+- Platform: Android build only; Windows and iPhone builds unchanged
+- Evidence: the 0.26.0+24 release bundle build (2026-11-29 23:43-23:59, `flutter build appbundle` through
+  `build-with-secrets.py`) printed three warnings that "Flutter support for your project's ... version will soon be
+  dropped": Gradle 8.14.0 (upgrade to at least 9.1.0; `android/gradle/wrapper/gradle-wrapper.properties:5`), Android
+  Gradle Plugin 8.11.1 (upgrade to at least 9.0.1; `android/settings.gradle.kts:22`) and Kotlin
+  2.2.20 (upgrade to at least 2.3.20; `settings.gradle.kts:23`). The build still succeeded. No removal date is stated;
+  "soon" is Flutter's word.
+- Do: read the Flutter release notes for the version `.fvmrc` pins (3.47.4) and the next one for the stated minimums;
+  upgrade the three in one commit; build the dev debug APK and the prod release bundle with the script; run the
+  emulator integration test; never at the same time as a Windows build (shared `build/`).
+- Effort for test time (F361): +0 tests; one extra Android build.
+- Depends on: none. Sprints with F367 (both touch the Play bundle path).
+
 ### Backlog from the Sprint 85 Phase 8 cycle (Harold, 2026-11-22) -- F362, F363, F364 shipped Sprint 86; no items remain
 
 ### Backlog from the Sprint 85 retrospective (Harold, 2026-11-21) -- F361 shipped Sprint 86; no items remain
