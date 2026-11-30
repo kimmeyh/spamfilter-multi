@@ -4,7 +4,7 @@
 
 **Audience**: Claude Code models planning sprints; User prioritizing future work
 
-**Last Updated**: 2026-11-08 (Sprint 84 Phase 7.7: Past Sprint Summary row, Last Completed Sprint, Sprint 84 scope line; F280 (did not reproduce, reverted), F326, F327, F328, F342, F345 removed (done or closed); F341 keeps its remainder; F346-F357 added this sprint; F329 gains the retro i2 and q3 steps); earlier 2026-11-05 (Sprint 83 Phase 7.7: Past Sprint Summary row, Last Completed Sprint, Sprint 83 scope line; F270, F237, F303, F305, F308, F309, F310, F315, F321, F322, F323, F324, F325 removed (done or closed; F321's remaining conversion is F326-F340 and F344, F325's live run is F341); earlier 2026-11-04: F341-F344 added); earlier 2026-10-31 (Sprint 82 Phase 7.7: Past Sprint Summary row, Last Completed Sprint, Sprint 82 scope line; F306, F312, F314, F317, F318, F319, F320 removed (done or closed); F323 (F306 v2) and F324 added; F303, F315, F67a, F304, F67b retargeted to Sprint 83; earlier 2026-10-31: F321, F322 added); earlier 2026-10-23 (Sprint 80 Phase 7.7: Past Sprint Summary row, Last Completed Sprint, Sprint 80 scope line; MV76-1, F277, F276, F267, F268, F269, F204, F292, F294, F295, F296, F298, F299 removed (done or closed); F289 kept in the backlog; earlier 2026-10-22: F301 added, ADR-0050 accepted; earlier 2026-10-18 (Sprint 79 Phase 7.7: Past Sprint Summary row, Last Completed Sprint, F286/F287/F288/F291/F293/F297 removed (done), carry-in heading to Sprint 80; earlier 2026-10-16: Sprint 79 remainders moved to Sprint 80: MV76-1, F277, F292; added F299; earlier 2026-10-15: added F296, F297 and F298; earlier: Sprint 78 Phase 7.7: Last Completed Sprint, Past Sprint Summary row, completed cards removed, Sprint 79 carry-ins)
+**Last Updated**: 2026-11-29 (Sprint 86 Phase 7.7: Past Sprint Summary row, Last Completed Sprint, Sprint 86 scope line; F307, F336, F340, F344, F346, F347, F359, F361, F362, F363, F364 removed (shipped); F365-F372 added this sprint (F370, F371 from register q16, q17; F372 from the improvement review). Previous: 2026-11-08 (Sprint 84 Phase 7.7).)
 
 ## How to Maintain This Document
 
@@ -153,6 +153,7 @@ Historical sprint information lives in individual documents in `docs/sprints/` a
 | 83 | docs/sprints/SPRINT_83_SUMMARY.md | [OK] Complete | Oct 31-Nov 5, 2026 (PR #534 -> develop; 0.24.0+21. F322 scan notification choice (two Android channels), F323 F306 v2 (Block Body, could-not-check, news_ pattern), F324 account settings kept, background-off line, IMAP Sign In Again with no background login, F270 v1 suggested safe senders, F305 R-2 counts (Reply-To mismatch), F308/F310 mining tools, F309 research, F321 Python pilot (ADR-0051), F237, F325 static pass; MV-3a/b and MV-4 closed F303/F315; body rules read HTML-only mail with link addresses; F325 live run to F341, MV-3c carried; F67a/F304/F67b wait on Apple) |
 | 84 | docs/sprints/SPRINT_84_SUMMARY.md | [OK] Complete | Nov 5-8, 2026 (PR #548 -> develop; 0.24.1+22. F342 Scan History reason for a stopped background scan (row closed when Android stops the worker), F280 not reproduced and reverted, F326/F327/F328 hooks ported to Python, F345 iOS Simulator CI and privacy manifest, small-screen fixes (Rule Test, Scan History chips, empty states); F341 Android leg done, rest to F341; MV-4 channels PASS, MV-3c (MV-5) carried; close-out hook time budget and watchdog; F67a/F304/F67b wait on Apple) |
 | 85 | docs/sprints/SPRINT_85_SUMMARY.md | [OK] Complete | Nov 8-21, 2026 (PR #559 -> develop; 0.25.0+23. F352 default email account (ADR-0052), F354 Windows DEV credential separation, F350 risk-based test inventory, F329-F335 tooling ported to Python (ADR-0051) with CI running the script tests, Play bundle without the Windows Gmail secret, account-row buttons reachable by screen readers; F355 not repeated, F357 no code, F341 check 6 -> F358; F307 removal to Sprint 86; retro i1-i7 applied incl. close-out check 3d-4) |
+| 86 | docs/sprints/SPRINT_86_SUMMARY.md | [OK] Complete | Nov 22-29, 2026 (PR #577 -> develop; 0.26.0+24. F363 task clock (every task timed by script and gate), F362 decision register, F307 Create-rule page removed, F346 device state on a worker stop, F347 IMAP connect-failure phase line, F359 Android emulator integration test, F336 Android helper ports, F340, F344 subagent-brief tool, F361 test-time in improvement Effort, F364 Play policy analysis (F365-F368); MV fixes: default account used at once (q14), F347 proved on the emulator; F349 kept in the backlog (q15); F370-F372 added; retro i1-i4, i6 applied, i5 tracked) |
 
 **Key Achievements**: See CHANGELOG.md for detailed feature history.
 
@@ -160,27 +161,31 @@ Historical sprint information lives in individual documents in `docs/sprints/` a
 
 ## Last Completed Sprint
 
-**Sprint 85** (2026-11-08 -- 2026-11-21; PR #559 -> develop; version 0.25.0+23)
-- **Type**: default email account, DEV credential separation, risk-based test analysis, and the Python ports of
-  the remaining tooling (ADR-0051). Windows + Android + iPhone parity on every card (ADR-0042, ADR-0049, ADR-0050).
-- **F352 (#563)** default email account (star on Select Account; ADR-0052). **F354 (#564)** Windows DEV builds copy
-  the sign-ins once into their own folder and never change the installed app's file. **F350 (#562)** test
-  inventory with risk tiers (`scripts/test-inventory.py`), full-suite and mutation decisions q4-q6. **F329-F335
-  (#569-#575)** hook tooling and 30+ scripts ported to Python, PowerShell copies deleted; CI runs the script tests.
-  **F355 (#565)** not repeated (0 ANR in 9 emulator tries, Fold PASS). **F357 (#566)** no code (Fold evidence).
-  **F341 (#567)** check 6 -> F358, iOS screens compared. **Task 1 (#561)** F342 Fold check (4 stops, each row
-  closed) and MV-3c PASS. **q2**: the Play bundle no longer holds the Windows Gmail secret. **q10**: account-row
-  buttons reachable by screen readers. **Version (#560)**.
-- **Open**: F307 removal (#568, Sprint 86); Apple Tasks (#509, #510, #523) wait on enrollment `R6QG2A9SHS`.
-- **7.7.1 final code reviews**: Copilot 1 LOW; code-reviewer 2 M / 3 L; silent-failure-hunter 4 M / 10 L; second
-  pass on the 66 unread files 0 findings; all fixed (6b5cea9a, 1748bdc3, 893be44f, 48160d51). Improvement review
-  2 HIGH / 7 M / 8 L in check 3d-4 and the docs, all fixed (b2780885). CI run 1: one Linux-only test fixed.
-  Details: `SPRINT_85_PLAN.md` "Phase 7.7.1 final code reviews".
-- **Results**: suite 3,672 passed / 15 skipped / 0 failed (2026-11-10, idle machine); analyzer clean; hook cases
-  216/216; hook unit tests 145 OK; script tests 379 OK. Retro: Harold all categories Very Good; i1-i7 applied
-  (close-out check 3d-4 from Sprint 86); i8 tracked; F361 added at Priority 38.
+**Sprint 86** (2026-11-22 -- 2026-11-29; PR #577 -> develop; version 0.26.0+24)
+- **Type**: process tooling (task clock, decision register, subagent briefs), Android diagnostics for the Fold
+  findings, and an Android emulator test for paths only a phone had found. Windows + Android + iPhone parity on
+  every card (ADR-0042, ADR-0049, ADR-0050).
+- **F363 (#587)** task clock: `scripts/task-clock.py` and the `task-clock-gate.py` hook time every task; close-out
+  3d-3 checks every card against the ledger (Tasks 1-11: 910 min against 785-1245 estimated). **F362 (#579)**
+  `docs/DECISION_REGISTER.md` holds every question, decision and improvement in full. **F307 (#568)** Create-rule
+  page removed. **F346 (#582)** device state on a WorkManager stop line. **F347 (#583)** IMAP connect-failure line
+  with phase, network type and DNS recheck. **F359 (#584)** Android emulator integration test (MV-2 passed there).
+  **F336 (#580)** Android helper scripts ported to Python. **F340 (#585)** memory scripts audited. **F344 (#586)**
+  `scripts/subagent-brief.py`. **F361 (#581)** improvement Effort states the test time it adds. **F364 (#588)** Play
+  policy analysis, cards F365-F368. **Version (#578)**. MV fixes: Task 14 default account used at once (q14), Task
+  15 F347 line proved on the emulator.
+- **Open**: F349 local Task Scheduler test timeouts (q15, backlog); Apple Tasks (#509, #510, #523) wait on
+  enrollment `R6QG2A9SHS`; the Fold check of 0.26.0 after the closed-test release.
+- **7.7.1 final code reviews**: Copilot 1 M; code-reviewer 2 M / 4 L; silent-failure-hunter 6 M / 12 L; all fixed
+  (8f73ddd5) except q16 and q17, which became F370 and F371. Improvement review 0 H / 6 M / 6 L in the docs, all
+  fixed (Tasks 16, 17). CI run 1 46324048900 green. Details: `SPRINT_86_PLAN.md` "Phase 7 evidence".
+- **Results**: suite 3,699 passed / 15 skipped / 3 failed (the 3 known F349 tests, q15; 0a2c3235); analyzer clean
+  (2026-11-29); hook cases 237/237; hook unit tests 200 OK; script tests 499 OK. Retro: Harold all categories Very
+  Good; i1-i4, i6 applied; i5 tracked; F370-F372 added.
 
 ## Next Sprint Candidates
+
+**Sprint 86 scope -- COMPLETE 2026-11-29 (PR #577)**: version (#578), F362 (#579), F307 (#568), F336 (#580), F361 (#581), F346 (#582), F347 (#583), F359 (#584), F340 (#585), F344 (#586), F363 (#587), F364 (#588), plus Tasks 12-17 (5.1.2 fixes, MV decisions, q14 default account, MV-2 on the emulator, improvement-review fixes). Open: F349 (q15), the Apple cards #509, #510, #523. New from the sprint: F365-F372. Plan: `docs/sprints/SPRINT_86_PLAN.md`.
 
 **Sprint 85 scope -- COMPLETE 2026-11-21 (PR #559)**: version (#560), Task 1 F342 Fold check and MV-3c (#561), F350 (#562), F352 (#563, ADR-0052), F354 (#564), F355 (#565, not repeated: closed with evidence), F357 (#566, no code: decided with the Fold evidence), F341 remainder (#567; check 6 became F358), F329-F335 Python ports (#569-#575). F307 (#568) did the R-1 audit only; the removal is Sprint 86 scope (Harold q1) and #568 stays open. Open: Apple cards #509, #510, #523. New from the sprint: F358-F361. Plan: `docs/sprints/SPRINT_85_PLAN.md`.
 
@@ -312,146 +317,11 @@ register q11 = 1 (keep NON-TRADER) and q12 = 1 (all four cards). F369: register 
   passes because of the live state it happens to read).
 - Depends on: none.
 
-### Backlog from the Sprint 85 Phase 8 cycle (Harold, 2026-11-22)
+### Backlog from the Sprint 85 Phase 8 cycle (Harold, 2026-11-22) -- F362, F363, F364 shipped Sprint 86; no items remain
 
-**F364. Analyze the Google Play policy and Console changes and their impact on this repository; then propose backlog cards to bring it into compliance (~60-120m analysis, estimate unverified) Priority 30 -- NEW 2026-11-23, SPRINT 86 (Harold, register d4: "add to backlog for next sprint")**
-- Phase: Release Readiness (Google Play)
-- Platform: Android (Play); no app code in this card
-- Source: Harold, 2026-11-23 (verbatim): "add to backlog for next sprint: analyze changes to google play
-  store/console and their impact on this repository. Follow-up analysis with suggested additions to the backlog to
-  bring the repository into compliance https://support.google.com/googleplay/android-developer/answer/18100766"
-- The page is "Policy announcement: October 29, 2026" (fetched 2026-11-23). It gives "at least 30 days from October
-  29, 2026" to comply. Topics it names (summary of the fetch, not yet checked against the app): new Local Network
-  and Manage Contacts permission policies (Play Console declaration for API 37+ / core use); AppFunctions API;
-  eligibility-based subscription discounts; Location permission rules mandatory 2027-01-27 (`ACCESS_FINE_LOCATION`
-  declaration); All Files Access; Accessibility API; Deceptive Behavior; SMS / Call Log (`READ_CALL_LOG` phone-call
-  verification ends 2027-01-27); Payments through AI or agentic flows; Play Age Signals API; Japan payments
-  authorization by 2026-12-01; trader status declaration in Play Console "Starting in November 2026"; app quality
-  memory and code-optimization thresholds by February 2027 (answer/17492799); car apps; Android XR.
-- R-1: for each topic, read the Google page it links (including answer/17594752 trader status and answer/17492799
-  app quality) and record the exact requirement, date and source link. Do not state a policy from memory.
-- R-2: check each requirement against the repo with evidence: the merged `AndroidManifest.xml` permissions,
-  `targetSdk` / `compileSdk` in `mobile-app/android/app/build.gradle.kts`, the plugins in `pubspec.lock` that add
-  permissions, `docs/GOOGLE_PLAY_ACCOUNT_SETUP.md` (declarations already submitted) and the Play Console state Harold
-  reports (the Console cannot be read from here; ask for a screenshot when a fact is only there).
-- R-3: classify each topic: applies (with the file:line or Console screen), does not apply (with the evidence), or
-  unknown (with what would settle it).
-- R-4: write the result to `docs/GOOGLE_PLAY_POLICY_2026-10-29_ANALYSIS.md` and propose one backlog card per gap
-  (F-number, effort, priority, deadline), presented to Harold as register items for a decision.
-- R-5: record the EU / trader-status position in `docs/GOOGLE_PLAY_ACCOUNT_SETUP.md` (Harold, 2026-11-23: "I have a
-  EU declared development account"). Declared status: non-trader (Harold, 2026-11-23, register q4 = 2). Check, with
-  a source, what a non-trader declaration requires or limits for this account.
-- AC-1: every topic on the page has a classification and a source link. AC-2: every "applies" topic has a proposed
-  card or a recorded reason none is needed. AC-3: no claim about a Google rule without a same-session source.
-- Depends on: none. Deadline pressure: the 30-day window from 2026-10-29 ends about 2026-11-28 (unverified how
-  Google counts it; the Policy Deadlines page settles it).
-
-**F363. Task clock: every task's start and finish are recorded by a script and enforced by gates, so no task ever ends with no minutes (~180-270m) Priority 32 -- NEW 2026-11-23, SPRINT 86 (Harold, register d2: "add to this sprint ... it should never fail for even one task")**
-- Phase: Process
-- Platform: development process (hooks and scripts; no app code)
-- Trigger: six of the sixteen Sprint 85 task cards (Tasks 1, 2, 4, 5, 7, 8) closed with "actual minutes not
-  recorded, 0 min logged". Open question q1 in `docs/DECISION_REGISTER.md` covers those six rows; this card stops
-  the miss from happening again.
-- Root causes (evidence read 2026-11-23):
-  - RC-1: close-out check 3d-3 accepted the text of the miss. `EXECUTED_BY_MINUTES`
-    (`.claude/hooks/verify-closeout-complete.py:74`) matches any `\d+ min`, so "0 min logged" passed.
-  - RC-2: nothing blocks at the time. `warn-commit-without-velocity.py` always exits 0 (warn only), and Sprint 85
-    retro i7 ("add the velocity row with `Started <date HH:MM>` when the task starts") is a document line with no gate.
-  - RC-3: a close-out check can only detect. By then the clock reading is gone and cannot be recovered.
-  - RC-4: the misses are main-session work. Five of the six involve the main session (Task 8 was a Haiku sub-agent
-    whose launch and handback times were not written down). The ten recorded rows are mostly sub-agent tasks, whose
-    launch and handback give a start and an end. A task with no commit (Task 7, decisions only) had no event at all.
-- R-1: `scripts/task-clock.py` with `start <task>`, `stop <task>` (end of one work segment, for interleaved tasks),
-  and `finish <task>`. The script reads the clock itself; Claude never types a time. It writes a per-sprint ledger
-  `docs/sprints/SPRINT_<N>_TASK_CLOCK.json` (committed), and at `finish` it writes the CODING_VELOCITY row (Started,
-  Finished, minutes) and the plan's `**Executed-by**` minutes from the ledger total.
-- R-2 handoff and handback (sub-agent tasks): a PreToolUse hook on the Agent tool records the task's start when
-  the prompt names `Task <N>` of the current sprint and no start exists. A PostToolUse hook records the handback
-  time for a foreground agent. For a background agent, the end comes from `finish` at handback; verify first
-  whether Claude Code's SubagentStop hook event carries enough to name the task (unverified 2026-11-23; read the
-  hooks reference before building).
-- R-3 main-session start: during Phases 4-5 (read from `sprint_status.json`), a PreToolUse hook on
-  Edit|Write|NotebookEdit BLOCKS an edit to a tracked file when no task clock is open. Exempt list: the sprint plan,
-  the ledger, `docs/CODING_VELOCITY.md`, `docs/DECISION_REGISTER.md`, `.claude/sprint_status.json`. The block text
-  gives the one command to run. This is the gate that would have caught Sprint 85 Tasks 1, 2, 4 and 5.
-- R-4 finish: a `git commit` whose message has `Closes #<card>` is BLOCKED unless that task's ledger has `finish`.
-  A commit naming `Task <N>` is BLOCKED unless that task has a start. The warn-only velocity hook is replaced by
-  this gate (or kept only for commits the gate does not cover).
-- R-5 end-of-task checklist: `finish` prints and checks the task's close lines: ledger start and finish present,
-  CODING_VELOCITY row complete, Executed-by line names the model and the ledger minutes, `sprint_status.json` task
-  status updated. A line that fails is printed as FAIL and the script exits non-zero.
-- R-6 close-out 3d-3 hardened: every task card needs a ledger entry with start and finish, and its Executed-by
-  minutes must equal the ledger total. "0 min" and "not recorded" are rejected. The only exception is a line that
-  names a register decision `d<n>` in which Harold accepted the gap.
-- R-7 fail closed: every gate that cannot read the ledger or `sprint_status.json` BLOCKS and says "the check did
-  not run", never passes in silence. Outside Phases 4-5 the gates do nothing (Phase 8 and refinement are free).
-- R-8 a task with no commit and no edit (a decisions-only task such as Sprint 85 Task 7) is covered by R-6: it
-  cannot close out without `start` and `finish`.
-- AC-1: a fixture plan with the exact Sprint 85 line "actual minutes not recorded, 0 min logged" BLOCKS 3d-3.
-- AC-2: an Edit to `mobile-app/lib/` in Phase 4 with no open task BLOCKS; the same edit after `start` passes.
-- AC-3: an Agent call naming `Task 3` writes a start to the ledger; a commit with `Closes #<card>` before `finish`
-  BLOCKS.
-- AC-4: an unreadable ledger BLOCKS with "the check did not run".
-- AC-5: Sprint 86 itself closes out with every task clocked by this mechanism (the card is built first in the
-  sprint, so the other Sprint 86 tasks are its first real use).
-- Effort for test time (F361 style, estimate, to be measured): about 12-15 new hook cases and unittests, +3-6 s to
-  `python .claude/hooks/run-test-cases.py` locally and +3-6 s to the CI hook unittest step; +0 to `flutter test`.
-  Runtime cost: one extra hook per Edit/Write in Phases 4-5, target under 100 ms.
-- Decided: register q2 = 1 (Harold, 2026-11-23): add all three gates -- new `.claude/settings.json` matchers for
-  Agent (PreToolUse and PostToolUse) and Edit|Write|NotebookEdit (PreToolUse), and the commit gate on Bash|PowerShell.
-- Depends on: F362 (the register that holds `d<n>` exceptions). Pairs with F362 (Priority 34).
-
-**F362. Store every question, decision and improvement in full, and re-ask an open one in full (~45-60m) Priority 34 -- NEW 2026-11-22 (Harold: "Add to backlog for next sprint")**
-- Phase: Process
-- Platform: N/A
-- Harold, 2026-11-22: *"please store all quesitons, decisions and Improvement in full. If you still need an answer
-  to one and it has scrolled off the screen, always re-ask with the full contents every time (it is to hard to
-  scroll back to find them)."* Trigger: the 7.7.5 announcement asked how to record six Executed-by lines with no
-  minutes; the question was in the terminal only, not in any file.
-- Harold, 2026-11-23 (register d1): the items live in a repository file OUTSIDE the sprint plan, because they cross
-  sprints and some are not plan items; easy to find by search or index; short ids (i1, q1, d1). Started
-  2026-11-23: `docs/DECISION_REGISTER.md` exists with an index, q1, q2, d1 and d2.
-- R-1: every question, decision and improvement put to Harold is written to `docs/DECISION_REGISTER.md` IN FULL at
-  the time it is asked: the id (q<n>, i<n>, d<n>; counters run across sprints, never reused), what it decides,
-  every option with its pros and cons, the recommendation, and later Harold's verbatim answer and the date. A
-  one-line summary or a reference to the chat is not enough.
-- R-2: the register's Index lists every open item. An item leaves Open only when Harold answers or withdraws it.
-- R-3: a message that needs an answer to an open item copies the FULL entry from the register, never a reference to
-  it (extends the existing "re-present, do not reference" rule in CLAUDE.md with a stored source to copy from).
-- R-4: decide with Harold whether a close-out check blocks on an open register entry with no answer (prevention by
-  gate, like check 3d-4) or whether the rule stays documentation only.
-- R-5: CLAUDE.md, `SPRINT_EXECUTION_WORKFLOW.md` 7.3 STEP 5 and the retrospective template name the register as the
-  place improvements and questions are written.
-- Effort for test time (F361): a close-out check adds about 3-4 hook cases, under 2 s locally and in CI; documentation
-  only adds +0.
-- Depends on: none. Pairs with F361 (both change how retrospective items are written).
-
-### Backlog from the Sprint 85 retrospective (Harold, 2026-11-21)
-
-**F361. Retrospective improvement Effort states what the change adds to full-suite and CI test time (~30-45m) Priority 38 -- NEW 2026-11-21 (Harold, Sprint 85 retro: "add to next sprint backlog and rank in top 10 for next sprint")**
-- Phase: Process
-- Platform: N/A
-- Harold, 2026-11-21: *"add to Improvements Effort, what the change adds to full-suite and CI testing time"*. Each
-  retrospective proposal's Effort field (`SPRINT_EXECUTION_WORKFLOW.md` Phase 7.3 STEP 5, and the CLAUDE.md
-  retrospective-improvement exception line) gains a second part: the time the change adds to the local full suite
-  (`flutter test`, the Python tests, the hook cases) and to the CI jobs, in seconds or minutes, with how it was
-  measured or estimated (for example "local: +3 hook cases, ~2 s, timed; CI: +1 unittest, ~0.1 s"). CI today runs
-  `flutter analyze`, `flutter test`, the Windows build, and the Python unit tests in `.claude/hooks/tests` and
-  `scripts/tests` (`.github/workflows/ci.yml:50,58`).
-- Measure, not guess: name where the number comes from (the run time of the new tests, a timed run before and
-  after). An improvement that adds nothing to either says "+0".
-- Depends on: none.
+### Backlog from the Sprint 85 retrospective (Harold, 2026-11-21) -- F361 shipped Sprint 86; no items remain
 
 ### Backlog from the Sprint 85 Manual Validation decisions (Harold, 2026-11-18)
-
-**F359. Android emulator integration test for the paths only a phone found (~120-180m) Priority 40 -- NEW 2026-11-18 (Harold, Sprint 85 q7 = 1)**
-- Phase: Core App Quality
-- Platform: Android
-- F350 R-2: no automated test runs on an Android emulator or device; four defects in Sprints 78-84 were found only
-  on an emulator or a phone (`docs/research/F350_RISK_BASED_TESTING.md` R-2). Add an `integration_test` run on the
-  emulator (adb is allowed on the emulator only) for those paths: the WorkManager worker start and stop, the
-  per-process file lock in the diagnostic log, and the background-scan enable dialog.
-- Depends on: none.
 
 **F360. WinWright runner: restore the screen-reader flag, and find why F124 fails only through the runner (~60-120m) Priority 42 -- NEW 2026-11-18 (Harold, Sprint 85 q11 = 1)**
 - Phase: Process / Testing
@@ -506,21 +376,6 @@ Each item is fixed PREVENTION FIRST (SPRINT_EXECUTION_WORKFLOW.md 7.7.1): name h
 ### Backlog from the R76-3 research (Sprint 77, 2026-10-07)
 
 Source: `docs/research/R76-3_HEURISTICS_ML_GENAI_SPAM_IDENTIFICATION.md` (Issue #468), placeholder ids R77-RS-1..10 renumbered F266-F275. Section 4.7 of that document lists the Class-1 questions (content storage, learned data, off-device lookups, bundling rules derived from Gmail data).
-
-**F307. Remove the "Create rule" page (RuleQuickAddScreen) -- IN SPRINT 86 (~45-75m) Priority 36 -- NEW 2026-10-25 (Harold)**
-- Phase: Core App Quality
-- Platform: All
-- Sprint 86 scope (Harold, 2026-11-18, Sprint 85 Manual Validation q1: *"there is already a backlog item to remove
-  this - find and ensure in next sprint"*). Sprint 85 Task 8 (#568) did the R-1 audit only and moved the removal
-  here; #568 stays open for Sprint 86. Audit facts: the page pre-fills only the From pattern
-  (`rule_quick_add_screen.dart:105-112`); its Subject, Body and Body URL patterns have no text field and its "Edit
-  pattern" pencil does nothing (`:715-719`); no screen blocks a free body phrase, before or after removal.
-- Harold (2026-10-25): *"I don't think that the Create rule page will be needed, but keep it for now as reference but
-  backlog to remove it in 5 sprints from now."*
-- Scope: remove `rule_quick_add_screen.dart` and its two callers: the F271 "Create rule" button on Review No Rule
-  Items (`no_rule_review_screen.dart:520`) and `email_detail_view.dart:551`. First confirm F306 covers what the page
-  did (its four condition buckets: From header, subject, body, body URL).
-- Target: Sprint 86 (Sprint 81 + 5). Depends on: F306.
 
 **F311. Research: known spam and phishing sender sources for delete-rule suggestions (~60-90m research) Priority 39 -- NEW 2026-10-25 (Harold)**
 - Phase: Core App Quality (research only)
@@ -579,16 +434,6 @@ Source: `docs/research/R76-3_HEURISTICS_ML_GENAI_SPAM_IDENTIFICATION.md` (Issue 
 - AC: with the probe forced to fail (`debugWritableOverride = false`), the diagnostic line is written and the Settings
   line shows the fallback path. Mutation-verified. Paths above are from the code; confirm on disk at card time.
 
-**F336. Python conversion batch S7: emulator, adb and Android helper scripts (~150-260m, estimate unverified) Priority 37 -- NEW 2026-11-01 (Sprint 83 Task 10, F321 R-6)**
-- Phase: Process / Tooling
-- Platform: Development process (Android tooling; the phones cannot use adb, the emulator can).
-- Files (about 800 lines): `mobile-app/scripts/run-emulator.ps1` (83), `start-emulator.ps1` (54),
-  `setup-android-oauth.ps1` (157), `export-tokens-for-android.ps1` (114), `capture-diagnostic-logs.ps1` (303),
-  `enable-screen-reader-flag.ps1` (46), `fix-flutter-git.ps1` (57).
-- Care: resolve tools through the environment (`ANDROID_HOME`, `common.find_tool`), never a hardcoded path (CLAUDE.md
-  Sprint 67 IMP-3: this machine has two SDK installs).
-- AC: each script runs against the emulator (launch it, leave it running); a `unittest` for the path resolution.
-
 **F337. Windows-bound scripts: decide per file, add thin Python entry points where useful (~90-150m, estimate unverified) Priority 38 -- NEW 2026-11-01 (Sprint 83 Task 10, F321 R-6)**
 - Phase: Process / Tooling
 - Platform: Windows only by nature (MSIX, WinWright, Windows Error Reporting, MTP through the Windows shell).
@@ -623,15 +468,6 @@ Source: `docs/research/R76-3_HEURISTICS_ML_GENAI_SPAM_IDENTIFICATION.md` (Issue 
   what to do with the output. `startup-check` keeps the staleness checks of `sprint_status.json`.
 - AC: each skill produces the same report as before on the current repo (compare outputs); the skills still load.
 
-**F340. Audit the `.claude/scripts/` memory scripts and the retired `memory-restore` skill (~20-40m, estimate unverified) Priority 40 -- NEW 2026-11-01 (Sprint 83 Task 10, F321 R-6)**
-- Phase: Process / Tooling
-- Platform: Development process.
-- Files: `.claude/scripts/archive-memory.ps1` (47), `check-memory-on-startup.ps1` (34), `save-memory.ps1` (85);
-  `.claude/skills/memory-restore/` (RETIRED in Sprint 51; `.claude/memory/current.md` is frozen at Sprint 39).
-- Do: grep for callers (settings, hooks, skills, docs). Delete what nothing calls; convert any survivor under the
-  F329 rules.
-- AC: the list of deleted and kept files with the grep evidence.
-
 **F356. Android first-run polish (~45-90m, estimate unverified) Priority 50 -- NEW 2026-11-08 (Sprint 84 retro i8 = a)**
 - Phase: Core App Quality
 - Platform: Android (seen on a clean emulator install, Sprint 84 F341 round 2/3); check Windows for the shared text.
@@ -660,20 +496,6 @@ Source: `docs/research/R76-3_HEURISTICS_ML_GENAI_SPAM_IDENTIFICATION.md` (Issue 
 - Signal fires on: an account with zero completed scans (count on DEV data before shipping, ADR-0047).
 - AC: a widget test for each state (no scan; scan with zero No rule items; filters hiding items); screenshots on
   Windows and Android.
-
-**F346. Log the device state when WorkManager stops a background scan (~30m) Priority 38 -- NEW 2026-11-06 (Sprint 84 F342 group 4)**
-- Phase: Core App Quality
-- Platform: Android (WorkManager stop; declared Android exception). Windows and iOS: no equivalent stop event.
-- Evidence: 3 AOL worker stops with `reason=deviceState raw=4` on the Fold (10-29, 11-02 x2); which device state fired
-  is unknown (`docs/research/F342_FOLD_BACKGROUND_ERRORS_S84.md` group 4).
-- Do: at `onWorkerStopped`, log power-save mode, device-idle mode and thermal status, so the next stop names its cause.
-
-**F347. Log the phase and network type of an IMAP connect timeout (~45m) Priority 40 -- NEW 2026-11-06 (Sprint 84 F342 group 5)**
-- Phase: Core App Quality
-- Platform: All (shared IMAP adapter); seen on the Fold only.
-- Evidence: 2 AOL 20-second connect timeouts on 10-30; the log has no DNS, TCP or TLS phase, so the cause is unknown
-  (`imap_certificate_trust.dart:371`, F342 research group 5).
-- Do: log which phase (DNS lookup, TCP connect, TLS handshake) timed out and the network type at the time.
 
 **F348. Update the stale sprint62_surfaces integration tests (~45-60m) Priority 42 -- NEW 2026-11-06 (Sprint 84 F345 iOS Simulator run 1)**
 - Phase: Core App Quality
@@ -738,22 +560,6 @@ Source: `docs/research/R76-3_HEURISTICS_ML_GENAI_SPAM_IDENTIFICATION.md` (Issue 
 - Do: once Sprint 83 Task 5 is in use, ask Harold again whether the hint is still wanted, with the DEV count of
   rows where it would fire.
 - AC: a recorded yes (then a sized card) or no (then close).
-
-**F344. Prompts: rewrite the deterministic ones as Python tools; shared helpers for the rest (~60-120m audit, estimate unverified) Priority 39 -- NEW 2026-11-04 (Sprint 83 MV Q8, ADR-0051 acceptance)**
-- Phase: Process / Tooling
-- Platform: Development process.
-- Harold (2026-11-04, Q8): *"prompt that can be easily rewritten deterministically should be rewritten. If there are
-  common tools needed by prompts that can be written deterministically (python), then these helper tools should be
-  written and then used by the prompts."* Python 3.14 preferred.
-- Scope: prompts outside skills (agent briefs in `docs/`, hook-delivered prompts such as the hourly wake-up, review
-  prompts). Skill scripts are F339; do not duplicate them.
-- Do: list each prompt, mark it deterministic, hybrid or GenAI; for deterministic and hybrid ones, name the Python
-  helper that does the fixed part. Build the helpers used by two or more prompts first.
-- AC: the inventory with a disposition per prompt; the shared helpers exist under `scripts/` with `.SYNOPSIS`
-  headers and are called by the prompts.
-- Also (Sprint 83 MV Question D = 2, Harold 2026-11-04): move the hook registrations in `.claude/settings*.json` from
-  `python` (3.12.10 on PATH) to Python 3.14 (`py -3.14`), then run `python .claude/hooks/run-test-cases.py`. A `.claude`
-  settings change: confirm with Harold at the start of that sprint.
 
 **F273. Privacy policy and Data safety revision for the content history and learning (~60m) Priority 40**
 - Phase: Core App Quality

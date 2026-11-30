@@ -1,6 +1,6 @@
 {
     "_description": "Sprint status file that persists across context compaction. Update after each phase/sub-phase completion.",
-    "_last_updated": "2026-11-29 18:14",
+    "_last_updated": "2026-11-29 19:27",
     "_usage": "Read this file after context compaction to restore sprint approval state and progress.",
     "_staleness_note": "This file had drifted 15 sprints (last updated at Sprint 35, 2026-04-19) before being refreshed at Sprint 50 close-out. It is a Phase 7.7 checklist item -- update it at every sprint close-out, not opportunistically.",
     "current_sprint": {
@@ -61,13 +61,13 @@
     },
     "_github_issues_note": "Sprint 66 cards created at Phase 3.3.1 (2026-09-07): #387 GP-19, #388 GP-4. Close by hand at Post-Merge Cleanup.",
     "test_metrics": {
-        "suite": "3,672 passed / 15 skipped / 0 failed (2026-11-10 21:04-21:09 at e110499b, run-full-suite.py --concurrency 6, idle machine); analyzer clean",
-        "policy_suite": "hook cases 216/216, hook unit tests 145 OK, script tests 379 OK (2026-11-21, improvement review)",
-        "winwright": "2026-11-21 02:51-02:55 sweep-head b2780885: 3/3 PASS (f124, f320, s75 25/25); tray icon PASS; DB drift none; workstation locked, 6 mouse steps skipped (F291 locked mode)",
-        "analyzer": "clean",
-        "mutations": "Sprint 85: every new guard test KILLED (F352 11, F354, F330-F335 ports, 7.7.1 fixes, 48160d51 3, check 3d-4 10)",
-        "as_of": "2026-11-21, Sprint 85 Phase 7.7",
-        "ci": "CI run 1 44873531314 (workflow_dispatch): Flutter and builds green, 1 Linux-only Python test failed, fixed in b2780885; CI run 2 at 7.7.5"
+        "suite": "3,699 passed / 15 skipped / 3 failed at 0a2c3235 (the 3 known F349 Task Scheduler timeouts, register q15, local only)",
+        "policy_suite": "hook cases 237/237, hook unit tests 200 OK, script tests 499 OK / 2 skipped (2026-11-29, improvement review); release_notes_test + stale_footer_test 7/7 after the 7.7 re-derive",
+        "winwright": "final sweep at HEAD running 2026-11-29 (8f73ddd5 changed lib/ui after sweep-head 0a2c3235)",
+        "analyzer": "clean (2026-11-29)",
+        "mutations": "Sprint 86: 7.7.1 round 1 8/8 and round 2 6/6 KILLED",
+        "as_of": "2026-11-29, Sprint 86 Phase 7.7",
+        "ci": "CI run 1 46324048900 (workflow_dispatch on 1fe5dbb4): Analyze and Test, Windows Build, Android Build success; CI run 2 at 7.7.5"
     },
     "store_release": {
         "version": "0.25.0 (MSIX 0.25.0.0, AAB versionCode 23)",
@@ -83,11 +83,11 @@
     ],
     "blocking_issues": [],
     "next_actions": [
-        "Phase 7.7: improvements applied 2026-11-29 (i1-i4, i6 = a; i5 = e tracked). Next: 7.7.1 improvement review (code-reviewer + silent-failure-hunter, range 8f73ddd5..HEAD, the last 7.7.1 fix commit) and CI run 1, then gh pr ready 577, CI run 2, 7.7.5, close-out.",
-        "Register: q15-q17 answered 2026-11-28; i1-i6 answered 2026-11-29; Open list empty."
+        "Phase 7.7: improvements applied (1fe5dbb4); improvement review fixed (Tasks 16, 17); CI run 1 green; 7b docs written (summary, master plan, CHANGELOG, release notes, Sprint 87 stub, ARCHITECTURE). Next: final WinWright sweep at HEAD and its sweep-head line, then gh pr ready 577, CI run 2, 7.7.5 announcement, close-out checklist walk.",
+        "Register: q15-q17 answered 2026-11-28; i1-i6 answered 2026-11-29; Open list empty; Tracked: i5."
     ],
     "next_sprint_targeted": {
         "number": 87,
-        "stub": "written at Sprint 86 close-out"
+        "stub": "docs/sprints/SPRINT_87_PLAN.md (written 2026-11-29 at Sprint 86 close-out)"
     }
 }

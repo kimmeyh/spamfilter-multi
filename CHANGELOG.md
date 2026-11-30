@@ -26,6 +26,15 @@ Format: `- **type**: Description (Issue #N)` where type is feat|fix|chore|docs
 
 ## [Unreleased]
 
+### 2026-11-29 (Sprint 86 close-out)
+
+- **chore**: Task clock: `scripts/task-clock.py` and the `task-clock-gate.py` hook record each sprint task's start and finish; an edit with no task open and a `Closes #` of an unfinished task are blocked in Phases 4-5, and close-out checks every card against the ledger (Issue #587)
+- **docs**: `docs/DECISION_REGISTER.md` holds every question, decision and improvement in full, with an Open, Tracked and Closed index (Issue #579)
+- **test**: Android emulator integration test for the paths only a phone had found: the worker stop, the device state and the connect-failure line (Issue #584)
+- **chore**: `scripts/subagent-brief.py` prints the review file list and the Progress and restart block for sub-agent prompts (Issue #586); an improvement's Effort states the time it adds to the local suite and CI (Issue #581)
+- **docs**: Google Play policy and Console change analysis with four compliance cards (F365-F368); the account stays non-trader (Issue #588)
+- **docs**: Sprint 86 retrospective improvements: a card that adds a gate names its empty-input test; a card that adds a diagnostic line says what happens to it at exit and with the log off; a fix added after the self-review checks its own diff before the Manual Validation rebuild; the self-review searches the whole repo for old names and old behavior; the final-review fix work is timed (PR #577)
+
 ### 2026-11-25 (Sprint 86 final reviews)
 
 - **fix**: When the default account cannot be read, Select Account now says so ("Your default account could not be read. Tap the star next to an account to set it again.") instead of only writing it to the diagnostic log (PR #577 review)
