@@ -359,7 +359,10 @@ Each item is fixed PREVENTION FIRST (SPRINT_EXECUTION_WORKFLOW.md 7.7.1): name h
 **F262. Gmail renewal failures named by cause; stale log line Priority 45 -- backlog (7.7.1 silent-failure M-5)**
 - Three refresh failures all read "Session expired. Please sign in again.": a build-configuration error (`ANDROID_GMAIL_CLIENT_ID is not set`, which signing in cannot fix), a revoked refresh token (`invalid_grant`), and a network drop (transient -- should not mark the account as needing sign-in). The diagnostic line "refresh token present, not used on Android" is false since Sprint 76. Prevention: classify in the existing `GmailSignInRequiredException` / `humanize` path rather than per call site.
 
-**F263. Background scan spacing: per-worker budget, Test Background Scan, sign-in skip Priority 40 -- backlog (7.7.1 review M-1, M-2, silent-failure LOW)**
+**F263. Background scan spacing: per-worker budget, Test Background Scan, sign-in skip (~60-90m, estimate unverified) Priority 40 -- backlog (7.7.1 review M-1, M-2, silent-failure LOW)**
+- Phase: Core App Quality
+- Platform: All (shared `BackgroundScanCore`); the 10-minute run limit is Android WorkManager's, so Android is where it bites
+- Effort and Phase/Platform added 2026-11-29 (Sprint 86 cycle pass 1; the card had none): SVC-EDIT in one shared file plus tests.
 - (Harold, 2026-10-06: "3. a" -- confirmed as backlog.) The 5-minute spacing and 6-minute busy cap are per ACCOUNT, so one Android worker scanning several accounts in sequence can exceed WorkManager's ~10-minute run limit and leave an `in_progress` row. Test Background Scan also waits out the spacing (up to 5 minutes with nothing visible), and an account that needs sign-in still waits before it is skipped. Prevention: one spacing budget per worker run in `BackgroundScanCore` (extends the existing `cappedBusyWait` cap), the test trigger exempt, and the sign-in check before the wait.
 
 **F279. Listener gap 2 minutes vs 5 minutes (~30-45m) Priority 50 -- backlog (Sprint 77 R76-1, was arm 6 / R77-BAT-3)**
@@ -606,7 +609,11 @@ Source: `docs/research/R76-3_HEURISTICS_ML_GENAI_SPAM_IDENTIFICATION.md` (Issue 
 
 ### Backlog from the Sprint 74-75 retrospectives and Manual Validation
 
-**F240. Body-rule sub-type consistency Priority 40 -- backlog (Sprint 74 retro Category 14a)**
+**F240. Body-rule sub-type consistency (~90-150m, estimate unverified) Priority 40 -- backlog (Sprint 74 retro Category 14a)**
+- Phase: Core App Quality
+- Platform: All (shared rule creators and the rules database)
+- Effort and Phase/Platform added 2026-11-29 (Sprint 86 cycle pass 1; the card had none): a decision, two creator edits and a stored-row reclassification (DB migration).
+- Note 2026-11-29: the "Create rule" page was removed in Sprint 86 (F307), but quick-add code remains (`lib/core/services/rule_quick_action_service.dart`); re-check which creators write body rules before planning.
 - Quick-add and the default rule-set split store body rules as `entire_domain`; manual and imported body rules use `keyword`. Same shape as the subject-rule label fix (DB v10). Decide per body pattern kind (URL/domain vs phrase), then align the creators and reclassify stored rows.
 
 **F242. Span-replacing edit scripts assert what the span contains Priority 50 -- backlog (Sprint 74 retro IMP-5, Harold 2026-10-02: "add to backlog")**
