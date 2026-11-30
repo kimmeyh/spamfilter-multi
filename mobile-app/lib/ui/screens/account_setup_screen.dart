@@ -5,7 +5,6 @@ import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter/material.dart';
 import 'package:logger/logger.dart';
 import 'package:provider/provider.dart';
-import 'package:url_launcher/url_launcher.dart';
 import '../../adapters/email_providers/custom_imap_settings.dart';
 import '../../adapters/email_providers/email_provider.dart';
 import '../../adapters/email_providers/generic_imap_adapter.dart';
@@ -23,6 +22,7 @@ import 'help_screen.dart';
 import 'scan_progress_screen.dart';
 import 'gmail_oauth_screen.dart';
 import '../widgets/standard_app_bar_actions.dart';
+import '../widgets/app_password_instructions.dart'; // F374 (Sprint 87)
 import '../widgets/screen_version_line.dart'; // F229 (Sprint 73)
 import '../widgets/system_inset_wrapper.dart'; // F209 (Sprint 69)
 import '../utils/confirm_replace_account.dart';
@@ -1120,7 +1120,7 @@ class _AccountSetupScreenState extends State<AccountSetupScreen> {
                 // [ISSUE #178] Show App Password setup instructions for Gmail IMAP
                 if (_isGmailAppPassword) ...[
                   const SizedBox(height: 12),
-                  _buildAppPasswordInstructions(),
+                  const AppPasswordInstructions(),
                 ],
               ] else if (showOAuthInfo)
                 Container(
@@ -1306,238 +1306,6 @@ class _AccountSetupScreenState extends State<AccountSetupScreen> {
           style: TextStyle(color: Colors.grey.shade600, fontSize: 12),
         ),
       ],
-    );
-  }
-
-  /// [ISSUE #178] Build Gmail App Password setup instructions
-  ///
-  /// Step-by-step instructions for creating a Google App Password.
-  /// These steps are current as of February 2026.
-  Widget _buildAppPasswordInstructions() {
-    return ExpansionTile(
-      tilePadding: const EdgeInsets.symmetric(horizontal: 12),
-      childrenPadding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-      leading: Icon(Icons.help_outline, color: Colors.orange.shade700, size: 20),
-      title: const Text(
-        'How to create a Gmail App Password',
-        style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
-      ),
-      children: [
-        Container(
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            color: Colors.orange.shade50,
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: SelectionArea(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Prerequisites',
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 13,
-                    color: Colors.orange.shade900,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                _buildInstructionItem(
-                  '2-Step Verification must be enabled on your Google Account.',
-                ),
-                _buildInstructionItem(
-                  'App Passwords do not work with accounts that use '
-                  'Advanced Protection.',
-                ),
-                const Divider(height: 24),
-                Text(
-                  'Steps to create an App Password',
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 13,
-                    color: Colors.orange.shade900,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                _buildNumberedStepWithLink(
-                  1,
-                  'Go to your Google Account at ',
-                  'myaccount.google.com',
-                  'https://myaccount.google.com',
-                ),
-                _buildNumberedStep(2,
-                  'Select "Security & Sign-in" from the left navigation panel',
-                ),
-                _buildNumberedStep(3,
-                  'Under "How you sign in to Google", verify that '
-                  '"2-Step Verification" is ON',
-                ),
-                _buildNumberedStepWithLink(
-                  4,
-                  'Go to ',
-                  'myaccount.google.com/apppasswords',
-                  'https://myaccount.google.com/apppasswords',
-                  suffix: ' (or search "App passwords" in the Security page)',
-                ),
-                _buildNumberedStep(5,
-                  'In the "App name" field, type a name '
-                  '(e.g., "MyEmailSpamFilter")',
-                ),
-                _buildNumberedStep(6,
-                  'Click "Create"',
-                ),
-                _buildNumberedStep(7,
-                  'Google will display a 16-character app password. '
-                  'Copy this password.',
-                ),
-                _buildNumberedStep(8,
-                  'Paste the 16-character password into the '
-                  '"App Password" field above. Spaces are optional.',
-                ),
-                const Divider(height: 24),
-                Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: Colors.red.shade50,
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Icon(Icons.warning_amber,
-                        color: Colors.red.shade700, size: 16),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          'Important: The app password is shown only once. '
-                          'If you lose it, you must revoke and create a new one.',
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: Colors.red.shade900,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  /// Build a numbered step with a tappable link embedded in the text
-  Widget _buildNumberedStepWithLink(
-    int number,
-    String prefix,
-    String linkText,
-    String url, {
-    String suffix = '',
-  }) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            width: 22,
-            height: 22,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: Colors.orange.shade700,
-              shape: BoxShape.circle,
-            ),
-            child: Text(
-              '$number',
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 11,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.only(top: 2),
-              child: Text.rich(
-                TextSpan(
-                  style: const TextStyle(fontSize: 12),
-                  children: [
-                    TextSpan(text: prefix),
-                    WidgetSpan(
-                      child: GestureDetector(
-                        onTap: () => launchUrl(Uri.parse(url)),
-                        child: Text(
-                          linkText,
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: Colors.blue.shade700,
-                            decoration: TextDecoration.underline,
-                          ),
-                        ),
-                      ),
-                    ),
-                    if (suffix.isNotEmpty) TextSpan(text: suffix),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildInstructionItem(String text) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 4),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text('  \u2022 ', style: TextStyle(fontSize: 13)),
-          Expanded(
-            child: Text(text, style: const TextStyle(fontSize: 12)),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildNumberedStep(int number, String text) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            width: 22,
-            height: 22,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: Colors.orange.shade700,
-              shape: BoxShape.circle,
-            ),
-            child: Text(
-              '$number',
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 11,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.only(top: 2),
-              child: Text(text, style: const TextStyle(fontSize: 12)),
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

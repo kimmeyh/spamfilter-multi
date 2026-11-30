@@ -363,6 +363,7 @@ Every Item that is implemented gets ONE row here the moment it is picked up -- s
 | Task 17: Phase 7.7.1 improvement-review fixes, code-reviewer (no card; Sprint 86 retro i6) | 86 | DONE | 10-20 | 10-20 | 6 | 6 | Task clock (F363): started 2026-11-29 18:52, finished 2026-11-29 18:57, 1 segment(s). Opus 5.5 main session. code-reviewer M1 CLAUDE.md, M2, L2, L3 |
 | Task 0: Version bump 0.26.1+25 and its release notes (3.7.0b) (#591) (#591) | 87 | DONE | 10-20 | 10-20 | 3 | 3 | Task clock (F363): started 2026-11-30 13:03, finished 2026-11-30 13:05, 1 segment(s). Opus 5.5 main session. version 0.26.1+25, STORE_VERSION_STATUS rows, provisional 0.26.1 notes; 3 gates 12/12 |
 | Task 9: F369: Retire `setup-android-oauth.py` and `export-tokens-for-android.py` (#600) | 87 | DONE | 20-40 | 20-40 | 33 | 33 | Task clock (F363): started 2026-11-30 13:25, finished 2026-11-30 14:01, 1 segment(s). Haiku sub-agent. two scripts and their tests deleted; ADR-0051 dated note; Playground guidance moved to OAUTH_SETUP.md; old-name hits left only in historical records; tests 69 passed 1 skipped, missing-scripts gate 6/6 with the deletion staged |
+| Task 11: F374: Gmail App Password help panel is unreadable in the dark theme (#601) | 87 | DONE | 60-90 | 60-90 | 108 | 108 | Task clock (F363): started 2026-11-30 13:08, finished 2026-11-30 15:04, 2 segment(s). Sonnet sub-agent (panel, gate, tests); Opus 5.5 main session (step circles, 10 min). |
 
 ## Can the missing sprints (48-69) be reconstructed from git? -- TESTED 2026-09-19, answer: NO
 

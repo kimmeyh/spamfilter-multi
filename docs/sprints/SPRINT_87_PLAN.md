@@ -652,7 +652,11 @@ approved, the task stops on stopping criterion 2 and the rest moves on.
 - R-1: in `_buildAppPasswordInstructions` (`account_setup_screen.dart:1316`) make every color theme-derived: the
   panel surface (`colorScheme.surfaceContainerHighest`, the F210 precedent), the two headings, the link text
   (`colorScheme.primary`), and the warning box (`colorScheme.errorContainer` / `onErrorContainer`). The body text
-  keeps inheriting `onSurface`. The numbered circles (`orange.shade700` with white, pinned on both halves) stay.
+  keeps inheriting `onSurface`. ~~The numbered circles (`orange.shade700` with white, pinned on both halves) stay.~~
+  **Corrected 2026-11-30 (execution):** the circles were measured at 2.70:1 (white on `orange.shade700`), which fails
+  AC-1; a pinned pair is not safe by being pinned. They now use `colorScheme.primary` / `onPrimary` (6.44:1 to
+  7.74:1 in the four themes measured). The leading help icon stays orange (an icon, not text). Mutant M7 (circle back
+  to orange) is KILLED by T-1.
 - R-2: the same theme-derived colors in `_buildInstructionItem`, `_buildNumberedStep` and
   `_buildNumberedStepWithLink` where they set a color.
 - R-3: move `contrastRatio` (`test/unit/ui/account_header_contrast_test.dart:64`) to a shared test helper
@@ -708,7 +712,7 @@ extended gate mutation-checked the same way; Windows build viewed in dark mode a
 **Model**: Sonnet -- *why not Haiku*: the gate extension edits bracket-walk heuristics that had three review
 regressions in F210.
 **Delegation checklist included in the sub-agent prompt**: yes
-**Executed-by**: (filled at completion)
+**Executed-by**: Sonnet sub-agent (panel, gate, tests); Opus 5.5 main session (step circles, 10 min) -- 108 min (task clock 2026-11-30 13:08 to 2026-11-30 15:04, 2 segment(s))
 **Step-types**: UI-WIDGET, TEST-POLICY
 **Est-Effort**: 60-90m
 
