@@ -27,6 +27,25 @@ Partner Center before saying anything about the Store version.
 | **Last uploaded to Play (any track)** | 0.26.0 (versionCode 24) | 2026-11-30 | Updated 2026-11-30 (Sprint 87 Phase 3.7.0b, in the bump commit to 0.26.1+25) from Harold's report that the 0.26.0 MSIX and AAB are both uploaded and submitted (register q18 = 1). Previous: 0.25.0 (versionCode 23), updated 2026-11-24 (Sprint 86 Phase 3.7.0b, in the bump commit to 0.26.0+24) from Harold's report that the 0.25.0 AAB is submitted and in rollout ("store and play are in rollout", 2026-11-23); the Fold screenshots of 2026-11-23 show 0.25.0 running. Previous: 0.24.1 (versionCode 22), updated 2026-11-10 (Sprint 85 Phase 3.7.0b, in the bump commit to 0.25.0+23) from Harold's report that 0.24.1 is submitted to Play ("store and play updates in process"). Previous: 0.24.0 (versionCode 21), updated 2026-11-06 (Sprint 84 Phase 3.7.0b, in the bump commit to 0.24.1+22) from Harold's report that 0.24.0 (versionCode 21) is uploaded to closed testing; the Fold screenshot of 2026-11-06 shows Version 0.24.0 installed. Previous: 0.23.0 (versionCode 20), updated 2026-11-05 from the 0.23.0 Fold screenshots. Previous update 2026-10-27 from Harold's 2026-10-24 report that 0.21.0 is installed from Play (an install proves the upload). The pubspec was already bumped to 0.22.0+19 at Sprint 81 3.7.0b, so this follows the bump, as required. 0.22.0 (versionCode 19) AAB built 2026-10-27, upload not yet reported. Closed testing (Alpha). Previous: 0.20.0 (versionCode 17). Sprint 76 retro IMP-2: Play refuses a versionCode it has already received on ANY track, so this row -- not the Live row -- is what the next build must exceed. UPDATE IT in the same commit that bumps `pubspec.yaml` after Harold reports an upload (never before the bump, or the suite goes red on the current build). Enforced by `dev_version_ahead_test` and by `build-with-secrets.py --output aab`. |
 | **Dev worktree** (authoritative -- mirrors `pubspec.yaml`) | 0.26.1+25 | 2026-11-30 | Bumped at Sprint 87 plan approval (Phase 3.7.0b). PATCH: no card adds a feature (F371 and F374 are fixes). versionCode 25. "Last uploaded to Play" moved to 0.26.0 (versionCode 24) in the same commit. Previous: 0.26.0+24, bumped at Sprint 86 plan approval (Phase 3.7.0b). MINOR by Harold's choice (register q10 = 2): the "Create rule" page is removed (F307). versionCode 24. "Last uploaded to Play" moved to 0.25.0 (versionCode 23) in the same commit. Previous: 0.25.0+23, bumped at Sprint 85 plan approval (Phase 3.7.0b). MINOR: F352 (default email account) is a `feat` (Harold Q1 = 1). versionCode 23. "Last uploaded to Play" moved to 0.24.1 (versionCode 22) in the same commit. Previous: 0.24.1+22 (Sprint 84). Gates: `version_consistency_test`, `dev_version_ahead_test`. |
 
+## Trader status and distribution (F365, Sprint 87)
+
+Re-decide before adding an EEA or UK country, a price, an in-app product, a subscription or ads:
+`docs/GOOGLE_PLAY_RELEASE_PROCESS.md` "Changing countries, price, purchases or ads". Each line below is
+recorded as Harold read it on the console screen, with the date.
+
+- **Google Play declaration** (Manage account > Account details > About you): NON-TRADER, declared 2026-11-23
+  (register q4 = 2, q11 = 1). Screen re-read in Sprint 87: _(Harold, Task 1 R-1)_.
+- **Google Play countries, per track** (last recorded: United States only, at 0.14.1):
+  - Production: _(Harold, Task 1 R-1)_
+  - Closed testing (Alpha): _(Harold, Task 1 R-1)_
+  - Internal testing: _(Harold, Task 1 R-1)_
+- **App Store Connect** (Business > Agreements > Compliance): Apple asks for a declaration "even if you don't
+  distribute apps in the EU" (Apple help page, read 2026-11-30). Declared: _(Harold, Task 10, after Part A)_.
+- **Microsoft Partner Center**: no trader self-declaration exists. Microsoft Learn "Company account
+  verification requirements" (updated 2026-03-09) describes the EU Digital Services Act check for company
+  accounts only and says nothing about individual accounts. The status is at Account Settings > Legal Info >
+  Developer tab, field "EU Digital Service Act compliance status": _(Harold, Task 1 R-1)_.
+
 ## 0.26.0 -- Sprint 86 cycle Phase 8.3 (2026-11-29 / 2026-11-30)
 
 **SUBMITTED** (Harold, register q18 = 1, 2026-11-30: both uploaded and submitted). Earlier state: **BUILT + VERIFIED, NOT SUBMITTED.** Both packages waited for Harold's upload. The table rows above are unchanged:

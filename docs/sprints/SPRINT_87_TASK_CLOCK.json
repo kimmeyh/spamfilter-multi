@@ -1,5 +1,9 @@
 {
-  "agents": {},
+  "agents": {
+    "a4097d212c5df50f0": "5",
+    "a70c30f7ca0274759": "11",
+    "adf8141b7059e0893": "7"
+  },
   "sprint": 87,
   "tasks": {
     "0": {
@@ -10,6 +14,61 @@
           "by": "main",
           "end": "2026-11-30T13:05:43",
           "start": "2026-11-30T13:03:33"
+        }
+      ]
+    },
+    "1": {
+      "finished": null,
+      "segments": [
+        {
+          "agent_id": null,
+          "by": "main",
+          "end": "2026-11-30T13:23:27",
+          "start": "2026-11-30T13:09:37"
+        }
+      ]
+    },
+    "11": {
+      "finished": null,
+      "segments": [
+        {
+          "agent_id": "a70c30f7ca0274759",
+          "by": "agent",
+          "end": null,
+          "start": "2026-11-30T13:08:18"
+        }
+      ]
+    },
+    "5": {
+      "finished": null,
+      "segments": [
+        {
+          "agent_id": "a4097d212c5df50f0",
+          "by": "agent",
+          "end": null,
+          "start": "2026-11-30T13:07:21"
+        }
+      ]
+    },
+    "6": {
+      "finished": null,
+      "segments": [
+        {
+          "agent_id": null,
+          "by": "agent",
+          "end": null,
+          "start": "2026-11-30T13:07:38"
+        }
+      ]
+    },
+    "7": {
+      "finished": null,
+      "segments": [
+        {
+          "agent_id": "adf8141b7059e0893",
+          "by": "agent",
+          "end": null,
+          "start": "2026-11-30T13:07:57"
         }
       ]
     }

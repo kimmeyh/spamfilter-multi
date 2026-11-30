@@ -47,6 +47,13 @@ Steps:
 5. Wait for the approval email. Record the enrollment date and the approval date in "Results".
 6. After approval, open `https://developer.apple.com/account` and select **Membership details**. Record the
    **Team ID** (10 characters). Task 2 needs it. The Team ID is an identifier, not a secret.
+7. Trader status (F365, Sprint 87). Apple's help page "Manage EU Digital Services Act compliance information"
+   (read 2026-11-30) says: "Even if you don't distribute apps in the EU, you'll still need to declare a trader
+   status." In App Store Connect, go to **Business**, then **Agreements**, then **Compliance**, and declare the
+   status Harold decided (Play is NON-TRADER, register q11 = 1). Record the status and date in "Results" and in
+   `docs/STORE_VERSION_STATUS.md` "Trader status and distribution". Before any later change of countries, price,
+   in-app products or ads, follow `docs/GOOGLE_PLAY_RELEASE_PROCESS.md` "Changing countries, price, purchases or
+   ads".
 
 ## Part B -- iOS OAuth client in Google Cloud Console
 
