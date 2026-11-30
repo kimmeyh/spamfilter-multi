@@ -128,7 +128,7 @@ For any sprint item that adds a capability **X** on top of an external tool **Y*
 - **If the spike fails**: the item is re-scoped or moved to a tool that can do X -- BEFORE estimating or coding.
 - **Learned from Sprint 41 (F76)**: a full WinWright layout-bounds visual-regression check (696-line script + runner wiring + baselines) was built and then entirely reverted after discovering the standalone WinWright CLI cannot read element bounds at all (no `get_attribute`; `inspect` has no bounds; `run` rejects attribute/assert steps). A 5-minute spike would have caught this on day one and routed the work straight to F99 (`integration_test`).
 - **Also applies to manual-validation steps that depend on an external build/environment succeeding at all** (Sprint 57 retro IMP-1), not just to bolting a new capability onto a tool. Before writing "this manual step is not optional" into a plan, confirm the underlying build/environment actually completes right now -- do not assume it will succeed just because the feature under test does not obviously depend on the part that could fail. **Learned from Sprint 57 (F142)**: the plan called the Android-emulator manual validation step "not optional," but the Android debug build itself failed outright at `:app:processDebugGoogleServices` (a pre-existing, unrelated `google-services.json`/`applicationId` mismatch, F94/F150) -- a mismatch F142's own change had nothing to do with. A one-line pre-flight check ("does an Android debug build even complete on this machine right now") would have caught this during planning instead of during execution, and let the plan pre-scope a fallback (as F149's plan did for its own on-demand-reproduction uncertainty) instead of discovering it live.
-- **WinWright-specific pre-flight (MANDATORY before ANY WinWright session -- F153, Sprint 59)**: (1) run `mobile-app/scripts/enable-screen-reader-flag.ps1 status` and enable if `False` -- the `SPI_SETSCREENREADER` flag gates ALL Flutter semantics visibility, and skipping this check is exactly how F140 (Sprint 54) recorded a wrong "Flutter exposes nothing" conclusion that stood for 5 sprints; (2) prime the semantics tree with one `ww_get_snapshot` immediately after attach/launch, before any other query (Flutter builds semantics lazily -- the first raw query is empty even with the flag on). Full capability/limitation record: `docs/WINWRIGHT_SELECTORS.md` Prerequisites + the F153 section.
+- **WinWright-specific pre-flight (MANDATORY before ANY WinWright session -- F153, Sprint 59)**: (1) run `python mobile-app/scripts/enable-screen-reader-flag.py status` and enable if `False` -- the `SPI_SETSCREENREADER` flag gates ALL Flutter semantics visibility, and skipping this check is exactly how F140 (Sprint 54) recorded a wrong "Flutter exposes nothing" conclusion that stood for 5 sprints; (2) prime the semantics tree with one `ww_get_snapshot` immediately after attach/launch, before any other query (Flutter builds semantics lazily -- the first raw query is empty even with the flag on). Full capability/limitation record: `docs/WINWRIGHT_SELECTORS.md` Prerequisites + the F153 section.
 
 ### Sprint Phases
 
@@ -426,10 +426,11 @@ Bold = mandatory. _Italic_ = optional (include only when the trigger applies). T
 **Dependencies / blockers**:   <!-- MANDATORY IF ANY; else "None" -->
 - <Task X must land first> / <external Harold action> / None
 
-**Non-functional requirements**:   <!-- MANDATORY IF the task touches multi-account UI, user-facing widgets, platform-specific code, persistence, or security; else omit -->
+**Non-functional requirements**:   <!-- MANDATORY IF the task touches multi-account UI, user-facing widgets, platform-specific code, persistence, security, or a log or diagnostic line; else omit -->
 - Account-scoping: <e.g. uses getSelectedFoldersForAccount(); scoped to current account>  (Sprint 19 rule)
 - Accessibility: <semantics/contrast per QUALITY_STANDARDS.md / ADR-0037>
 - Platform: <e.g. gated behind if (Platform.isWindows)>
+- Diagnostic line: reaches the file at process exit: <how, for example a flush before exit()>; with the log off: <not computed | computed, not written>; a failed read inside it: <the text it writes>   <!-- MANDATORY when the card adds or changes a log or diagnostic line (Sprint 86 retro i2, Harold 2026-11-29). The F346 and F347 cards said WHAT to log and not what happens to the line, and six findings followed: 7.7.1 M-2 (the F347 line was lost when the background process exited), M5 (the device-state read delayed the stop line), L7 (a failed read gave no reason), Copilot (the read ran with the log off), M4, and 5.1.2 C6-1 (a failed connect waited about 6 s on the diagnostic with the log off). Extends Sprint 81 retro IMP-1. A MISSING or unfilled line is not gated (caught only at plan approval or by the 7.7.1 review). -->
 
 **Acceptance criteria** (measurable, traceable):   <!-- MANDATORY; checklist-primary, Given/When/Then for behavioral UI -->
 - AC-1: <measurable condition -- NO subjective terms like "works well / comprehensive">
@@ -442,6 +443,7 @@ Bold = mandatory. _Italic_ = optional (include only when the trigger applies). T
 
 **Definition of Done**: default task-level DoD (above) PLUS:   <!-- MANDATORY; list only additions/deviations, or "None -- default DoD only" -->
 - <task-specific extra, e.g. "manual clean-user visual verification on a prod build">
+- Empty-input case: `<test or hook case name>`   <!-- MANDATORY when the card adds or changes a gate: a hook, a close-out check, a policy test or a script check (Sprint 86 retro i1, Harold 2026-11-29). Beside the case that proves the gate blocks, one case feeds it input that is EMPTY, ABSENT or UNREADABLE, and the gate must BLOCK or report that it did not run, never pass. Sprint 86 7.7.1 found five gates green on empty input: M1 (a `py -3.14` that cannot start let every hook fail open), M2 (an empty card map), M3 (zero card headings), L6 (minutes matched in any shape), M-1 (an orphan agent segment opened the edit gate). Same class: Sprint 69 F210, Sprint 85 7.7.1 class B. Extends CLAUDE.md "Verify the FAILURE path" question 3. A MISSING or unfilled line is not gated (caught only at plan approval or by the 7.7.1 review). If it is ever gated: the placeholder sits inside backticks, which `card_value_problem` strips before its template-text test. -->
 
 **Model**: <Haiku|Sonnet|Fable/Opus> -- *why not the cheaper tier*: <one line>   <!-- MANDATORY (existing rule) -->
 <!-- Sprint 75 retro IMP-6: every CODING SUB-AGENT prompt (any tier) carries the
@@ -466,7 +468,9 @@ Bold = mandatory. _Italic_ = optional (include only when the trigger applies). T
        8. Paste the "Progress and restart" block (docs/SPRINT_EXECUTION_WORKFLOW.md,
           Phase 7, "Progress and restart -- canonical block") VERBATIM into the
           prompt, so a usage-limit stop loses nothing and a restart skips finished
-          work (F317, Sprint 82). -->
+          work (F317, Sprint 82). Print it with
+          `python scripts/subagent-brief.py block --task <task-name> --scratch <path>`
+          (F344, Sprint 86); do not retype it. -->
 **Delegation checklist included in the sub-agent prompt** (when delegated): yes / N/A
 
 **Executed-by** (filled at completion): <model that actually executed> -- <one line why, MANDATORY whenever it deviates from the assignment>   <!-- MANDATORY at completion (Sprint 49 retro IMP-3; justification hardened Sprint 50 retro IMP-7) -->
