@@ -693,6 +693,16 @@ clocked under i6. The 7.7.1 fixes before it (8f73ddd5) are "time not recorded".
 **Executed-by**: Opus 5.5 main session -- 6 min (task clock 2026-11-29 18:45 to 2026-11-29 18:50, 1 segment(s)); silent-failure-hunter F1-F8 docs fixes
 **Est-Effort**: 20-40m
 
+### Task 17 -- Phase 7.7.1 improvement-review fixes, code-reviewer (no card; Sprint 86 retro i6)
+
+Fixes for the code-reviewer findings on 8f73ddd5..1fe5dbb4 not already fixed by Task 16 (M1 in CLAUDE.md, M2, L2,
+L3), made without asking (docs only, under the size limit). Its own number: Task 16 was finished first.
+Found while testing it: 14 hook cases read the live repo (232/237 with this card open, 237/237 after `finish`);
+backlog F372.
+**Model**: Opus main session -- *why not Haiku*: process-doc edits in the session that holds the review context.
+**Executed-by**: Opus 5.5 main session -- 6 min (task clock 2026-11-29 18:52 to 2026-11-29 18:57, 1 segment(s)); code-reviewer M1 CLAUDE.md, M2, L2, L3
+**Est-Effort**: 10-20m
+
 ## Execution order
 
 1. Task 10 F363 (if kept), so every later task is clocked.

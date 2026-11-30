@@ -268,7 +268,7 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### q16. Task clock: ledger lock and failed-agent minutes (7.7.1 L4 and M-1 rest): backlog card or now
 
-- **Asked**: Sprint 86 Phase 7.7.1, 2026-11-25. **Status**: OPEN.
+- **Asked**: Sprint 86 Phase 7.7.1, 2026-11-25. **Status**: CLOSED.
 - **What it decides**: whether two remaining task-clock gaps from the 7.7.1 reviews are fixed in Sprint 86 or in a
   backlog card. A backlog recommendation is a scope decision, so it is asked.
 - **Evidence**:
@@ -294,7 +294,7 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### q17. Provider IMAP greeting with no timeout (7.7.1 L8): backlog card, now, or leave
 
-- **Asked**: Sprint 86 Phase 7.7.1, 2026-11-25. **Status**: OPEN.
+- **Asked**: Sprint 86 Phase 7.7.1, 2026-11-25. **Status**: CLOSED.
 - **What it decides**: whether the AOL, Gmail (IMAP), Yahoo and iCloud connect gets a time limit on the server
   greeting. This changes how those connections behave, so it is a development decision.
 - **Evidence (enough_mail 2.1.7, pub cache, read 2026-11-25)**: `connectToServer` returns `_greetingsCompleter.future`
@@ -316,7 +316,7 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### q15. F349 Task Scheduler test timeouts: fix in Sprint 86 or keep in the backlog
 
-- **Asked**: Sprint 86 Phase 7, 2026-11-25 00:31, after the full suite at 0a2c3235. **Status**: OPEN.
+- **Asked**: Sprint 86 Phase 7, 2026-11-25 00:31, after the full suite at 0a2c3235. **Status**: CLOSED.
 - **What it decides**: whether the known F349 test timeouts (backlog Priority 44) are fixed in this sprint, which is
   a sprint-scope decision. No Sprint 86 commit touches the service or its test.
 - **Evidence**: full suite 3,699 pass, 15 skipped, 3 fail; all 3 are `windows_task_scheduler_service_test`

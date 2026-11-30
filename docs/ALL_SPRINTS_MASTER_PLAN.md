@@ -298,6 +298,20 @@ register q11 = 1 (keep NON-TRADER) and q12 = 1 (all four cards). F369: register 
   in the mapped timeout within the limit. Re-read the enough_mail source at the version `pubspec.lock` resolves.
 - Depends on: none.
 
+**F372. Hook test cases that read the live repo instead of a fixture (~30-60m) Priority 46 -- NEW 2026-11-29 (Sprint 86 7.7.1 improvement review, Task 17)**
+- Phase: Tooling
+- Platform: N/A (`.claude/hooks/test-cases/`)
+- 14 cases point `"cwd"` at the real repo root, not a fixture: top-level `allow-1`, `allow-3` to `allow-10` (9 files,
+  sprint-auto-advance), and `closeout/allow-1` to `allow-3`, `violation-1`, `violation-2`. Their result depends on the live
+  plan and `sprint_status.json`. Seen 2026-11-29 18:57: `run-test-cases.py` gave 232/237 while the Task 17 card was in
+  the plan with no CODING_VELOCITY row yet (the same live state in which the F193 gate blocked a Stop that turn), and
+  237/237 on the rerun after `task-clock.py finish 17` wrote the row. The exact 5 failing names were not saved (the
+  output was cut to its last line); a rerun with a task open would settle it.
+- Point each case at a fixture under `test-cases/fixtures/` (the runner's own rule, `run-test-cases.py:33`), and add
+  a runner check that fails on a case whose `cwd` is outside `test-cases/fixtures/` (empty-input class: a case that
+  passes because of the live state it happens to read).
+- Depends on: none.
+
 ### Backlog from the Sprint 85 Phase 8 cycle (Harold, 2026-11-22)
 
 **F364. Analyze the Google Play policy and Console changes and their impact on this repository; then propose backlog cards to bring it into compliance (~60-120m analysis, estimate unverified) Priority 30 -- NEW 2026-11-23, SPRINT 86 (Harold, register d4: "add to backlog for next sprint")**
