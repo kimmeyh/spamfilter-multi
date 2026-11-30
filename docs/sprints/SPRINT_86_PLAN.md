@@ -240,9 +240,9 @@ tooling.
 **Affected components / files**: the seven scripts; new `mobile-app/scripts/*.py`; `scripts/tests/`; docs that name
 them.
 
-**Port of existing code**: (results at completion, per file)
-- Error paths: (at completion) ; real failing command tested in: (at completion)
-- Gates by file type: (at completion)
+**Port of existing code**: all 7 originals reviewed first; defects fixed in the port, each recorded in the new script's header: client-secret characters printed (mobile-app/scripts/setup-android-oauth.py:18 updated, mobile-app/scripts/export-tokens-for-android.py:18 updated), log-capture Stop broken by the read-only `$pid` (mobile-app/scripts/capture-diagnostic-logs.py:21 updated), unconfirmed `git reset --hard` (mobile-app/scripts/fix-flutter-git.py:5 updated, a dry run unless `--yes`), a stale AVD id (mobile-app/scripts/run-emulator.py:21 updated) and the pre-flavor package id (mobile-app/scripts/run-emulator.py:24 updated), unchecked exit codes (all 7, see Error paths); kept with a note: the stale premise of `setup-android-oauth` (backlog F369). Recorded 2026-11-29 from the Task 3 result below (the line had been left at its template text).
+- Error paths: each external call (adb, emulator, git, cmdkey, the build script) prints the failing command and exits 1, or returns the tool's own code; real failing command tested in: `test_failing_adb_is_an_error_not_an_empty_list`, `test_missing_executable_is_not_found_code`, `test_start_emulator_process_that_exits_at_once_is_failure`, `test_run_emulator_failed_install_is_exit_1`, `test_setup_failing_build_script_exit_code_is_returned`, `test_is_git_ignored_against_the_real_repository`, `test_export_cmdkey_failure_is_reported` (`scripts/tests/test_android_helpers.py`)
+- Gates by file type: the missing-scripts gate (`scripts/tests/test_no_runs_of_missing_scripts.py:28`) already lists `.py`, so a run of a deleted `.ps1` or a missing `.py` name fails it; it passes (script tests 499 OK, 2026-11-29); no gate changed in this card
 
 **Old name search**: each `.ps1` name -- hits (git grep 2026-11-24): updated `.vscode/tasks.json`,
 `mobile-app/scripts/run-winwright-tests.ps1:507` (now also checks the exit code), `docs/SPRINT_PLANNING.md:131`,
@@ -824,6 +824,10 @@ Windows and Android builds are never run at the same time.
   under the size limit; not reviewed again (no second pass). Found while testing: 14 hook cases read the live repo
   (backlog F372). CI run 1 46324048900 (workflow_dispatch on 1fe5dbb4): Analyze and Test, Windows Build, Android
   Build all success. `flutter analyze` 2026-11-29: no issues.
+  Final WinWright sweep at bef5f1fd 3/3 PASS. PR #577 set ready 2026-11-29; CI run 2 46332227860 (ready_for_review on
+  03d69fea) all three jobs success. Close-out check 3d-4 (first sprint it runs) blocked on the Task 3 "Port of
+  existing code" line, still at its template text since 2026-11-24 although the card's Result paragraph held the
+  facts; the line now records them with file:line, and the hook allows.
 
 ## Standing facts (Harold)
 

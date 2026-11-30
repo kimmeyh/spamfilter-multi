@@ -1,12 +1,12 @@
 {
     "_description": "Sprint status file that persists across context compaction. Update after each phase/sub-phase completion.",
-    "_last_updated": "2026-11-29 19:27",
+    "_last_updated": "2026-11-29 20:10",
     "_usage": "Read this file after context compaction to restore sprint approval state and progress.",
     "_staleness_note": "This file had drifted 15 sprints (last updated at Sprint 35, 2026-04-19) before being refreshed at Sprint 50 close-out. It is a Phase 7.7 checklist item -- update it at every sprint close-out, not opportunistically.",
     "current_sprint": {
         "number": 86,
         "branch": "feature/20261122_Sprint_86",
-        "status": "Phase 7.7 Apply Improvements",
+        "status": "Phase 7.7 Final PR Gate -- PR ready, awaiting Harold's approval",
         "status_detail": "Manual Validation complete 2026-11-25 (MV-1 PASS, MV-4 PASS, MV-2 emulator PASS with the Fold check after the 0.26.0 closed test, MV-3 none). 7.7.1 final reviews started with the retrospective prompt; PR #577 DRAFT. Plan APPROVED 2026-11-24 00:55 (Harold: q7 = 1, q8 = 1, q9 = 2 and track, q10 = 2). 3.7.0b bump to 0.26.0+24 done; 'Last uploaded to Play' 0.25.0 (23). 11 tasks; Task 10 F363 first.",
         "plan_approved": true,
         "pr_number": 577,
@@ -67,7 +67,7 @@
         "analyzer": "clean (2026-11-29)",
         "mutations": "Sprint 86: 7.7.1 round 1 8/8 and round 2 6/6 KILLED",
         "as_of": "2026-11-29, Sprint 86 Phase 7.7",
-        "ci": "CI run 1 46324048900 (workflow_dispatch on 1fe5dbb4): Analyze and Test, Windows Build, Android Build success; CI run 2 at 7.7.5"
+        "ci": "CI run 1 46324048900 (workflow_dispatch on 1fe5dbb4): Analyze and Test, Windows Build, Android Build success; CI run 2 46332227860 (ready_for_review on 03d69fea) all three jobs success"
     },
     "store_release": {
         "version": "0.25.0 (MSIX 0.25.0.0, AAB versionCode 23)",
@@ -83,7 +83,7 @@
     ],
     "blocking_issues": [],
     "next_actions": [
-        "Phase 7.7: improvements applied (1fe5dbb4); improvement review fixed (Tasks 16, 17); CI run 1 green; 7b docs written (summary, master plan, CHANGELOG, release notes, Sprint 87 stub, ARCHITECTURE). Next: final WinWright sweep at HEAD and its sweep-head line, then gh pr ready 577, CI run 2, 7.7.5 announcement, close-out checklist walk.",
+        "Phase 7.7: improvements applied (1fe5dbb4); improvement review fixed (Tasks 16, 17); CI run 1 green; 7b docs written (summary, master plan, CHANGELOG, release notes, Sprint 87 stub, ARCHITECTURE). Final sweep at bef5f1fd 3/3 PASS; PR #577 set ready 2026-11-29; CI run 2 46332227860 green; 7.7.5 announced 2026-11-29 20:10. Next: Harold approves and merges (Claude never merges); then Phase 6.6 opens the Sprint 87 branch from this branch, and Phase 8.",
         "Register: q15-q17 answered 2026-11-28; i1-i6 answered 2026-11-29; Open list empty; Tracked: i5."
     ],
     "next_sprint_targeted": {

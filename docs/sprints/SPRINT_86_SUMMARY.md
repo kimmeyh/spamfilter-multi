@@ -6,7 +6,7 @@
 **Suite**: 3,699 passed, 15 skipped, 3 failed (at 0a2c3235; the 3 are the known F349 `windows_task_scheduler_service_test`
 timeouts, register q15, local only) | Analyzer clean (2026-11-29) | Hook cases 237/237 | Hook unit tests 200 OK |
 Script tests 499 OK (2 skipped) | CI run 1 (46324048900, workflow_dispatch on 1fe5dbb4): Analyze and Test, Windows
-Build and Android Build green. CI run 2: at 7.7.5. Details: `SPRINT_86_PLAN.md` "Phase 7 evidence"
+Build and Android Build green. CI run 2 (46332227860, `ready_for_review` on 03d69fea, 2026-11-29): all three jobs green. Details: `SPRINT_86_PLAN.md` "Phase 7 evidence"
 **Merged**: not yet (Harold merges at Phase 8)
 
 ## What this sprint was for
