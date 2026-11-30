@@ -584,7 +584,12 @@ Manager; register q13) so no one follows them.
   secrets templates is read by `lib/`.
 
 **Old name search**: `setup-android-oauth`, `export-tokens-for-android`, `setup_android_oauth`, `export_tokens_for_android`
--- 30 hits in 11 files at planning; results with file:line recorded at completion.
+-- hits at completion (2026-11-30): `scripts/tests/test_android_helpers.py` updated (header and docstring name the
+deletion); `docs/adr/0051-python-for-deterministic-tooling.md` updated (dated F369 note);
+`scripts/tests/test_no_runs_of_missing_scripts.py:3` kept because it records the F335 defect; `docs/DECISION_REGISTER.md`
+q13 kept because it is the decision record; `docs/sprints/SPRINT_85_PLAN.md`, `SPRINT_86_PLAN.md`,
+`SPRINT_86_BACKLOG_SLATE.md` and this plan kept because they are sprint records; `docs/ALL_SPRINTS_MASTER_PLAN.md`
+F369 entry kept until close-out prunes shipped cards; `CHANGELOG.md` kept because it is a history entry.
 
 **Platform**: development scripts only; no app code.
 
@@ -599,7 +604,7 @@ Manager; register q13) so no one follows them.
 **Definition of Done**: default DoD.
 **Model**: Haiku -- grep and delete.
 **Delegation checklist included in the sub-agent prompt**: yes
-**Executed-by**: (filled at completion)
+**Executed-by**: Haiku sub-agent -- 33 min (task clock 2026-11-30 13:25 to 2026-11-30 14:01, 1 segment(s)); two scripts and their tests deleted; ADR-0051 dated note; Playground guidance moved to OAUTH_SETUP.md; old-name hits left only in historical records; tests 69 passed 1 skipped, missing-scripts gate 6/6 with the deletion staged
 **Step-types**: DOCS
 **Est-Effort**: 20-40m
 

@@ -26,6 +26,12 @@ Format: `- **type**: Description (Issue #N)` where type is feat|fix|chore|docs
 
 ## [Unreleased]
 
+### 2026-11-30 (Sprint 87)
+
+- **chore**: version 0.26.1+25 (Issue #591)
+- **docs**: Trader status: Play procedure to re-decide before adding an EEA or UK country, a price, purchases or ads; a store pre-release check; the Apple declaration step (Issue #592)
+- **chore**: Retired `setup-android-oauth.py` and `export-tokens-for-android.py` (their premise was false: tokens are in a DPAPI file, not Credential Manager); the still-true OAuth Playground steps moved to `docs/OAUTH_SETUP.md` (Issue #600)
+
 ### 2026-11-29 (Sprint 86 close-out)
 
 - **chore**: Task clock: `scripts/task-clock.py` and the `task-clock-gate.py` hook record each sprint task's start and finish; an edit with no task open and a `Closes #` of an unfinished task are blocked in Phases 4-5, and close-out checks every card against the ledger (Issue #587)
