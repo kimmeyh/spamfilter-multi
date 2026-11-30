@@ -290,6 +290,18 @@ register q11 = 1 (keep NON-TRADER) and q12 = 1 (all four cards). F369: register 
 - Tests: hook cases for the failure event, and the stress test in `.claude/hooks/tests/test_task_clock.py`.
 - Depends on: none.
 
+**F374. Gmail App Password help panel is unreadable in the dark theme (~60-90m) Priority 46 -- NEW 2026-11-30 (Harold, S24+ screenshots 2026-11-25, 0.25.0; added to Sprint 87 scope)**
+- Phase: UI
+- Platform: All (shared Dart, `account_setup_screen.dart`)
+- Account setup > Gmail (IMAP) > "How to create a Gmail App Password": the panel surface is pinned to
+  `Colors.orange.shade50` (:1329) while the step and prerequisite text sets no color (`_buildInstructionItem` :1502,
+  `_buildNumberedStep` :1536, `_buildNumberedStepWithLink` :1467), so in the dark theme it is light text on a cream
+  panel. The F210 gate (`text_contrast_test.dart:428`) missed it because the colorless text is in helper methods
+  outside its 12-line window.
+- Fix: theme-derived panel, text, headings, link and warning; a rendered contrast test in both themes; extend the
+  F210 gate to follow same-file helper calls.
+- Depends on: none.
+
 **F371. Time limit on the IMAP server greeting for AOL, Gmail (IMAP), Yahoo and iCloud (~45-60m) Priority 46 -- NEW 2026-11-28 (Harold, register q17 = a)**
 - Phase: Core
 - Platform: All (shared Dart, `generic_imap_adapter.dart`)

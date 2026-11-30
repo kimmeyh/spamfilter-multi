@@ -1,8 +1,8 @@
 # Sprint 87 Plan
 
-**Status**: DRAFT, awaiting Phase 3.7 approval. Written 2026-11-30. Open questions: register q18-q20 (below).
+**Status**: APPROVED 2026-11-30 (Phase 3.7, see "Approval" at the end), with F374, F304 and F67b added.
 **Branch**: `feature/20261129_Sprint_87` (from the Sprint 86 branch). **PR**: #590 (draft, to `develop`).
-**Cards**: created at 3.7.0 after approval, because q19 and q20 can change the task list. F67a reuses open card #509.
+**Cards**: created at 3.7.0 after approval. F67a reuses open card #509, F304 #510, F67b #523.
 **Version**: 0.26.1+25 planned at 3.7.0b (PATCH: no card adds a user-facing feature; F371 is a fix). "Last uploaded
 to Play" moves to 0.26.0 (versionCode 24) in the same commit only if q18 reports the upload.
 
@@ -15,6 +15,9 @@ to Play" moves to 0.26.0 (versionCode 24) in the same commit only if q18 reports
   exception for what is needed -- this applies to all backend code, frontend code, data, architecture, development,
   security, testing, deployment." Items: F365, F366, F367, F373, F371, F349, F372, F370, F369, F67a. On F67a: "I
   believe I am all set with the Apple Developer enrollment".
+- **Harold, 2026-11-30, added before approval (verbatim)**: "add to backlog for this sprint: the attached screen is
+  unreadable in either dark or light mode (shows as unreadably too light)", with two S24+ screenshots of Account
+  setup > Gmail (IMAP) > "How to create a Gmail App Password" (0.25.0, 2026-11-25). Registered as **F374** (Task 11).
 - The 280-420m in the recommendation covered eight cards. F373 and F67a are added by Harold's list, and the 3.2.2.1
   checks below raised five estimates, so the total is larger (see Estimates).
 
@@ -44,7 +47,8 @@ to Play" moves to 0.26.0 (versionCode 24) in the same commit only if q18 reports
 Meet the two Google Play deadlines (trader status F365, memory vitals F366) and close the Play compliance group
 (F367 permission gate, F373 build toolchain); fix the silent IMAP greeting stall on all three platforms (F371); make
 the local test and hook suites give the same answer every run (F349, F372, F370); retire two dead Android helper
-scripts (F369); and finish the Apple prerequisites so the iPhone build can sign (F67a).
+scripts (F369); finish the Apple prerequisites so the iPhone build can sign (F67a); and make the Gmail App Password
+help readable in both themes (F374).
 
 ## Platform parity (ADR-0042, ADR-0050) -- applies to every card
 
@@ -54,7 +58,8 @@ then it is a declared platform exception (ADR-0042; iOS exceptions in ADR-0050) 
 that change only development tooling (scripts, hooks, docs) say so; tooling runs on the Windows development PC, and
 the iPhone build runs on the GitHub `macos-26` runner (`ios.yml`, last run 42916648939 on 2026-11-10, success).
 
-Per card: F371 is shared Dart (all three, no exception). F365 and F366 are store-console work with a store step per
+Per card: F371 and F374 are shared Dart (all three, no exception; the app follows the system theme on all three,
+`main.dart:708` `ThemeMode.system`). F365 and F366 are store-console work with a store step per
 platform where one exists. F367 and F373 are Android build artifacts by necessity; their Windows and iPhone
 equivalents are named in each card (F367 parity gates are register q20). F349 is Windows-only by nature (Task
 Scheduler; Android uses WorkManager and iPhone BGTaskScheduler, whose tests do not have this defect). F369, F370,
@@ -63,7 +68,7 @@ F372 are development tooling. F67a is iPhone prerequisites.
 ## Model assignment summary (cheapest first)
 
 - Haiku: Task 0 (version), Task 2 (F366 recording), Task 4 (F367), Task 9 (F369), Task 1 docs part (F365).
-- Sonnet: Task 3 (F373), Task 5 (F371), Task 6 (F349), Task 7 (F372), Task 8 (F370).
+- Sonnet: Task 3 (F373), Task 5 (F371), Task 6 (F349), Task 7 (F372), Task 8 (F370), Task 11 (F374).
 - Opus main session: Task 10 (F67a) and the Harold-console parts of Tasks 1 and 2 -- *why not Haiku*: Harold works
   the consoles live in the main session, and each result is an external-state claim read from his screen.
 - Sub-agent tasks run on their assigned tier with the delegation checklist. Main-session work runs on the session
@@ -80,8 +85,8 @@ CODING_VELOCITY step-type bands (DOCS and SVC-EDIT at the low end per the Sprint
   server must finish TLS and then stay silent, and the limit must be injectable); Task 6 F349 45-60m -> 60-90m
   (3.2.2.1: the "existing seam" does not exist); Task 7 F372 30-60m -> 45-75m (3.2.2.1: 15 cases, not 14, and the
   runner rule must exempt 95 command-text cases); Task 8 F370 60-90m; Task 9 F369 15-30m -> 20-40m (30 hits in 11
-  files); Task 10 F67a 45-90m plus Harold's console time.
-- **Total: 480-840m** (with q20 = 1: 495-870m). The eight recommended cards alone: 335-565m.
+  files); Task 10 F67a 45-90m plus Harold's console time; Task 11 F374 60-90m (added 2026-11-30).
+- **Total: 540-930m** (with q20 = 1: 555-960m). Before F374: 480-840m. The eight recommended cards alone: 335-565m.
 - With q19 = 1 (add F304): plus 90-180m and a 120m time-boxed signing setup.
 
 ## Phase 3.2.2.1 plan-to-branch verification (2026-11-30)
@@ -132,6 +137,17 @@ CODING_VELOCITY step-type bands (DOCS and SVC-EDIT at the low end per the Sprint
   scripts 7, `test_android_helpers.py` 6, `test_no_runs_of_missing_scripts.py` 1). Not done.
 - **F67a**: `docs/IOS_SETUP.md` "Results" (:120-126) is unfilled for Parts A-D. Enrollment `R6QG2A9SHS` approval is
   Harold's statement ("I believe I am all set"), not yet read from the Membership page. Card #509 is open.
+- **F374**: `_buildAppPasswordInstructions` (`account_setup_screen.dart:1316`) pins the panel to
+  `Colors.orange.shade50` (:1329) and pins the headings (`orange.shade900`, :1341, :1358), links (`blue.shade700`,
+  :1477) and warning (`red.shade50` / `red.shade900`, :1401, :1416); the prerequisite and step text sets NO color
+  (`_buildInstructionItem` :1500-1502, `_buildNumberedStep` :1536, the `Text.rich` at :1467), so it takes the theme's
+  text color: light on cream in the dark theme. The app follows the system theme (`main.dart:708`). Both screenshots
+  show the dark theme; by the code the light theme gives dark text on cream, so "unreadable in light mode" is
+  **unverified** and is settled by T-1 measuring both themes. The F210 gate (`text_contrast_test.dart:428-735`)
+  missed it: it reads a 12-line window below the surface, and the colorless `TextStyle`s are in helper methods about
+  170 lines below. A coarse sweep of `lib/ui` (97 pinned-surface lines) found the helper shape at 5 other sites; all
+  5 are helper calls placed after the panel closes (noise), so this panel is the one confirmed instance. Reusable:
+  `contrastRatio` (`test/unit/ui/account_header_contrast_test.dart:64`). Not done.
 
 ## Architecture impact check (3.6.1)
 
@@ -141,11 +157,13 @@ CODING_VELOCITY step-type bands (DOCS and SVC-EDIT at the low end per the Sprint
   `mobile-app/NEW_DEVELOPER_SETUP.md` name the new Gradle, AGP and Kotlin versions and the JDK if it changes.
 - F369 deletes two scripts: ADR-0051's classification line gets a dated note naming the deletion.
 - F370 adds a hook registration: CLAUDE.md task-clock paragraph and the gate docstring name it.
+- F374 is a widget color change and a test-gate extension: no architecture change; `docs/ACCESSIBILITY_STANDARDS.md`
+  section 4 names the helper-method shape beside the F197 and F210 shapes.
 - No new ADR. No new platform exception (F349 is Windows-only by nature; no shared code changes).
 
 ## Tasks
 
-### Task 0 -- Version bump 0.26.1+25 and its release notes (3.7.0b)
+### Task 0 -- Version bump 0.26.1+25 and its release notes (3.7.0b) (#591)
 
 **Value**: This lets a tester tell the Sprint 87 build from the 0.26.0 store build.
 
@@ -162,7 +180,7 @@ CODING_VELOCITY step-type bands (DOCS and SVC-EDIT at the low end per the Sprint
 **Step-types**: DOCS
 **Est-Effort**: 10-20m
 
-### Task 1 -- F365: Trader status: record the declarations and gate EEA/UK distribution (Priority 22; DEADLINE 2027-02-01)
+### Task 1 -- F365: Trader status: record the declarations and gate EEA/UK distribution (Priority 22; DEADLINE 2027-02-01) (#592)
 
 **Value**: This keeps the Play listing lawful under the non-trader choice and prevents an EEA or UK country from being
 added without re-deciding trader status.
@@ -201,7 +219,7 @@ added without re-deciding trader status.
 **Step-types**: DOCS
 **Est-Effort**: 30-45m
 
-### Task 2 -- F366: Android vitals memory check before February 2027 (Priority 42; DEADLINE before 2027-02-01)
+### Task 2 -- F366: Android vitals memory check before February 2027 (Priority 42; DEADLINE before 2027-02-01) (#593)
 
 **Value**: This finds a memory problem before Google's February 2027 memory thresholds start to affect the listing.
 
@@ -229,7 +247,7 @@ only if R-2 fires.
 **Step-types**: DOCS
 **Est-Effort**: 20-30m
 
-### Task 3 -- F373: Android build toolchain to Gradle 9.1.0, AGP 9.0.1 and Kotlin 2.3.20 (Priority 44)
+### Task 3 -- F373: Android build toolchain to Gradle 9.1.0, AGP 9.0.1 and Kotlin 2.3.20 (Priority 44) (#594)
 
 **Value**: This prevents an Android build from failing on the Flutter release that drops the current versions,
 which would block a Play release.
@@ -292,7 +310,7 @@ _**Risk & rollback**_: risk: a plugin or the local Kotlin plugin does not build 
 injection breaks silently. Mitigation: R-3 fallback flags and the AC-1 manifest check. Rollback: revert the one
 toolchain commit; the 0.26.0 bundle in `dist/` stays the shippable artifact.
 
-### Task 4 -- F367: Fail the bundle check on a Play-restricted permission (Priority 44)
+### Task 4 -- F367: Fail the bundle check on a Play-restricted permission (Priority 44) (#595)
 
 **Value**: This prevents a plugin upgrade from adding a Play-restricted permission that ships with no declaration.
 
@@ -309,7 +327,7 @@ toolchain commit; the 0.26.0 bundle in `dist/` stays the shippable artifact.
   the answer with its source (add it to the list only if it does, after asking Harold, since today's bundle has it).
 - R-3: the check names each restricted permission found; the existing AD_ID and "INTERNET not found = list not read"
   rules stay.
-- R-4 (parity, register q20): if q20 = 1, add `test/policy/platform_permissions_test.dart`: the MSIX `capabilities`
+- R-4 (parity, register q20 = 1, Harold 2026-11-30): add `test/policy/platform_permissions_test.dart`: the MSIX `capabilities`
   in `pubspec.yaml` equal the allowed set (today's three), and the iOS `Info.plist` holds no `NS*UsageDescription` key
   outside an allowed set (today empty), so a new Windows capability or iPhone permission fails the suite.
 
@@ -348,9 +366,9 @@ equivalents: R-4 (q20).
 **Delegation checklist included in the sub-agent prompt**: yes
 **Executed-by**: (filled at completion)
 **Step-types**: HOOK (script gate), TEST-UNIT
-**Est-Effort**: 45-60m (60-90m with q20 = 1)
+**Est-Effort**: 60-90m (q20 = 1)
 
-### Task 5 -- F371: Time limit on the IMAP server greeting for AOL, Gmail (IMAP), Yahoo and iCloud (Priority 46)
+### Task 5 -- F371: Time limit on the IMAP server greeting for AOL, Gmail (IMAP), Yahoo and iCloud (Priority 46) (#596)
 
 **Value**: This ends the silent wait when a mail server accepts the connection and never greets, so the scan fails
 fast with a reason instead of hanging on that account.
@@ -426,7 +444,7 @@ T-4 must fail); `ios.yml` run on the branch green (shared Dart on iPhone).
 **Step-types**: IMAP, TEST-UNIT
 **Est-Effort**: 60-90m
 
-### Task 6 -- F349: Windows Task Scheduler tests time out on the dev machine (Priority 44)
+### Task 6 -- F349: Windows Task Scheduler tests time out on the dev machine (Priority 44) (#597)
 
 **Value**: This makes the local full suite pass with no standing exception, so a red run means a real defect.
 
@@ -471,7 +489,7 @@ Effort for test time: about -60 to -90 s off the local full suite (three real Po
 **Step-types**: TEST-UNIT, SVC-EDIT
 **Est-Effort**: 60-90m
 
-### Task 7 -- F372: Hook test cases that read the live repo instead of a fixture (Priority 46)
+### Task 7 -- F372: Hook test cases that read the live repo instead of a fixture (Priority 46) (#598)
 
 **Value**: This makes the hook suite give the same result whatever the sprint state, so a red hook run is a real
 regression.
@@ -512,7 +530,7 @@ regression.
 **Step-types**: HOOK, TEST-UNIT
 **Est-Effort**: 45-75m
 
-### Task 8 -- F370: Task clock robustness: ledger write race and failed Agent launches (Priority 46)
+### Task 8 -- F370: Task clock robustness: ledger write race and failed Agent launches (Priority 46) (#599)
 
 **Value**: This keeps task minutes true when agents launch together or a launch fails.
 
@@ -551,7 +569,7 @@ handler reuses their segment-close function.
 **Step-types**: HOOK, TEST-UNIT
 **Est-Effort**: 60-90m
 
-### Task 9 -- F369: Retire `setup-android-oauth.py` and `export-tokens-for-android.py` (Priority 46)
+### Task 9 -- F369: Retire `setup-android-oauth.py` and `export-tokens-for-android.py` (Priority 46) (#600)
 
 **Value**: This removes two scripts whose premise is false (the app stores tokens in a DPAPI file, not Credential
 Manager; register q13) so no one follows them.
@@ -621,12 +639,142 @@ approved, the task stops on stopping criterion 2 and the rest moves on.
 **Step-types**: DOCS
 **Est-Effort**: 45-90m plus Harold's console time
 
+### Task 11 -- F374: Gmail App Password help panel is unreadable in the dark theme (Priority 46) (#601)
+
+**Value**: This makes the App Password steps readable in both themes, so a Gmail (IMAP) user can follow them.
+
+**Requirements**:
+- R-1: in `_buildAppPasswordInstructions` (`account_setup_screen.dart:1316`) make every color theme-derived: the
+  panel surface (`colorScheme.surfaceContainerHighest`, the F210 precedent), the two headings, the link text
+  (`colorScheme.primary`), and the warning box (`colorScheme.errorContainer` / `onErrorContainer`). The body text
+  keeps inheriting `onSurface`. The numbered circles (`orange.shade700` with white, pinned on both halves) stay.
+- R-2: the same theme-derived colors in `_buildInstructionItem`, `_buildNumberedStep` and
+  `_buildNumberedStepWithLink` where they set a color.
+- R-3: move `contrastRatio` (`test/unit/ui/account_header_contrast_test.dart:64`) to a shared test helper
+  (`test/helpers/contrast.dart`); both tests call it.
+- R-4 (prevention, extends the connected gate): the F210 group in `text_contrast_test.dart` also follows same-file
+  `_build*(` calls made INSIDE the pinned surface's bracket span (not a line window) and checks each called method's
+  `TextStyle`s with the existing `textStyleDeclaresColour`.
+- R-5: `docs/ACCESSIBILITY_STANDARDS.md` section 4 names the helper-method shape.
+
+**Affected components / files**: `lib/ui/screens/account_setup_screen.dart` (:1316-1542);
+`test/policy/text_contrast_test.dart` (F210 group); `test/unit/ui/account_header_contrast_test.dart` (calls the
+helper); new `test/helpers/contrast.dart`; new `test/ui/screens/app_password_help_contrast_test.dart`;
+`docs/ACCESSIBILITY_STANDARDS.md`; `CHANGELOG.md`.
+
+**Existing abstraction checked**: the F210 gate group (`text_contrast_test.dart:428`) -- extended, not copied.
+**Existing code reused**: `contrastRatio` -- moved and CALLED by both tests; `textStyleDeclaresColour` -- called by
+the gate extension.
+**Existing behavior relied on**: the app follows the system theme on all three platforms -- verified at
+`main.dart:708` (`ThemeMode.system`).
+
+**User-reachable control**: N/A (no new control).
+**Signal fires on**: the extended gate fires on 1 of 97 pinned-surface lines in `lib/ui` before the fix (this panel;
+coarse sweep 2026-11-30); 0 after. Inputs that mean "could not check": a helper defined in another file, or called
+through a variable -- the gate does not follow those and says so in its doc comment.
+**Observable behavior -- before / after**: BEFORE: with the phone in dark mode, the expanded "How to create a Gmail
+App Password" panel shows light gray steps on a cream panel. AFTER: the panel follows the theme (dark panel with light
+text in dark mode, light panel with dark text in light mode); every text line meets 4.5:1.
+
+**Platform**: shared Dart, the same on Windows, Android and iPhone; no exception.
+
+**Non-functional requirements**:
+- Accessibility: WCAG 2.1 AA 4.5:1 for all text in the panel, both themes (ADR-0037).
+
+**Dependencies / blockers**: none.
+
+**Acceptance criteria**:
+- AC-1: rendered in `ThemeData.dark()` and `ThemeData.light()`, every `Text` in the expanded panel measures at
+  least 4.5:1 against the panel surface (the link and warning against their own backgrounds).
+- AC-2: the extended F210 gate fails on the pre-fix panel and passes after.
+- AC-3: the light-theme measurement before the fix is recorded (settles the "unreadable in light mode" report).
+
+**Tests to write**:
+- T-1 (AC-1, AC-3) -- TEST-WIDGET in `test/ui/screens/app_password_help_contrast_test.dart`: pumps the panel
+  expanded in both themes, reads each `RenderParagraph`'s resolved color and the panel color, calls `contrastRatio`.
+- T-2 (AC-2) -- self-check cases in the F210 group: a surface whose bracket calls a same-file helper with a
+  colorless style (flags), with a colored style (passes), and a helper called after the surface closes (passes).
+
+**Definition of Done**: default DoD; T-1 mutation-checked (restore `orange.shade50`: dark-theme case fails); the
+extended gate mutation-checked the same way; Windows build viewed in dark mode at 5.1.5.
+- Empty-input case: `helper call with no matching definition in the file` (the gate reports it as not followed, never
+  as a pass on a found helper).
+
+**Model**: Sonnet -- *why not Haiku*: the gate extension edits bracket-walk heuristics that had three review
+regressions in F210.
+**Delegation checklist included in the sub-agent prompt**: yes
+**Executed-by**: (filled at completion)
+**Step-types**: UI-WIDGET, TEST-POLICY
+**Est-Effort**: 60-90m
+
+### Task 12 -- F304: iPhone signed build and first TestFlight upload (Priority 4) (#510)
+
+**Value**: This puts a signed build of the app on Harold's iPhone, which every later iPhone card needs.
+
+**Requirements**:
+- R-1: after Task 10 Part D, start `gh workflow run ios.yml --ref feature/20261129_Sprint_87 -f testflight=true`
+  (the `ios-testflight` job, written in Sprint 82). The workflow runs by hand only from the default branch
+  (`ios.yml` header, verified 2026-10-23); if it is not on `develop` in its current form, compare and record.
+- R-2: signing setup is discovery, time-boxed at 120m from the first run. Each failed run's error is read from the
+  log and fixed in `ios.yml` or the Xcode project; no secret is printed.
+- R-3: Harold adds himself as an internal tester in App Store Connect > TestFlight and installs the build.
+- R-4: `docs/IOS_SETUP.md` records the run id, build number and date.
+
+**Affected components / files**: `.github/workflows/ios.yml`; possibly `mobile-app/ios/Runner.xcodeproj` signing
+settings; `docs/IOS_SETUP.md`.
+**Existing code reused**: the `ios-testflight` job -- run as written first; changed only where a run fails.
+**Platform**: iPhone build tooling. Windows and Android unchanged.
+**Dependencies / blockers**: Task 10 (enrollment, API key, six secrets). If the enrollment is not approved, stopping
+criterion 2.
+**Acceptance criteria**:
+- AC-1: one `ios-testflight` run green, with the upload step reporting success.
+- AC-2: the build shows in TestFlight and installs on Harold's iPhone.
+**Tests to write**: none (the workflow run is the test); `flutter_version_sync_test` stays green if `ios.yml` changes.
+**Definition of Done**: default DoD; card #510 closed by the PR.
+**Model**: Opus main session -- *why not Sonnet*: discovery against live Apple signing with Harold at the console.
+**Executed-by**: (filled at completion)
+**Step-types**: BUILD-TOOLCHAIN [no-history]
+**Est-Effort**: 90-180m plus a 120m time-boxed signing setup
+
+### Task 13 -- F67b remainder: iPhone device check from the first TestFlight build (Priority 6) (#523)
+
+**Value**: This shows the app works on a real iPhone the same way it does on Windows and Android (ADR-0042, ADR-0050).
+
+**Requirements**:
+- R-1: Harold runs on his iPhone (iOS 27.1): smoke test (app opens, Accounts screen), an IMAP scan of one account
+  (read-only), Gmail sign-in, rules list, Review No Rule Items, Scan History, export to Files, and the notification
+  permission prompt.
+- R-2: each step is recorded PASS or FAIL with evidence (screenshot) and a disposition; a FAIL is a backlog card
+  with the iPhone platform, unless it is a stopping-criterion 4 defect.
+- R-3: settles the three ADR-0050 UNVERIFIED items: custom-scheme browser fallback, Files app visibility,
+  `drawsUnderSystemBars`.
+- R-4: the step list is re-presented in full in the message that asks Harold to run it; it is part of Manual
+  Validation (MV-4).
+
+**Affected components / files**: `docs/sprints/SPRINT_87_PLAN.md` (MV results); ADR-0050 (UNVERIFIED items
+settled, dated note).
+**Platform**: iPhone. Windows and Android are the reference behavior.
+**Dependencies / blockers**: Task 12 (a TestFlight build). If Task 12 ends its time box without a build, this task
+stops on stopping criterion 2 and is reported at Manual Validation.
+**Acceptance criteria**:
+- AC-1: every R-1 step has PASS or FAIL with evidence and a disposition.
+- AC-2: the three ADR-0050 items each read verified or failed, with the date.
+**Tests to write**: none (device check).
+**Definition of Done**: default DoD; card #523 closed by the PR if every step has a disposition.
+**Model**: Opus main session -- *why not Sonnet*: reading Harold's device evidence; every result is an
+external-state claim.
+**Executed-by**: (filled at completion)
+**Step-types**: MANUAL-VALIDATION
+**Est-Effort**: 30-60m plus Harold's device time
+
 ## Execution order
 
 1. Task 0 (version), then Tasks 1, 2 and 10 R-1 in one Harold console sitting early (Play Console, then Apple).
-2. Tasks 7 then 8 (same hook folder), in parallel with Task 5 (F371) and Task 6 (F349) as sub-agents.
+2. Tasks 7 then 8 (same hook folder), in parallel with Task 5 (F371), Task 6 (F349) and Task 11 (F374) as
+   sub-agents.
 3. Task 3 (F373) Android builds, alone on the build folder; then Task 4 (F367) on the new bundle.
-4. Task 9 (F369); Task 10 R-2 to R-5 when Harold is ready.
+4. Task 9 (F369); Task 10 R-2 to R-5 when Harold is ready; then Task 12 (F304) and Task 13 (F67b) at Manual
+   Validation.
 Windows and Android builds are never run at the same time.
 
 ## Manual Validation (Phase 5.3) -- drafted at 5.1.9
@@ -634,6 +782,8 @@ Windows and Android builds are never run at the same time.
 - MV-1 (F371): no user-visible change on a healthy server; the scan still completes on all accounts (Windows DEV).
 - MV-2 (carried, Sprint 86): Fold log of the 0.26.0 closed-test build shows the F346 stop line and an F347 line.
 - MV-3 (F373): the Sprint 87 dev APK runs on the emulator (rehearsed by Claude; the phone takes no DEV build).
+- MV-4 (F67b, Task 13): the iPhone device check from the TestFlight build.
+- MV-5 (F374): the App Password help panel on the Windows DEV build with Windows in dark mode, then light mode.
 - Steps are rehearsed at 5.1.9 and re-presented in full at handover.
 
 ## Standing facts (Harold)
@@ -642,6 +792,16 @@ Windows and Android builds are never run at the same time.
 
 ## Open questions (register)
 
-- q18. 0.26.0 upload status (decides the 3.7.0b "Last uploaded to Play" line and when the Fold check can run).
-- q19. Add F304 (signing and the first TestFlight build) to Sprint 87 once F67a Part A is confirmed.
-- q20. F367 parity gates for Windows MSIX capabilities and iPhone usage descriptions.
+- none. q18 = 1, q19 = 3, q20 = 1 (Harold, 2026-11-30, with plan approval).
+
+## Approval (Phase 3.7)
+
+- **Harold, 2026-11-30 (verbatim)**: "q18. 1 q19. 3 q20. 1" and "Sprint plan approved as amended (with any comments I
+  provided), proceed with execution. All Sprint tasks and sub-tasks are approved."
+- q18 = 1: MSIX 0.26.0.0 and AAB 0.26.0+24 both uploaded and submitted; "Last uploaded to Play" moves to 0.26.0
+  (versionCode 24) at 3.7.0b; the Fold check (MV-2) runs once the closed-test release reaches the Fold.
+- q19 = 3: F304 (Task 12) and the F67b device check (Task 13) added.
+- q20 = 1: Task 4 includes `test/policy/platform_permissions_test.dart` (Windows MSIX capabilities and iPhone
+  `*UsageDescription` keys), 60-90m.
+- Total with all answers: 555-960m for Tasks 0-11, plus Task 12 90-180m and a 120m signing box, plus Task 13
+  30-60m: **675-1200m plus the signing box**.

@@ -9,6 +9,47 @@ If questions must be asked, ask as late as possible - do everything that can be 
 Sprint 8n Scope should include the below items. Please complete sprint planning (/docs/sprint_planning.md) for the below items and present for approval.  Note that everything needs to take into account the Windows App, Android app and the iPhone app with the ADR stating that everything should be functionally and UI the same unless it cannot be - and where it cannot be it should be implemented as a platform exception for what is needed -- this applies to all backend code, frontend code, data, architecture, development, security, testing, deployment.
 
 ---------------------------------------------------------------------------------------------------------
+Sprint 87 questions:
+
+q18. 1
+q19. 3
+q20. 1
+
+  Questions (also written in full in docs/DECISION_REGISTER.md)
+
+  q18. 0.26.0 upload status. This decides what the version-bump commit records as "Last uploaded to Play", and when the carried Fold check of 0.26.0 can run. Both
+  packages were built and verified on 11/29, and I cannot see either store console.
+  1. Both uploaded and submitted.
+  2. MSIX only.
+  3. AAB only.
+  4. Neither yet.
+
+  q19. Add F304 (iPhone signing and the first TestFlight build) to Sprint 87? F67a creates the Apple account details, the iOS OAuth client, the API key and the six
+  GitHub secrets. Nothing in the selected scope uses them. F304 (Priority 4, #510) signs the build and uploads it to TestFlight, and the F67b device check waits on
+  that build.
+  1. Add F304, starting only after Task 10 confirms the enrollment. +90-180m plus a 120m time-boxed signing setup. Pro: the secrets are proved in the sprint they are
+     made, and the iPhone build arrives a sprint earlier. Con: the sprint grows by about a third. (Recommendation)
+  2. Keep F304 for Sprint 88. Pro: the scope stays as you selected it. Con: the secrets stay unproven for a sprint.
+  3. Add F304 and the F67b device check. Pro: the fastest path to the app on your iPhone. Con: +180-300m more, and the device check may have no TestFlight build in
+     time.
+
+  q20. F367 parity gates for Windows and iPhone? F367 guards only the Android bundle. Two equivalent gaps exist:
+  - Nothing pins the Windows MSIX capabilities (pubspec.yaml:160), so a restricted capability added there would ship unnoticed.
+  - Nothing checks the iPhone Info.plist for new permission prompts (none exist today).
+  1. Add one policy test that covers both. +15-30m, and it runs in CI. Con: a deliberate new permission needs a one-line test change. (Recommendation)
+  2. Android only, as the card is written. Pro: the smallest change. Con: Windows and iPhone stay unguarded, against the parity rule.
+  3. Backlog card for the Windows and iPhone gates. Pro: this sprint stays as selected. Con: the gap stays open.
+
+  To approve, reply "approved" with your answers, for example q18. 4 q19. 1 q20. 1.
+
+  Sources:
+  - Flutter: Migrating Flutter Android projects to built-in Kotlin
+  - Flutter: Migrating to Android Gradle Plugin 9.0.0
+  - Apple: Manage EU Digital Services Act compliance information
+  - Apple: Apps without trader status will be removed from the App Store in the EU
+  - Claude Code hooks reference
+
+---
 Sprint 87 Scope should include the below items. Please complete sprint planning (/docs/sprint_planning.md) for the below items and present for approval.  Note that everything needs to take into account the Windows App, Android app and the iPhone app with the ADR stating that everything should be functionally and UI the same unless it cannot be - and where it cannot be it should be implemented as a platform exception for what is needed -- this applies to all backend code, frontend code, data, architecture, development, security, testing, deployment.
   Recommended scope (about 280-420 minutes in total):
   1. F365 Trader status (~20-30m, Priority 22). It has a 2027-02-01 deadline, and it is the highest-priority card that is not blocked.
