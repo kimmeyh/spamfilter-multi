@@ -739,7 +739,11 @@ Windows and Android builds are never run at the same time.
   although the launch reported the window present and settled 8 s (`Ensure-FreshAppAtHome ok=True`). The runner
   documents this symptom as a startup race (`run-winwright-tests.ps1:239-247`); that this run's launch reported the
   window ready means the documented cause does not fully explain it. Cause not established (retrospective input).
-  sweep-head: 0a2c3235
+  Earlier sweep-head 0a2c3235; 8f73ddd5 (7.7.1 L9) then changed `lib/ui`, so a final sweep ran 2026-11-29 19:43 to
+  19:56 on a Windows DEV build of bef5f1fd (built 19:31 to 19:42; no `lib/ui` commit after 8f73ddd5): 3 PASS / 0 FAIL
+  (test_f124_rule_labels, test_f320_no_rule_review, test_s75_new_controls 27/27), no retries, tray icon PASS, dev DB
+  no drift, workstation unlocked (0 mouse steps skipped).
+  sweep-head: bef5f1fd
 - **5.1.9 MV rehearsal**: 2026-11-24, on the DEV build of 743ffab0 (launched 08:16 and left running). MV-1 rehearsed
   by the widget test `no Create rule action on a row; the rule pop-up still opens (F307 T-1)`
   (`no_rule_review_heuristics_test.dart:193`, in the 3697-pass full run) and on the real window by WinWright

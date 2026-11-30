@@ -63,7 +63,7 @@
     "test_metrics": {
         "suite": "3,699 passed / 15 skipped / 3 failed at 0a2c3235 (the 3 known F349 Task Scheduler timeouts, register q15, local only)",
         "policy_suite": "hook cases 237/237, hook unit tests 200 OK, script tests 499 OK / 2 skipped (2026-11-29, improvement review); release_notes_test + stale_footer_test 7/7 after the 7.7 re-derive",
-        "winwright": "final sweep at HEAD running 2026-11-29 (8f73ddd5 changed lib/ui after sweep-head 0a2c3235)",
+        "winwright": "2026-11-29 19:43-19:56 sweep-head bef5f1fd: 3/3 PASS (f124, f320, s75 27/27); tray icon PASS; DB drift none; unlocked, 0 mouse steps skipped",
         "analyzer": "clean (2026-11-29)",
         "mutations": "Sprint 86: 7.7.1 round 1 8/8 and round 2 6/6 KILLED",
         "as_of": "2026-11-29, Sprint 86 Phase 7.7",
