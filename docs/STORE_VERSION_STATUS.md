@@ -46,6 +46,34 @@ recorded as Harold read it on the console screen, with the date.
   accounts only and says nothing about individual accounts. The status is at Account Settings > Legal Info >
   Developer tab, field "EU Digital Service Act compliance status": _(Harold, Task 1 R-1)_.
 
+## Android vitals memory check (F366, Sprint 87)
+
+Google's page "Play Console technical quality requirements" (support.google.com answer/17492799, read
+2026-12-01; no updated date shown; announced August 26, 2026) says: "From February 2027, apps and games on Play
+will need to meet new bad behavior thresholds." Two new core vitals, under "Memory" in the Android vitals
+overview, are evaluated at the 90th percentile over the last 28 days, on Android 13 and later, phones and tablets
+only. Consequence (FAQ): "Not meeting a requirement can affect an app's visibility and publishing capabilities on
+Google Play."
+
+- **Thresholds for an app (not a game), Memory usage (Anonymous RSS + Swap), P90**, as foreground /
+  user-perceived services / background (cached and the 0-4 GB and above-16 GB tiers have none): 4 GB tier
+  2 / 1 / 1 GB; 6 GB 2.25 / 1.25 / 1.25 GB; 8 GB 2.25 / 1.5 / 1.5 GB; 12 GB 3.25 / 1.75 / 1.75 GB; 16 GB 4.25 / 2 /
+  2 GB. **Bitmap memory usage, P90**: user-perceived services above 200 MB, background above 200 MB, cached above
+  400 MB (no foreground limit).
+- **Values for this app** (Android vitals > Memory, read by Harold): _(Harold, Task 2 R-1)_. A value within 20
+  percent of its threshold opens a backlog fix card (shared Dart, all platforms).
+- **DEX optimization (same page, also February 2027)**: 25 percent optimization, obfuscation and shrinking,
+  but only for apps with more than 10 MB of DEX code. The 0.26.1+25 prod bundle has 5.2 MB of DEX (`classes.dex`
+  5,044,088 bytes plus `classes2.dex` 203,072, read from the AAB 2026-12-01), so the rule does not apply today;
+  R8 is on for release builds (`isMinifyEnabled = true`, `isShrinkResources = true`). App bundle explorer
+  optimization percentage: _(Harold, Task 2 R-1)_.
+- **Windows (parity)**: N/A -- no store memory requirement found. Microsoft Learn "Health report"
+  (learn.microsoft.com/en-us/windows/apps/publish/health-report, metadata updated 2026-03-19) counts "memory
+  failures" as an event type and states no memory threshold and no effect on Store listing.
+- **iPhone (parity)**: N/A -- no store memory requirement found. Apple "App Review Guidelines" sections 2.4 and
+  2.5 (read 2026-12-01) state no memory threshold; the nearest text is 2.4.2, apps should not "put unnecessary
+  strain on device resources". No App Store build exists yet.
+
 ## 0.26.0 -- Sprint 86 cycle Phase 8.3 (2026-11-29 / 2026-11-30)
 
 **SUBMITTED** (Harold, register q18 = 1, 2026-11-30: both uploaded and submitted). Earlier state: **BUILT + VERIFIED, NOT SUBMITTED.** Both packages waited for Harold's upload. The table rows above are unchanged:
