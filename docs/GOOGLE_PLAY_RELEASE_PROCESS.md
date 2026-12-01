@@ -209,6 +209,14 @@ already received on any track. After every upload, update that row in the same c
 (16 KB alignment, due 2027-02-01) stays in the backlog. Re-run the helper's own proof with
 `python mobile-app\scripts\verify-aab-play-requirements.py --self-test`.
 
+**Sprint 87 (F367)**: the check now also FAILS when the bundle requests a Google Play restricted permission
+(location, local network, contacts, SMS and call log, all-files and media, package visibility, exact alarm; the
+list and its source pages are in `RESTRICTED_GROUPS` in the script) or declares an accessibility service (a
+`<service>` with `android.permission.BIND_ACCESSIBILITY_SERVICE`). Each FAIL line names the permission found.
+A failure here is a Play declaration or policy question to resolve before upload, not a script bug. The
+Windows and iPhone equivalents are the `test/policy/platform_permissions_test.dart` gate (MSIX capabilities
+and iOS usage-description keys).
+
 Approx 67 MB (0.15.2: 66.9 MB; 0.16.0: 67.0 MB -- the older "53 MB" figure was Sprint 66's
 bundle and is stale). **Note this is the DEV worktree** -- unlike the Windows MSIX, the Play bundle is
 built from `spamfilter-multi\`, not `spamfilter-multi-prod\`. The two releases build from

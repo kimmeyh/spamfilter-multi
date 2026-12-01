@@ -364,7 +364,7 @@ equivalents: R-4 (q20).
 
 **Model**: Haiku -- *the script extension and test are mechanical once the list is copied from Google's pages*.
 **Delegation checklist included in the sub-agent prompt**: yes
-**Executed-by**: (filled at completion)
+**Executed-by**: Haiku sub-agent (restricted list, reader, self-test, policy test, mutations); Opus 5.5 main session (review: service reader fix, AC-2 on both bundles) -- 929 min (task clock 2026-11-30 18:24 to 2026-12-01 09:52, 3 segment(s)); review fixed a reader that read <service> at the manifest root (real bundles hold it in <application>)
 **Step-types**: HOOK (script gate), TEST-UNIT
 **Est-Effort**: 60-90m (q20 = 1)
 
@@ -840,3 +840,22 @@ Windows and Android builds are never run at the same time.
   machine load and a file-holding process on `%TEMP%` (Norton is installed) fit the evidence; a code cause is not
   excluded until the Phase 5.2 suite runs on a quiet machine. Settles it: the Phase 5.2 run green, or a red run
   whose failures repeat by name. Logs: scratchpad `t6_suite1-3.txt` (UTF-16).
+- **Task 4 review found the accessibility rule could never fire on a real bundle (2026-11-30).** The Haiku agent's
+  reader collected `<service>` elements from the manifest ROOT; in a real manifest they sit inside
+  `<application>`. Its crafted manifests put the service at the root, so all 38 self-test expectations passed and
+  two mutants were KILLED, while the real 0.19.0 bundle reported "0 services" in the agent's own output. Fixed in
+  the main session: reader walks `<application>`, crafted manifests nest services there, and a new self-test line
+  requires the real bundle to report at least one service permission (0.26.0+24: 3 found); mutant M1 (root-only
+  reader) KILLED. Class: a test fixture built in a shape the real input never has (checklist item 3, "prove the
+  test can fail on the real path"); the tell was a real-input count of 0 in the agent's report. Also: the agent's
+  worktree was created from `develop`, not the sprint branch, so its copy of this plan was the Sprint 86 stub; it
+  worked from the brief. R-2 answer: no Play declaration requirement for a NotificationListenerService was found
+  on Play Console answers 16909972 and 16558241 (agent report; a negative result on two pages, unverified as
+  complete), so it is not on the list.
+- **Task clock: Task 4's ledger says 929 min; the work took about 43 (2026-12-01).** The agent segment opened at
+  18:24 and closed only at `finish 4` (09:52 next day). The harness reported the agent as "waiting on its own
+  background work" after its hand-back, so SubagentStop never fired; F370 (Task 8) covers a failed launch and a
+  lost write, not this case. Evidence of the real span: the harness's own agent duration, 2,097,470 ms (35 min,
+  18:24 to about 18:59), plus main segments 19:01-19:06 and 09:49-09:52. Not corrected by hand (times are never
+  typed). Candidate fix for 7.5: close an agent segment on its hand-back (SubagentHandback) as well as on
+  SubagentStop.
