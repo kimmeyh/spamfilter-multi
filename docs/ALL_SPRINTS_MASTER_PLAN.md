@@ -466,6 +466,26 @@ Source: `docs/research/R76-3_HEURISTICS_ML_GENAI_SPAM_IDENTIFICATION.md` (Issue 
 - AC: with the probe forced to fail (`debugWritableOverride = false`), the diagnostic line is written and the Settings
   line shows the fallback path. Mutation-verified. Paths above are from the code; confirm on disk at card time.
 
+**F376. Prod start-up task clean-up can match the DEV background tasks (~45-75m, estimate unverified) Priority 40 -- NEW 2026-11-30 (found while reading Harold's Windows Prod 0.26.0 screenshot)**
+- Phase: Bug fix (Windows background scanning)
+- Platform: Windows Desktop only (Task Scheduler). Android and iPhone do not use it. Customer impact: none known,
+  because a Store install has no DEV build beside it; the risk is to the DEV machine's read-only background scans.
+- Defect (code, verified): `WindowsTaskSchedulerService.enumerateAccountTasks`
+  (`lib/core/services/windows_task_scheduler_service.dart:474-484`) matches `SpamFilterBackgroundScan*` when the
+  environment suffix is empty (Prod). That pattern also matches every DEV task (`SpamFilterBackgroundScan_<id>_Dev`).
+  Its doc comment says "a dev build never enumerates prod tasks and vice-versa"; the second half is false. The Prod
+  start-up reconciliation (`lib/main.dart:541-555`, release builds, MSIX included since F148) deletes each enumerated
+  name that is not in its wanted set, and with background off on every Prod account that set is empty.
+- Observed 2026-11-30, NOT consistent with the code: the Prod app started 20:13:16 and DEV background scans still
+  ran at 20:17, 20:18 and 20:40, so the DEV tasks were not deleted that time. Cause unknown. A candidate, untested:
+  the MSIX-packaged app's PowerShell does not see tasks it did not create (the Claude Code shell, same user, also
+  lists none of them). Settles it: the Prod diagnostic log line "start-up reconciliation done: N task(s) wanted"
+  plus a deletion trace, or a Prod run with the diagnostic log on and a DEV task count before and after.
+- Fix: in Prod, exclude names that end with a known non-empty suffix (`_Dev`) from the enumeration (and correct the
+  doc comment). Test through the Task 6 (F349) `powerShellRunner` seam: a fake listing a `_Dev` name, Prod
+  environment, reconciliation deletes nothing. Mutation: restore the old pattern, the test fails.
+- Depends on: none.
+
 **F375. No PowerShell scripts in use: verify, convert or delete every remaining `.ps1`, and justify each exception (~150-240m, estimate unverified) Priority 38 -- target Sprint 88 -- NEW 2026-11-30 (Harold: "verify that all powershell scripts have been re-written in python and no powershell scripts are in use. Let me know the exceptions and if there is very good reason for any exceptions.")**
 - Phase: Process / Tooling
 - Platform: Development tooling on the Windows PC; no app code. Absorbs F337 and F338 (run as one card).
