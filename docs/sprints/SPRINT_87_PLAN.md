@@ -776,6 +776,17 @@ external-state claim.
 **Step-types**: MANUAL-VALIDATION
 **Est-Effort**: 30-60m plus Harold's device time
 
+### Task 14 -- Phase 5 fixes: 5.1.2 self-review and 5.1.9 rehearsal findings (no card)
+
+**Value**: This fixes what the Phase 5 checks find before Harold validates.
+**Requirements**: each 5.1.2 or 5.1.9 finding fixed under the 7.7.1 rule (prevention first, sibling grep), or
+asked as a numbered question at handover when decision-class or 4+ code files / 600+ lines.
+**Acceptance criteria**: AC-1: the 5.1.2 and 5.1.9 evidence lines name every finding and its fix commit.
+**Model**: Opus 5.5 main session -- *why not Sonnet*: the fixes follow the main session's own review.
+**Executed-by**: Opus 5.5 main session (5.1.2 finding: CHANGELOG class 7 narrowing) -- 46 min (task clock 2026-12-01 11:32 to 2026-12-01 12:17, 1 segment(s))
+**Step-types**: DOCS, FIX
+**Est-Effort**: 15-60m [estimate unverified]
+
 ## Execution order
 
 1. Task 0 (version), then Tasks 1, 2 and 10 R-1 in one Harold console sitting early (Play Console, then Apple).
@@ -786,14 +797,93 @@ external-state claim.
    Validation.
 Windows and Android builds are never run at the same time.
 
+## Phase 5 evidence
+
+- **5.1.2 F-PRECHECK**: 2026-12-01, precheck-head: a7c435b9, over `git diff origin/develop...HEAD` (67 files).
+  Findings: 1, fixed in Task 14 -- class 7: the CHANGELOG line for #595 promised the policy test fails when "a
+  Windows MSIX capability or an iPhone usage-description key is added", while the test's own note says a key a
+  plugin adds is not read; the CHANGELOG now says "added to the app's own MSIX config or Info.plist (a key that a
+  plugin adds is not checked)". Per class:
+  - 1 Mirror sites: provider connect (`generic_imap_adapter.dart:459-466`) and Custom IMAP (`ImapTlsConnector`) both
+    bound the greeting through `GreetingAwareImapClient`; both new policy tests read files only (no `Platform.is`
+    gate), so the Windows host and the CI Linux host see the same input. Existing code reused: `GreetingAwareImapClient`
+    is CALLED, not copied (`generic_imap_adapter.dart:433`).
+  - 2 Helper on the runtime path: `providerGreetingTimeout` is passed at the real connect
+    (`generic_imap_adapter.dart:464`); `powerShellRunner` defaults to `_runPowerShellProcess` and all five callers go
+    through `_executePowerShellScript` (`windows_task_scheduler_service.dart:510-521`).
+  - 3 Doc vs code: the comment "same constructor arguments as before" verified (`imap_certificate_trust.dart:256-261`).
+    CHANGELOG claims: greeting limit 20 s: `imap_certificate_trust.dart:247`; "same connection-failure message as a
+    connect timeout": `generic_imap_adapter.dart:276-277`; panel colors from the theme:
+    `app_password_instructions.dart:20`; restricted permissions: `verify-aab-play-requirements.py` RESTRICTED_GROUPS;
+    toolchain versions: `settings.gradle.kts:22,26`, `gradle-wrapper.properties:5`. Help page `account_setup.md`
+    (the only changed screen): "Test Connection" verifies without saving: `account_setup_screen.dart:480,1163`;
+    "Too many failed sign-in attempts": `error_messages.dart:48`; never a password without encryption:
+    `generic_imap_adapter.dart:437-439`; App Password (IMAP) recommended: `account_setup_screen.dart:834`.
+    Old name/behavior search (`git grep -n -E '<term>'` excluding docs/sprints, archive, CHANGELOG, 0*):
+    `setup-android-oauth` -> 9 hits, `export-tokens-for-android` -> 7 hits, all historical (F369 card, ledger,
+    register q13, ADR-0051 dated note, test docstring); `kotlinOptions` -> 1 hit (`android_legacy_20251130_135344/`,
+    a frozen copy); `8\.11\.1` and `2\.2\.20` -> 1 hit each (F373 card text); `gradle-8\.14` -> 0 hits; old greeting
+    behavior "greeting stall ... no exception" -> 1 hit, the new past-tense comment (`generic_imap_adapter.dart:450`).
+  - 4 Fragile parsing: no new `split`/`indexOf` on id- or user-shaped input; the AAB check reads manifest attributes
+    by name.
+  - 5 API scope: no new external API call.
+  - 6 Silent failure (search over every changed file type): `connectAndAwaitGreeting` catch closes the socket and
+    rethrows (the user sees "Network connection failed" on Account Setup or the scan error; mapped at
+    `generic_imap_adapter.dart:276-277`); its inner `disconnect` catch: need not know, the original error is what is
+    rethrown. `task_clock.py` catches (Task 8) retry or raise `LedgerError`, which the gate prints. Scripts: the AAB
+    check fails its self-test when the real bundle reports 0 service permissions (Task 4 review).
+  - 7 "Does NOT catch" notes against promises: the platform-permissions note (finding, fixed above); greeting test
+    "partial greeting line" (not promised); text-contrast notes (gradients, custom themes; not promised). Test names
+    read against their checks for the new greeting, platform and contrast tests (e.g. T-3 "signs in normally":
+    `loginCount == 1`): no gap.
+- **5.1.5 WinWright sweep**: 2026-12-01 11:47-12:12, DEV build of a7c435b9 from `build-windows.ps1` (11:43-11:54,
+  exit 0), workstation unlocked, 0 mouse steps skipped, DB drift none, tray icon PASS. 3 scripts: test_f320_no_rule_review
+  PASS (retry); test_f124_rule_labels and test_s75_new_controls FAIL 8 of 8 at step 2 "No main window found" -- backlog
+  F360 (not a sprint regression: no script touches a sprint-changed screen, and a direct CLI run also fails; new evidence
+  added to the F360 card). Sprint-touched UI (Task 11, Gmail App Password panel) has no script; it was checked by
+  looking: Windows in dark mode (AppsUseLightTheme 0), Select Account > Add Account > Gmail > Continue > App Password
+  (IMAP) (Recommended) > "How to create a Gmail App Password": light text on the dark panel, blue step circles, white
+  text on the red warning box (screenshot scratchpad `mv5_1_panel_dark.png`). Found there: the Gmail (IMAP) setup back
+  button has no accessible name; 7 such IconButtons in `lib/`, all older than this sprint -> backlog F379. Sprint N+1
+  carry-in: WinWright coverage for the Account Setup App Password panel (F379 adds the named back button it needs).
+  sweep-head: a7c435b9
+- **5.1.6 Runtime launch gate**: N/A -- Task 3 changed the Android toolchain only (Gradle wrapper, AGP and Kotlin
+  versions, `kotlin { compilerOptions }`, gradle.properties flags, a library compileSdk override); no
+  `res/xml`, AndroidManifest, buildTypes, signing, minify or R8 change. The dev APK of the new toolchain was launched on
+  the emulator and the integration tests passed (Task 3 AC-2, 5 passed), and the release AAB manifest was read (AC-1).
+- **5.2 suite**: 3,730 passed, 15 skipped, 0 failed (11:10-11:16, quiet machine); `flutter analyze` no issues.
+- **5.1.9 MV rehearsal**: 2026-12-01, 3 steps rehearsed (MV-1 by a DEV-database copy and the DEV background log;
+  MV-3 by the Task 3 emulator run; MV-5 dark half by looking at the DEV build, light half by widget test), 2 not
+  rehearsable (MV-2 needs the Fold; MV-4 needs a TestFlight build, blocked on Task 10 and 12). Guard tests with their
+  mutation verdicts: F371 greeting tests KILLED (Task 5 card); `platform_permissions_test` 2 of 2 KILLED (Task 4);
+  AAB service reader M1 KILLED (Task 4 review); `app_password_help_contrast_test` KILLED by restoring
+  `orange.shade50` (Task 11 DoD); text-contrast gate extension KILLED (Task 11); task-clock lock and failure-event
+  tests KILLED (Task 8 card); hook fixture checks KILLED (Task 7 card).
+- **Own-diff check (5.1.2 classes 6 and 3)**: Task 14 (CHANGELOG text only; no catch, no user-visible app text).
+
 ## Manual Validation (Phase 5.3) -- drafted at 5.1.9
 
 - MV-1 (F371): no user-visible change on a healthy server; the scan still completes on all accounts (Windows DEV).
+  Rehearsed: 2026-12-01 12:15, DEV-database copy (`scan_results`): rows 45585-45595, 11:56-12:13, AOL, Gmail and
+  Yahoo `background` all `completed` on the 0.26.1 build (built 11:54); DEV log `dev_background_scan_v0.26.1.log`
+  "Background scan completed: SUCCESS" 11:57, 12:02, 12:03, 12:05. One AOL `reprocess` row 11:58 "interrupted": the
+  5.1.5 runner closed the app during its start-up re-check (sweep side effect, not F371). iCloud is off by intent.
+  Precondition: DEV app running: launched 12:07, left on Review No Rule Items. Precondition: rows inside the history
+  window: today's rows.
 - MV-2 (carried, Sprint 86): Fold log of the 0.26.0 closed-test build shows the F346 stop line and an F347 line.
-- MV-3 (F373): the Sprint 87 dev APK runs on the emulator (rehearsed by Claude; the phone takes no DEV build).
-- MV-4 (F67b, Task 13): the iPhone device check from the TestFlight build.
+  Not rehearsable (the Fold). Precondition: 0.26.0 installed on the Fold: the 2026-11-30 pull shows the 0.26.0 log
+  (19:24-19:28). Both lines are written only when their event happens (Android stops the worker; a connect fails), so
+  a pull can come back with neither.
+- MV-3 (F373): the Sprint 87 dev APK runs on the emulator (the phone takes no DEV build). Rehearsed: Task 3 AC-2,
+  `run-integration-tests.py` 5 passed, 0 failed. Nothing for Harold to do.
+- MV-4 (F67b, Task 13): the iPhone device check from the TestFlight build. Not rehearsable; blocked on Task 10
+  (Harold's console steps) and Task 12 (first TestFlight build).
 - MV-5 (F374): the App Password help panel on the Windows DEV build with Windows in dark mode, then light mode.
+  Rehearsed: dark mode by looking, 2026-12-01 12:12 (scratchpad `mv5_1_panel_dark.png`, path in 5.1.5 above); light
+  mode by `app_password_help_contrast_test` (every text in the panel readable in the light theme, passes in the 5.2
+  run). Precondition: Windows dark mode now: AppsUseLightTheme 0 (registry read 11:39).
 - Steps are rehearsed at 5.1.9 and re-presented in full at handover.
+- 5.1.2 open findings: none.
 
 ## Standing facts (Harold)
 
@@ -840,6 +930,18 @@ Windows and Android builds are never run at the same time.
   machine load and a file-holding process on `%TEMP%` (Norton is installed) fit the evidence; a code cause is not
   excluded until the Phase 5.2 suite runs on a quiet machine. Settles it: the Phase 5.2 run green, or a red run
   whose failures repeat by name. Logs: scratchpad `t6_suite1-3.txt` (UTF-16).
+- **5.2 full suite (2026-12-01): GREEN on a quiet machine; the red runs are load-sensitive timeouts, not a code
+  defect.** Run A, 10:53-11:05 at a7c435b9's code (`flutter test`, default concurrency), was red: 64 failures, 56
+  of them `Test timed out after 30 seconds`, mostly in `test/unit/storage/`; it took 11 min 45 s, and every
+  failure came at minute 7 or later. Run B, 11:10:56-11:16:23 with nothing else started and a `typeperf` sampler
+  (CPU, disk, free memory every 10 s), was green: 3,730 passed, 15 skipped, 0 failed, 3 min 50 s; CPU peaked at
+  71 percent, free memory never below 24.7 GB. Across Task 6's three runs and run A (110, 51, 9 and 64 failures)
+  no test failed in all four, and `test/unit/storage/` alone passes (408 tests, 20 s). Settles the Task 6 note:
+  the 30 s per-test timeout trips when the machine is loaded. What loaded it in run A is **unknown**: no
+  emulator, Flutter build or Gradle daemon was running at 11:08 (tasklist), and the main-session work in that
+  window was a git commit whose hooks took over 2 minutes and two documentation-lookup sub-agents. Not
+  investigated further: the gate is the quiet-machine run, and this card class (timeouts that vary by name with
+  load) is recorded for 7.5.
 - **Task 4 review found the accessibility rule could never fire on a real bundle (2026-11-30).** The Haiku agent's
   reader collected `<service>` elements from the manifest ROOT; in a real manifest they sit inside
   `<application>`. Its crafted manifests put the service at the root, so all 38 self-test expectations passed and

@@ -361,6 +361,14 @@ register q11 = 1 (keep NON-TRADER) and q12 = 1 (all four cards). F369: register 
   eight times run directly on the same build (Sprint 85 5.1.5). Ruled out: a background scan, a second window with
   the same title, the window state, the flag, the script. Remaining suspect: WinWright does not retry the main-window
   lookup. Investigate with WinWright's own log.
+- Sprint 87 5.1.5 (2026-12-01, DEV 0.26.1 at a7c435b9, WinWright 2.0.0.0, display 3840x2160): `test_f124_rule_labels`
+  and `test_s75_new_controls` failed 8 of 8 attempts at step 2 ("No main window found"; `test_f320` passed on retry),
+  AND `Civyk.WinWright.Mcp.exe run test_f124_rule_labels.json` run DIRECTLY failed the same way 2 of 2, so "passes
+  directly" no longer holds. Ruled out: a windowless `--background-scan` process of the same exe (a run with only
+  the UI process alive still failed). The UI app EXITED after each direct run. Interactive MCP on the same build
+  worked: `ww_attach` (PID) then `ww_query type=Button[name='Settings']` found 1 before and after `maximize`. So the
+  defect is in the CLI `run` path's attach by `attachTitle`, not in the app's tree. Also: the runner exits 0 on
+  "No tests matched pattern" (a `-TestName` that matches nothing reports success).
 - Depends on: none.
 
 ### Backlog from the Sprint 80 7.7.1 final code reviews (Harold, 2026-10-23: Q1 = 2, Q2 = 1) -- F302 shipped Sprint 81; F303 closed Sprint 83 (MV-4, #524); no items remain
@@ -503,6 +511,21 @@ Source: `docs/research/R76-3_HEURISTICS_ML_GENAI_SPAM_IDENTIFICATION.md` (Issue 
   check `subosito/flutter-action` and any other action in both files the same way. Run ci.yml and ios.yml once
   by `workflow_dispatch`.
 - AC: both runs green with no "Node.js 20 is deprecated" line; the grep of both logs is recorded.
+
+**F379. Seven icon buttons have no accessible name (~30-60m, estimate unverified) Priority 46 -- NEW 2026-12-01 (Sprint 87 5.1.5)**
+- Phase: Accessibility
+- Platform: All (shared Dart UI).
+- Why: a screen reader announces nothing for an `IconButton` with no `tooltip`. Found at the Sprint 87 dark-mode
+  look: the Gmail (IMAP) Account Setup back arrow is a UIA Button named "" (other screens show "Back"). A scan of
+  `lib/` (scratchpad `iconbtn_tooltip.py`: each `IconButton(` block without `tooltip:` or `semanticLabel`) found 7
+  of 54: `account_setup_screen.dart:1012`, `folder_selection_screen.dart:673`, `gmail_manual_token_screen.dart:130`,
+  `gmail_webview_oauth_screen.dart:172`, `rules_management_screen.dart:714`, `rule_test_screen.dart:359`,
+  `safe_senders_management_screen.dart:688`. All predate Sprint 87. No policy test checks this.
+- Do: prevention first -- a policy test in `test/policy/` that fails on an `IconButton` with no `tooltip` (with
+  a self-check that a crafted unnamed button is flagged); then a tooltip on each of the 7, read from what the
+  button does (verify each in the code). Mutation-check the gate.
+- AC: the gate is green and KILLED by removing one tooltip; a UIA dump of the Gmail (IMAP) setup screen shows the
+  back button named "Back".
 
 **F376. Prod start-up task clean-up can match the DEV background tasks (~45-75m, estimate unverified) Priority 40 -- NEW 2026-11-30 (found while reading Harold's Windows Prod 0.26.0 screenshot)**
 - Phase: Bug fix (Windows background scanning)
