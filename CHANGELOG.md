@@ -26,6 +26,10 @@ Format: `- **type**: Description (Issue #N)` where type is feat|fix|chore|docs
 
 ## [Unreleased]
 
+### 2026-12-01 (Sprint 87)
+
+- **chore**: Android build toolchain upgraded to Gradle 9.1.0, Android Gradle Plugin 9.0.1 and Kotlin 2.3.20, so the release build no longer warns that the old versions will soon be dropped; built-in Kotlin and the new DSL stay off for now because six pub plugins and Flutter 3.47.4 cannot build with them (backlog F377) (Issue #594)
+
 ### 2026-11-30 (Sprint 87)
 
 - **fix**: The "How to create a Gmail App Password" help panel is readable in dark and light mode: its panel, headings, links, warning box and step numbers now take their colors from the theme (dark-mode step text measured 1.18:1, now 9.47:1). The text-contrast gate now also checks helper methods called inside a pinned-color surface (Issue #601)

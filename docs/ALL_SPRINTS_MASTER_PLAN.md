@@ -466,6 +466,44 @@ Source: `docs/research/R76-3_HEURISTICS_ML_GENAI_SPAM_IDENTIFICATION.md` (Issue 
 - AC: with the probe forced to fail (`debugWritableOverride = false`), the diagnostic line is written and the Settings
   line shows the fallback path. Mutation-verified. Paths above are from the code; confirm on disk at card time.
 
+**F377. Android plugin upgrades: remove the F373 build bridges (builtInKotlin, newDsl, compileSdk override) (~90-180m, estimate unverified) Priority 40 -- NEW 2026-12-01 (Sprint 87 Task 3, F373 R-3 requires this card)**
+- Phase: Build toolchain (Android)
+- Platform: Android build only; no runtime change intended. Windows and iPhone do not use Gradle.
+- Why: Flutter states the `android.builtInKotlin=false` bridge is temporary ("Flutter plans to remove support for
+  applying KGP in a future version"); the F373 release build log already warns "Future versions of Flutter will
+  fail to build if your app uses plugins that apply KGP". A Flutter upgrade can therefore break the Play build.
+- Three bridges in place since F373 (Sprint 87), each with its evidence in the file comment:
+  - `android.builtInKotlin=false` (`android/gradle.properties`): with it on, `:battery_plus` failed to apply
+    `kotlin-android`; plugins that still apply KGP: battery_plus 5.0.3, google_sign_in_android, msal_auth,
+    package_info_plus, webview_flutter_android, workmanager_android, plus the app and our spamfilter_device_state.
+  - `android.newDsl=false`: Flutter 3.47.4's own Gradle plugin fails under the new DSL; removable only with a
+    Flutter release that supports it.
+  - `android/build.gradle.kts` `subprojects { afterEvaluate { ... } }`: raises library modules below compileSdk 36
+    to 36 (battery_plus declares 33 and failed `:battery_plus:checkReleaseAarMetadata` under AGP 9.0.1).
+- Do: per plugin, check the newest version on pub.dev (changelog plus its `android/build.gradle` at that version in
+  the pub cache) for compileSdk >= 34 and no KGP; propose the `pubspec` bumps to Harold (a dependency change is
+  always-confirm); then turn `builtInKotlin` on, remove `kotlin-android` from the app and spamfilter_device_state,
+  remove the compileSdk override; build the dev APK and the release AAB with `build-with-secrets.py`, run the
+  emulator integration tests and the bundle check.
+- AC: the release build log has no KGP or "soon be dropped" warning; the three bridges are gone (or each remaining
+  one names its blocker); integration tests and the bundle check pass.
+- Depends on: Harold's approval of the dependency bumps; `newDsl` also on a Flutter release.
+
+**F378. GitHub Actions: move off the Node.js 20 action versions (~20-40m, estimate unverified) Priority 46 -- NEW 2026-12-01 (Sprint 87 Task 3, F373 R-5 ios.yml warning grep)**
+- Phase: CI/CD
+- Platform: CI only (ci.yml Windows and Linux jobs, ios.yml); no app change.
+- Why: ios.yml run 46675043646 (2026-12-01, green) warned in three jobs: "Node.js 20 is deprecated. The following
+  actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4,
+  actions/upload-artifact@v4". The runner already forces Node 24, so a later removal of the Node 20 shim can break
+  every workflow at once.
+- Uses: `actions/checkout@v4` at `ci.yml:36,83,126` and `ios.yml:44,69,238,384`; `actions/upload-artifact@v4` at
+  `ios.yml:182,359,464`. Also seen, not from our steps: Node `punycode` (DEP0040) and `url.parse()` (DEP0169)
+  warnings inside the upload step.
+- Do: read each action's release notes for the first major version on Node 24, in the same turn; bump every use;
+  check `subosito/flutter-action` and any other action in both files the same way. Run ci.yml and ios.yml once
+  by `workflow_dispatch`.
+- AC: both runs green with no "Node.js 20 is deprecated" line; the grep of both logs is recorded.
+
 **F376. Prod start-up task clean-up can match the DEV background tasks (~45-75m, estimate unverified) Priority 40 -- NEW 2026-11-30 (found while reading Harold's Windows Prod 0.26.0 screenshot)**
 - Phase: Bug fix (Windows background scanning)
 - Platform: Windows Desktop only (Task Scheduler). Android and iPhone do not use it. Customer impact: none known,

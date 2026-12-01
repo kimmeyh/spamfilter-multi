@@ -978,6 +978,26 @@ mobile-app/
 - Background scanning via WorkManager -- per-account unique tasks (ADR-0039 / F98, Sprint 42)
 - Doze delivery via per-account inexact `setAndAllowWhileIdle` alarms that enqueue the WorkManager scan; re-armed on boot (F235, Sprint 73)
 
+#### Android build toolchain (F373, Sprint 87)
+
+Gradle 9.1.0 (`android/gradle/wrapper/gradle-wrapper.properties`), Android Gradle Plugin
+9.0.1 and Kotlin Gradle plugin 2.3.20 (both pinned in `android/settings.gradle.kts`),
+JDK 17 minimum (AGP 9.0 release notes: Gradle 9.1.0, JDK 17, KGP 2.2.10 minimums). Kotlin
+is NOT yet built in for this app: `android/gradle.properties` keeps
+`android.builtInKotlin=false` and `android.newDsl=false` (temporary bridge). Reasons: six
+plugins apply the Kotlin Gradle plugin (`battery_plus`, `google_sign_in_android`,
+`msal_auth`, `package_info_plus`, `webview_flutter_android`, `workmanager_android`; with
+`builtInKotlin=true` the build failed at `:battery_plus` "Failed to apply plugin
+'kotlin-android'"), and Flutter 3.47.4's own Gradle plugin cannot apply under the new DSL
+(`ApplicationExtensionImpl cannot be cast to AbstractAppExtension`). So the app and
+`packages/spamfilter_device_state` still apply `kotlin-android`; their Kotlin options use
+`kotlin { compilerOptions { jvmTarget = JvmTarget.JVM_17 } }`, which also works under
+built-in Kotlin. `settings.gradle.kts` pins AGP and the Kotlin plugin version.
+`android/build.gradle.kts` raises any Android library module whose `compileSdk` is below 36
+to 36 after evaluation (`battery_plus` 5.0.3 declares 33, which fails
+`:battery_plus:checkReleaseAarMetadata` under AGP 9.0.1); remove it when the plugin
+versions declare 34 or later.
+
 #### Android release-build chain (Sprint 64: SEC-9, GP-2/ADR-0027, GP-9, SEC-4)
 
 Release builds are produced by `build-with-secrets.py --build-type release` (`--output aab`

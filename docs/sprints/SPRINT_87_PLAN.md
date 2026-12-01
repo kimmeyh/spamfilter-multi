@@ -302,7 +302,7 @@ Windows build, and no build-input edits while any build runs.
 **Model**: Sonnet -- *why not Haiku*: a Gradle major-version migration with plugin compatibility judgment and a
 fallback decision.
 **Delegation checklist included in the sub-agent prompt**: yes
-**Executed-by**: (filled at completion)
+**Executed-by**: Sonnet sub-agent (toolchain upgrade, bridges, builds, emulator tests); Opus 5.5 main session (review: comment fixes, policy tests, ios.yml AC-4, F377/F378) -- 1004 min (task clock 2026-11-30 18:21 to 2026-12-01 11:07, 2 segment(s))
 **Step-types**: BUILD-TOOLCHAIN `[no-history]` (no taxonomy row: Gradle/AGP/Kotlin build config), DOCS
 **Est-Effort**: 90-180m [estimate unverified]
 
@@ -859,3 +859,23 @@ Windows and Android builds are never run at the same time.
   18:24 to about 18:59), plus main segments 19:01-19:06 and 09:49-09:52. Not corrected by hand (times are never
   typed). Candidate fix for 7.5: close an agent segment on its hand-back (SubagentHandback) as well as on
   SubagentStop.
+- **Task 3 (F373) execution notes (2026-12-01).** R-1: AGP 9.0 needs Gradle 9.1.0, JDK 17 and KGP 2.2.10 or
+  newer; local JDK 17.0.16, Flutter 3.47.4. R-3 fallback taken: `android.builtInKotlin=false` (battery_plus 5.0.3
+  failed to apply kotlin-android under built-in Kotlin, "this and base files have different roots", Pub cache on
+  C:, project on D:) and `android.newDsl=false` (Flutter 3.47.4's Gradle plugin casts to the legacy
+  `AbstractAppExtension`). Also added: a `subprojects` override in `android/build.gradle.kts` that raises a
+  library's compileSdk below 36 to 36 (battery_plus declares 33; `checkReleaseAarMetadata` failed). No pubspec
+  change. Backlog F377 removes all three bridges with plugin upgrades (needs Harold's approval of the dependency
+  bumps). AC-1: prod AAB `mobile-app/dist/android-0.26.1+25/app-prod-release.aab`, 0 "soon be dropped" lines;
+  manifest 0.26.1, package `com.myemailspamfilter`, OAuth scheme present, targetSdk 36, AD_ID absent. AC-2: dev
+  APK installed on the emulator, integration tests 5 passed, 0 failed. AC-3: `flutter analyze` no issues; the 6
+  policy tests that read Gradle or platform files pass (24 of 24). AC-4: ios.yml run 46675043646 on the branch
+  (e2fd2a1f) green; log grep: 0 "soon be dropped" lines; deprecation hits are GitHub's Node.js 20 warning for
+  `actions/checkout@v4` and `actions/upload-artifact@v4` (3 jobs) plus Node `punycode`/`url.parse()` warnings in
+  the upload step, filed as backlog F378. The 0.26.0 MSIX record (`STORE_VERSION_STATUS.md`) lists no
+  toolchain warning; the toolchain warnings were recorded for the AAB only. Review in the
+  main session corrected two new comments that said built-in Kotlin was on. Old-name hits (`8.11.1`, `2.2.20`,
+  `gradle-8.14`): historical records and card text only. AGP auto-installed Build-Tools 36.0.0. CLAUDE.md names
+  `mobile-app/NEW_DEVELOPER_SETUP.md`, which does not exist (the file is `mobile-app/docs/DEVELOPER_SETUP.md`);
+  recorded for 7.5. Clock: the agent segment again stayed open after the hand-back (same cause as Task 4), so the
+  ledger overstates the minutes.
