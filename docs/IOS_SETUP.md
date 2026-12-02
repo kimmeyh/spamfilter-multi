@@ -142,7 +142,11 @@ signing. `ci.yml` does not read them.
 - Part B: iOS client created: 2026-12-01 22:59 (GMT-5), Google Auth Platform > Clients, type "Client ID for iOS",
   name `MyEmailSpamFilter iOS`, bundle ID `com.myemailspamfilter`, App Store ID empty, Team ID `8Z9UL4G525`
   (Harold's screenshot). The Client ID and iOS URL scheme go to GitHub secrets in Part D and are not repeated here.
-  Restricted-scope status shown: _(Harold: Verification Center or Data Access screen)_.
+  Restricted-scope status shown (Google Auth Platform > Verification Center, Harold's screenshot 2026-12-01):
+  "Verification is not required since your app is configured with a Testing publishing status." Audience page,
+  same date: publishing status **Testing**, user type **External**, OAuth user cap "5 users (4 test, 1 other) / 100
+  user cap", 4 test users listed (addresses not written here). Consequence for the iPhone: Gmail sign-in works only
+  for an account on that Test users list, the same as Windows and Android (one consent screen, ADR-0029).
 - Part C: API key created: _(date)_; role: _(App Manager / Admin)_.
 - Part D: six secrets set: _(date)_.
 - Deviations from this guide:
