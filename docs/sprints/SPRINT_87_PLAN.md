@@ -640,7 +640,7 @@ approved, the task stops on stopping criterion 2 and the rest moves on.
 
 **Definition of Done**: default DoD; card #509 closed by the PR.
 **Model**: Opus main session -- *why not Haiku*: live console work with Harold, every result an external-state claim.
-**Executed-by**: (filled at completion)
+**Executed-by**: Opus 5.5 main session (Harold at Apple, Google Cloud, App Store Connect, GitHub; Claude recorded) -- 3 min (task clock 2026-12-01 22:55 to 2026-12-02 00:36, 5 segment(s))
 **Step-types**: DOCS
 
 **Execution notes**:

@@ -149,7 +149,9 @@ signing. `ci.yml` does not read them.
   for an account on that Test users list, the same as Windows and Android (one consent screen, ADR-0029).
 - Part C: API key created: 2026-12-02 (Harold's report); name `GitHub iOS build`; role: **App Manager**. The `.p8`
   file is kept outside the repo; Key ID and Issuer ID go to GitHub secrets in Part D only.
-- Part D: six secrets set: _(date)_.
+- Part D: six secrets set: 2026-12-02 00:31-00:35 local (`gh secret list` read 00:36, names and dates only):
+  `APPLE_TEAM_ID`, `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8`, `IOS_GMAIL_CLIENT_ID`,
+  `IOS_GMAIL_REVERSED_CLIENT_ID`.
 - Deviations from this guide:
   - 2026-10-26, Part A step 1: the request to open a new Apple Account failed. Harold: *"could be due to PHP issue
     or other"*; cause unknown. Retry planned 2026-10-27.
