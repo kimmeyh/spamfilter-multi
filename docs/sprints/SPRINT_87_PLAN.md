@@ -243,7 +243,7 @@ only if R-2 fires.
 **Tests to write**: none (no code).
 **Definition of Done**: default DoD. Effort for test time (F361): +0.
 **Model**: Haiku for the record; Opus main session reads with Harold.
-**Executed-by**: (filled at completion)
+**Executed-by**: Opus 5.5 main session (Harold read the console; Claude recorded) -- 7 min (task clock 2026-12-01 10:10 to 2026-12-02 00:08, 4 segment(s))
 **Step-types**: DOCS
 **Est-Effort**: 20-30m
 

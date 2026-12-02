@@ -376,6 +376,7 @@ Every Item that is implemented gets ONE row here the moment it is picked up -- s
 | Task 10 (pre-MV part): F67a: iOS prerequisites remainder (#509) | 87 | MOVED | 45-90 | 45-90 | 0 (not started) | 0 | Recorded 2026-12-01 12:19. Every part is Harold's console work (Apple, Google Cloud, App Store Connect, GitHub secrets); it runs in Manual Validation per the plan's execution order; minutes added at `finish 10`. |
 | Task 12 (pre-MV part): F304: iPhone signed build and first TestFlight upload (#510) | 87 | MOVED | 90-180 | 90-180 | 0 (not started) | 0 | Recorded 2026-12-01 12:19. Blocked on Task 10 Part D (six secrets); runs at Manual Validation per the plan; minutes added at `finish 12`. |
 | Task 13 (pre-MV part): F67b remainder: iPhone device check from the first TestFlight build (#523) | 87 | MOVED | 30-60 | 30-60 | 0 (not started) | 0 | Recorded 2026-12-01 12:19. Is MV-4; needs the Task 12 build; minutes added at `finish 13`. |
+| Task 2: F366: Android vitals memory check before February 2027 (#593) | 87 | DONE | 20-30 | 20-30 | 7 | 7 | Task clock (F363): started 2026-12-01 10:10, finished 2026-12-02 00:08, 4 segment(s). Opus 5.5 main session (Harold read the console; Claude recorded). |
 
 ## Can the missing sprints (48-69) be reconstructed from git? -- TESTED 2026-09-19, answer: NO
 

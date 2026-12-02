@@ -72,15 +72,22 @@ Google Play."
   2 / 1 / 1 GB; 6 GB 2.25 / 1.25 / 1.25 GB; 8 GB 2.25 / 1.5 / 1.5 GB; 12 GB 3.25 / 1.75 / 1.75 GB; 16 GB 4.25 / 2 /
   2 GB. **Bitmap memory usage, P90**: user-perceived services above 200 MB, background above 200 MB, cached above
   400 MB (no foreground limit).
-- **Values for this app** (Android vitals > Memory, read by Harold): _(Harold, Task 2 R-1)_. 2026-12-01: the
-  "Monitor and improve" top page shows "Finish setting up your app on the dashboard"; the Android vitals sub-menu
-  is still to be opened. A value within 20
+- **Values for this app** (Android vitals > Overview > Android vitals details, read by Harold 2026-12-02, Last 28
+  days, daily): "Memory usage (anonymous RSS and swap)" and "Bitmap memory usage", app state Foreground, both read
+  **"Not enough data for the selected configuration."** No value exists to compare, so no fix card. Re-read when the
+  app has production installs (closed test only today, install base 100 or fewer). A value within 20
   percent of its threshold opens a backlog fix card (shared Dart, all platforms).
 - **DEX optimization (same page, also February 2027)**: 25 percent optimization, obfuscation and shrinking,
   but only for apps with more than 10 MB of DEX code. The 0.26.1+25 prod bundle has 5.2 MB of DEX (`classes.dex`
   5,044,088 bytes plus `classes2.dex` 203,072, read from the AAB 2026-12-01), so the rule does not apply today;
   R8 is on for release builds (`isMinifyEnabled = true`, `isShrinkResources = true`). App bundle explorer
-  optimization percentage: _(Harold, Task 2 R-1)_.
+  optimization percentage (read by Harold 2026-12-02 on bundle 23 (0.25.0), uploaded Nov 23, the last bundle
+  built before the Task 3 toolchain change, like 24 (0.26.0)): DEX code optimization **High**; Optimization
+  percentage "-"; Obfuscation percentage **65%**; Shrinking percentage "-"; Total uncompressed DEX size **5.34 MB**
+  (agrees with the 5.2 MB read from the 0.26.1 AAB); R8 configuration: Full Mode yes, Resource Shrinking yes,
+  Resource Shrinking Optimized no, Repackage Classes no, with the note "Upgrade to AGP version 9.0 to get the best
+  performance". Size for new installs 13 MB. Sprint 87 Task 3 moves the build to AGP 9.0.1, so the first bundle
+  uploaded from 0.26.1 is the one to re-read for this note and the two "no" lines.
 - **Windows (parity)**: N/A -- no store memory requirement found. Microsoft Learn "Health report"
   (learn.microsoft.com/en-us/windows/apps/publish/health-report, metadata updated 2026-03-19) counts "memory
   failures" as an event type and states no memory threshold and no effect on Store listing.
