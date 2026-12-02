@@ -147,7 +147,8 @@ signing. `ci.yml` does not read them.
   same date: publishing status **Testing**, user type **External**, OAuth user cap "5 users (4 test, 1 other) / 100
   user cap", 4 test users listed (addresses not written here). Consequence for the iPhone: Gmail sign-in works only
   for an account on that Test users list, the same as Windows and Android (one consent screen, ADR-0029).
-- Part C: API key created: _(date)_; role: _(App Manager / Admin)_.
+- Part C: API key created: 2026-12-02 (Harold's report); name `GitHub iOS build`; role: **App Manager**. The `.p8`
+  file is kept outside the repo; Key ID and Issuer ID go to GitHub secrets in Part D only.
 - Part D: six secrets set: _(date)_.
 - Deviations from this guide:
   - 2026-10-26, Part A step 1: the request to open a new Apple Account failed. Harold: *"could be due to PHP issue
