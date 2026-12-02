@@ -40,6 +40,9 @@ Usage:
     python .claude/hooks/run-test-cases.py [--only-route staging-guard [stash-guard ...]] [--python PATH]
 '--only-route' names a folder; '(top)' is the top level. Omit it to run everything (AC-1 and the pre-commit run).
 
+State-reading hooks (STATE_READING_HOOKS): a case whose `cwd` (or `status_path_override`) is missing, blank, outside
+test-cases/fixtures/ or not an existing path FAILS without running the hook (F372, Sprint 87).
+
 What this does NOT catch: a hook whose registration in .claude/settings.json is wrong (it runs the file
 directly); the live harness stdin framing; a hook that only misbehaves on an input no recorded case contains.
 """
@@ -79,6 +82,52 @@ ROUTES = {
 
 class RunnerError(Exception):
     """The runner could not run (not a failed case)."""
+
+
+# F372 (Sprint 87): hooks that READ REPO STATE (the sprint plan, sprint_status.json, the task-clock ledger) from the
+# location a case names. A case for one of them must point that location at a fixture under test-cases/fixtures/,
+# or its result changes with whatever sprint the live repo is in. The value is the payload key that names the
+# location. The command-text guards (heredoc, staging, stash, commit-lock, velocity-warn) read nothing from `cwd`
+# or use runner placeholders, so they are exempt by being absent from this table.
+# What this does NOT catch: a NEW state-reading hook added to ROUTES but not to this table (a test only
+# checks that every name listed here is a real route hook); a fixture that is itself
+# stale or wrong (the check proves the case is isolated, not that the fixture is the right state); a hook that
+# reads live state from somewhere other than the named key (an environment variable, the process working directory
+# when `cwd` is absent, which the empty-input rule below turns into a failure).
+STATE_READING_HOOKS = {
+    "sprint-auto-advance.py": "cwd",
+    "verify-closeout-complete.py": "cwd",
+    "task-clock-gate.py": "cwd",
+    "require-sprint-cards.py": "status_path_override",   # relative paths resolve against the hooks folder
+}
+
+
+def repo_state_problem(hook_name: str, payload_text: str, cases_dir: Path, hooks_dir: Path) -> str | None:
+    """None when the case is isolated from the live repo (or its hook reads no repo state); else the reason."""
+    key = STATE_READING_HOOKS.get(hook_name)
+    if key is None:
+        return None
+    try:
+        payload = json.loads(payload_text)
+    except ValueError:
+        return "the case is not valid JSON, so its isolation cannot be checked"
+    value = payload.get(key) if isinstance(payload, dict) else None
+    if not isinstance(value, str) or not value.strip():
+        # Empty input (Sprint 86 retro i1): a missing key would run the hook in the runner's own working
+        # directory, which is the live repo.
+        return f"no '{key}' (the hook would read the live repo)"
+    path = Path(value)
+    if not path.is_absolute():
+        path = hooks_dir / path
+    fixtures = (cases_dir / "fixtures").resolve()
+    resolved = path.resolve()
+    if not resolved.is_relative_to(fixtures):
+        return f"'{key}' is {value}, outside {fixtures}: the case reads live repo state"
+    # A cwd that is not a folder is unreadable. A status_path_override may name a file that is MISSING on purpose
+    # (sprint-cards/allow-missing-status-file), so the existence rule is for cwd only.
+    if key == "cwd" and not resolved.is_dir():
+        return f"'{key}' is {value}, which does not exist, so the hook would read nothing from the fixture"
+    return None
 
 
 def _git(repo: Path, *args: str) -> None:
@@ -227,6 +276,11 @@ def run_all(only_routes: list | None = None, python: str | None = None, cases_di
                 expected = expected_exit(name)
                 if expected is None:
                     out(f"FAIL {label} (unknown prefix: a case name starts with allow-, violation- or warn-)")
+                    failed += 1
+                    continue
+                problem = repo_state_problem(routes[route], case.read_bytes().decode("utf-8-sig"), cases_dir, hooks_dir)
+                if problem:
+                    out(f"FAIL {label} ({problem})")
                     failed += 1
                     continue
                 locks = build_lock_projects(root / "locks", name) if route == "commit-lock" else None

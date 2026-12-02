@@ -24,8 +24,107 @@ Partner Center before saying anything about the Store version.
 |---|---|---|---|
 | **Live/certified on Store** (cache) | 0.23.0.0 | 2026-11-06 (Harold's report: 0.23.0 live on the Microsoft Store; 0.24.0.0 submitted and in certification; Partner Center not observed by Claude) | Previous: 0.21.0.0 (2026-10-24, Harold's report); 0.21.0.0 was built from the prod worktree at `main` 2d81264a; self-test PASS 6/6. Previous: 0.19.0.0 (2026-10-19, Harold); 0.18.0.0 (2026-10-10, installed-build screenshot). Step 4.2 Gmail sign-in URL check on the installed build not yet reported. |
 | **Live on Google Play** (cache) | 0.23.0 (versionCode 20) | 2026-11-04 (Fold screenshots 115712, 115744 and 115825 show 0.23.0; Harold's standing fact, SPRINT_83_PLAN.md: a phone screenshot showing the version proves the Play update installed; Play Console not observed by Claude) | **Closed testing (Alpha) only -- NOT production.** Previous: 0.21.0 (versionCode 18, 2026-10-24); 0.22.0 was never uploaded. Earlier: 0.19.0 (versionCode 16, DEVICE-VERIFIED 2026-10-13); 0.20.0 (versionCode 17) was uploaded 2026-10-18. |
-| **Last uploaded to Play (any track)** | 0.25.0 (versionCode 23) | 2026-11-24 | Updated 2026-11-24 (Sprint 86 Phase 3.7.0b, in the bump commit to 0.26.0+24) from Harold's report that the 0.25.0 AAB is submitted and in rollout ("store and play are in rollout", 2026-11-23); the Fold screenshots of 2026-11-23 show 0.25.0 running. Previous: 0.24.1 (versionCode 22), updated 2026-11-10 (Sprint 85 Phase 3.7.0b, in the bump commit to 0.25.0+23) from Harold's report that 0.24.1 is submitted to Play ("store and play updates in process"). Previous: 0.24.0 (versionCode 21), updated 2026-11-06 (Sprint 84 Phase 3.7.0b, in the bump commit to 0.24.1+22) from Harold's report that 0.24.0 (versionCode 21) is uploaded to closed testing; the Fold screenshot of 2026-11-06 shows Version 0.24.0 installed. Previous: 0.23.0 (versionCode 20), updated 2026-11-05 from the 0.23.0 Fold screenshots. Previous update 2026-10-27 from Harold's 2026-10-24 report that 0.21.0 is installed from Play (an install proves the upload). The pubspec was already bumped to 0.22.0+19 at Sprint 81 3.7.0b, so this follows the bump, as required. 0.22.0 (versionCode 19) AAB built 2026-10-27, upload not yet reported. Closed testing (Alpha). Previous: 0.20.0 (versionCode 17). Sprint 76 retro IMP-2: Play refuses a versionCode it has already received on ANY track, so this row -- not the Live row -- is what the next build must exceed. UPDATE IT in the same commit that bumps `pubspec.yaml` after Harold reports an upload (never before the bump, or the suite goes red on the current build). Enforced by `dev_version_ahead_test` and by `build-with-secrets.py --output aab`. |
-| **Dev worktree** (authoritative -- mirrors `pubspec.yaml`) | 0.26.0+24 | 2026-11-24 | Bumped at Sprint 86 plan approval (Phase 3.7.0b). MINOR by Harold's choice (register q10 = 2): the "Create rule" page is removed (F307). versionCode 24. "Last uploaded to Play" moved to 0.25.0 (versionCode 23) in the same commit. Previous: 0.25.0+23, bumped at Sprint 85 plan approval (Phase 3.7.0b). MINOR: F352 (default email account) is a `feat` (Harold Q1 = 1). versionCode 23. "Last uploaded to Play" moved to 0.24.1 (versionCode 22) in the same commit. Previous: 0.24.1+22 (Sprint 84). Gates: `version_consistency_test`, `dev_version_ahead_test`. |
+| **Last uploaded to Play (any track)** | 0.26.0 (versionCode 24) | 2026-11-30 | Updated 2026-11-30 (Sprint 87 Phase 3.7.0b, in the bump commit to 0.26.1+25) from Harold's report that the 0.26.0 MSIX and AAB are both uploaded and submitted (register q18 = 1). Previous: 0.25.0 (versionCode 23), updated 2026-11-24 (Sprint 86 Phase 3.7.0b, in the bump commit to 0.26.0+24) from Harold's report that the 0.25.0 AAB is submitted and in rollout ("store and play are in rollout", 2026-11-23); the Fold screenshots of 2026-11-23 show 0.25.0 running. Previous: 0.24.1 (versionCode 22), updated 2026-11-10 (Sprint 85 Phase 3.7.0b, in the bump commit to 0.25.0+23) from Harold's report that 0.24.1 is submitted to Play ("store and play updates in process"). Previous: 0.24.0 (versionCode 21), updated 2026-11-06 (Sprint 84 Phase 3.7.0b, in the bump commit to 0.24.1+22) from Harold's report that 0.24.0 (versionCode 21) is uploaded to closed testing; the Fold screenshot of 2026-11-06 shows Version 0.24.0 installed. Previous: 0.23.0 (versionCode 20), updated 2026-11-05 from the 0.23.0 Fold screenshots. Previous update 2026-10-27 from Harold's 2026-10-24 report that 0.21.0 is installed from Play (an install proves the upload). The pubspec was already bumped to 0.22.0+19 at Sprint 81 3.7.0b, so this follows the bump, as required. 0.22.0 (versionCode 19) AAB built 2026-10-27, upload not yet reported. Closed testing (Alpha). Previous: 0.20.0 (versionCode 17). Sprint 76 retro IMP-2: Play refuses a versionCode it has already received on ANY track, so this row -- not the Live row -- is what the next build must exceed. UPDATE IT in the same commit that bumps `pubspec.yaml` after Harold reports an upload (never before the bump, or the suite goes red on the current build). Enforced by `dev_version_ahead_test` and by `build-with-secrets.py --output aab`. |
+| **Dev worktree** (authoritative -- mirrors `pubspec.yaml`) | 0.26.1+25 | 2026-11-30 | Bumped at Sprint 87 plan approval (Phase 3.7.0b). PATCH: no card adds a feature (F371 and F374 are fixes). versionCode 25. "Last uploaded to Play" moved to 0.26.0 (versionCode 24) in the same commit. Previous: 0.26.0+24, bumped at Sprint 86 plan approval (Phase 3.7.0b). MINOR by Harold's choice (register q10 = 2): the "Create rule" page is removed (F307). versionCode 24. "Last uploaded to Play" moved to 0.25.0 (versionCode 23) in the same commit. Previous: 0.25.0+23, bumped at Sprint 85 plan approval (Phase 3.7.0b). MINOR: F352 (default email account) is a `feat` (Harold Q1 = 1). versionCode 23. "Last uploaded to Play" moved to 0.24.1 (versionCode 22) in the same commit. Previous: 0.24.1+22 (Sprint 84). Gates: `version_consistency_test`, `dev_version_ahead_test`. |
+
+## Trader status and distribution (F365, Sprint 87)
+
+Re-decide before adding an EEA or UK country, a price, an in-app product, a subscription or ads:
+`docs/GOOGLE_PLAY_RELEASE_PROCESS.md` "Changing countries, price, purchases or ads". Each line below is
+recorded as Harold read it on the console screen, with the date.
+
+- **Google Play declaration** (Manage account > Account details > About you): NON-TRADER, declared 2026-11-23
+  (register q4 = 2, q11 = 1). Screen re-read in Sprint 87 (Harold's screenshot 2026-12-01, Manage account >
+  Developer account > About you): Trader status **Non-trader**; account type Personal.
+- **Google Play countries, per track** (last recorded: United States only, at 0.14.1):
+  - Production: **no release and no access** (read 2026-12-01): "You don't have access to production yet. ...
+    When you're ready, you can apply for production access on the Dashboard." Submission activity (read 2026-12-01, IDs 13-22, Oct 6 to Nov 30, 2026)
+    lists only "Closed testing - Alpha" submissions.
+  - Closed testing (Alpha): **United States** only ("Targeted (1)", "Includes 7 locations"), read 2026-12-01;
+    track Active, release 24 (0.26.0) released Nov 30 2:06 PM, testers email list "ClosedTest14-day" (12 users).
+    Closed testing has no other active track.
+  - Internal testing: **Inactive, no releases** (read 2026-12-01; the page has Releases and Testers tabs only).
+  - Result: the app reaches no EEA or UK country on any track today.
+- **App Store Connect** (Business > Agreements > Compliance): Apple asks for a declaration "even if you don't
+  distribute apps in the EU" (Apple help page, read 2026-11-30). Declared 2026-12-01 by Harold (non-trader per
+  register q11 = 1; the choice itself is not shown on the Business page). Business page read 2026-12-01 (Harold's
+  screenshot): Compliance row "Digital Services Act", 27 Countries or Regions, last updated Dec 1, 2026, status
+  **Active**; banner "Digital Services Act Compliance -- You have completed all regulatory requirements at this
+  time." Agreements on the same page: Free Apps Agreement **Active**, Dec 1, 2026 - Nov 23, 2027 (the updated
+  License Agreement accepted the same day); Paid Apps Agreement **New**, not signed (the app is free with no
+  purchases; sign it only if that changes).
+- **Microsoft Partner Center**: no trader self-declaration exists. Microsoft Learn "Company account
+  verification requirements" (updated 2026-03-09) describes the EU Digital Services Act check for company
+  accounts only and says nothing about individual accounts. The status is at Account Settings > Legal Info >
+  Developer tab, field "EU Digital Service Act compliance status": **not present** on this account (Harold's
+  screenshots 2026-12-02). The Developer tab shows Account type **Individual**, Account status **Active**, and no
+  DSA field; its Verification Summary page shows "Legal Business Profile Verification", Verification Status
+  **Authorized**, "Business verification document: Provided". Consistent with Microsoft Learn describing the DSA
+  check for company accounts only. Nothing to declare; re-check if the account type changes to Company.
+
+## Android vitals memory check (F366, Sprint 87)
+
+Google's page "Play Console technical quality requirements" (support.google.com answer/17492799, read
+2026-12-01; no updated date shown; announced August 26, 2026) says: "From February 2027, apps and games on Play
+will need to meet new bad behavior thresholds." Two new core vitals, under "Memory" in the Android vitals
+overview, are evaluated at the 90th percentile over the last 28 days, on Android 13 and later, phones and tablets
+only. Consequence (FAQ): "Not meeting a requirement can affect an app's visibility and publishing capabilities on
+Google Play."
+
+- **Thresholds for an app (not a game), Memory usage (Anonymous RSS + Swap), P90**, as foreground /
+  user-perceived services / background (cached and the 0-4 GB and above-16 GB tiers have none): 4 GB tier
+  2 / 1 / 1 GB; 6 GB 2.25 / 1.25 / 1.25 GB; 8 GB 2.25 / 1.5 / 1.5 GB; 12 GB 3.25 / 1.75 / 1.75 GB; 16 GB 4.25 / 2 /
+  2 GB. **Bitmap memory usage, P90**: user-perceived services above 200 MB, background above 200 MB, cached above
+  400 MB (no foreground limit).
+- **Values for this app** (Android vitals > Overview > Android vitals details, read by Harold 2026-12-02, Last 28
+  days, daily): "Memory usage (anonymous RSS and swap)" and "Bitmap memory usage", app state Foreground, both read
+  **"Not enough data for the selected configuration."** No value exists to compare, so no fix card. Re-read when the
+  app has production installs (closed test only today, install base 100 or fewer). A value within 20
+  percent of its threshold opens a backlog fix card (shared Dart, all platforms).
+- **DEX optimization (same page, also February 2027)**: 25 percent optimization, obfuscation and shrinking,
+  but only for apps with more than 10 MB of DEX code. The 0.26.1+25 prod bundle has 5.2 MB of DEX (`classes.dex`
+  5,044,088 bytes plus `classes2.dex` 203,072, read from the AAB 2026-12-01), so the rule does not apply today;
+  R8 is on for release builds (`isMinifyEnabled = true`, `isShrinkResources = true`). App bundle explorer
+  optimization percentage (read by Harold 2026-12-02 on bundle 23 (0.25.0), uploaded Nov 23, the last bundle
+  built before the Task 3 toolchain change, like 24 (0.26.0)): DEX code optimization **High**; Optimization
+  percentage "-"; Obfuscation percentage **65%**; Shrinking percentage "-"; Total uncompressed DEX size **5.34 MB**
+  (agrees with the 5.2 MB read from the 0.26.1 AAB); R8 configuration: Full Mode yes, Resource Shrinking yes,
+  Resource Shrinking Optimized no, Repackage Classes no, with the note "Upgrade to AGP version 9.0 to get the best
+  performance". Size for new installs 13 MB. Sprint 87 Task 3 moves the build to AGP 9.0.1, so the first bundle
+  uploaded from 0.26.1 is the one to re-read for this note and the two "no" lines.
+- **Windows (parity)**: N/A -- no store memory requirement found. Microsoft Learn "Health report"
+  (learn.microsoft.com/en-us/windows/apps/publish/health-report, metadata updated 2026-03-19) counts "memory
+  failures" as an event type and states no memory threshold and no effect on Store listing.
+- **iPhone (parity)**: N/A -- no store memory requirement found. Apple "App Review Guidelines" sections 2.4 and
+  2.5 (read 2026-12-01) state no memory threshold; the nearest text is 2.4.2, apps should not "put unnecessary
+  strain on device resources". No App Store build exists yet.
+
+## 0.26.0 -- Sprint 86 cycle Phase 8.3 (2026-11-29 / 2026-11-30)
+
+**SUBMITTED** (Harold, register q18 = 1, 2026-11-30: both uploaded and submitted). Earlier state: **BUILT + VERIFIED, NOT SUBMITTED.** Both packages waited for Harold's upload. The table rows above are unchanged:
+"Last uploaded to Play" moves to 0.26.0 (versionCode 24) only in the Sprint 87 bump commit, after Harold reports the
+upload. The Live rows are older than the 0.25.0 rollout (2026-11-23) and were not re-checked: Claude cannot open
+Partner Center or the Play Console.
+
+- **MSIX 0.26.0.0 -- BUILT + VERIFIED** (2026-11-29 23:23-23:38): prod worktree pulled (40 commits behind) to `main`
+  c5786cab (tag `v0.26.0`, annotated, pushed); release policy gates 26/26 (`msix_config_test`,
+  `version_consistency_test`, `dev_version_ahead_test`, `release_notes_test`); `secrets.prod.json` holds the 5
+  expected keys, none empty or malformed (names checked, no values printed); build log shows `flutter build windows
+  --dart-define=APP_ENV=prod --dart-define-from-file=secrets.prod.json`; `--release-self-test
+  --expected-version=0.26.0` RESULT: PASS (6/6); manifest Identity `Version="0.26.0.0"`; 17.8 MB.
+  `D:\Data\Harold\github\spamfilter-multi-prod\mobile-app\build\windows\x64\runner\Release\my_email_spam_filter.msix`.
+  Open: the Step 4.2 Gmail sign-in URL check on the installed Store build.
+- **AAB 0.26.0 (versionCode 24) -- BUILT + VERIFIED** (2026-11-29 23:43-23:59): dev worktree on
+  `feature/20261129_Sprint_87` at 5ff0eb02 (`git diff origin/main HEAD -- mobile-app` empty, so the app code is
+  identical to `main` c5786cab); the stale `GeneratedPluginRegistrant.java` (2 `integration_test` references from
+  the Sprint 86 emulator runs) deleted first; the script's IMP-2 check "versionCode 24 is above the last uploaded
+  (23)"; F204 checks targetSdkVersion 36 and `AD_ID` absent (9 permissions read); read from the artifact:
+  versionName 0.26.0, no `.dev` package, Gmail OAuth scheme present; 68.4 MB. Three toolchain warnings (Gradle,
+  Android Gradle Plugin, Kotlin support "will soon be dropped") filed as F373.
+  `D:\Data\Harold\github\spamfilter-multi\mobile-app\dist\android-0.26.0+24\app-prod-release.aab`.
+- Release notes: `docs/store-assets/RELEASE_NOTES_0.26.0_windows.md` and `_play.md` (both cover the changes after
+  0.25.0, the last version each store received); re-derived at Sprint 86 Phase 7.7, `release_notes_test.dart` passes
+  in the gate run above.
 
 ## 0.25.0 -- Sprint 85 cycle Phase 8.3 (2026-11-22)
 

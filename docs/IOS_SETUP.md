@@ -47,6 +47,13 @@ Steps:
 5. Wait for the approval email. Record the enrollment date and the approval date in "Results".
 6. After approval, open `https://developer.apple.com/account` and select **Membership details**. Record the
    **Team ID** (10 characters). Task 2 needs it. The Team ID is an identifier, not a secret.
+7. Trader status (F365, Sprint 87). Apple's help page "Manage EU Digital Services Act compliance information"
+   (read 2026-11-30) says: "Even if you don't distribute apps in the EU, you'll still need to declare a trader
+   status." In App Store Connect, go to **Business**, then **Agreements**, then **Compliance**, and declare the
+   status Harold decided (Play is NON-TRADER, register q11 = 1). Record the status and date in "Results" and in
+   `docs/STORE_VERSION_STATUS.md` "Trader status and distribution". Before any later change of countries, price,
+   in-app products or ads, follow `docs/GOOGLE_PLAY_RELEASE_PROCESS.md` "Changing countries, price, purchases or
+   ads".
 
 ## Part B -- iOS OAuth client in Google Cloud Console
 
@@ -119,11 +126,32 @@ signing. `ci.yml` does not read them.
 
 ## Results (filled in as each part completes)
 
-- Part A: enrollment submitted: _(date)_; approved: _(date)_; seller name shown: _(text)_; Team ID recorded in
-  GitHub: _(yes/no)_.
-- Part B: iOS client created: _(date)_; restricted-scope status shown: _(text)_.
-- Part C: API key created: _(date)_; role: _(App Manager / Admin)_.
-- Part D: six secrets set: _(date)_.
+- Part A: enrollment submitted: 2026-10-27 (web, Enrollment ID `R6QG2A9SHS`); approved: 2026-11-24 (read
+  2026-12-01 from App Store Connect > Business: the Free Apps Agreement is Active, effective Nov 24, 2026 - Nov 23,
+  2027; the Membership details page shows renewal date November 24, 2027); program: Apple Developer Program,
+  enrolled as **Individual**; seller name shown: the account holder's legal name (Individual enrollment; not repeated
+  here); **Team ID `8Z9UL4G525`** (Membership details, read 2026-12-01); Team ID recorded in GitHub: no (Part D
+  pending).
+  - Open on the Business page 2026-12-01: (1) red banner: the EU Digital Services Act trader status is not yet
+    declared ("Complete Compliance Requirements", Task 1 / Part A Apple trader step); (2) yellow banner: "The Apple
+    Developer Program License Agreement has been updated and needs to be reviewed. In order to update your existing
+    apps and submit new apps, the Account Holder must review and accept the updated agreement"; the Free Apps
+    Agreement row reads "Active (New Agreement Available)".
+  - 2026-12-01: the App Store Connect Terms of Service (V100, last updated 04 June 2018; Apple's generic text, no
+    account data) saved OUTSIDE the repo: `D:\Data\Harold\spamfilter-multi\App Store Connect Terms of Service 20261201.pdf`.
+- Part B: iOS client created: 2026-12-01 22:59 (GMT-5), Google Auth Platform > Clients, type "Client ID for iOS",
+  name `MyEmailSpamFilter iOS`, bundle ID `com.myemailspamfilter`, App Store ID empty, Team ID `8Z9UL4G525`
+  (Harold's screenshot). The Client ID and iOS URL scheme go to GitHub secrets in Part D and are not repeated here.
+  Restricted-scope status shown (Google Auth Platform > Verification Center, Harold's screenshot 2026-12-01):
+  "Verification is not required since your app is configured with a Testing publishing status." Audience page,
+  same date: publishing status **Testing**, user type **External**, OAuth user cap "5 users (4 test, 1 other) / 100
+  user cap", 4 test users listed (addresses not written here). Consequence for the iPhone: Gmail sign-in works only
+  for an account on that Test users list, the same as Windows and Android (one consent screen, ADR-0029).
+- Part C: API key created: 2026-12-02 (Harold's report); name `GitHub iOS build`; role: **App Manager**. The `.p8`
+  file is kept outside the repo; Key ID and Issuer ID go to GitHub secrets in Part D only.
+- Part D: six secrets set: 2026-12-02 00:31-00:35 local (`gh secret list` read 00:36, names and dates only):
+  `APPLE_TEAM_ID`, `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8`, `IOS_GMAIL_CLIENT_ID`,
+  `IOS_GMAIL_REVERSED_CLIENT_ID`.
 - Deviations from this guide:
   - 2026-10-26, Part A step 1: the request to open a new Apple Account failed. Harold: *"could be due to PHP issue
     or other"*; cause unknown. Retry planned 2026-10-27.
@@ -136,8 +164,8 @@ signing. `ci.yml` does not read them.
     to be confirmed at enrollment.
   - 2026-10-27: the Apple Developer Program License Agreement was saved as a PDF, kept OUTSIDE the repo (the repo is
     public and the text is Apple's): `D:\Data\Harold\spamfilter-multi\Apple_Developer_Program_License_Agreement_LC644S5URF 20261027.pdf`.
-    UNVERIFIED: whether `LC644S5URF` in the file name is the Apple Team ID; read it from the Membership page in Part A
-    and record it here (F304 signing needs it; it is not a secret).
+    SETTLED 2026-12-01: `LC644S5URF` in the file name is NOT the Apple Team ID (the Membership details page shows
+    Team ID `8Z9UL4G525`); it is a reference in Apple's agreement download, not used by the build.
   - 2026-10-28: in the Apple Developer app (iPad), sign-in with the iCloud address showed the account's AOL address
     (inference: the same Apple Account, two addresses), and **Enroll Now** was greyed out. Cause: the web enrollment
     from 2026-10-27 already exists, Enrollment ID `R6QG2A9SHS` (a support reference, not a secret). Continue on the

@@ -40,34 +40,12 @@
 ///
 library;
 
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:my_email_spam_filter/ui/theme/app_theme.dart';
 
-/// Relative luminance per WCAG 2.1, and the contrast ratio built from it.
-/// Implemented locally rather than pulled from a package -- it is a dozen lines
-/// of a fixed, published formula, and a dependency for that is a worse trade.
-double _luminance(Color c) {
-  double channel(double v) {
-    final s = v / 255.0;
-    return s <= 0.03928 ? s / 12.92 : math.pow((s + 0.055) / 1.055, 2.4).toDouble();
-  }
-
-  return 0.2126 * channel((c.r * 255).roundToDouble()) +
-      0.7152 * channel((c.g * 255).roundToDouble()) +
-      0.0722 * channel((c.b * 255).roundToDouble());
-}
-
-double contrastRatio(Color a, Color b) {
-  final la = _luminance(a);
-  final lb = _luminance(b);
-  final hi = la > lb ? la : lb;
-  final lo = la > lb ? lb : la;
-  return (hi + 0.05) / (lo + 0.05);
-}
+import '../../helpers/contrast.dart';
 
 void main() {
   /// WCAG AA for normal-size text. The header is `titleMedium` bold, which is

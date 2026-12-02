@@ -2,10 +2,11 @@
 
 Run: python -I -m unittest discover -s scripts/tests -p "test_android_helpers*.py" -v
 
-Files covered: android_support.py (shared), start-emulator.py, run-emulator.py, setup-android-oauth.py,
-export-tokens-for-android.py, capture-diagnostic-logs.py, enable-screen-reader-flag.py, fix-flutter-git.py.
+Files covered: android_support.py (shared), start-emulator.py, run-emulator.py, capture-diagnostic-logs.py,
+enable-screen-reader-flag.py, fix-flutter-git.py. (setup-android-oauth.py and export-tokens-for-android.py were deleted
+by F369, Sprint 87; their tests went with them.)
 
-Two kinds of fake. Most tests use an IN-PROCESS stand-in for adb, emulator and cmdkey (it replaces
+Two kinds of fake. Most tests use an IN-PROCESS stand-in for adb and the emulator (it replaces
 android_support.run_capture and records the tool path, so a tool that came from the PATH instead of ANDROID_HOME is
 caught). The few tests marked REAL start a real process: a fake adb or emulator command (a .bat shim on Windows, a
 shebang script elsewhere) in a temporary SDK folder, a real git, a real killed process, a real Win32 call. Process
@@ -20,8 +21,6 @@ flag.
 Error paths (Sprint 85 retro i4): each script has ONE test that runs a REAL failing command and checks the non-zero exit.
     start-emulator          test_start_emulator_process_that_exits_at_once_is_failure (a real process that exits 3)
     run-emulator            test_run_emulator_failed_install_is_exit_1 (a real fake adb whose install exits 1)
-    setup-android-oauth     test_setup_failing_build_script_exit_code_is_returned (a real script that exits 7)
-    export-tokens           test_export_cmdkey_failure_is_reported (a real fake cmdkey that exits 3)
     capture-diagnostic-logs test_capture_failing_logcat_clear_is_exit_1 (a real fake adb whose logcat -c exits 1)
     enable-screen-reader    test_spi_real_failing_win32_call_raises (a real SystemParametersInfoW call that returns FALSE;
                             Windows only)
@@ -31,7 +30,7 @@ Error paths (Sprint 85 retro i4): each script has ONE test that runs a REAL fail
 
 What these tests do NOT catch: a real emulator booting or a real install (the live emulator run in the sprint plan covers
 that), a real Google console, a real Flutter SDK repair, the screen reader flag being set (only the read is real, and a
-fake user32 stands in for a set that does not stick), and the real adb or cmdkey output format changing.
+fake user32 stands in for a set that does not stick), and the real adb output format changing.
 """
 from __future__ import annotations
 
@@ -90,8 +89,6 @@ def load(alias: str, file: str):
 sup = load("android_support", "android_support.py")
 start_emulator = load("start_emulator", "start-emulator.py")
 run_emulator = load("run_emulator", "run-emulator.py")
-setup_oauth = load("setup_android_oauth", "setup-android-oauth.py")
-export_tokens = load("export_tokens", "export-tokens-for-android.py")
 capture = load("capture_logs", "capture-diagnostic-logs.py")
 screen_reader = load("screen_reader", "enable-screen-reader-flag.py")
 fix_git = load("fix_flutter_git", "fix-flutter-git.py")
@@ -379,169 +376,6 @@ class RunEmulatorTests(Sandbox):
         self.assertIn("did not finish booting", out)
 
 
-class SetupOauthTests(Sandbox):
-    SECRET = "S3CR3T-never-print-me"
-
-    def write_secrets(self, **extra) -> Path:
-        path = Path(self.tmp.name) / "secrets.dev.json"
-        data = {"WINDOWS_GMAIL_DESKTOP_CLIENT_ID": "id123.apps.googleusercontent.com",
-                "WINDOWS_GMAIL_DESKTOP_CLIENT_SECRET": "REPLACE_WITH", "OTHER_KEY": "keep-me", **extra}
-        path.write_text(json.dumps(data), encoding="utf-8")
-        return path
-
-    def run_wizard(self, *argv: str, secret: str = SECRET, tty: bool = True) -> tuple[int, str]:
-        with mock.patch.object(sys.stdin, "isatty", return_value=tty), \
-                mock.patch("builtins.input", return_value=""), \
-                mock.patch.object(setup_oauth, "is_git_ignored", return_value=True), \
-                mock.patch.object(setup_oauth.getpass, "getpass", return_value=secret):
-            return self.run_main(setup_oauth, *argv)
-
-    def test_saves_secret_keeps_other_keys_and_prints_no_secret(self):
-        path = self.write_secrets()
-        code, out = self.run_wizard("--secrets-file", str(path), "--no-build")
-        self.assertEqual(code, 0, out)
-        saved = json.loads(path.read_text(encoding="utf-8"))
-        self.assertEqual(saved["WINDOWS_GMAIL_DESKTOP_CLIENT_SECRET"], self.SECRET)
-        self.assertNotIn("GMAIL_OAUTH_CLIENT_SECRET", saved, "the dead legacy key must not be written")
-        self.assertEqual(saved["OTHER_KEY"], "keep-me")
-        self.assertNotIn(self.SECRET, out)
-        self.assertNotIn(self.SECRET[:6], out)
-        self.assertFalse(path.read_bytes().startswith(b"\xef\xbb\xbf"), "no byte order mark")
-        self.assertEqual([p.name for p in path.parent.glob("*.tmp")], [], "no temporary file left behind")
-
-    def test_existing_secret_is_never_printed(self):
-        path = self.write_secrets(WINDOWS_GMAIL_DESKTOP_CLIENT_SECRET="EXISTING-VALUE-XYZ")
-        code, out = self.run_wizard("--secrets-file", str(path), "--no-build")
-        self.assertNotIn("EXISTING-VALUE", out)
-        self.assertIn("Desktop client secret: set", out)
-
-    def test_missing_secrets_file_is_exit_1(self):
-        code, out = self.run_wizard("--secrets-file", str(Path(self.tmp.name) / "none.json"), "--no-build")
-        self.assertEqual(code, 1)
-        self.assertIn("template", out)
-
-    def test_empty_secret_is_exit_1_and_file_unchanged(self):
-        path = self.write_secrets()
-        before = path.read_bytes()
-        code, _ = self.run_wizard("--secrets-file", str(path), "--no-build", secret="   ")
-        self.assertEqual(code, 1)
-        self.assertEqual(path.read_bytes(), before)
-
-    def test_no_terminal_is_exit_1(self):
-        code, out = self.run_wizard("--secrets-file", str(self.write_secrets()), tty=False)
-        self.assertEqual(code, 1)
-        self.assertIn("needs a terminal", out)
-
-    def test_file_git_does_not_ignore_is_refused_and_unchanged(self):
-        path = self.write_secrets()
-        before = path.read_bytes()
-        with mock.patch.object(sys.stdin, "isatty", return_value=True), mock.patch("builtins.input", return_value=""), \
-                mock.patch.object(setup_oauth, "is_git_ignored", return_value=False), \
-                mock.patch.object(setup_oauth.getpass, "getpass", return_value=self.SECRET):
-            code, out = self.run_main(setup_oauth, "--secrets-file", str(path), "--no-build")
-        self.assertEqual(code, 1)
-        self.assertIn("not ignored by git", out)
-        self.assertEqual(path.read_bytes(), before)
-
-    def test_legacy_secret_key_is_flagged_not_trusted(self):
-        path = self.write_secrets(WINDOWS_GMAIL_DESKTOP_CLIENT_SECRET="", GMAIL_OAUTH_CLIENT_SECRET="LEGACY-VALUE-ABC")
-        code, out = self.run_wizard("--secrets-file", str(path), "--no-build")
-        self.assertIn("no build reads it", out)
-        self.assertNotIn("LEGACY-VALUE", out)
-        self.assertIn("Desktop client secret: NOT SET", out.split("STEP 2")[0])
-
-    def test_is_git_ignored_only_exit_0_counts(self):  # C6-4: 128, 1 and a missing git are all "not proven ignored"
-        path = Path(self.tmp.name) / "s.json"
-        for code, want in ((0, True), (1, False), (128, False), (127, False)):
-            with mock.patch.object(setup_oauth.sup.common, "git", return_value=(code, "")):
-                self.assertEqual(setup_oauth.is_git_ignored(path), want, f"git exit {code}")
-
-    def test_wizard_refuses_to_write_when_git_cannot_tell(self):  # C6-4 end to end, not a repository (exit 128)
-        path = self.write_secrets()
-        before = path.read_bytes()
-        with mock.patch.object(sys.stdin, "isatty", return_value=True), mock.patch("builtins.input", return_value=""), \
-                mock.patch.object(setup_oauth.sup.common, "git", return_value=(128, "fatal: not a git repository")), \
-                mock.patch.object(setup_oauth.getpass, "getpass", return_value=self.SECRET):
-            code, out = self.run_main(setup_oauth, "--secrets-file", str(path), "--no-build")
-        self.assertEqual(code, 1)
-        self.assertIn("not ignored by git", out)
-        self.assertEqual(path.read_bytes(), before)
-
-    def test_is_git_ignored_against_the_real_repository(self):  # REAL git
-        self.assertFalse(setup_oauth.is_git_ignored(REPO / "README.md"))
-        self.assertTrue(setup_oauth.is_git_ignored(REPO / "mobile-app" / "secrets.dev.json"))
-
-    def test_setup_failing_build_script_exit_code_is_returned(self):  # REAL script that exits 7
-        path = self.write_secrets()
-        failing = Path(self.tmp.name) / "failing_build.py"
-        failing.write_text("import sys\nsys.exit(7)\n", encoding="utf-8")
-        code, out = self.run_wizard("--secrets-file", str(path), "--build-script", str(failing))
-        self.assertEqual(code, 7)
-        self.assertIn("Build failed", out)
-
-    def test_missing_build_script_is_exit_1(self):
-        code, out = self.run_wizard("--secrets-file", str(self.write_secrets()),
-                                    "--build-script", str(Path(self.tmp.name) / "absent.py"))
-        self.assertEqual(code, 1)
-        self.assertIn("not found", out)
-
-
-@unittest.skipUnless(os.name == "nt", "cmdkey exists only on Windows")
-class ExportTokensTests(Sandbox):
-    def secrets(self) -> Path:
-        path = Path(self.tmp.name) / "secrets.dev.json"
-        path.write_text(json.dumps({"WINDOWS_GMAIL_DESKTOP_CLIENT_ID": "id9", "GMAIL_REDIRECT_URI": "http://localhost:8080/cb",
-                                    "WINDOWS_GMAIL_DESKTOP_CLIENT_SECRET": "TOPSECRETVALUE"}), encoding="utf-8")
-        return path
-
-    def setUp(self) -> None:
-        super().setUp()
-        install_fake(self.decoy, "cmdkey")
-
-    def test_targets(self):
-        self.assertEqual(export_tokens.credential_targets("a.b+c@x.com")[0], "spamfilter_oauth_access_a.b+c@x.com")
-        self.assertEqual(export_tokens.kind_of("x_refresh"), "REFRESH")
-
-    def test_email_argument_is_required(self):
-        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as caught:
-            export_tokens.main([])
-        self.assertEqual(caught.exception.code, 2)
-
-    def test_found_target_is_reported_and_secret_is_never_printed(self):
-        self.mem({"cmdkey": {"out": "Target: LegacyGeneric:target=a@x.com_access\n"}})
-        code, out = self.run_main(export_tokens, "--email", "a@x.com", "--secrets-file", str(self.secrets()))
-        self.assertEqual(code, 0, out)
-        self.assertIn("Found credential: a@x.com_access", out)
-        self.assertNotIn("TOPSECRETVALUE", out)
-        self.assertNotIn("TOPSECRETVA", out)
-        self.assertIn("Client Secret: set", out)
-
-    def test_export_cmdkey_failure_is_reported(self):  # REAL fake cmdkey that exits 3
-        self.use_spec({"cmdkey": {"rc": 3, "out": "cmdkey broke"}})
-        code, out = self.run_main(export_tokens, "--email", "a@x.com", "--secrets-file", str(self.secrets()))
-        self.assertEqual(code, 1)
-        self.assertIn("failed (exit 3)", out)
-
-    def test_missing_cmdkey_is_exit_1(self):
-        with mock.patch.dict(os.environ, {"PATH": str(Path(self.tmp.name) / "empty")}):
-            code, out = self.run_main(export_tokens, "--email", "a@x.com", "--secrets-file", str(self.secrets()))
-        self.assertEqual(code, 1)
-        self.assertIn("cmdkey was not found", out)
-
-    def test_missing_secrets_file_is_exit_1(self):
-        self.mem({"cmdkey": {"out": "* NONE *\n"}})
-        code, out = self.run_main(export_tokens, "--email", "a@x.com",
-                                  "--secrets-file", str(Path(self.tmp.name) / "none.json"))
-        self.assertEqual(code, 1)
-
-    def test_address_characters_are_not_regex(self):
-        # cmdkey output for a DIFFERENT address must not count as found for a.b@x.com.
-        self.mem({"cmdkey": {"out": "Target: LegacyGeneric:target=aXb@x.com_access\n"}})
-        exists, error = export_tokens.query_target(str(self.decoy / "cmdkey.bat"), "a.b@x.com_access")
-        self.assertFalse(exists)
-        self.assertEqual(error, "")
-
-
 class CaptureLogsTests(Sandbox):
     def log_dir(self) -> Path:
         return Path(self.tmp.name) / "logs"
@@ -754,16 +588,6 @@ class SecretsKeyNameTests(unittest.TestCase):
 
     def test_the_dead_key_is_not_one_the_app_reads(self):
         self.assertNotRegex(self.lib_text(), r"fromEnvironment\(\s*'" + sup.DEAD_SECRET_KEY + "'")
-
-    def test_scripts_take_their_key_names_from_android_support(self):
-        self.assertEqual(setup_oauth.SECRET_KEY, sup.WINDOWS_CLIENT_SECRET_KEY)
-        self.assertEqual(setup_oauth.CLIENT_ID_KEY, sup.WINDOWS_CLIENT_ID_KEY)
-        self.assertEqual(setup_oauth.ANDROID_ID_KEY, sup.ANDROID_CLIENT_ID_KEY)
-        for name in ("setup-android-oauth.py", "export-tokens-for-android.py"):
-            source = (SCRIPTS / name).read_text(encoding="utf-8")
-            for key in sup.SECRETS_KEYS_USED:
-                self.assertNotIn(f'"{key}"', source, f"{name} hardcodes {key}; use android_support")
-            self.assertNotIn(f'"{sup.DEAD_SECRET_KEY}"', source)
 
     def test_android_define_key_matches_the_build_script(self):
         build = load("bws_keys", "build-with-secrets.py")

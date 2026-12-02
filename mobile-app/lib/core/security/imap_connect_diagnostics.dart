@@ -26,7 +26,12 @@
 ///   so the connect is NOT split) and reports `tcp+tls`, then `greeting`.
 /// - AOL, Gmail (IMAP), Yahoo, iCloud: `ImapClient.connectToServer`
 ///   (enough_mail 2.1.7, `client_base.dart:99-122`) hides TCP and TLS inside
-///   one `SecureSocket.connect(...).timeout(timeout)`. Same `tcp+tls`.
+///   one `SecureSocket.connect(...).timeout(timeout)`. Same `tcp+tls`. Since
+///   F371 (Sprint 87) the body marks `greeting` once the socket is connected
+///   (`GreetingAwareImapClient.connectAndAwaitGreeting`), so a server that
+///   accepts the connection and never greets is reported `phase=greeting`
+///   (not `tcp+tls`), and `tcp+tls` is `phase-inferred` only for the part
+///   before the socket exists.
 /// The line says `phase-inferred` whenever the phase is `tcp+tls`.
 ///
 /// DNS: the connect resolves the name itself and the library hides when. So
@@ -145,8 +150,9 @@ class ImapConnectDiagnostics {
   /// of the diagnostic line; the rethrow does not wait for it (Sprint 86
   /// 7.7.1 M-2: this comment used to say the line is written "first"). A
   /// process that exits soon after calls [flush] so the line is not lost.
-  /// When [providerPath] is true the body never marks a step, and a failure
-  /// is reported as the inferred phase `tcp+tls`.
+  /// When [providerPath] is true the trace starts in the inferred phase
+  /// `tcp+tls`; the body may then mark `greeting` (F371) once the socket is
+  /// connected.
   static Future<T> traceConnect<T>({
     required String host,
     required int port,

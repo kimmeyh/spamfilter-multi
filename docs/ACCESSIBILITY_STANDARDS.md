@@ -147,6 +147,18 @@ formula -- the original table overstated every ratio and wrongly gave
    (ADR-0037 cross-platform standard).
 4. **Never encode meaning in color alone** -- pair it with an icon, a label, or text. The scan-result
    action colors (red delete / orange junk / green safe) must remain distinguishable without color.
+5. **A pinned surface and its text are one decision, including text built by a helper method**
+   (F374, Sprint 87). A hardcoded surface (`Colors.orange.shade50`) is safe only when the text it holds
+   pins its own color. A `TextStyle` with no `color:` inherits the theme, so in dark mode it is light
+   text on the pale surface (1.18:1 on the Gmail App Password panel). The text is often NOT near the
+   surface: a `_buildStep(...)` call inside the surface can reach a helper method 170 lines below, whose
+   `TextStyle(fontSize: 12)` sets no color. Make the surface theme-derived
+   (`colorScheme.surfaceContainerHighest`, `errorContainer` / `onErrorContainer`, `primary` for a link),
+   or pin the text color inside the helper. The F210 gate in `test/policy/text_contrast_test.dart` follows
+   same-file `_build*(` calls made inside the surface's bracket span (and the helpers those call). It
+   does NOT follow a helper in another file, a call through a variable or tear-off, a widget class
+   instantiated by name, or a `Text` with no `TextStyle` at all; for those, measure the rendered widget
+   as `test/ui/screens/app_password_help_contrast_test.dart` does (shared `test/helpers/contrast.dart`).
 
 ---
 

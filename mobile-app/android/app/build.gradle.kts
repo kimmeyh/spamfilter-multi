@@ -26,10 +26,6 @@ android {
         isCoreLibraryDesugaringEnabled = true
     }
 
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_17.toString()
-    }
-
     defaultConfig {
         applicationId = "com.myemailspamfilter"
         // You can update the following values to match your application needs.
@@ -298,6 +294,12 @@ dependencies {
     // Run with `gradlew :app:testDevDebugUnitTest` from mobile-app/android;
     // CI runs `flutter test` only, so these run locally (recorded in the card).
     testImplementation("junit:junit:4.13.2")
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    }
 }
 
 flutter {

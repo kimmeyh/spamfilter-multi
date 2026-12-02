@@ -428,11 +428,10 @@ class GenericIMAPAdapter with BatchOperationsMixin
     } else {
       // Sprint 79 R-8: a stalled command fails after kImapResponseTimeout
       // instead of hanging the scan (see the constant).
-      client = ImapClient(
-        isLogEnabled: false,
-        defaultResponseTimeout: kImapResponseTimeout,
-        defaultWriteTimeout: kImapWriteTimeout,
-      );
+      // F371 (Sprint 87): a GreetingAwareImapClient (the same constructor
+      // arguments as before), so the greeting can be bounded below.
+      final greetingClient = GreetingAwareImapClient();
+      client = greetingClient;
       _imapClient = client;
 
       // Always SSL/TLS here: the constructor refuses any other encryption for
@@ -440,20 +439,31 @@ class GenericIMAPAdapter with BatchOperationsMixin
       // (_resolveCustomServer). Never a cleartext connect.
       //
       // F347 (Sprint 86): a TimeoutException or SocketException is logged with
-      // the phase and network type and rethrown unchanged. The library hides
-      // the TCP/TLS split, so the phase is the inferred `tcp+tls`. The 20 s
-      // limit is the library default (enough_mail 2.1.7 client_base.dart:103),
-      // not changed here. NOT caught (Sprint 86 7.7.1 L8, library behavior
-      // that predates F347): `connectToServer` then waits for the greeting
-      // with NO timeout (client_base.dart:117-121), and a connection that
-      // closes during it does not complete that wait (imap_client.dart:331-336),
-      // so a greeting stall gives no exception and no F347 line; `tcp+tls`
-      // also covers the greeting on this path.
-      await ImapConnectDiagnostics.traceConnect<Object?>(
+      // the phase and network type and rethrown unchanged. `connectToServer`
+      // hides the TCP/TLS split, so that part is the inferred `tcp+tls`; the
+      // 20 s limit is the library default (enough_mail 2.1.7
+      // client_base.dart:103), not changed here.
+      //
+      // F371 (Sprint 87): the greeting is bounded too. The library waits for it
+      // with NO timeout (client_base.dart:117-121) and a connection that closes
+      // during it never completes that wait (imap_client.dart:331-336), so a
+      // greeting stall used to give no exception and no F347 line.
+      // `connectAndAwaitGreeting` waits on the greeting itself for
+      // [providerGreetingTimeout]: a stall is a `TimeoutException` (socket
+      // closed first), a close is a `SocketException`; both are mapped in
+      // loadCredentials like a connect timeout, and the diagnostic line says
+      // `phase=greeting`. Custom IMAP bounds its greeting the same way in
+      // `ImapTlsConnector`. Shared Dart: the same on Windows, Android, iPhone.
+      await ImapConnectDiagnostics.traceConnect<void>(
         host: _imapHost,
         port: _imapPort,
         providerPath: true,
-        body: (_) => client.connectToServer(_imapHost, _imapPort, isSecure: true),
+        body: (trace) => greetingClient.connectAndAwaitGreeting(
+          _imapHost,
+          _imapPort,
+          greetingTimeout: providerGreetingTimeout,
+          onGreetingStart: () => trace.begin('greeting'),
+        ),
       );
     }
 
@@ -492,6 +502,11 @@ class GenericIMAPAdapter with BatchOperationsMixin
   }
 
   static const Duration _discardCloseLimit = Duration(seconds: 10);
+
+  /// F371: how long a provider connect (AOL, Gmail IMAP, Yahoo, iCloud) waits
+  /// for the server greeting. Tests shorten it.
+  @visibleForTesting
+  static Duration providerGreetingTimeout = kImapGreetingTimeout;
 
   /// Sends LOGIN and maps a refusal to the right exception.
   ///

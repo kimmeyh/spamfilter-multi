@@ -26,6 +26,22 @@ Format: `- **type**: Description (Issue #N)` where type is feat|fix|chore|docs
 
 ## [Unreleased]
 
+### 2026-12-01 (Sprint 87)
+
+- **chore**: Android build toolchain upgraded to Gradle 9.1.0, Android Gradle Plugin 9.0.1 and Kotlin 2.3.20, so the release build no longer warns that the old versions will soon be dropped; built-in Kotlin and the new DSL stay off for now because six pub plugins and Flutter 3.47.4 cannot build with them (backlog F377) (Issue #594)
+
+### 2026-11-30 (Sprint 87)
+
+- **fix**: The "How to create a Gmail App Password" help panel is readable in dark and light mode: its panel, headings, links, warning box and step numbers now take their colors from the theme (dark-mode step text measured 1.18:1, now 9.47:1). The text-contrast gate now also checks helper methods called inside a pinned-color surface (Issue #601)
+- **fix**: AOL, Gmail (IMAP), Yahoo and iCloud sign-in no longer waits forever when a server accepts the connection and never sends its greeting: the wait now ends after 20 seconds with the same connection-failure message as a connect timeout (Issue #596)
+- **test**: Task Scheduler logic tests use a fake runner and no longer create or delete real Windows scheduled tasks (Issue #597)
+- **chore**: The Play bundle check now fails when the bundle requests a Google Play restricted permission (location, local network, contacts, SMS and call log, all-files and media, installed packages, exact alarm) or declares an accessibility service, naming each one found; a new policy test fails when a Windows MSIX capability or an iPhone usage-description key is added to the app's own MSIX config or Info.plist (a key that a plugin adds is not checked) (Issue #595)
+- **chore**: Task clock: ledger writes are locked (concurrent agent launches lost 12 of 20 writes without it) and retried on a Windows "access denied" replace; a failed Agent launch now stops its clock segment (Issue #599)
+- **test**: Hook test cases that read sprint state now run against fixture folders, never the live repo, so the hook suite result no longer depends on the current sprint; the runner fails a state-reading case whose folder is outside the fixtures (Issue #598)
+- **chore**: version 0.26.1+25 (Issue #591)
+- **docs**: Trader status: Play procedure to re-decide before adding an EEA or UK country, a price, purchases or ads; a store pre-release check; the Apple declaration step (Issue #592)
+- **chore**: Retired `setup-android-oauth.py` and `export-tokens-for-android.py` (their premise was false: tokens are in a DPAPI file, not Credential Manager); the still-true OAuth Playground steps moved to `docs/OAUTH_SETUP.md` (Issue #600)
+
 ### 2026-11-29 (Sprint 86 close-out)
 
 - **chore**: Task clock: `scripts/task-clock.py` and the `task-clock-gate.py` hook record each sprint task's start and finish; an edit with no task open and a `Closes #` of an unfinished task are blocked in Phases 4-5, and close-out checks every card against the ledger (Issue #587)

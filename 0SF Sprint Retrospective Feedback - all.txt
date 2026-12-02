@@ -6,12 +6,17 @@ Sprint 87 improvements
 
 TBD next: provide answers
   i1. Every new gate has an "input empty or missing" test beside its block test
+A
   i2. A card that adds a diagnostic line states what happens to it at exit and with the log off
+A
   i3. A fix task added after the 5.1.2 review runs the 5.1.2 class 6 question on its own diff
+A
   i4. A port or rename searches every doc for the old name and old behavior
+A
   i5. Count every caller file before calling a shared-helper fix "under the size limit"
+e
   i6. Clock the 7.7.1 fix work
-
+a
   Improvement proposals
 
   i1. Every new gate has an "input empty or missing" test beside its block test
