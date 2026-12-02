@@ -34,10 +34,14 @@ Re-decide before adding an EEA or UK country, a price, an in-app product, a subs
 recorded as Harold read it on the console screen, with the date.
 
 - **Google Play declaration** (Manage account > Account details > About you): NON-TRADER, declared 2026-11-23
-  (register q4 = 2, q11 = 1). Screen re-read in Sprint 87: _(Harold, Task 1 R-1)_.
+  (register q4 = 2, q11 = 1). Screen re-read in Sprint 87 (Harold's screenshot 2026-12-01, Manage account >
+  Developer account > About you): Trader status **Non-trader**; account type Personal.
 - **Google Play countries, per track** (last recorded: United States only, at 0.14.1):
-  - Production: _(Harold, Task 1 R-1)_
-  - Closed testing (Alpha): _(Harold, Task 1 R-1)_
+  - Production: _(Harold, Task 1 R-1)_. Submission activity (read 2026-12-01, IDs 13-22, Oct 6 to Nov 30, 2026)
+    lists only "Closed testing - Alpha" submissions.
+  - Closed testing (Alpha): **United States** only ("Targeted (1)", "Includes 7 locations"), read 2026-12-01;
+    track Active, release 24 (0.26.0) released Nov 30 2:06 PM, testers email list "ClosedTest14-day" (12 users).
+    Closed testing has no other active track.
   - Internal testing: _(Harold, Task 1 R-1)_
 - **App Store Connect** (Business > Agreements > Compliance): Apple asks for a declaration "even if you don't
   distribute apps in the EU" (Apple help page, read 2026-11-30). Declared 2026-12-01 by Harold (non-trader per
