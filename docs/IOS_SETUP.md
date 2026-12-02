@@ -139,7 +139,10 @@ signing. `ci.yml` does not read them.
     Agreement row reads "Active (New Agreement Available)".
   - 2026-12-01: the App Store Connect Terms of Service (V100, last updated 04 June 2018; Apple's generic text, no
     account data) saved OUTSIDE the repo: `D:\Data\Harold\spamfilter-multi\App Store Connect Terms of Service 20261201.pdf`.
-- Part B: iOS client created: _(date)_; restricted-scope status shown: _(text)_.
+- Part B: iOS client created: 2026-12-01 22:59 (GMT-5), Google Auth Platform > Clients, type "Client ID for iOS",
+  name `MyEmailSpamFilter iOS`, bundle ID `com.myemailspamfilter`, App Store ID empty, Team ID `8Z9UL4G525`
+  (Harold's screenshot). The Client ID and iOS URL scheme go to GitHub secrets in Part D and are not repeated here.
+  Restricted-scope status shown: _(Harold: Verification Center or Data Access screen)_.
 - Part C: API key created: _(date)_; role: _(App Manager / Admin)_.
 - Part D: six secrets set: _(date)_.
 - Deviations from this guide:

@@ -40,7 +40,13 @@ recorded as Harold read it on the console screen, with the date.
   - Closed testing (Alpha): _(Harold, Task 1 R-1)_
   - Internal testing: _(Harold, Task 1 R-1)_
 - **App Store Connect** (Business > Agreements > Compliance): Apple asks for a declaration "even if you don't
-  distribute apps in the EU" (Apple help page, read 2026-11-30). Declared: _(Harold, Task 10, after Part A)_.
+  distribute apps in the EU" (Apple help page, read 2026-11-30). Declared 2026-12-01 by Harold (non-trader per
+  register q11 = 1; the choice itself is not shown on the Business page). Business page read 2026-12-01 (Harold's
+  screenshot): Compliance row "Digital Services Act", 27 Countries or Regions, last updated Dec 1, 2026, status
+  **Active**; banner "Digital Services Act Compliance -- You have completed all regulatory requirements at this
+  time." Agreements on the same page: Free Apps Agreement **Active**, Dec 1, 2026 - Nov 23, 2027 (the updated
+  License Agreement accepted the same day); Paid Apps Agreement **New**, not signed (the app is free with no
+  purchases; sign it only if that changes).
 - **Microsoft Partner Center**: no trader self-declaration exists. Microsoft Learn "Company account
   verification requirements" (updated 2026-03-09) describes the EU Digital Services Act check for company
   accounts only and says nothing about individual accounts. The status is at Account Settings > Legal Info >
