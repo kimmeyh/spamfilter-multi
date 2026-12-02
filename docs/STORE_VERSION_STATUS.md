@@ -37,12 +37,14 @@ recorded as Harold read it on the console screen, with the date.
   (register q4 = 2, q11 = 1). Screen re-read in Sprint 87 (Harold's screenshot 2026-12-01, Manage account >
   Developer account > About you): Trader status **Non-trader**; account type Personal.
 - **Google Play countries, per track** (last recorded: United States only, at 0.14.1):
-  - Production: _(Harold, Task 1 R-1)_. Submission activity (read 2026-12-01, IDs 13-22, Oct 6 to Nov 30, 2026)
+  - Production: **no release and no access** (read 2026-12-01): "You don't have access to production yet. ...
+    When you're ready, you can apply for production access on the Dashboard." Submission activity (read 2026-12-01, IDs 13-22, Oct 6 to Nov 30, 2026)
     lists only "Closed testing - Alpha" submissions.
   - Closed testing (Alpha): **United States** only ("Targeted (1)", "Includes 7 locations"), read 2026-12-01;
     track Active, release 24 (0.26.0) released Nov 30 2:06 PM, testers email list "ClosedTest14-day" (12 users).
     Closed testing has no other active track.
-  - Internal testing: _(Harold, Task 1 R-1)_
+  - Internal testing: **Inactive, no releases** (read 2026-12-01; the page has Releases and Testers tabs only).
+  - Result: the app reaches no EEA or UK country on any track today.
 - **App Store Connect** (Business > Agreements > Compliance): Apple asks for a declaration "even if you don't
   distribute apps in the EU" (Apple help page, read 2026-11-30). Declared 2026-12-01 by Harold (non-trader per
   register q11 = 1; the choice itself is not shown on the Business page). Business page read 2026-12-01 (Harold's
@@ -70,7 +72,9 @@ Google Play."
   2 / 1 / 1 GB; 6 GB 2.25 / 1.25 / 1.25 GB; 8 GB 2.25 / 1.5 / 1.5 GB; 12 GB 3.25 / 1.75 / 1.75 GB; 16 GB 4.25 / 2 /
   2 GB. **Bitmap memory usage, P90**: user-perceived services above 200 MB, background above 200 MB, cached above
   400 MB (no foreground limit).
-- **Values for this app** (Android vitals > Memory, read by Harold): _(Harold, Task 2 R-1)_. A value within 20
+- **Values for this app** (Android vitals > Memory, read by Harold): _(Harold, Task 2 R-1)_. 2026-12-01: the
+  "Monitor and improve" top page shows "Finish setting up your app on the dashboard"; the Android vitals sub-menu
+  is still to be opened. A value within 20
   percent of its threshold opens a backlog fix card (shared Dart, all platforms).
 - **DEX optimization (same page, also February 2027)**: 25 percent optimization, obfuscation and shrinking,
   but only for apps with more than 10 MB of DEX code. The 0.26.1+25 prod bundle has 5.2 MB of DEX (`classes.dex`
