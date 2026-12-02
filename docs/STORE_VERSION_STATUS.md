@@ -56,7 +56,11 @@ recorded as Harold read it on the console screen, with the date.
 - **Microsoft Partner Center**: no trader self-declaration exists. Microsoft Learn "Company account
   verification requirements" (updated 2026-03-09) describes the EU Digital Services Act check for company
   accounts only and says nothing about individual accounts. The status is at Account Settings > Legal Info >
-  Developer tab, field "EU Digital Service Act compliance status": _(Harold, Task 1 R-1)_.
+  Developer tab, field "EU Digital Service Act compliance status": **not present** on this account (Harold's
+  screenshots 2026-12-02). The Developer tab shows Account type **Individual**, Account status **Active**, and no
+  DSA field; its Verification Summary page shows "Legal Business Profile Verification", Verification Status
+  **Authorized**, "Business verification document: Provided". Consistent with Microsoft Learn describing the DSA
+  check for company accounts only. Nothing to declare; re-check if the account type changes to Company.
 
 ## Android vitals memory check (F366, Sprint 87)
 

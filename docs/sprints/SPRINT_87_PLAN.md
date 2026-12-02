@@ -215,7 +215,7 @@ added without re-deciding trader status.
 **Definition of Done**: default DoD. Effort for test time (F361): +0.
 
 **Model**: Haiku for R-2 docs; Opus main session for R-1 and R-3 (Harold's console, live).
-**Executed-by**: (filled at completion)
+**Executed-by**: Haiku sub-agent for R-2 docs; Opus 5.5 main session for R-1/R-3 (Harold's console readings) -- 21 min (task clock 2026-11-30 13:09 to 2026-12-02 00:17, 6 segment(s))
 **Step-types**: DOCS
 **Est-Effort**: 30-45m
 
