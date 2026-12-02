@@ -126,8 +126,19 @@ signing. `ci.yml` does not read them.
 
 ## Results (filled in as each part completes)
 
-- Part A: enrollment submitted: _(date)_; approved: _(date)_; seller name shown: _(text)_; Team ID recorded in
-  GitHub: _(yes/no)_.
+- Part A: enrollment submitted: 2026-10-27 (web, Enrollment ID `R6QG2A9SHS`); approved: 2026-11-24 (read
+  2026-12-01 from App Store Connect > Business: the Free Apps Agreement is Active, effective Nov 24, 2026 - Nov 23,
+  2027; the Membership details page shows renewal date November 24, 2027); program: Apple Developer Program,
+  enrolled as **Individual**; seller name shown: the account holder's legal name (Individual enrollment; not repeated
+  here); **Team ID `8Z9UL4G525`** (Membership details, read 2026-12-01); Team ID recorded in GitHub: no (Part D
+  pending).
+  - Open on the Business page 2026-12-01: (1) red banner: the EU Digital Services Act trader status is not yet
+    declared ("Complete Compliance Requirements", Task 1 / Part A Apple trader step); (2) yellow banner: "The Apple
+    Developer Program License Agreement has been updated and needs to be reviewed. In order to update your existing
+    apps and submit new apps, the Account Holder must review and accept the updated agreement"; the Free Apps
+    Agreement row reads "Active (New Agreement Available)".
+  - 2026-12-01: the App Store Connect Terms of Service (V100, last updated 04 June 2018; Apple's generic text, no
+    account data) saved OUTSIDE the repo: `D:\Data\Harold\spamfilter-multi\App Store Connect Terms of Service 20261201.pdf`.
 - Part B: iOS client created: _(date)_; restricted-scope status shown: _(text)_.
 - Part C: API key created: _(date)_; role: _(App Manager / Admin)_.
 - Part D: six secrets set: _(date)_.
@@ -143,8 +154,8 @@ signing. `ci.yml` does not read them.
     to be confirmed at enrollment.
   - 2026-10-27: the Apple Developer Program License Agreement was saved as a PDF, kept OUTSIDE the repo (the repo is
     public and the text is Apple's): `D:\Data\Harold\spamfilter-multi\Apple_Developer_Program_License_Agreement_LC644S5URF 20261027.pdf`.
-    UNVERIFIED: whether `LC644S5URF` in the file name is the Apple Team ID; read it from the Membership page in Part A
-    and record it here (F304 signing needs it; it is not a secret).
+    SETTLED 2026-12-01: `LC644S5URF` in the file name is NOT the Apple Team ID (the Membership details page shows
+    Team ID `8Z9UL4G525`); it is a reference in Apple's agreement download, not used by the build.
   - 2026-10-28: in the Apple Developer app (iPad), sign-in with the iCloud address showed the account's AOL address
     (inference: the same Apple Account, two addresses), and **Enroll Now** was greyed out. Cause: the web enrollment
     from 2026-10-27 already exists, Enrollment ID `R6QG2A9SHS` (a support reference, not a secret). Continue on the

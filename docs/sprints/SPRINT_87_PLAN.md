@@ -642,6 +642,15 @@ approved, the task stops on stopping criterion 2 and the rest moves on.
 **Model**: Opus main session -- *why not Haiku*: live console work with Harold, every result an external-state claim.
 **Executed-by**: (filled at completion)
 **Step-types**: DOCS
+
+**Execution notes**:
+- 2026-12-01 22:55, R-1 DONE from Harold's two screenshots: enrollment approved (Free Apps Agreement Active from
+  Nov 24, 2026; renewal Nov 24, 2027), Individual, **Team ID `8Z9UL4G525`**; `LC644S5URF` is not the Team ID.
+  Recorded in IOS_SETUP.md "Results" Part A (no address or phone written). The enrollment is approved, so stopping
+  criterion 2 does not apply; R-2 to R-5 continue.
+- Found on the Business page: an updated Apple Developer Program License Agreement waits for the Account Holder.
+  Apple's banner says it blocks updating apps and submitting new apps; whether it also blocks a TestFlight upload is
+  unverified -- accepting it before Task 12 removes the question. The EU trader status (R-5) is not yet declared.
 **Est-Effort**: 45-90m plus Harold's console time
 
 ### Task 11 -- F374: Gmail App Password help panel is unreadable in the dark theme (Priority 46) (#601)
