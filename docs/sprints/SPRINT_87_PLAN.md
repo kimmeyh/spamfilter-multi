@@ -887,6 +887,14 @@ Windows and Android builds are never run at the same time.
   Not rehearsable (the Fold). Precondition: 0.26.0 installed on the Fold: the 2026-11-30 pull shows the 0.26.0 log
   (19:24-19:28). Both lines are written only when their event happens (Android stops the worker; a connect fails), so
   a pull can come back with neither.
+  Result (pull 2026-12-06 00:00, `pull-phone-screenshots.ps1 -Sprint 87 -Days 7`, 8 logs 2026-11-29 to 12-05):
+  - F347: PASS. Two `phase=tcp+tls` lines (`diag_v0.26.0_2026-12-03.log` 16:31:35, network=wifi;
+    `diag_v0.26.0_2026-12-05.log` 18:09:17, network=vpn), each beside its AOL "Connection reset by peer" error.
+  - F346: NOT OBSERVED. 0 `[worker/android]` stop lines and 0 `powerSave=` lines in all 8 logs: Android did not stop
+    a background scan in 7 days, so the line had no event to record. Open as register q21.
+  - Health (`phone-log-health.py`): AOL 833 starts, 779 completed, 43 refused, 0 unfinished, 11 errors. 9 of the 11
+    are on 0.25.0 (2026-11-29, 20 s connect timeouts and one TLS handshake drop); 2 on 0.26.0 (the two F347 lines
+    above). Gmail 6 of 6 completed.
 - MV-3 (F373): the Sprint 87 dev APK runs on the emulator (the phone takes no DEV build). Rehearsed: Task 3 AC-2,
   `run-integration-tests.py` 5 passed, 0 failed. Nothing for Harold to do.
 - MV-4 (F67b, Task 13): the iPhone device check from the TestFlight build. Not rehearsable; blocked on Task 10

@@ -21,7 +21,7 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### Open
 
-- none
+- q21. MV-2 F346 stop line not observed in 7 days of Fold logs: how to close MV-2
 
 ### Tracked (answered "e": checked against each sprint's findings at Phase 7.5)
 
@@ -282,6 +282,26 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 - **Recommendation**: 1.
 - **Answer (Harold, 2026-11-28)**: "q16. a". Read as the first option, 1: backlog card F370 added to
   `docs/ALL_SPRINTS_MASTER_PLAN.md`.
+
+### q21. MV-2 F346 stop line not observed in 7 days of Fold logs: how to close MV-2
+- **Asked**: Sprint 87 Phase 5.3, 2026-12-06. **Status**: OPEN.
+- **What it decides**: whether MV-2 (carried from Sprint 86) closes with F347 confirmed and F346 still unseen, or
+  stays open until the phone records a stop.
+- **Evidence**: the 2026-12-06 pull (8 logs, 2026-11-29 to 12-05, 0.26.0 from 2026-11-30 19:24) has two F347
+  `phase=tcp+tls` lines (12-03 16:31, 12-05 18:09) and no F346 line. There are 0 `[worker/android]` stop lines,
+  so Android never stopped a background scan in that window. The F346 line is written only in the stop handler
+  (`android_background_scan_worker.dart` `readState`, about line 148), so no stop means no line. That is not a
+  defect. The unit tests for the line passed in Sprint 86.
+- **Options**:
+  1. Close MV-2: F347 validated, F346 validated by unit tests only. Record a standing check: every later Fold pull
+     greps for `powerSave=`, and the first stop line found is checked then (Recommendation). Pro: MV is not held by
+     an event nobody controls. Con: the field proof of F346 comes later, outside this sprint.
+  2. Keep MV-2 open in Sprint 87 and pull again before the retrospective. Pro: one more chance in the field. Con: a
+     stop has not happened in 7 days, so a few more days probably add nothing, and the sprint waits.
+  3. Try to cause a stop: turn on Power saving on the Fold during a background scan, then pull. UNVERIFIED that
+     Power saving makes Android stop the worker; it may only delay the next run. Pro: could give the line today.
+     Con: may prove nothing and costs a test round.
+- **Recommendation**: 1.
 
 ### q20. F367 parity gates: Windows MSIX capabilities and iPhone usage descriptions
 - **Asked**: Sprint 87 Phase 3 (plan approval), 2026-11-30. **Status**: CLOSED.
