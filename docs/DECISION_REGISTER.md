@@ -21,7 +21,7 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### Open
 
-- q21. MV-2 F346 stop line not observed in 7 days of Fold logs: how to close MV-2
+(none)
 
 ### Tracked (answered "e": checked against each sprint's findings at Phase 7.5)
 
@@ -30,6 +30,7 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### Closed
 
+- q21. MV-2 F346 stop line not observed -- answered a (option 1), MV-2 closed, standing `powerSave=` check (Harold, 2026-12-09)
 - q18. 0.26.0 upload status -- answered 1, both uploaded and submitted (Harold, 2026-11-30)
 - q19. Add F304 to Sprint 87 -- answered 3, F304 and the F67b device check added (Harold, 2026-11-30)
 - q20. F367 parity gates -- answered 1, Windows and iPhone gates in Task 4 (Harold, 2026-11-30)
@@ -284,7 +285,7 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
   `docs/ALL_SPRINTS_MASTER_PLAN.md`.
 
 ### q21. MV-2 F346 stop line not observed in 7 days of Fold logs: how to close MV-2
-- **Asked**: Sprint 87 Phase 5.3, 2026-12-06. **Status**: OPEN.
+- **Asked**: Sprint 87 Phase 5.3, 2026-12-06. **Status**: CLOSED.
 - **What it decides**: whether MV-2 (carried from Sprint 86) closes with F347 confirmed and F346 still unseen, or
   stays open until the phone records a stop.
 - **Evidence**: the 2026-12-06 pull (8 logs, 2026-11-29 to 12-05, 0.26.0 from 2026-11-30 19:24) has two F347
@@ -302,6 +303,9 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
      Power saving makes Android stop the worker; it may only delay the next run. Pro: could give the line today.
      Con: may prove nothing and costs a test round.
 - **Recommendation**: 1.
+- **Answer (Harold, 2026-12-09)**: "q21. a" (read as option 1, the first option). Done: MV-2 closed in
+  `SPRINT_87_PLAN.md`; F347 validated on the Fold, F346 by unit tests; the standing `powerSave=` check runs on every
+  later Fold pull.
 
 ### q20. F367 parity gates: Windows MSIX capabilities and iPhone usage descriptions
 - **Asked**: Sprint 87 Phase 3 (plan approval), 2026-11-30. **Status**: CLOSED.

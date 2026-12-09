@@ -170,6 +170,12 @@ signing. `ci.yml` does not read them.
     cloud-managed distribution certificate. A team key's access cannot be changed after it is generated, so the fix
     is a new **Admin** team key and new `ASC_KEY_ID` and `ASC_KEY_P8` secrets (the Issuer ID is the same). Part C
     step 5 should read **Admin** for this workflow.
+  - Attempt 4 (2026-12-09 08:24, new Admin team key, both secrets reset 08:18 and 08:24): PASSED. Run 46818543105
+    attempt 4: `** ARCHIVE SUCCEEDED **`, then "Upload succeeded." and `** EXPORT SUCCEEDED **` at 08:41 EST.
+    **First TestFlight build: 0.26.1 (25)**, `my_email_spam_filter.ipa`, now processing in App Store Connect.
+    App Store Connect warning: "This app was built with the iOS 26.5 SDK. Starting April 2027, iOS and iPadOS apps
+    must be built with the iOS 27 SDK or later, included in Xcode 27 or later". The runner image must move to Xcode
+    27 before April 2027.
 - Deviations from this guide:
   - 2026-10-26, Part A step 1: the request to open a new Apple Account failed. Harold: *"could be due to PHP issue
     or other"*; cause unknown. Retry planned 2026-10-27.

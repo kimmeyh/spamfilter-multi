@@ -891,7 +891,9 @@ Windows and Android builds are never run at the same time.
   - F347: PASS. Two `phase=tcp+tls` lines (`diag_v0.26.0_2026-12-03.log` 16:31:35, network=wifi;
     `diag_v0.26.0_2026-12-05.log` 18:09:17, network=vpn), each beside its AOL "Connection reset by peer" error.
   - F346: NOT OBSERVED. 0 `[worker/android]` stop lines and 0 `powerSave=` lines in all 8 logs: Android did not stop
-    a background scan in 7 days, so the line had no event to record. Open as register q21.
+    a background scan in 7 days, so the line had no event to record. Register q21 answered "a" (option 1,
+    Harold, 2026-12-09 08:42): MV-2 CLOSED. F347 validated on the Fold; F346 validated by unit tests. Standing
+    check: every later Fold pull greps for `powerSave=`, and the first stop line found is checked then.
   - Health (`phone-log-health.py`): AOL 833 starts, 779 completed, 43 refused, 0 unfinished, 11 errors. 9 of the 11
     are on 0.25.0 (2026-11-29, 20 s connect timeouts and one TLS handshake drop); 2 on 0.26.0 (the two F347 lines
     above). Gmail 6 of 6 completed.
