@@ -152,6 +152,18 @@ signing. `ci.yml` does not read them.
 - Part D: six secrets set: 2026-12-02 00:31-00:35 local (`gh secret list` read 00:36, names and dates only):
   `APPLE_TEAM_ID`, `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8`, `IOS_GMAIL_CLIENT_ID`,
   `IOS_GMAIL_REVERSED_CLIENT_ID`.
+- Signing prerequisites found by the first TestFlight run (run 46818543105, 2026-12-02, archive step):
+  - Automatic signing archives with a development profile, and Apple issues one only to a team with a registered
+    device. Log: "Your team has no devices from which to generate a provisioning profile." Apple: "You need a
+    registered device to create a development or ad hoc provisioning profile"
+    (https://developer.apple.com/help/account/devices/register-a-single-device).
+  - One device registered 2026-12-08 (an iPad, platform iOS; the UDID is not written here). Any registered iOS
+    device works: the archive is never installed on it. The Apple Devices app for Windows shows the UDID on the
+    device page (Harold's screenshot, 2026-12-08).
+  - App ID `com.myemailspamfilter` registered (Identifiers list, name MyEmailSpamFilter) and the App Store Connect
+    app record created: name MyEmailSpamFilter, iOS 1.0 "Prepare for Submission" (Harold's screenshots,
+    2026-12-08). TestFlight builds upload into this record.
+  - Re-run of the failed job: attempt 2, started 2026-12-09 00:03.
 - Deviations from this guide:
   - 2026-10-26, Part A step 1: the request to open a new Apple Account failed. Harold: *"could be due to PHP issue
     or other"*; cause unknown. Retry planned 2026-10-27.
