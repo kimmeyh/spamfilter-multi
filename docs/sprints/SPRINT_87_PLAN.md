@@ -1002,3 +1002,13 @@ Windows and Android builds are never run at the same time.
   `mobile-app/NEW_DEVELOPER_SETUP.md`, which does not exist (the file is `mobile-app/docs/DEVELOPER_SETUP.md`);
   recorded for 7.5. Clock: the agent segment again stayed open after the hand-back (same cause as Task 4), so the
   ledger overstates the minutes.
+- **UserPromptSubmit hook timeouts from the security-guidance plugin (Harold, 2026-12-09, for 7.5).** On two
+  prompts in Manual Validation, Claude Code reported: "UserPromptSubmit hook [bash
+  "${CLAUDE_PLUGIN_ROOT}/hooks/sg-python.sh" "${CLAUDE_PLUGIN_ROOT}/hooks/security_reminder_hook.py"] did not
+  finish within 30 seconds of the message. Claude's tools no longer wait for it, so its work may not be done."
+  The hook comes from the `security-guidance@claude-plugins-official` plugin, not from this repo's
+  `.claude/hooks/`. Effect: each prompt waits 30 s, and the security reminder may not run. Cause **unknown**.
+  Candidates, not checked: slow Python start (the 2026-11-30 process-start floor was 1,179 ms for `cmd /c exit`),
+  a Norton scan of the script, or the hook's own work. Settles it: time the hook by hand with a sample payload,
+  or start Claude Code with `--debug` and read its output. 7.5 options to weigh: fix the cause, raise the
+  plugin hook timeout, or turn off the plugin hook if the repo hooks already cover its checks.
