@@ -157,13 +157,19 @@ signing. `ci.yml` does not read them.
     device. Log: "Your team has no devices from which to generate a provisioning profile." Apple: "You need a
     registered device to create a development or ad hoc provisioning profile"
     (https://developer.apple.com/help/account/devices/register-a-single-device).
-  - One device registered 2026-12-08 (an iPad, platform iOS; the UDID is not written here). Any registered iOS
+  - One device registered 2026-12-09 (an iPad, type iPad; the UDID is not written here; Devices list screenshot).
+    Attempt 2 (00:03) failed with the same "no devices" error because the registration had not been submitted yet;
+    attempt 3 started 00:24 after it was. Any registered iOS
     device works: the archive is never installed on it. The Apple Devices app for Windows shows the UDID on the
     device page (Harold's screenshot, 2026-12-08).
   - App ID `com.myemailspamfilter` registered (Identifiers list, name MyEmailSpamFilter) and the App Store Connect
     app record created: name MyEmailSpamFilter, iOS 1.0 "Prepare for Submission" (Harold's screenshots,
     2026-12-08). TestFlight builds upload into this record.
-  - Re-run of the failed job: attempt 2, started 2026-12-09 00:03.
+  - Attempt 3 (2026-12-09 00:24): the signed archive PASSED; `-exportArchive` failed in 12 s with
+    "error: exportArchive Cloud signing permission error". The App Manager team key (Part C step 5) cannot use a
+    cloud-managed distribution certificate. A team key's access cannot be changed after it is generated, so the fix
+    is a new **Admin** team key and new `ASC_KEY_ID` and `ASC_KEY_P8` secrets (the Issuer ID is the same). Part C
+    step 5 should read **Admin** for this workflow.
 - Deviations from this guide:
   - 2026-10-26, Part A step 1: the request to open a new Apple Account failed. Harold: *"could be due to PHP issue
     or other"*; cause unknown. Retry planned 2026-10-27.
