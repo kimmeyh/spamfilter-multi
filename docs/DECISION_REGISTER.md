@@ -21,7 +21,7 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### Open
 
-(none)
+- q22. Apple flagged TestFlight build 25 for missing camera and photo library purpose strings: how to fix
 
 ### Tracked (answered "e": checked against each sprint's findings at Phase 7.5)
 
@@ -283,6 +283,38 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 - **Recommendation**: 1.
 - **Answer (Harold, 2026-11-28)**: "q16. a". Read as the first option, 1: backlog card F370 added to
   `docs/ALL_SPRINTS_MASTER_PLAN.md`.
+
+### q22. Apple flagged TestFlight build 25 for missing camera and photo library purpose strings: how to fix
+- **Asked**: Sprint 87 Phase 5.3, 2026-12-09 10:18. **Status**: OPEN.
+- **What it decides**: how Task 12 gets a TestFlight build Apple accepts. Adding an iPhone usage-description key
+  needs Harold's approval (q20 gate, `test/policy/platform_permissions_test.dart`, allowed set empty today).
+- **Evidence**: App Store Connect email, 2026-12-09 08:41, build 0.26.1 (25): "Please correct the following issues
+  and upload a new binary": ITMS-90683 missing `NSPhotoLibraryUsageDescription` and `NSCameraUsageDescription`
+  ("If you're using external libraries or SDKs, they may reference APIs that require a purpose string. While your
+  app might not use these APIs, a purpose string is still required."). Listed as not required: ITMS-90683
+  `NSLocationWhenInUseUsageDescription`, and ITMS-90725 (iOS 27 SDK from April 2027). Source of camera and photos:
+  `file_picker` 8.3.7. Its `Package.swift:28` always defines `PICKER_MEDIA`, and the app builds plugins through Swift
+  Package Manager (no Podfile), so the CocoaPods `PICKER_MEDIA=false` switch does not apply. The app calls only
+  `FileType.any`, `FileType.custom`, save and `getDirectoryPath` (`yaml_import_export_screen.dart`,
+  `settings_screen.dart:1564`), which all take the document picker (`FilePickerPlugin.m:120-160`). So the media
+  picker code is never run and the strings would never be shown. The location source was not looked up. The re-upload
+  also needs a build number above 25 (pubspec `0.26.1+25`).
+- **Options**:
+  1. Add `NSCameraUsageDescription` and `NSPhotoLibraryUsageDescription` to `ios/Runner/Info.plist` with plain
+     strings ("MyEmailSpamFilter does not use the camera. This entry is required because a file-picker component
+     in the app contains camera code."; the same for the photo library), add both keys to the allowed set in
+     `platform_permissions_test.dart`, raise the build to `0.26.1+26`, and re-run the TestFlight job
+     (Recommendation). Pro: build today; MV-4 can start; no code change. Con: two declared permissions the app never
+     asks for; App Review for a public release might question the wording (unverified; internal TestFlight builds
+     are not reviewed).
+  2. Option 1 plus `NSLocationWhenInUseUsageDescription`. Pro: clears the location warning before it becomes
+     required. Con: a third unused permission; Apple says it is not required now.
+  3. Replace `file_picker` on iOS with a document-only picker or the share sheet, so the camera and photo code is
+     not in the app. Backlog card; MV-4 waits for it. Pro: no unused permission. Con: code change in import, export
+     and folder pick; TestFlight stays blocked this sprint.
+  4. Fork `file_picker` to drop `PICKER_MEDIA` from its `Package.swift`. Pro: no unused permission, small change.
+     Con: a fork to keep current with each upgrade.
+- **Recommendation**: 1, with option 3 as a backlog card for before a public App Store release.
 
 ### q21. MV-2 F346 stop line not observed in 7 days of Fold logs: how to close MV-2
 - **Asked**: Sprint 87 Phase 5.3, 2026-12-06. **Status**: CLOSED.

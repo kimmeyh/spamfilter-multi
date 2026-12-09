@@ -1043,3 +1043,9 @@ Windows and Android builds are never run at the same time.
   outside what it reads, so Harold found it by eye. Sibling count: 24 `Colors.grey[600|700|800]` uses in 8 files
   under `lib/ui/` (Grep 2026-12-09), not reviewed one by one. Candidate for 7.5: extend the gate to flag a fixed
   grey text color in any widget that is shown in the dark theme, or a backlog card to sweep the 24.
+- **Task 12: Apple's binary scan flagged purpose strings that the Info.plist gate cannot see (2026-12-09, for
+  7.5).** Build 25 uploaded, then App Store Connect returned ITMS-90683 for camera and photo library: the code is in
+  `file_picker` 8.3.7, not in the app's own Info.plist, and the q20 gate states it does not read what a plugin adds.
+  The failure was found after a 17-minute signed run and an upload. Candidate for 7.5: a check that lists the
+  privacy-sensitive frameworks each iOS plugin links (or a dry-run validation with `xcrun altool --validate-app`
+  before upload, unverified that it reports ITMS-90683).

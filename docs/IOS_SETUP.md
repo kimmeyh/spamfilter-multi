@@ -176,6 +176,9 @@ signing. `ci.yml` does not read them.
     App Store Connect warning: "This app was built with the iOS 26.5 SDK. Starting April 2027, iOS and iPadOS apps
     must be built with the iOS 27 SDK or later, included in Xcode 27 or later". The runner image must move to Xcode
     27 before April 2027.
+  - Build 25 after the upload (App Store Connect email 08:41): REJECTED for TestFlight, ITMS-90683, missing
+    `NSPhotoLibraryUsageDescription` and `NSCameraUsageDescription` (code in `file_picker` 8.3.7, compiled in
+    through Swift Package Manager). Decision open as register q22.
 - Deviations from this guide:
   - 2026-10-26, Part A step 1: the request to open a new Apple Account failed. Harold: *"could be due to PHP issue
     or other"*; cause unknown. Retry planned 2026-10-27.
