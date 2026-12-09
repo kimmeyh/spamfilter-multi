@@ -7,7 +7,78 @@ Manual Validation complete
 Sprint 8n Manual Validation Feedback 
 
 ---------------------------------------------------------------------------------------------------------
-Sprint 87 Manual Validation Feedback
+Sprint 87 Manual Validation Feedback and further Apple setup
+
+  Apple's page confirms the rule: "You need a registered device to create a development or ad hoc provisioning profile"
+  (https://developer.apple.com/help/account/devices/register-a-single-device). The code and the six secrets are fine: the unsigned build and its tests passed, and
+  the secrets check passed. When you register your iPhone, I re-run only the failed job, which takes about 10 minutes. Of the 120-minute limit for fixing signing, I
+  have used 62 minutes.
+
+  Step 1: Get your iPhone's UDID (needed now)
+  Apple's pages do not say where Windows shows the UDID. These steps are from memory and are unverified:
+  1. Connect the iPhone to the PC with a cable, unlock it, and tap Trust if asked.
+  2. Open the Apple Devices app (or iTunes for Windows) and select the iPhone.
+  3. Click the Serial Number text one or more times. It changes to show the UDID, a 25 or 40 character code.
+  4. If neither app shows it, tell me and I will find another way.
+
+  Step 2: Register the iPhone (needed now)
+  These are Apple's steps, quoted from the page above. Required role: Account Holder or Admin, so your account can do this.
+  1. Open https://developer.apple.com/account > Certificates, Identifiers & Profiles.
+  2. "Click Devices in the sidebar, then click the add button (+) on the top left."
+  3. "Select the platform, enter a device name, and the Unique Device Identifier (UDID)." Platform: iOS. Name: for example Harold iPhone.
+  4. "Click Continue." Then "Review the registration information, then click Register."
+  5. Tell me "device registered". You do not need to send me the UDID.
+
+  Step 3: Create the App Store Connect app record (still needed)
+  The upload step has not run yet, so the run cannot show yet whether the record is needed. The record has to exist anyway, because TestFlight lives inside it.
+  1. Open https://appstoreconnect.apple.com/ > Apps > the blue + > New App.
+  2. Fill in the form:
+     - Platforms: iOS.
+     - Name: MyEmailSpamFilter. If Apple says the name is taken, try MyEmailSpamFilter - Spam Filter.
+     - Primary Language: English (U.S.).
+     - Bundle ID: com.myemailspamfilter.
+     - SKU: myemailspamfilter-ios.
+     - User Access: Full Access.
+  3. If com.myemailspamfilter is not in the Bundle ID list, register it:
+     a. Go to Certificates, Identifiers & Profiles > Identifiers > +.
+     b. Select App IDs > App.
+     c. Description: MyEmailSpamFilter. Select Explicit and enter com.myemailspamfilter.
+     d. Leave every capability unticked, then select Continue > Register.
+  4. Select Create, and tell me "app created" plus the name you used.
+
+  Possible next failure (unverified, nothing to do now)
+  The API key has the App Manager role. Signing on the build server needs a development certificate and a cloud-managed distribution certificate. Apple's pages say
+  those certificates need extra access to Certificates, Identifiers & Profiles. I could not find whether an App Manager team key has that access.
+  - If the re-run fails with a certificate or permission error, the fix is a new key.
+    a. Create the key at App Store Connect > Users and Access > Integrations > App Store Connect API > Team Keys > +, with Access set to Admin.
+    b. Update two GitHub secrets: the key ID and the .p8 contents. The issuer ID does not change.
+  - I will give you the exact secret names if it comes to that.
+
+ What your screenshots confirm
+  - The App ID com.myemailspamfilter (name MyEmailSpamFilter) is registered.
+  - The App Store Connect record "MyEmailSpamFilter" exists: iOS 1.0, "Prepare for Submission". TestFlight builds upload into this record.
+  - I assumed you clicked Register for the iPad, because you went on to the next steps. If the run fails with the same "no devices" error, check the Devices list on
+    that page.
+
+  What I recorded (commit a296331e, pushed)
+  - docs/IOS_SETUP.md: why the first run failed, one iPad registered (the UDID is not written to the repo), the App ID and app record created, and the re-run start
+    time. It also notes that the Apple Devices app shows the UDID, which I had marked as unverified.
+  - Task 12 time record: it had stayed open from Dec 2 to now and showed 10,046 minutes. I set the end of that segment back to 01:41 on Dec 2, my last work before
+    the wait for the Apple setup. The record now shows 64 minutes, with a new segment open since 00:03.
+  - I also committed your file 0SF Testing Feedback - all.txt with a neutral message (04494a33).
+
+***NEXT***
+  When the run finishes
+  - If it passes: the build appears in App Store Connect > MyEmailSpamFilter > TestFlight after Apple processes it, which can take several minutes. Then:
+    a. Go to Internal Testing and select +. Create a group and add yourself.
+    b. Install the build on your iPhone with the TestFlight app.
+    c. Run MV-4 (the list is below).
+  - If it fails with a certificate or permission error: the API key's App Manager role is the likely cause. I could not verify this. The fix:
+    a. Create a new key with Admin access: App Store Connect > Users and Access > Integrations > App Store Connect API > Team Keys > +.
+    b. Update the GitHub secrets ASC_KEY_ID and ASC_KEY_P8. ASC_ISSUER_ID stays the same.
+
+
+
   6. Manual Validation steps
   - MV-1 (F371, Windows DEV, app already running):
     a. In the Windows DEV app, select View Scan History.
