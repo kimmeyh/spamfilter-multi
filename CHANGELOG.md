@@ -26,6 +26,10 @@ Format: `- **type**: Description (Issue #N)` where type is feat|fix|chore|docs
 
 ## [Unreleased]
 
+### 2026-12-09 (Sprint 87)
+
+- **fix**: The numbered steps in each provider's Setup dialog (AOL, Yahoo, iCloud, Gmail, Custom IMAP) now use the theme's text color, so they are as readable as the text above and below them in dark mode (they were a fixed dim grey). The Choose Your Email Provider page now shows a scroll bar at all times, as the Help screen does (Sprint 87 Manual Validation)
+
 ### 2026-12-01 (Sprint 87)
 
 - **chore**: Android build toolchain upgraded to Gradle 9.1.0, Android Gradle Plugin 9.0.1 and Kotlin 2.3.20, so the release build no longer warns that the old versions will soon be dropped; built-in Kotlin and the new DSL stay off for now because six pub plugins and Flutter 3.47.4 cannot build with them (backlog F377) (Issue #594)

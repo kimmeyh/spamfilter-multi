@@ -22,6 +22,17 @@ class PlatformSelectionScreen extends StatefulWidget {
 }
 
 class _PlatformSelectionScreenState extends State<PlatformSelectionScreen> {
+  /// Shared by the Scrollbar and the SingleChildScrollView so the thumb is
+  /// always visible (Sprint 87 MV-5, Harold: the page needs a scroll bar on
+  /// Windows). Same pattern as the Help screen.
+  final ScrollController _scrollController = ScrollController();
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
   /// Get all supported platforms for display (excludes demo - handled separately)
   List<PlatformInfo> _getSupportedPlatforms() {
     final allPlatforms = PlatformRegistry.getSupportedPlatforms();
@@ -103,8 +114,12 @@ class _PlatformSelectionScreenState extends State<PlatformSelectionScreen> {
         mainAxisSize: MainAxisSize.max,
         children: [
           const ScreenVersionLine(),
-          Expanded(child: SelectionArea(
+          Expanded(child: Scrollbar(
+          controller: _scrollController,
+          thumbVisibility: true,
+          child: SelectionArea(
           child: SingleChildScrollView(
+            controller: _scrollController,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -173,7 +188,7 @@ class _PlatformSelectionScreenState extends State<PlatformSelectionScreen> {
               ],
             ),
           ),
-        )),
+        ))),
         ],
       ),
       ),
@@ -662,7 +677,13 @@ class _SetupInstructionsDialogState extends State<_SetupInstructionsDialog> {
           Expanded(
             child: Text(
               text,
-              style: TextStyle(fontSize: 13, color: Colors.grey[700]),
+              // Sprint 87 MV-5 (Harold): a fixed grey[700] was dim on the
+              // dark dialog; onSurface matches the text above and below in
+              // both themes.
+              style: TextStyle(
+                fontSize: 13,
+                color: Theme.of(context).colorScheme.onSurface,
+              ),
             ),
           ),
         ],

@@ -800,6 +800,24 @@ asked as a numbered question at handover when decision-class or 4+ code files / 
 **Step-types**: DOCS, FIX
 **Est-Effort**: 15-60m [estimate unverified]
 
+### Task 15 -- Manual Validation fixes: setup dialog step text and provider page scroll bar (no card)
+
+**Value**: Harold's MV-5 feedback (2026-12-09): the numbered setup steps in every provider's Setup dialog are hard
+to read in dark mode, and the Choose Your Email Provider page has no visible scroll bar on Windows.
+**Requirements**: R-1: the step text in `_SetupInstructionsDialogState._buildStep` uses the theme's on-surface
+color (white in dark mode, as the text above and below), not the fixed `Colors.grey[700]`. R-2: the provider page
+shows an always-visible scroll bar, mirroring the existing Help screen pattern (`help_screen.dart`,
+`Scrollbar(thumbVisibility: true)` with a shared `ScrollController`).
+**Acceptance criteria**: AC-1: a widget test opens a Setup dialog in the dark theme and asserts the step text color
+equals `colorScheme.onSurface`. AC-2: a widget test finds a `Scrollbar` with `thumbVisibility: true` on the
+provider page. AC-3: Harold sees both on the Windows DEV app (Setup dialog for AOL, Yahoo, iCloud, Gmail, Custom
+IMAP; the provider page scroll bar).
+**Model**: Opus 5.5 main session -- *why not Haiku*: a fix in the middle of Manual Validation, one file, done
+in-line with Harold's feedback.
+**Executed-by**: (filled at completion)
+**Step-types**: FIX, TEST
+**Est-Effort**: 15-45m [estimate unverified]
+
 ## Execution order
 
 1. Task 0 (version), then Tasks 1, 2 and 10 R-1 in one Harold console sitting early (Play Console, then Apple).
@@ -905,6 +923,11 @@ Windows and Android builds are never run at the same time.
   Rehearsed: dark mode by looking, 2026-12-01 12:12 (scratchpad `mv5_1_panel_dark.png`, path in 5.1.5 above); light
   mode by `app_password_help_contrast_test` (every text in the panel readable in the light theme, passes in the 5.2
   run). Precondition: Windows dark mode now: AppsUseLightTheme 0 (registry read 11:39).
+  Result (Harold, 2026-12-09, images 53-58): the provider Setup dialogs (AOL, Yahoo, Gmail, iCloud, Custom IMAP)
+  are "a little hard to read in dark mode. Can you make the text for #1-#5 white like the other text above and
+  below." Also: "for Windows app, can you add a scroll bar on the right hand side for the Choose Your Email
+  Provider page". Both fixed in Task 15; re-check on the rebuilt DEV app.
+- MV-1 result (Harold, 2026-12-09): "mv-1 working as expected". PASS.
 - Steps are rehearsed at 5.1.9 and re-presented in full at handover.
 - 5.1.2 open findings: none.
 
@@ -1014,3 +1037,9 @@ Windows and Android builds are never run at the same time.
   a Norton scan of the script, or the hook's own work. Settles it: time the hook by hand with a sample payload,
   or start Claude Code with `--debug` and read its output. 7.5 options to weigh: fix the cause, raise the
   plugin hook timeout, or turn off the plugin hook if the repo hooks already cover its checks.
+- **Task 15: a fixed dim grey in the Setup dialogs passed the F374 contrast gate (2026-12-09, for 7.5).** The step
+  text in `platform_selection_screen.dart` `_buildStep` was `Colors.grey[700]` on the theme's dark dialog surface.
+  The Task 11 text-contrast gate checks text inside a PINNED-color surface; a fixed text color on a THEME surface is
+  outside what it reads, so Harold found it by eye. Sibling count: 24 `Colors.grey[600|700|800]` uses in 8 files
+  under `lib/ui/` (Grep 2026-12-09), not reviewed one by one. Candidate for 7.5: extend the gate to flag a fixed
+  grey text color in any widget that is shown in the dark theme, or a backlog card to sweep the 24.
