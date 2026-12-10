@@ -185,7 +185,10 @@ signing. `ci.yml` does not read them.
     `** EXPORT SUCCEEDED **` at 19:10 UTC (14:10 EST). In the same run the "iOS Simulator screens" job failed:
     `Unable to find a device matching the provided destination specifier` for the Simulator it had created (only
     "My Mac" listed). The app compiled; the push run of the same commit (48618764208) passed that job. The failed
-    job was re-run alone at 14:31.
+    job was re-run alone at 14:31. The re-run was cancelled at its 100-minute limit (21:12 UTC): its Xcode build
+    took 895.6 s (95 s in the push run), then the capture step wrote no output for 70 minutes. Cause unknown; the
+    runner's Simulator logs or a third run would settle it. Not re-run again: the job only captures screenshots, and
+    the push run 48618764208 of the same commit passed it (capture step 31 minutes).
 - Deviations from this guide:
   - 2026-10-26, Part A step 1: the request to open a new Apple Account failed. Harold: *"could be due to PHP issue
     or other"*; cause unknown. Retry planned 2026-10-27.
