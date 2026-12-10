@@ -181,6 +181,11 @@ signing. `ci.yml` does not read them.
     through Swift Package Manager). Register q22 = 1 (Harold, 2026-12-10): both keys added to `Info.plist` with
     "does not use ... required because a file-picker component contains ... code" strings, both added to the
     allowed set in `test/policy/platform_permissions_test.dart`, build raised to 0.26.1 (26) and re-uploaded.
+  - Build 26 (run 48618976494, commit c62d6eac, 2026-12-10): `** ARCHIVE SUCCEEDED **`, "Upload succeeded." and
+    `** EXPORT SUCCEEDED **` at 19:10 UTC (14:10 EST). In the same run the "iOS Simulator screens" job failed:
+    `Unable to find a device matching the provided destination specifier` for the Simulator it had created (only
+    "My Mac" listed). The app compiled; the push run of the same commit (48618764208) passed that job. The failed
+    job was re-run alone at 14:31.
 - Deviations from this guide:
   - 2026-10-26, Part A step 1: the request to open a new Apple Account failed. Harold: *"could be due to PHP issue
     or other"*; cause unknown. Retry planned 2026-10-27.
