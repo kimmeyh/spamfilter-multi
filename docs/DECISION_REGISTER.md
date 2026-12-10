@@ -21,7 +21,7 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### Open
 
-- q22. Apple flagged TestFlight build 25 for missing camera and photo library purpose strings: how to fix
+(none)
 
 ### Tracked (answered "e": checked against each sprint's findings at Phase 7.5)
 
@@ -30,6 +30,7 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### Closed
 
+- q22. ITMS-90683 camera and photo library purpose strings -- answered 1, both keys added, build 0.26.1+26 (Harold, 2026-12-10)
 - q21. MV-2 F346 stop line not observed -- answered a (option 1), MV-2 closed, standing `powerSave=` check (Harold, 2026-12-09)
 - q18. 0.26.0 upload status -- answered 1, both uploaded and submitted (Harold, 2026-11-30)
 - q19. Add F304 to Sprint 87 -- answered 3, F304 and the F67b device check added (Harold, 2026-11-30)
@@ -285,7 +286,7 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
   `docs/ALL_SPRINTS_MASTER_PLAN.md`.
 
 ### q22. Apple flagged TestFlight build 25 for missing camera and photo library purpose strings: how to fix
-- **Asked**: Sprint 87 Phase 5.3, 2026-12-09 10:18. **Status**: OPEN.
+- **Asked**: Sprint 87 Phase 5.3, 2026-12-09 10:18. **Status**: CLOSED.
 - **What it decides**: how Task 12 gets a TestFlight build Apple accepts. Adding an iPhone usage-description key
   needs Harold's approval (q20 gate, `test/policy/platform_permissions_test.dart`, allowed set empty today).
 - **Evidence**: App Store Connect email, 2026-12-09 08:41, build 0.26.1 (25): "Please correct the following issues
@@ -315,6 +316,11 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
   4. Fork `file_picker` to drop `PICKER_MEDIA` from its `Package.swift`. Pro: no unused permission, small change.
      Con: a fork to keep current with each upgrade.
 - **Recommendation**: 1, with option 3 as a backlog card for before a public App Store release.
+- **Answer (Harold, 2026-12-10)**: "q22. 1"
+- **Done** (2026-12-10 13:36, Task 12): both keys and strings added to `ios/Runner/Info.plist`, both keys added to
+  `allowedIosUsageDescriptionKeys` in `test/policy/platform_permissions_test.dart` (its header names the reason),
+  pubspec `0.26.1+25` -> `0.26.1+26`, `flutter test test/policy` 207 passed, new signed TestFlight run dispatched.
+  The option 3 backlog card is recorded for Phase 7 (master plan backlog).
 
 ### q21. MV-2 F346 stop line not observed in 7 days of Fold logs: how to close MV-2
 - **Asked**: Sprint 87 Phase 5.3, 2026-12-06. **Status**: CLOSED.

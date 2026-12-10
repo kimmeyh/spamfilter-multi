@@ -178,7 +178,9 @@ signing. `ci.yml` does not read them.
     27 before April 2027.
   - Build 25 after the upload (App Store Connect email 08:41): REJECTED for TestFlight, ITMS-90683, missing
     `NSPhotoLibraryUsageDescription` and `NSCameraUsageDescription` (code in `file_picker` 8.3.7, compiled in
-    through Swift Package Manager). Decision open as register q22.
+    through Swift Package Manager). Register q22 = 1 (Harold, 2026-12-10): both keys added to `Info.plist` with
+    "does not use ... required because a file-picker component contains ... code" strings, both added to the
+    allowed set in `test/policy/platform_permissions_test.dart`, build raised to 0.26.1 (26) and re-uploaded.
 - Deviations from this guide:
   - 2026-10-26, Part A step 1: the request to open a new Apple Account failed. Harold: *"could be due to PHP issue
     or other"*; cause unknown. Retry planned 2026-10-27.

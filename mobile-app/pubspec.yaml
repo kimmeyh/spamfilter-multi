@@ -1,6 +1,6 @@
 name: my_email_spam_filter
 description: Cross-platform email spam filter app
-version: 0.26.1+25
+version: 0.26.1+26
 publish_to: 'none'
 
 environment:

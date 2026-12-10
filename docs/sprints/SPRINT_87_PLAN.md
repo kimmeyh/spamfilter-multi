@@ -1048,4 +1048,6 @@ Windows and Android builds are never run at the same time.
   `file_picker` 8.3.7, not in the app's own Info.plist, and the q20 gate states it does not read what a plugin adds.
   The failure was found after a 17-minute signed run and an upload. Candidate for 7.5: a check that lists the
   privacy-sensitive frameworks each iOS plugin links (or a dry-run validation with `xcrun altool --validate-app`
-  before upload, unverified that it reports ITMS-90683).
+  before upload, unverified that it reports ITMS-90683). Harold q22 = 1 (2026-12-10): both purpose strings added,
+  build 0.26.1+26 re-run. Phase 7 backlog item: replace `file_picker` on iOS with a document-only picker before a
+  public App Store release (q22 option 3), so the two unused permissions can be removed.
