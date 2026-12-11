@@ -919,6 +919,16 @@ Windows and Android builds are never run at the same time.
   `run-integration-tests.py` 5 passed, 0 failed. Nothing for Harold to do.
 - MV-4 (F67b, Task 13): the iPhone device check from the TestFlight build. Not rehearsable; blocked on Task 10
   (Harold's console steps) and Task 12 (first TestFlight build).
+  - **Result so far (2026-12-11 16:51, iPad, TestFlight 0.26.1 (26))**: 18 screenshots, `validation-screenshots/
+    sprint-87/IMG_0021.PNG` to `IMG_0038.PNG` (pulled over MTP from the iPad folder `202612_a`; the script's default
+    `DCIM` folder does not exist on an iPad). PASS: AOL IMAP read-only scan (235 found, 124 processed, 46 s, IMG_0021,
+    0034); Gmail added by App Password (IMAP) and scanned (IMG_0025-0029); Results, Review No Rule Items (IMG_0033),
+    Scan History (IMG_0030), Help (IMG_0035), Safe Senders 457 (IMG_0036), Rules 1824 (IMG_0037), Settings with the
+    diagnostic log writing (IMG_0038), demo scan (in Scan History); no content under the status bar on any screen.
+    NOT YET RUN: step 1 Accounts screen, step 3 Google Sign-In, step 7 Export to Files, step 8 notification prompt,
+    step 9 browser fallback. Findings: register q23 (a new Gmail IMAP account's first scan uses the Google Sign-In
+    folder list: "Folder not found: SPAM", IMG_0027) and q24 (safe-sender confirmations keep showing on later screens,
+    IMG_0023-0025). Minor: Settings "Pin Google OAuth certificates" text speaks only of Android (IMG_0038).
 - MV-5 (F374): the App Password help panel on the Windows DEV build with Windows in dark mode, then light mode.
   Rehearsed: dark mode by looking, 2026-12-01 12:12 (scratchpad `mv5_1_panel_dark.png`, path in 5.1.5 above); light
   mode by `app_password_help_contrast_test` (every text in the panel readable in the light theme, passes in the 5.2

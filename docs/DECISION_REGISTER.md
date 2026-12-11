@@ -21,7 +21,8 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### Open
 
-(none)
+- q23. A new Gmail (IMAP) account's first scan uses the Google Sign-In folder list ("Folder not found: SPAM")
+- q24. Safe-sender and rule confirmations queue up and keep showing on later screens
 
 ### Tracked (answered "e": checked against each sprint's findings at Phase 7.5)
 
@@ -284,6 +285,59 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 - **Recommendation**: 1.
 - **Answer (Harold, 2026-11-28)**: "q16. a". Read as the first option, 1: backlog card F370 added to
   `docs/ALL_SPRINTS_MASTER_PLAN.md`.
+
+### q24. Safe-sender and rule confirmations queue up and keep showing on later screens
+- **Asked**: Sprint 87 Phase 5.3 (MV-4, iPad), 2026-12-11 16:51. **Status**: OPEN.
+- **What it decides**: whether a burst of Results actions keeps showing its confirmations for minutes afterwards.
+- **What the user sees**: Harold added about 120 safe senders from the AOL Results screen (IMG_0022: "121 of 122
+  addressed"). On the Select Email Provider, Gmail Sign In Method and Gmail Account Setup screens (IMG_0023-0025,
+  4:38 pm) the bottom bar still showed older confirmations, one after another ("Added gitlab@mg.gitlab.com ...",
+  "nco.district@mvnu.edu ...", "googlenest@nest.com ..."). The record of every action (F231 session list) is kept.
+- **Evidence**: `results_display_screen.dart:2644` calls `ScaffoldMessenger.of(context).showSnackBar` with a 5 s
+  duration (8 s on failure) and no `hideCurrentSnackBar` first. Flutter's `showSnackBar` adds to a queue when one
+  is already showing, so about 120 confirmations take about 10 minutes to drain, on whatever screen is open. The
+  comment at :2648-2651 (and :373-379) says each new action REPLACES the current SnackBar; that is the reverse of
+  the behavior (mechanism comment wrong, CLAUDE.md IMP-2 class). Shared code: Windows and Android behave the same.
+  Pre-existing since F231 (Sprint 72), not added this sprint.
+- **Options**:
+  1. Call `hideCurrentSnackBar()` before each confirmation, so only the latest shows, and correct both comments;
+     add a widget test that two quick actions leave one SnackBar. One code file. The full list stays in the F231
+     session-activity view. (Recommendation) Pro: small, matches what the comment intended. Con: during a burst
+     only the last confirmation is readable (already true in practice, and the list keeps all of them).
+  2. Option 1 plus `clearSnackBars()` when leaving the Results screen. Pro: nothing follows the user to another
+     screen even for the last 5 s. Con: one more change in navigation code.
+  3. Backlog card for a later sprint. Pro: no change now. Con: the behavior stays on all platforms.
+- **Recommendation**: 1, done now as a Phase 5.3 fix task (one code file, under the size limit).
+
+### q23. A new Gmail (IMAP) account's first scan uses the Google Sign-In folder list ("Folder not found: SPAM")
+- **Asked**: Sprint 87 Phase 5.3 (MV-4, iPad), 2026-12-11 16:51. **Status**: OPEN.
+- **What it decides**: whether a newly added Gmail App Password (IMAP) account scans its Spam folder on its first
+  scan, and whether the Manual Scan screen shows the right folder list for it.
+- **What the user sees**: Gmail added by App Password (IMG_0025 "Platform: Gmail (IMAP) (gmail-imap)"). The Manual
+  Scan screen shows "Folders: INBOX, SPAM, Unwanted" (IMG_0026). The first scan shows the chip "Folder not found:
+  SPAM" (IMG_0027) and so did not scan Gmail's spam folder. The next scan (Scan History, IMG_0030) used INBOX,
+  Gmail/Spam, Unwanted.
+- **Evidence (mechanism from source; the iPad database was not read)**: the IMAP account id is the bare email
+  (`account_setup_screen.dart:641`). The scan screen resolves folders with `getEffectiveFolders`
+  (`scan_progress_screen.dart:1172`) BEFORE `startScan` creates the `accounts` row that stores `gmail-imap`
+  (`email_scan_provider.dart:520`, `:950`). With no row, `_providerDefaultsFor` falls back to `inferPlatformId`
+  (`settings_store.dart:223-224`), which maps any `@gmail.` address to `gmail`, the API adapter, whose default
+  list holds the API label `SPAM` (`settings_store.dart:162-163`), not the IMAP `[Gmail]/Spam` (`:129-132`). The
+  Manual Scan screen display uses `providerDefaultFolders`, the heuristic only (`:232-235`), so it shows `SPAM` for
+  this account even after the row exists. Shared code: Windows and Android behave the same for a new Gmail IMAP
+  account. Pre-existing (F202, Sprint 74), not added this sprint. The scan reports the skip (chip), so it is not
+  silent.
+- **Options**:
+  1. Write the `accounts` row with the platform id when the account is saved (in `_finishAccountAdded`), and make
+     the Manual Scan display read the stored platform; add a test that a new `gmail-imap` account with a bare
+     `@gmail.com` id resolves `[Gmail]/Spam` before its first scan. About 2-3 code files. (Recommendation) Pro:
+     fixes the first scan and the display at the cause. Con: touches account setup, a shared path.
+  2. Only change `inferPlatformId` to prefer `gmail-imap` when saved IMAP credentials exist for the id. Pro: one
+     file. Con: a heuristic on a heuristic; the display path has no credential lookup.
+  3. Backlog card for Sprint 88 with the evidence above. Pro: no change during MV. Con: every new Gmail IMAP user
+     misses Spam on the first scan until then.
+- **Recommendation**: 1, as a Phase 5.3 fix task; it changes when the `accounts` row is written (a development
+  decision), so it waits for your answer.
 
 ### q22. Apple flagged TestFlight build 25 for missing camera and photo library purpose strings: how to fix
 - **Asked**: Sprint 87 Phase 5.3, 2026-12-09 10:18. **Status**: CLOSED.
