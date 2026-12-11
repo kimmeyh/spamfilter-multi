@@ -832,9 +832,24 @@ record in this card what the change does to each (IMP-1). Existing abstraction c
 platform is the new one. AC-3: the mutation of the save-time write turns AC-1 red. AC-4: Harold sees "Folders:
 INBOX, [Gmail]/Spam, Unwanted" on the Manual Scan screen for a newly added Gmail (IMAP) account.
 **Signal fires on**: N/A (no new signal).
+**Callers and abstractions (R-3, done 2026-12-11)**: existing abstraction `AccountStore` (used only by two tests)
+extended with `upsertPlatform` (update `platform_id` if the row exists, else insert; history columns kept).
+Called from `account_setup_screen.dart` `_finishAccountAdded`, awaited before the scan screen opens. Every save
+path ends there: App Password (:672), Google Sign-In (:772, which also covers its WebView and manual-token
+fallbacks, reached only from `GmailOAuthScreen`), and Sign In Again (same screen, `signInAgainFor`). Unchanged:
+`EmailScanProvider._ensureAccountRow` and the Windows worker's `_ensureAccountInDatabase` (both insert-if-missing;
+they now find the row and do nothing); `refreshForReAdd` runs at the same time and touches only
+`last_history_id` on this row. `providerDefaultFolders` has no caller in `lib/` (the Manual Scan "Folders:" line
+reads `getEffectiveFolders`, `scan_progress_screen.dart:145`, :384), so R-2 needs no separate change. A failed
+write is logged and not fatal; a wrong folder name then shows on Results as "Folder not found" (existing chip).
+Not covered: an account-level folder override saved under the old sign-in method still wins (tier 2, by design).
+Unverified: whether IMG_0052 ("Folder not found: [Gmail]/Spam", completed 16:41) came from the stored platform or
+from such an override; the iPad database was not read.
+Tests: `q23_platform_at_save_test.dart` (6 tests: the baseline bug, first-scan folders, replace, history kept,
+wiring). Mutation KILLED: never inserts; never updates the platform; the save path does not await the write.
 **Model**: Opus 5.5 main session -- *why not Sonnet*: a development-decision change (when the row is written)
 made in the middle of Manual Validation, in-line with Harold's answer.
-**Executed-by**: (filled at completion)
+**Executed-by**: Opus 5.5 main session -- 12 min (task clock 2026-12-11 17:20 to 2026-12-11 17:32, 1 segment(s))
 **Step-types**: FIX, TEST
 **Est-Effort**: 30-60m [estimate unverified]
 
@@ -969,6 +984,21 @@ Windows and Android builds are never run at the same time.
     step 9 browser fallback. Findings: register q23 (a new Gmail IMAP account's first scan uses the Google Sign-In
     folder list: "Folder not found: SPAM", IMG_0027) and q24 (safe-sender confirmations keep showing on later screens,
     IMG_0023-0025). Minor: Settings "Pin Google OAuth certificates" text speaks only of Android (IMG_0038).
+  - **Second batch (2026-12-11 17:04, IMG_0039-0056)**: step 1 Accounts screen PASS (IMG_0039: AOL and Gmail
+    (IMAP), both "Background scanning is off"). Step 3 Google Sign-In PASS: the iOS sign-in prompt "Wants to Use
+    accounts.google.com to Sign In" (IMG_0041, 0047), the Google pages in the system sign-in sheet (IMG_0042-0046),
+    the testing-mode warning (IMG_0048) and the Gmail access page (IMG_0049-0050), then the app's "Account already
+    added (Gmail, App Password) ... Replace" dialog (IMG_0051). Step 7 Export to Files PASS: Files > Recents shows
+    the two exported YAML files at 4:45 pm (IMG_0053), so app exports are visible in Files. Step 8 notification
+    prompt: no prompt (Harold: "no notification pop-up appeared"). That is what this build's code does: the only
+    permission request is Android's (`background_scan_enabler.dart:64`), it runs only after a background schedule is
+    supported (:82; the iPad showed "Background scanning is on, but this device cannot run background scans",
+    IMG_0055), and `InitializationSettings` has no iOS entry (`scan_complete_notifier.dart:157-159`). The step
+    expected a prompt the code cannot show: the step was written without tracing the code (Sprint 75 IMP-5 class;
+    recorded for 7.5). Disposition: N/A on this build; iOS notifications come with iOS background scanning (backlog).
+    Seen also: on iOS the Background toggle can be turned on although nothing runs (IMG_0055), and Test Background
+    Scan says "not supported on this platform" (IMG_0056); both are honest messages, backlog with iOS background
+    scanning. IMG_0052 (Results, completed 16:41) shows "Folder not found: [Gmail]/Spam"; see Task 16.
 - MV-5 (F374): the App Password help panel on the Windows DEV build with Windows in dark mode, then light mode.
   Rehearsed: dark mode by looking, 2026-12-01 12:12 (scratchpad `mv5_1_panel_dark.png`, path in 5.1.5 above); light
   mode by `app_password_help_contrast_test` (every text in the panel readable in the light theme, passes in the 5.2

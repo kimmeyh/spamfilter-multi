@@ -28,6 +28,7 @@ Format: `- **type**: Description (Issue #N)` where type is feat|fix|chore|docs
 
 ### 2026-12-11 (Sprint 87)
 
+- **fix**: A newly added Gmail account that uses an App Password (IMAP) now scans its Spam folder on the first scan, and the Manual Scan screen shows "[Gmail]/Spam" for it (it showed "SPAM", the Google Sign-In folder name, and the first scan reported "Folder not found: SPAM"). When the same address is added again with a different sign-in method, the app now uses the new method's folder names (Sprint 87 Manual Validation, q23)
 - **fix**: Adding many safe senders or block rules in a row from the Results screen no longer leaves their confirmations showing, one after another, for minutes on the screens you open next. Each new confirmation now replaces the one on screen; the full list stays under "What happened in this session" (Sprint 87 Manual Validation, q24)
 
 ### 2026-12-09 (Sprint 87)

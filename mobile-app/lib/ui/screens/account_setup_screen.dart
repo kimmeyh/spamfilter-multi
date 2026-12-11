@@ -14,6 +14,8 @@ import '../../core/providers/email_scan_provider.dart';
 import '../../core/security/imap_certificate_trust.dart';
 import '../../core/security/imap_host_policy.dart';
 import '../../core/services/data_deletion_service.dart';
+import '../../core/storage/account_store.dart';
+import '../../core/storage/database_helper.dart';
 import '../../core/storage/settings_store.dart';
 import '../../util/error_messages.dart';
 import '../../util/redact.dart';
@@ -711,6 +713,18 @@ class _AccountSetupScreenState extends State<AccountSetupScreen> {
       _logger.w('F324: could not clear the old sign-in state for '
           '${Redact.accountId(accountId)}: $e');
     });
+    // q23 (Sprint 87): store the platform NOW, so the scan screen's folder
+    // list (and the first scan) use this sign-in method's folder names. It was
+    // written only when a scan started, after the folders had been resolved
+    // from the email heuristic. Awaited below, before the scan screen opens.
+    // A failure is logged and not fatal: the scan still writes the row, and
+    // a wrong folder name shows on the Results screen as "Folder not found".
+    final storePlatform = AccountStore(DatabaseHelper())
+        .upsertPlatform(accountId: accountId, platformId: platformId, email: email)
+        .then<void>((_) {}, onError: (Object e) {
+      _logger.w('q23: could not store the platform for '
+          '${Redact.accountId(accountId)}: $e');
+    });
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -726,6 +740,7 @@ class _AccountSetupScreenState extends State<AccountSetupScreen> {
     final manualScanMode = await settingsStore.getManualScanMode();
     scanProvider.initializeScanMode(mode: manualScanMode);
     await refresh;
+    await storePlatform;
     if (!mounted) return;
     if (refreshFailed) {
       ScaffoldMessenger.of(context).showSnackBar(
