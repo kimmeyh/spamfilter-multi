@@ -189,6 +189,10 @@ signing. `ci.yml` does not read them.
     took 895.6 s (95 s in the push run), then the capture step wrote no output for 70 minutes. Cause unknown; the
     runner's Simulator logs or a third run would settle it. Not re-run again: the job only captures screenshots, and
     the push run 48618764208 of the same commit passed it (capture step 31 minutes).
+  - Build 26 accepted (Harold's App Store Connect screenshots, 2026-12-11 16:23): TestFlight > iOS Builds > 0.26.1
+    (26) > Build Metadata reads Binary State "Validated", Bundle Version String 26, App Uses Non-Exempt Encryption
+    "No" (export compliance answered by Harold). Test Information: Group (1) "InternalTesting1", Internal, 1 tester.
+    Next: TestFlight app install on the iPhone, then MV-4.
 - Deviations from this guide:
   - 2026-10-26, Part A step 1: the request to open a new Apple Account failed. Harold: *"could be due to PHP issue
     or other"*; cause unknown. Retry planned 2026-10-27.
