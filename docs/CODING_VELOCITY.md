@@ -379,6 +379,7 @@ Every Item that is implemented gets ONE row here the moment it is picked up -- s
 | Task 2: F366: Android vitals memory check before February 2027 (#593) | 87 | DONE | 20-30 | 20-30 | 7 | 7 | Task clock (F363): started 2026-12-01 10:10, finished 2026-12-02 00:08, 4 segment(s). Opus 5.5 main session (Harold read the console; Claude recorded). |
 | Task 1: F365: Trader status: record the declarations and gate EEA/UK distribution (#592) | 87 | DONE | 30-45 | 30-45 | 21 | 21 | Task clock (F363): started 2026-11-30 13:09, finished 2026-12-02 00:17, 6 segment(s). Haiku sub-agent for R-2 docs; Opus 5.5 main session for R-1/R-3 (Harold's console readings). |
 | Task 10: F67a: iOS prerequisites remainder: enrollment confirmed, iOS OAuth client, API key, secrets (#509) | 87 | DONE | 45-90 | 45-90 | 3 | 3 | Task clock (F363): started 2026-12-01 22:55, finished 2026-12-02 00:36, 5 segment(s). Opus 5.5 main session (Harold at Apple, Google Cloud, App Store Connect, GitHub; Claude recorded). |
+| Task 17: Manual Validation fix q24: show only the latest Results confirmation (no card) | 87 | DONE | 15-30 | 15-30 | 8 | 8 | Task clock (F363): started 2026-12-11 17:10, finished 2026-12-11 17:18, 1 segment(s). Opus 5.5 main session. |
 
 ## Can the missing sprints (48-69) be reconstructed from git? -- TESTED 2026-09-19, answer: NO
 

@@ -367,13 +367,28 @@ class ReProcessOutcome {
   return (message: message, background: background);
 }
 
+/// q24 (Sprint 87): show [snackBar] as the ONLY SnackBar on [messenger].
+///
+/// Flutter's `showSnackBar` QUEUES a new SnackBar behind the one that is
+/// showing; it does not replace it. A burst of ~120 safe-sender actions on the
+/// iPad (MV-4, IMG_0023-0025) therefore took ~10 minutes to drain and kept
+/// showing on every screen opened afterwards. Hiding the current one first
+/// keeps only the latest. Nothing is lost: every Results outcome is also
+/// recorded in `_sessionActivity` (F231) before it is shown.
+void showLatestSnackBar(ScaffoldMessengerState messenger, SnackBar snackBar) {
+  messenger
+    ..hideCurrentSnackBar()
+    ..showSnackBar(snackBar);
+}
+
 class _ResultsDisplayScreenState extends State<ResultsDisplayScreen> {
   /// F231 (Sprint 72): every action outcome from this session, newest last.
   ///
   /// **Why a list and not a longer toast.** Harold: *"I did a few and it went
   /// past faster than I could see it"*, and he TIMED it at about one second
   /// each -- the nominal 3s includes enter/exit animation, and each new action
-  /// REPLACES the current SnackBar rather than queueing, so in a burst every
+  /// hides the current SnackBar before showing its own (`_showActionOutcome`;
+  /// Flutter itself would QUEUE them, q24 Sprint 87), so in a burst every
   /// toast but the last is cut short. Worse, acting from the top of the list
   /// auto-advances into the NEXT item's dialog, which covers the toast
   /// entirely: *"you don't see any of them."*
@@ -2641,14 +2656,17 @@ class _ResultsDisplayScreenState extends State<ResultsDisplayScreen> {
       );
     });
 
-    ScaffoldMessenger.of(context).showSnackBar(
+    // q24 (Sprint 87): showLatestSnackBar hides the current SnackBar first;
+    // a plain showSnackBar QUEUES, and a burst kept showing for minutes.
+    showLatestSnackBar(
+      ScaffoldMessenger.of(context),
       SnackBar(
         content: Text(message),
         backgroundColor: background,
         // F231 (Sprint 72): a failure needs longer than a success. Harold
         // measured ~1s of readable time on the old 3s value, because the
-        // duration includes animation and each new action REPLACES the
-        // current SnackBar rather than queueing.
+        // duration includes animation and, in a burst, the next action hides
+        // the current SnackBar (showLatestSnackBar).
         duration: Duration(seconds: outcome.anyFailed ? 8 : 5),
         behavior: SnackBarBehavior.floating,
         margin: const EdgeInsets.only(bottom: 80, left: 16, right: 16),
@@ -3363,7 +3381,9 @@ class _ResultsDisplayScreenState extends State<ResultsDisplayScreen> {
     if (!result.success) {
       logger.e('[FAIL] Failed to add safe sender: ${result.error}');
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
+        // q24 (Sprint 87): hide first, or a burst of failures queues.
+        showLatestSnackBar(
+          ScaffoldMessenger.of(context),
           SnackBar(
             content: Text(result.displayMessage),
             backgroundColor: Colors.red,
@@ -3471,7 +3491,9 @@ class _ResultsDisplayScreenState extends State<ResultsDisplayScreen> {
     if (!result.success) {
       logger.e('[FAIL] Failed to create block rule: ${result.error}');
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
+        // q24 (Sprint 87): hide first, or a burst of failures queues.
+        showLatestSnackBar(
+          ScaffoldMessenger.of(context),
           SnackBar(
             content: Text(result.displayMessage),
             backgroundColor: Colors.red,

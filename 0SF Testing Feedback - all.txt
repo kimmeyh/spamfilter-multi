@@ -78,6 +78,9 @@ Sprint 87 Manual Validation Feedback and further Apple setup
     b. Update the GitHub secrets ASC_KEY_ID and ASC_KEY_P8. ASC_ISSUER_ID stays the same.
 
 
+mv-1 working as expected
+mv-5 see image 53 -57 - a little hard to read in dark mode. Can you make the text for #1-#5 white like the other text above and below.
+Also: for Windows app, can you add a scroll bar on the right hand side for the Choose Your Email Provider page (image 58)
 
   6. Manual Validation steps
   - MV-1 (F371, Windows DEV, app already running):

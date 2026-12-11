@@ -818,6 +818,46 @@ in-line with Harold's feedback.
 **Step-types**: FIX, TEST
 **Est-Effort**: 15-45m [estimate unverified]
 
+### Task 16 -- Manual Validation fix q23: store the account's platform when it is saved (no card)
+
+**Value**: a new Gmail App Password (IMAP) account scans `[Gmail]/Spam` on its FIRST scan, and the Manual Scan
+screen shows the folders the scan will use (MV-4 iPad finding, Harold q23 = 1, 2026-12-11).
+**Requirements**: R-1: the `accounts` row (with `platform_id`) is written when an account is saved, and updated
+when an existing account's sign-in is replaced with a different method (IMG_0051-0052: Google Sign-In replaced
+the App Password account). R-2: the Manual Scan folder display reads the stored platform, not only the email
+heuristic. R-3: grep every caller of `_ensureAccountRow`, `providerDefaultFolders` and the account-save path, and
+record in this card what the change does to each (IMP-1). Existing abstraction checked first (`AccountStore`).
+**Acceptance criteria**: AC-1: a test saves a `gmail-imap` account with a bare `@gmail.com` id and asserts
+`getEffectiveFolders` returns `[Gmail]/Spam` before any scan. AC-2: a test asserts a replaced account's stored
+platform is the new one. AC-3: the mutation of the save-time write turns AC-1 red. AC-4: Harold sees "Folders:
+INBOX, [Gmail]/Spam, Unwanted" on the Manual Scan screen for a newly added Gmail (IMAP) account.
+**Signal fires on**: N/A (no new signal).
+**Model**: Opus 5.5 main session -- *why not Sonnet*: a development-decision change (when the row is written)
+made in the middle of Manual Validation, in-line with Harold's answer.
+**Executed-by**: (filled at completion)
+**Step-types**: FIX, TEST
+**Est-Effort**: 30-60m [estimate unverified]
+
+### Task 17 -- Manual Validation fix q24: show only the latest Results confirmation (no card)
+
+**Value**: a burst of safe-sender or rule actions no longer leaves confirmations showing for minutes on later
+screens (MV-4 iPad finding, Harold q24 = 1, 2026-12-11).
+**Requirements**: R-1: `hideCurrentSnackBar()` before each Results action confirmation. R-2: correct the two
+comments that say each confirmation REPLACES the current one (IMP-2 mechanism-comment class). R-3: sibling grep
+of `showSnackBar` call sites that can fire in a burst, with the result recorded here.
+**Acceptance criteria**: AC-1: a widget test fires two confirmations quickly and finds one SnackBar, showing the
+second. AC-2: the mutation that removes the hide call turns AC-1 red.
+**Sibling grep (R-3, done 2026-12-11)**: `results_display_screen.dart` has 7 `showSnackBar` sites. Routed through
+the new `showLatestSnackBar` helper: the action outcome (`_showActionOutcome`) and the two per-item failure
+messages (add safe sender, create block rule), which fire in the same bursts. Not changed: export failure (one
+per export), Stop scan (already hides first), re-process summary (one per run). Tests:
+`q24_latest_snackbar_test.dart` (behavior with a real ScaffoldMessenger, plus the three call sites); mutation
+KILLED for "helper without the hide" and "block-rule failure bypasses the helper".
+**Model**: Opus 5.5 main session -- *why not Haiku*: one-file fix in the middle of Manual Validation, done in-line.
+**Executed-by**: Opus 5.5 main session -- 8 min (task clock 2026-12-11 17:10 to 2026-12-11 17:18, 1 segment(s))
+**Step-types**: FIX, TEST
+**Est-Effort**: 15-30m [estimate unverified]
+
 ## Execution order
 
 1. Task 0 (version), then Tasks 1, 2 and 10 R-1 in one Harold console sitting early (Play Console, then Apple).

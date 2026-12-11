@@ -21,8 +21,7 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### Open
 
-- q23. A new Gmail (IMAP) account's first scan uses the Google Sign-In folder list ("Folder not found: SPAM")
-- q24. Safe-sender and rule confirmations queue up and keep showing on later screens
+(none)
 
 ### Tracked (answered "e": checked against each sprint's findings at Phase 7.5)
 
@@ -31,6 +30,8 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### Closed
 
+- q23. Gmail (IMAP) first-scan folders -- answered 1, platform stored at account save, Sprint 87 Task 16 (Harold, 2026-12-11)
+- q24. Results confirmations queue up -- answered 1, hide the current one first, Sprint 87 Task 17 (Harold, 2026-12-11)
 - q22. ITMS-90683 camera and photo library purpose strings -- answered 1, both keys added, build 0.26.1+26 (Harold, 2026-12-10)
 - q21. MV-2 F346 stop line not observed -- answered a (option 1), MV-2 closed, standing `powerSave=` check (Harold, 2026-12-09)
 - q18. 0.26.0 upload status -- answered 1, both uploaded and submitted (Harold, 2026-11-30)
@@ -287,7 +288,7 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
   `docs/ALL_SPRINTS_MASTER_PLAN.md`.
 
 ### q24. Safe-sender and rule confirmations queue up and keep showing on later screens
-- **Asked**: Sprint 87 Phase 5.3 (MV-4, iPad), 2026-12-11 16:51. **Status**: OPEN.
+- **Asked**: Sprint 87 Phase 5.3 (MV-4, iPad), 2026-12-11 16:51. **Status**: CLOSED.
 - **What it decides**: whether a burst of Results actions keeps showing its confirmations for minutes afterwards.
 - **What the user sees**: Harold added about 120 safe senders from the AOL Results screen (IMG_0022: "121 of 122
   addressed"). On the Select Email Provider, Gmail Sign In Method and Gmail Account Setup screens (IMG_0023-0025,
@@ -308,9 +309,10 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
      screen even for the last 5 s. Con: one more change in navigation code.
   3. Backlog card for a later sprint. Pro: no change now. Con: the behavior stays on all platforms.
 - **Recommendation**: 1, done now as a Phase 5.3 fix task (one code file, under the size limit).
+- **Answer (Harold, 2026-12-11)**: "q24  1". Option 1: Sprint 87 Task 17.
 
 ### q23. A new Gmail (IMAP) account's first scan uses the Google Sign-In folder list ("Folder not found: SPAM")
-- **Asked**: Sprint 87 Phase 5.3 (MV-4, iPad), 2026-12-11 16:51. **Status**: OPEN.
+- **Asked**: Sprint 87 Phase 5.3 (MV-4, iPad), 2026-12-11 16:51. **Status**: CLOSED.
 - **What it decides**: whether a newly added Gmail App Password (IMAP) account scans its Spam folder on its first
   scan, and whether the Manual Scan screen shows the right folder list for it.
 - **What the user sees**: Gmail added by App Password (IMG_0025 "Platform: Gmail (IMAP) (gmail-imap)"). The Manual
@@ -338,6 +340,8 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
      misses Spam on the first scan until then.
 - **Recommendation**: 1, as a Phase 5.3 fix task; it changes when the `accounts` row is written (a development
   decision), so it waits for your answer.
+- **Answer (Harold, 2026-12-11)**: "q23. 1". Option 1: Sprint 87 Task 16. Added scope from IMG_0051-0052 (Google
+  Sign-In replaced the App Password account for the same address): the stored platform is also updated on replace.
 
 ### q22. Apple flagged TestFlight build 25 for missing camera and photo library purpose strings: how to fix
 - **Asked**: Sprint 87 Phase 5.3, 2026-12-09 10:18. **Status**: CLOSED.

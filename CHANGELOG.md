@@ -26,6 +26,10 @@ Format: `- **type**: Description (Issue #N)` where type is feat|fix|chore|docs
 
 ## [Unreleased]
 
+### 2026-12-11 (Sprint 87)
+
+- **fix**: Adding many safe senders or block rules in a row from the Results screen no longer leaves their confirmations showing, one after another, for minutes on the screens you open next. Each new confirmation now replaces the one on screen; the full list stays under "What happened in this session" (Sprint 87 Manual Validation, q24)
+
 ### 2026-12-09 (Sprint 87)
 
 - **fix**: The numbered steps in each provider's Setup dialog (AOL, Yahoo, iCloud, Gmail, Custom IMAP) now use the theme's text color, so they are as readable as the text above and below them in dark mode (they were a fixed dim grey). The Choose Your Email Provider page now shows a scroll bar at all times, as the Help screen does (Sprint 87 Manual Validation)
