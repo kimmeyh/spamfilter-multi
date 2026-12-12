@@ -375,10 +375,14 @@ class StateReadingIsolationTests(RunnerBase):
     def test_every_recorded_state_reading_case_is_isolated(self):
         """AC-1 guard on the real case folders, without running the hooks."""
         bad = []
+        fixtures = (rtc.CASES_DIR / "fixtures").resolve().as_posix()
+        blank = {"MODIFIED": "", "STAGED": ""}
         for route, hook in rtc.ROUTES.items():
             folder = rtc.CASES_DIR / route if route else rtc.CASES_DIR
             for case in sorted(folder.glob("*.json")):
-                reason = rtc.repo_state_problem(hook, case.read_bytes().decode("utf-8-sig"), rtc.CASES_DIR, HOOKS)
+                # The runner checks the EXPANDED payload ({{FIXTURES}} filled in, Sprint 87 7.7.1 L-4).
+                text = rtc.expand(case.read_bytes().decode("utf-8-sig"), blank, None, fixtures)
+                reason = rtc.repo_state_problem(hook, text, rtc.CASES_DIR, HOOKS)
                 if reason:
                     bad.append(f"{route}/{case.name}: {reason}")
         self.assertEqual(bad, [])

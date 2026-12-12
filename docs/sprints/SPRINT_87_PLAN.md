@@ -873,6 +873,18 @@ KILLED for "helper without the hide" and "block-rule failure bypasses the helper
 **Step-types**: FIX, TEST
 **Est-Effort**: 15-30m [estimate unverified]
 
+### Task 18 -- 7.7.1 final code review fixes (no card)
+
+**Value**: This fixes the 7.7.1 findings (Copilot, code-reviewer, silent-failure-hunter) before the PR is set ready.
+**Requirements**: each finding fixed prevention first (extend the connected gate, helper or test), under the size
+limit (fewer than 4 code files and fewer than 600 lines per finding), or asked as a numbered question.
+**Acceptance criteria**: AC-1: the 7.7.1 evidence line names every finding, its disposition, and each fix's code-file
+and line count. AC-2: analyzer clean, full suite green, mutation check for each fix that guards a bug.
+**Model**: Opus 5.5 main session -- *why not Sonnet*: disposition analysis is top tier by the 7.7.1 rule.
+**Executed-by**: Opus 5.5 main session -- 27 min (task clock 2026-12-12 12:47 to 2026-12-12 13:13, 1 segment(s))
+**Step-types**: FIX, TEST
+**Est-Effort**: 60-120m [estimate unverified]
+
 ## Execution order
 
 1. Task 0 (version), then Tasks 1, 2 and 10 R-1 in one Harold console sitting early (Play Console, then Apple).
@@ -946,6 +958,32 @@ Windows and Android builds are never run at the same time.
   `orange.shade50` (Task 11 DoD); text-contrast gate extension KILLED (Task 11); task-clock lock and failure-event
   tests KILLED (Task 8 card); hook fixture checks KILLED (Task 7 card).
 - **Own-diff check (5.1.2 classes 6 and 3)**: Task 14 (CHANGELOG text only; no catch, no user-visible app text).
+- **7.7.1 final code reviews**: 2026-12-12 (HEAD 1523fe17, draft PR #590), clocked as Task 18. Copilot COMMENTED,
+  2 findings (SnackBar queue; unawaited `launchUrl`); files given 79 / confirmed read 66 (code-reviewer), 22 plus 3
+  partly (silent-failure-hunter; the rest docs, fixtures and tests with no error handling, named in its report).
+  code-reviewer 1 HIGH, 4 MEDIUM, 4 LOW; silent-failure-hunter 2 HIGH, 2 MEDIUM, 5 LOW. Fix now (prevention first):
+  (1) SnackBar queue in live mode (CR H-1 = SF H1 = Copilot 1): prevention `showLatestSnackBar` uses
+  `clearSnackBars` and a source gate allows ONE plain `.showSnackBar(` in the Results screen (the helper's); all 5
+  sites routed through it; 1 code file. (2) rule-save failures not recorded (CR M-1 = SF H2): shared
+  `_showRecordedFailure` records then shows, 8 s; comment corrected; same file. (3) platform-write failure only
+  logged (SF M1): extends the `refreshFailed` warning to `platformFailed`; 1 code file. (4) AAB service guard ran
+  only in self-test (SF M2): guard in `check_aab`, crafted test bundles carry a service, plus a zero-service test; the
+  self-test test was already red (stand-in bundle had no service; pinned OK count 8 was stale) and is fixed; 1 code
+  file. (5) step-number contrast (CR M-2): `onPrimary` plus a test; 1 code file. (6) version records at +25 (CR M-4):
+  prevention extends `dev_version_ahead_test` (Dev worktree row must equal pubspec) and `release_notes_test` (Play
+  versionCode line); row, notes and CHANGELOG fixed; 0 code files. (7) false "every color" comment (CR L-1): comment
+  corrected (the icon was validated as is in MV-5). (8) greeting handler error hidden as a 20 s stall (SF L2):
+  try/catch passes the real error; 1 code file. (9) lock takeover race and foreign release (CR L-2 = SF L4): nonce
+  release plus atomic rename takeover with an mtime re-check, plus a test; 1 code file. (10) hook cases pass only
+  from the main checkout (CR L-4): `{{FIXTURES}}` placeholder, 130 cases rewritten, isolation checked on the expanded
+  payload; 1 code file. (11) unawaited `launchUrl` (Copilot 2): awaited with try/catch and a message, plus policy test
+  `launch_url_awaited_test`; 1 code file. Mutation: 8 of 8 KILLED (H1 helper, H1 summary, H2 record, M1, M-2,
+  Copilot link, M2 guard, lock nonce). Asked (register q25-q29): CR M-3 Play gate CALL_PHONE / SCHEDULE_EXACT_ALARM,
+  SF L1 greeting-stall text, SF L3 dead client (recommend N/A), SF L5 same-task clock segment, CR L-3 compileSdk.
+  Note only: the non-atomic update-then-insert in `upsertPlatform` (CR, a UNIQUE error would be shown by fix 3).
+  Class: the Task 17 sibling grep wrote "re-process summary (one per run)" and missed that a run is one per action in
+  live mode; MV ran read-only, which never reaches that line. Commits: (filled at commit); improvement review:
+  pending; CI run 1: pending.
 
 ## Manual Validation (Phase 5.3) -- drafted at 5.1.9
 

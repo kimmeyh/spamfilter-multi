@@ -1,5 +1,5 @@
 {
-  "cwd": "D:/Data/Harold/github/spamfilter-multi/.claude/hooks/test-cases/fixtures/executed-by-1m-context-sprint78",
+  "cwd": "{{FIXTURES}}/executed-by-1m-context-sprint78",
   "branch_override": "feature/20261010_Sprint_78",
   "hook_event_name": "Stop",
   "dirty_zero_files_override": "",

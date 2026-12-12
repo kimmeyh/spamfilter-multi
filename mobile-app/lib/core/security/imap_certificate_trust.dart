@@ -322,7 +322,16 @@ class GreetingAwareImapClient extends ImapClient {
     ConnectionInfo connectionInfo,
     String serverGreeting,
   ) async {
-    await super.onConnectionEstablished(connectionInfo, serverGreeting);
+    // 7.7.1 silent-failure L2: enough_mail calls this WITHOUT awaiting it
+    // (client_base.dart:196, 2.1.7). If super throws (a malformed greeting),
+    // the error would be unhandled and the connect would wait the full
+    // greeting timeout and report a stall. Pass the real error instead.
+    try {
+      await super.onConnectionEstablished(connectionInfo, serverGreeting);
+    } catch (e, st) {
+      if (!_greeting.isCompleted) _greeting.completeError(e, st);
+      return;
+    }
     if (!_greeting.isCompleted) _greeting.complete();
   }
 

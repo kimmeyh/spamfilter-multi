@@ -320,7 +320,17 @@ def check_aab(path: Path, minimum: int) -> tuple[bool, list[str]]:
     """Reads the bundle and applies the rules. Raises FileNotFoundError or ProtoError when unreadable."""
     if not path.exists():
         raise FileNotFoundError("Bundle not found: %s" % path)
-    return check_facts(get_manifest_facts(read_aab_manifest(path.resolve())), minimum)
+    facts = get_manifest_facts(read_aab_manifest(path.resolve()))
+    ok, messages = check_facts(facts, minimum)
+    # 7.7.1 M2 (Sprint 87): a REAL bundle always declares services with a permission (WorkManager's job
+    # service, the notification listener). Zero means the <service> reader read nothing, and the
+    # accessibility rule above would then pass because nothing matched. This guard ran only in
+    # --self-test before; the release build runs this path. Crafted manifests go through check_facts.
+    if not facts["service_permissions"]:
+        ok = False
+        messages.append("[FAIL] no <service> with a permission was read from the bundle; the service "
+                        "reader is broken, so the accessibility-service rule proves nothing.")
+    return ok, messages
 
 
 # ---- crafted-manifest encoder (self-test and unit tests) ------------------------------------------

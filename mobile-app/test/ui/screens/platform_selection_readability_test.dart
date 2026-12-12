@@ -80,6 +80,20 @@ void main() {
     });
   }
 
+  testWidgets('7.7.1 M-2: the step number uses onPrimary on its primary circle',
+      (tester) async {
+    await pumpPicker(tester, dark);
+    await tester.tap(find.text('AOL Mail'));
+    await tester.pumpAndSettle();
+    final digit = tester.widget<Text>(find.descendant(
+      of: find.byType(AlertDialog),
+      matching: find.text('1'),
+    ));
+    final scheme = Theme.of(tester.element(find.byType(AlertDialog))).colorScheme;
+    expect(digit.style?.color, scheme.onPrimary,
+        reason: 'white on the dark tone-80 primary is ~1.7:1');
+  });
+
   testWidgets('Setup steps use onSurface in the light theme too', (tester) async {
     await pumpPicker(tester, light);
     await tester.tap(find.text('AOL Mail'));

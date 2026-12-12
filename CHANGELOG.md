@@ -26,10 +26,21 @@ Format: `- **type**: Description (Issue #N)` where type is feat|fix|chore|docs
 
 ## [Unreleased]
 
+### 2026-12-12 (Sprint 87)
+
+- **fix**: Results screen confirmations no longer pile up when the account acts on mail (not read-only): the "Re-processed" summary of each action also queued, so a burst still left confirmations showing for minutes. Every message on the Results screen now replaces the one before it. A failed safe-sender or block-rule save now shows for 8 seconds and is listed under "What happened in this session", so it cannot disappear unseen (Sprint 87 final review)
+- **fix**: When adding an account cannot save its sign-in type, the app now says so ("Could not save the sign-in type for ...") instead of only writing the log (Sprint 87 final review)
+- **fix**: The step numbers in each provider's Setup dialog are readable in dark mode (dark text on the light circle) (Sprint 87 final review)
+- **chore**: The Play bundle check now fails when it reads no `<service>` from a real bundle, so its accessibility-service rule cannot pass because nothing was read; task clock lock: a stale lock is taken over safely and a holder releases only its own lock (Sprint 87 final review)
+
 ### 2026-12-11 (Sprint 87)
 
 - **fix**: A newly added Gmail account that uses an App Password (IMAP) now scans its Spam folder on the first scan, and the Manual Scan screen shows "[Gmail]/Spam" for it (it showed "SPAM", the Google Sign-In folder name, and the first scan reported "Folder not found: SPAM"). When the same address is added again with a different sign-in method, the app now uses the new method's folder names (Sprint 87 Manual Validation, q23)
 - **fix**: Adding many safe senders or block rules in a row from the Results screen no longer leaves their confirmations showing, one after another, for minutes on the screens you open next. Each new confirmation now replaces the one on screen; the full list stays under "What happened in this session" (Sprint 87 Manual Validation, q24)
+
+### 2026-12-10 (Sprint 87)
+
+- **chore**: version 0.26.1+26 (build number only) for the TestFlight re-upload; the iPhone app declares camera and photo library purpose strings, which say the app does not use them, because Apple requires them for the file picker plugin (Sprint 87, q22)
 
 ### 2026-12-09 (Sprint 87)
 

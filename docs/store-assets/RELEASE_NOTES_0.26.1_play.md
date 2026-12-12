@@ -4,7 +4,7 @@ PROVISIONAL, written at Sprint 87 Phase 3.7.0b (2026-11-30) from the approved pl
 `[Unreleased]` block at Phase 5 and at Phase 8.3 (STORE_RELEASE_PROCESS.md Step 1b, GOOGLE_PLAY_RELEASE_PROCESS.md
 Step 2).
 
-**Range**: everything after 0.26.0 (versionCode 24). This build is versionCode 25.
+**Range**: everything after 0.26.0 (versionCode 24). This build is versionCode 26.
 
 **Excluded from this file**:
 - Developer tools and `chore` entries: the version bump, the Android build toolchain update, the bundle permission

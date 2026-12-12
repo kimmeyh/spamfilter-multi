@@ -21,7 +21,11 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### Open
 
-(none)
+- q25. Play bundle check fails on SCHEDULE_EXACT_ALARM and CALL_PHONE (7.7.1 M-3) -- asked 2026-12-12
+- q26. Greeting stall says "check your internet connection" (7.7.1 L1) -- asked 2026-12-12
+- q27. Dead IMAP client kept after a greeting timeout (7.7.1 L3) -- asked 2026-12-12
+- q28. Failed Agent launch can close another launch's clock segment (7.7.1 L5) -- asked 2026-12-12
+- q29. Hard-coded library compileSdk 36 (7.7.1 L-3) -- asked 2026-12-12
 
 ### Tracked (answered "e": checked against each sprint's findings at Phase 7.5)
 
@@ -286,6 +290,104 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 - **Recommendation**: 1.
 - **Answer (Harold, 2026-11-28)**: "q16. a". Read as the first option, 1: backlog card F370 added to
   `docs/ALL_SPRINTS_MASTER_PLAN.md`.
+
+### q29. 7.7.1 finding: the root Gradle file hard-codes compileSdk 36 for library modules
+- **Asked**: Sprint 87 Phase 7.7.1, 2026-12-12 13:05. **Status**: OPEN.
+- **What it decides**: whether to make the library-module compileSdk follow the app's value now or later.
+- **What the user sees**: nothing today. Both values are 36.
+- **Evidence**: code-reviewer L-3. `mobile-app/android/build.gradle.kts` sets `val appCompileSdk = 36` and its
+  comment calls it "the app's compileSdk", but the app reads `flutter.compileSdkVersion`. A Flutter upgrade that
+  raises the app's value would leave the library override at 36 without warning.
+- **Options**:
+  1. Backlog card: read the value from `project(":app")`'s android extension, verified by a release AAB build in
+     the sprint that does it. (Recommendation) Pro: the change is tested by a real Android build. Con: the drift
+     risk stays until then (low: Flutter upgrades are planned work).
+  2. Fix now. Pro: closes it this sprint. Con: a Gradle change after Manual Validation with no Android build or
+     device check left in the sprint.
+  3. Correct only the comment now (say it must match `flutter.compileSdkVersion`), plus option 1. Pro: no false
+     comment meanwhile. Con: none beyond a doc line.
+- **Recommendation**: 3.
+
+### q28. 7.7.1 finding: a failed Agent launch can close another launch's clock segment (same task)
+- **Asked**: Sprint 87 Phase 7.7.1, 2026-12-12 13:05. **Status**: OPEN.
+- **What it decides**: whether to fix a task-clock accuracy gap now or later.
+- **What the user sees**: nothing in the app. Only the minutes a task records can be short.
+- **Evidence**: silent-failure-hunter L5. `.claude/hooks/task-clock-gate.py:266-276` and `306-310`: on
+  `PostToolUseFailure` the hook closes the NEWEST pending segment of the task. With two agents launched for the SAME
+  task at once, one launch's failure can close the other launch's segment before its PostToolUse arrives, and that
+  agent's minutes are under-recorded. Another task's segment is never touched.
+- **Options**:
+  1. Backlog card: match the segment by the launch's tool_use_id (both events carry it), with a hook test case.
+     (Recommendation) Pro: an exact fix, tested. Con: the gap stays until then; it needs two parallel launches of
+     one task plus a failed launch.
+  2. Fix now. Pro: closes it. Con: hook change after Manual Validation; it needs the hook suite plus a new case.
+  3. Not applicable: parallel launches of one task are rare. Pro: no work. Con: the time record can be wrong.
+- **Recommendation**: 1.
+
+### q27. 7.7.1 finding: after a greeting timeout the adapter keeps the dead IMAP client
+- **Asked**: Sprint 87 Phase 7.7.1, 2026-12-12 13:05. **Status**: OPEN.
+- **What it decides**: whether a provider IMAP account that stalls on its greeting keeps retrying the connect on
+  every later operation of the scan, or stops after the first failure.
+- **What the user sees**: against a server that accepts the connection and never greets, each later operation in
+  the same scan waits up to 40 s (connect plus greeting) before it fails; a message-id lookup returns no match.
+- **Evidence**: silent-failure-hunter L3. `generic_imap_adapter.dart:433-435` sets `_imapClient` before the connect,
+  so a greeting failure leaves it set; `_checkAndReconnect` then retries before each operation. The code-reviewer
+  found the same and called it consistent: a TCP connect timeout leaves the client set too, and the retry is how a
+  scan recovers from a short network drop. The LOGIN-failure branch discards the client (to stop repeated wrong
+  password attempts), which is a different reason.
+- **Options**:
+  1. Not applicable: keep the retry, as for a TCP timeout (the greeting stall is now bounded at 20 s, F371).
+     (Recommendation) Pro: a short stall can recover inside the scan; same behavior as the sibling. Con: a server
+     that never greets costs up to 40 s per operation until the scan ends.
+  2. Discard the client on a greeting failure (mirror the LOGIN branch). Pro: the scan fails fast. Con: also stops
+     recovery from a single stall; makes greeting and TCP timeouts behave differently.
+  3. Backlog card: limit reconnect attempts per scan for both timeout kinds. Pro: fixes the cost for both. Con:
+     a design change for a later sprint.
+- **Recommendation**: 1.
+
+### q26. 7.7.1 finding: a greeting stall tells the user to check their internet connection
+- **Asked**: Sprint 87 Phase 7.7.1, 2026-12-12 13:05. **Status**: OPEN.
+- **What it decides**: whether the message for a server that connects but never greets changes now or later.
+- **What the user sees**: "Unable to connect to the email server. Please check your internet connection and try
+  again." That is also the text for a connect timeout. For a greeting stall the user's internet is fine.
+- **Evidence**: silent-failure-hunter L1. `generic_imap_adapter.dart:276-277` maps every `TimeoutException` and
+  `SocketException` to `ConnectionException('Network connection failed: ...')`; `util/error_messages.dart:66-67`
+  turns that into the text above. The CHANGELOG line for F371 (Issue #596) promised "the same connection-failure
+  message as a connect timeout", so the text matches what was approved; the diagnostic log says `phase=greeting`.
+- **Options**:
+  1. Backlog card: a separate message for a greeting stall ("The email server accepted the connection but did not
+     respond. Try again later."), carried as a typed exception so the F347 diagnostic line still records the phase.
+     (Recommendation) Pro: honest text, done with the diagnostic contract in view. Con: the generic text stays for
+     one more release.
+  2. Fix now. Pro: in this release. Con: touches the F347 diagnostic path after Manual Validation.
+  3. Not applicable: keep the approved F371 behavior. Pro: no work. Con: the text can mislead.
+- **Recommendation**: 1.
+
+### q25. 7.7.1 finding: the Play bundle check fails on two permissions Google does not restrict
+- **Asked**: Sprint 87 Phase 7.7.1, 2026-12-12 13:05. **Status**: OPEN.
+- **What it decides**: whether the release gate keeps failing a bundle that requests `SCHEDULE_EXACT_ALARM` or
+  `CALL_PHONE`.
+- **What the user sees**: nothing today. The app requests neither. A plugin upgrade that adds one would stop the
+  release build with "[FAIL] ... restricted permission".
+- **Evidence**: code-reviewer M-3, checked by a page fetch on 2026-12-12.
+  - Play Console Help 10208820 ("Use of SMS or Call Log permission groups"): the Call Log permissions it names are
+    `PROCESS_OUTGOING_CALLS`, `READ_CALL_LOG`, `WRITE_CALL_LOG`. `CALL_PHONE` appears once: "The Dial Intent doesn't
+    require the `CALL_PHONE` permission." VERIFIED: `CALL_PHONE` is not in that group.
+  - Play Console Help 9888170: `USE_EXACT_ALARM` "is a restricted permission"; `SCHEDULE_EXACT_ALARM` is offered as
+    the alternative whose "access must be granted by the user". UNVERIFIED verbatim: the fetch returned that part of
+    the page only as a summary (the page is longer than the fetch limit). Reading the page in a browser settles it.
+  - `verify-aab-play-requirements.py` `RESTRICTED_GROUPS` lists `SCHEDULE_EXACT_ALARM` under "exact alarm" and
+    `CALL_PHONE` under "call log" (F367, Sprint 87 Task 4, approved list).
+- **Options**:
+  1. Remove `CALL_PHONE` now (verified). Change `SCHEDULE_EXACT_ALARM` to a WARN line (the build continues);
+     `USE_EXACT_ALARM` stays a FAIL (already listed). (Recommendation) Pro: the gate matches the verified
+     policy; an exact-alarm request is still visible. Con: relies on the summary for the exact-alarm split.
+  2. Remove both now. Pro: matches the reviewer's reading. Con: the exact-alarm part is not verified verbatim.
+  3. Keep both (stricter than Play). Pro: no change; a human looks at any such permission. Con: can block a
+     compliant release and teach people to bypass the gate.
+  4. Backlog: decide after you read page 9888170. Pro: the decision rests on the page itself. Con: the gate stays
+     as is meanwhile.
+- **Recommendation**: 1.
 
 ### q24. Safe-sender and rule confirmations queue up and keep showing on later screens
 - **Asked**: Sprint 87 Phase 5.3 (MV-4, iPad), 2026-12-11 16:51. **Status**: CLOSED.

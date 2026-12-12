@@ -118,5 +118,24 @@ void main() {
           reason: 'the scan screen resolves folders as it opens; the row must '
               'exist first');
     });
+
+    // SOURCE-TEXT VERIFIED: the save path needs a real AccountSetupScreen with
+    // live sign-in and a database that fails only the accounts write. What
+    // would settle it: a widget test with an injectable AccountStore that
+    // throws, or a manual run with the accounts table locked, showing the
+    // orange "Could not save the sign-in type for ..." message.
+    test('7.7.1 M1: a failed platform write is shown to the user, not only '
+        'logged', () {
+      final source = File('lib/ui/screens/account_setup_screen.dart')
+          .readAsStringSync();
+      final start = source.indexOf('Future<void> _finishAccountAdded(');
+      final end = source.indexOf('Future<void> _startGmailOAuth()', start);
+      final body = source.substring(start, end);
+      final onError = body.indexOf('platformFailed = true;');
+      expect(onError, greaterThan(body.indexOf('.upsertPlatform(')));
+      expect(body.contains('if (refreshFailed || platformFailed)'), isTrue,
+          reason: 'the orange warning must fire on a platform-write failure');
+      expect(body.contains("'save the sign-in type'"), isTrue);
+    });
   });
 }

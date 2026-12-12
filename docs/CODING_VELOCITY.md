@@ -384,6 +384,7 @@ Every Item that is implemented gets ONE row here the moment it is picked up -- s
 | Task 15: Manual Validation fixes: setup dialog step text and provider page scroll bar (no card) | 87 | DONE | 15-45 | 15-45 | 29 | 29 | Task clock (F363): started 2026-12-09 09:00, finished 2026-12-12 12:37, 1 segment(s). Opus 5.5 main session. |
 | Task 13: F67b remainder: iPhone device check from the first TestFlight build (#523) | 87 | DONE | 30-60 | 30-60 | 1 | 1 | Task clock (F363): started 2026-12-12 12:36, finished 2026-12-12 12:37, 1 segment(s). Opus 5.5 main session. |
 | Task 12: F304: iPhone signed build and first TestFlight upload (#510) | 87 | DONE | 90-180 | 90-180 | 131 | 131 | Task clock (F363): started 2026-12-02 00:37, finished 2026-12-12 12:37, 8 segment(s). Opus 5.5 main session. |
+| Task 18: 7.7.1 final code review fixes (no card) | 87 | DONE | 60-120 | 60-120 | 27 | 27 | Task clock (F363): started 2026-12-12 12:47, finished 2026-12-12 13:13, 1 segment(s). Opus 5.5 main session. |
 
 ## Can the missing sprints (48-69) be reconstructed from git? -- TESTED 2026-09-19, answer: NO
 

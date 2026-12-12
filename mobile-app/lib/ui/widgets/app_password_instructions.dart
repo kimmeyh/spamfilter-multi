@@ -15,8 +15,10 @@ class AppPasswordInstructions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // F374: every color below comes from the theme, so the panel follows the
-    // system theme (ThemeMode.system) and keeps the text on its own surface.
+    // F374: the panel's surface and text colors come from the theme, so the
+    // panel follows the system theme (ThemeMode.system) and keeps the text on
+    // its own surface. The help icon's orange is a fixed accent, not text
+    // (7.7.1 L-1: the comment said "every color"; validated as is in MV-5).
     final scheme = Theme.of(context).colorScheme;
     final headingStyle = TextStyle(
       fontWeight: FontWeight.bold,
@@ -168,8 +170,24 @@ class AppPasswordInstructions extends StatelessWidget {
                   children: [
                     TextSpan(text: prefix),
                     WidgetSpan(
-                      child: GestureDetector(
-                        onTap: () => launchUrl(Uri.parse(url)),
+                      child: Builder(builder: (context) => GestureDetector(
+                        // Copilot (PR #590): await launchUrl and catch, as the
+                        // Help screen does, so a link with no handler shows a
+                        // message instead of an unhandled async error.
+                        onTap: () async {
+                          final messenger = ScaffoldMessenger.maybeOf(context);
+                          var launched = false;
+                          try {
+                            launched = await launchUrl(Uri.parse(url),
+                                mode: LaunchMode.externalApplication);
+                          } catch (_) {
+                            launched = false;
+                          }
+                          if (!launched) {
+                            messenger?.showSnackBar(SnackBar(
+                                content: Text('Could not open $linkText.')));
+                          }
+                        },
                         child: Text(
                           linkText,
                           style: TextStyle(
@@ -178,7 +196,7 @@ class AppPasswordInstructions extends StatelessWidget {
                             decoration: TextDecoration.underline,
                           ),
                         ),
-                      ),
+                      )),
                     ),
                     if (suffix.isNotEmpty) TextSpan(text: suffix),
                   ],

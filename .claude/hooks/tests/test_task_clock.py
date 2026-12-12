@@ -456,6 +456,30 @@ class LedgerLockTests(RepoCase):
         finally:
             tc.LOCK_STALE_SECONDS = old
 
+    def test_taken_over_holder_does_not_release_the_new_holders_lock(self):
+        """7.7.1 (Sprint 87): the old holder's release must not delete the lock that replaced its own.
+        Does NOT catch the microsecond window of two waiters renaming at once (the mtime re-check covers it)."""
+        old = tc.LOCK_STALE_SECONDS
+        tc.LOCK_STALE_SECONDS = -1.0
+        try:
+            first, second = tc.locked(self.root, 86), tc.locked(self.root, 86)
+            first.__enter__()
+            second.__enter__()  # takes the "stale" lock over
+            first.__exit__(None, None, None)
+            tc.LOCK_STALE_SECONDS = old
+            tc.LOCK_WAIT_SECONDS, wait = 0.2, tc.LOCK_WAIT_SECONDS
+            try:
+                with self.assertRaises(tc.LedgerError, msg="the second holder's lock must still be held"):
+                    with tc.locked(self.root, 86):
+                        pass
+            finally:
+                tc.LOCK_WAIT_SECONDS = wait
+            second.__exit__(None, None, None)
+            with tc.locked(self.root, 86):  # released by its owner: takes again at once
+                pass
+        finally:
+            tc.LOCK_STALE_SECONDS = old
+
     def test_save_retries_a_transient_windows_replace_refusal(self):
         """Does NOT catch a refusal that lasts beyond 40 tries (it raises LedgerError, by design)."""
         real, calls = tc.os.replace, []

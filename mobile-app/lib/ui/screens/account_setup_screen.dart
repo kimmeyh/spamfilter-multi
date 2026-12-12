@@ -717,11 +717,14 @@ class _AccountSetupScreenState extends State<AccountSetupScreen> {
     // list (and the first scan) use this sign-in method's folder names. It was
     // written only when a scan started, after the folders had been resolved
     // from the email heuristic. Awaited below, before the scan screen opens.
-    // A failure is logged and not fatal: the scan still writes the row, and
-    // a wrong folder name shows on the Results screen as "Folder not found".
+    // A failure is not fatal, but the user is told (7.7.1 M1): when the row
+    // already exists (a re-add with another sign-in method) the scan does NOT
+    // rewrite it, so the OLD platform's folder names would stay in use.
+    var platformFailed = false;
     final storePlatform = AccountStore(DatabaseHelper())
         .upsertPlatform(accountId: accountId, platformId: platformId, email: email)
         .then<void>((_) {}, onError: (Object e) {
+      platformFailed = true;
       _logger.w('q23: could not store the platform for '
           '${Redact.accountId(accountId)}: $e');
     });
@@ -742,10 +745,16 @@ class _AccountSetupScreenState extends State<AccountSetupScreen> {
     await refresh;
     await storePlatform;
     if (!mounted) return;
-    if (refreshFailed) {
+    if (refreshFailed || platformFailed) {
+      // One message for either failure, so two warnings do not queue.
+      final what = refreshFailed && platformFailed
+          ? 'clear the old sign-in data or save the sign-in type'
+          : refreshFailed
+              ? 'clear the old sign-in data'
+              : 'save the sign-in type';
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Could not clear the old sign-in data for $email. '
+          content: Text('Could not $what for $email. '
               'If scans look wrong, remove the account and add it again.'),
           backgroundColor: Colors.orange,
           duration: const Duration(seconds: 8),

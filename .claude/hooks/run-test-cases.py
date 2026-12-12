@@ -32,6 +32,7 @@ interpreter is a runner error, because the real hooks could not run either.
 
 Test cases must be DETERMINISTIC: use "branch_override" and point "cwd" at a fixture under test-cases/fixtures/.
 Three placeholders are filled in at run time (real git state / real lock folders are needed):
+    {{FIXTURES}}                                         this runner's test-cases/fixtures folder (forward slashes)
     {{REPO_MODIFIED}} {{REPO_STAGED}}                    velocity-warn: docs/CODING_VELOCITY.md modified / staged
     {{LOCK_ACTIVE}} {{LOCK_STALE}} {{LOCK_BAD}} {{LOCK_NONE}}   commit-lock: rebuilt IMMEDIATELY BEFORE EACH case,
         because a lock goes stale after 15 minutes and a suite that runs for minutes outlives a fixed fixture.
@@ -185,8 +186,11 @@ def build_lock_projects(root: Path, case_name: str) -> dict:
     return projects
 
 
-def expand(payload: str, repos: dict, locks: dict | None) -> str:
-    out = payload.replace("{{REPO_MODIFIED}}", repos["MODIFIED"]).replace("{{REPO_STAGED}}", repos["STAGED"])
+def expand(payload: str, repos: dict, locks: dict | None, fixtures: str = "") -> str:
+    # {{FIXTURES}} (Sprint 87 7.7.1 L-4): the runner's OWN test-cases/fixtures folder, so a case works from any
+    # checkout or agent worktree and tests the fixtures beside it, not the main checkout's.
+    out = payload.replace("{{FIXTURES}}", fixtures)
+    out = out.replace("{{REPO_MODIFIED}}", repos["MODIFIED"]).replace("{{REPO_STAGED}}", repos["STAGED"])
     for kind in ("ACTIVE", "STALE", "BAD", "NONE"):
         out = out.replace("{{LOCK_" + kind + "}}", locks[kind] if locks else "")
     return out
@@ -278,13 +282,16 @@ def run_all(only_routes: list | None = None, python: str | None = None, cases_di
                     out(f"FAIL {label} (unknown prefix: a case name starts with allow-, violation- or warn-)")
                     failed += 1
                     continue
-                problem = repo_state_problem(routes[route], case.read_bytes().decode("utf-8-sig"), cases_dir, hooks_dir)
+                fixtures = common.normalize_path(str((cases_dir / "fixtures").resolve()))
+                raw = case.read_bytes().decode("utf-8-sig")
+                # The isolation check reads the EXPANDED cwd ({{FIXTURES}} filled in), the path the hook gets.
+                problem = repo_state_problem(routes[route], expand(raw, repos, None, fixtures), cases_dir, hooks_dir)
                 if problem:
                     out(f"FAIL {label} ({problem})")
                     failed += 1
                     continue
                 locks = build_lock_projects(root / "locks", name) if route == "commit-lock" else None
-                payload = expand(case.read_bytes().decode("utf-8-sig"), repos, locks)
+                payload = expand(raw, repos, locks, fixtures)
                 actual, stdout = run_hook(python, hook, payload, clear_project_dir=(route == "commit-lock"))
                 if actual is None:
                     out(f"FAIL {label} ({stdout})")

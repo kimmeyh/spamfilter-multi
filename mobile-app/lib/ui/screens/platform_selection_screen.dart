@@ -665,8 +665,11 @@ class _SetupInstructionsDialogState extends State<_SetupInstructionsDialog> {
             child: Center(
               child: Text(
                 '$number',
-                style: const TextStyle(
-                  color: Colors.white,
+                // 7.7.1 M-2: white on the dark theme's tone-80 primary is
+                // ~1.7:1; onPrimary is the contrast pair (as F374 did in
+                // app_password_instructions.dart).
+                style: TextStyle(
+                  color: Theme.of(context).colorScheme.onPrimary,
                   fontWeight: FontWeight.bold,
                   fontSize: 12,
                 ),

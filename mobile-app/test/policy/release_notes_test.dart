@@ -77,6 +77,21 @@ void main() {
             'should install the update');
   });
 
+  test('Sprint 87 7.7.1 M-4: the Play notes versionCode line matches pubspec',
+      () {
+    final v = currentVersion();
+    final f = File('../docs/store-assets/RELEASE_NOTES_${v}_play.md');
+    if (!f.existsSync()) return; // covered by the existence test
+    final line = RegExp(r'This build is versionCode (\d+)')
+        .firstMatch(f.readAsStringSync());
+    if (line == null) return; // the line is optional; when present it must be right
+    final build = RegExp(r'^version:\s*\S+\+(\d+)', multiLine: true)
+        .firstMatch(File('pubspec.yaml').readAsStringSync())
+        ?.group(1);
+    expect(line.group(1), build,
+        reason: 'a build-number bump must update the Play notes header too');
+  });
+
   test('neither store\'s notes leak internal identifiers', () {
     // A release note is written for someone deciding whether to care about an
     // update. "F193", "GP-4", "Issue #392" mean nothing to them and read as

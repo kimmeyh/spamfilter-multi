@@ -93,11 +93,22 @@ class RealBundleTests(unittest.TestCase):
         self.assertIn("[FAIL] Bundle does not meet Google Play requirements.", out)
 
 
+#: A real bundle always declares a service with a permission (7.7.1 M2); crafted bundles do too, so the
+#: other rules decide. test_no_services_read_fails covers the empty case.
+JOB_SERVICE = ["android.permission.BIND_JOB_SERVICE"]
+
+
 class CraftedBundleTests(unittest.TestCase):
-    def run_case(self, target, permissions) -> tuple[int, str]:
+    def run_case(self, target, permissions, services=JOB_SERVICE) -> tuple[int, str]:
         with tempfile.TemporaryDirectory() as tmp:
-            aab = write_aab(Path(tmp), "t.aab", tool.build_manifest(target, permissions))
+            aab = write_aab(Path(tmp), "t.aab", tool.build_manifest(target, permissions, services))
             return run_main(["--aab-path", str(aab)])
+
+    def test_no_services_read_fails(self) -> None:
+        # 7.7.1 M2: zero services means the reader read nothing; the accessibility rule must not pass silently.
+        code, out = self.run_case(36, [INTERNET], services=[])
+        self.assertEqual(code, 1, out)
+        self.assertIn("[FAIL] no <service> with a permission was read from the bundle", out)
 
     def test_crafted_bundle_fails_each_rule(self) -> None:
         code, out = self.run_case(36, [INTERNET])
@@ -134,7 +145,7 @@ class CraftedBundleTests(unittest.TestCase):
 
     def test_min_target_sdk_option(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
-            aab = write_aab(Path(tmp), "t.aab", tool.build_manifest(36, [INTERNET]))
+            aab = write_aab(Path(tmp), "t.aab", tool.build_manifest(36, [INTERNET], JOB_SERVICE))
             self.assertEqual(run_main(["--aab-path", str(aab), "--min-target-sdk", "36"])[0], 0)
             code, out = run_main(["--aab-path", str(aab), "--min-target-sdk", "37"])
         self.assertEqual(code, 1)
@@ -223,10 +234,13 @@ class ErrorTests(unittest.TestCase):
 class SelfTestTests(unittest.TestCase):
     def test_self_test_runs_and_reports(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
-            good = write_aab(Path(tmp), "good.aab", tool.build_manifest(36, [INTERNET]))
+            good = write_aab(Path(tmp), "good.aab", tool.build_manifest(36, [INTERNET], JOB_SERVICE))
             code, out = run_main(["--self-test", "--aab-path", str(good)])
             self.assertEqual(code, 0, out)
-            self.assertEqual(out.count("[SELFTEST OK]"), 8)
+            # A pinned count (8) went stale when F367 added the restricted-permission cases and nothing ran
+            # this file (7.7.1). Assert the shape instead: many expectations, none failed.
+            self.assertGreater(out.count("[SELFTEST OK]"), 8)
+            self.assertNotIn("[SELFTEST FAIL]", out)
             self.assertIn("[SELFTEST] All expectations held.", out)
             code, out = run_main(["--self-test", "--aab-path", str(Path(tmp) / "missing.aab")])
             self.assertEqual(code, 1)

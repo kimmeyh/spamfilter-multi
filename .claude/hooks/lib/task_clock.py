@@ -210,17 +210,32 @@ def locked(root: Path, sprint: int):
     key = hashlib.sha1(str(ledger_path(root, sprint).resolve()).encode("utf-8")).hexdigest()[:16]
     lock = Path(tempfile.gettempdir()) / f"task-clock-{key}.lock"
     deadline = time.monotonic() + LOCK_WAIT_SECONDS
+    # 7.7.1 (Sprint 87, both reviewers): the lock holds a nonce, so a holder releases only ITS OWN lock, and a
+    # stale lock is taken over by an atomic RENAME to a unique name: of two waiters that both see it stale, only
+    # one rename succeeds. Unlinking it directly let waiter B delete waiter A's fresh lock, and both held it.
+    nonce = f"{os.getpid()}-{time.monotonic_ns()}-{os.urandom(4).hex()}"
     while True:
         try:
-            os.close(os.open(str(lock), os.O_CREAT | os.O_EXCL | os.O_WRONLY))
+            fd = os.open(str(lock), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            try:
+                os.write(fd, nonce.encode("ascii"))
+            finally:
+                os.close(fd)
             break
         except (FileExistsError, PermissionError):
             try:
                 if time.time() - lock.stat().st_mtime > LOCK_STALE_SECONDS:
-                    lock.unlink()
+                    grave = lock.with_name(f"{lock.name}.stale-{nonce}")
+                    os.replace(str(lock), str(grave))  # only one waiter wins; the loser gets OSError
+                    if time.time() - grave.stat().st_mtime <= LOCK_STALE_SECONDS:
+                        # Our stat was old: another waiter already replaced the stale lock with a live one,
+                        # and we just moved THAT. Put it back (os.rename refuses to overwrite on Windows).
+                        os.rename(str(grave), str(lock))
+                    else:
+                        grave.unlink()
                     continue
             except OSError:
-                continue  # released or taken over between the two calls: try again
+                pass  # released or taken over between the calls: wait, then try again
             if time.monotonic() > deadline:
                 raise LedgerError(f"the ledger lock {lock.name} stayed busy for {LOCK_WAIT_SECONDS:.0f} s")
             time.sleep(0.01)
@@ -230,7 +245,8 @@ def locked(root: Path, sprint: int):
         yield
     finally:
         try:
-            lock.unlink()
+            if lock.read_text(encoding="ascii", errors="replace") == nonce:
+                lock.unlink()
         except OSError:
             pass
 

@@ -1,6 +1,6 @@
 {
   "hook_event_name": "PostToolUseFailure",
-  "cwd": "D:/Data/Harold/github/spamfilter-multi/.claude/hooks/test-cases/fixtures/taskclock-phase4-task1-open",
+  "cwd": "{{FIXTURES}}/taskclock-phase4-task1-open",
   "error": "no tool name at all",
   "session_id": "task-clock-allow-10-failure-payload-no-tool-name"
 }
