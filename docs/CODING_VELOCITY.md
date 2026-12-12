@@ -381,6 +381,9 @@ Every Item that is implemented gets ONE row here the moment it is picked up -- s
 | Task 10: F67a: iOS prerequisites remainder: enrollment confirmed, iOS OAuth client, API key, secrets (#509) | 87 | DONE | 45-90 | 45-90 | 3 | 3 | Task clock (F363): started 2026-12-01 22:55, finished 2026-12-02 00:36, 5 segment(s). Opus 5.5 main session (Harold at Apple, Google Cloud, App Store Connect, GitHub; Claude recorded). |
 | Task 17: Manual Validation fix q24: show only the latest Results confirmation (no card) | 87 | DONE | 15-30 | 15-30 | 8 | 8 | Task clock (F363): started 2026-12-11 17:10, finished 2026-12-11 17:18, 1 segment(s). Opus 5.5 main session. |
 | Task 16: Manual Validation fix q23: store the account's platform when it is saved (no card) | 87 | DONE | 30-60 | 30-60 | 12 | 12 | Task clock (F363): started 2026-12-11 17:20, finished 2026-12-11 17:32, 1 segment(s). Opus 5.5 main session. |
+| Task 15: Manual Validation fixes: setup dialog step text and provider page scroll bar (no card) | 87 | DONE | 15-45 | 15-45 | 29 | 29 | Task clock (F363): started 2026-12-09 09:00, finished 2026-12-12 12:37, 1 segment(s). Opus 5.5 main session. |
+| Task 13: F67b remainder: iPhone device check from the first TestFlight build (#523) | 87 | DONE | 30-60 | 30-60 | 1 | 1 | Task clock (F363): started 2026-12-12 12:36, finished 2026-12-12 12:37, 1 segment(s). Opus 5.5 main session. |
+| Task 12: F304: iPhone signed build and first TestFlight upload (#510) | 87 | DONE | 90-180 | 90-180 | 131 | 131 | Task clock (F363): started 2026-12-02 00:37, finished 2026-12-12 12:37, 8 segment(s). Opus 5.5 main session. |
 
 ## Can the missing sprints (48-69) be reconstructed from git? -- TESTED 2026-09-19, answer: NO
 

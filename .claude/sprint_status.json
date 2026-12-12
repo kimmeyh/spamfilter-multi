@@ -24,11 +24,12 @@
             "9": "DONE",
             "10": "DONE",
             "11": "DONE",
-            "12": "not started",
-            "13": "not started",
+            "12": "DONE",
+            "13": "DONE",
             "14": "DONE",
             "17": "DONE",
-            "16": "DONE"
+            "16": "DONE",
+            "15": "DONE"
         }
     },
     "previous_sprint": {

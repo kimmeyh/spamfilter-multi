@@ -115,7 +115,7 @@
       ]
     },
     "12": {
-      "finished": null,
+      "finished": "2026-12-12T12:37:02",
       "segments": [
         {
           "agent_id": null,
@@ -167,6 +167,17 @@
         }
       ]
     },
+    "13": {
+      "finished": "2026-12-12T12:37:01",
+      "segments": [
+        {
+          "agent_id": null,
+          "by": "main",
+          "end": "2026-12-12T12:37:01",
+          "start": "2026-12-12T12:36:37"
+        }
+      ]
+    },
     "14": {
       "finished": "2026-12-01T12:17:25",
       "segments": [
@@ -179,7 +190,7 @@
       ]
     },
     "15": {
-      "finished": null,
+      "finished": "2026-12-12T12:37:01",
       "segments": [
         {
           "agent_id": null,

@@ -754,7 +754,7 @@ criterion 2.
 **Tests to write**: none (the workflow run is the test); `flutter_version_sync_test` stays green if `ios.yml` changes.
 **Definition of Done**: default DoD; card #510 closed by the PR.
 **Model**: Opus main session -- *why not Sonnet*: discovery against live Apple signing with Harold at the console.
-**Executed-by**: (filled at completion)
+**Executed-by**: Opus 5.5 main session -- 131 min (task clock 2026-12-02 00:37 to 2026-12-12 12:37, 8 segment(s))
 **Step-types**: BUILD-TOOLCHAIN [no-history]
 **Est-Effort**: 90-180m plus a 120m time-boxed signing setup
 
@@ -785,7 +785,7 @@ stops on stopping criterion 2 and is reported at Manual Validation.
 **Definition of Done**: default DoD; card #523 closed by the PR if every step has a disposition.
 **Model**: Opus main session -- *why not Sonnet*: reading Harold's device evidence; every result is an
 external-state claim.
-**Executed-by**: (filled at completion)
+**Executed-by**: Opus 5.5 main session -- 1 min (task clock 2026-12-12 12:36 to 2026-12-12 12:37, 1 segment(s))
 **Step-types**: MANUAL-VALIDATION
 **Est-Effort**: 30-60m plus Harold's device time
 
@@ -814,7 +814,7 @@ provider page. AC-3: Harold sees both on the Windows DEV app (Setup dialog for A
 IMAP; the provider page scroll bar).
 **Model**: Opus 5.5 main session -- *why not Haiku*: a fix in the middle of Manual Validation, one file, done
 in-line with Harold's feedback.
-**Executed-by**: (filled at completion)
+**Executed-by**: Opus 5.5 main session -- 29 min (task clock 2026-12-09 09:00 to 2026-12-12 12:37, 1 segment(s))
 **Step-types**: FIX, TEST
 **Est-Effort**: 15-45m [estimate unverified]
 
@@ -999,6 +999,12 @@ Windows and Android builds are never run at the same time.
     Seen also: on iOS the Background toggle can be turned on although nothing runs (IMG_0055), and Test Background
     Scan says "not supported on this platform" (IMG_0056); both are honest messages, backlog with iOS background
     scanning. IMG_0052 (Results, completed 16:41) shows "Folder not found: [Gmail]/Spam"; see Task 16.
+  - **Step 9 (Harold, 2026-12-12 12:36 read)**: "9 - took Browser oAuth". The iPad sign-in took the browser OAuth
+    route. Recorded as Harold's observation; no screenshot shows which code path ran.
+  - **ADR-0050 items (R-3), 2026-12-12**: browser fallback: observed by Harold (step 9). Files app visibility:
+    verified (IMG_0053). `drawsUnderSystemBars`: verified, no content under the status bar on any screen of the
+    first batch (IMG_0021-0038). Dated note added to ADR-0050.
+  - **MV-4 CLOSED**: every step has a disposition (steps 1-7 and 9 PASS; step 8 N/A on this build).
 - MV-5 (F374): the App Password help panel on the Windows DEV build with Windows in dark mode, then light mode.
   Rehearsed: dark mode by looking, 2026-12-01 12:12 (scratchpad `mv5_1_panel_dark.png`, path in 5.1.5 above); light
   mode by `app_password_help_contrast_test` (every text in the panel readable in the light theme, passes in the 5.2
@@ -1007,13 +1013,23 @@ Windows and Android builds are never run at the same time.
   are "a little hard to read in dark mode. Can you make the text for #1-#5 white like the other text above and
   below." Also: "for Windows app, can you add a scroll bar on the right hand side for the Choose Your Email
   Provider page". Both fixed in Task 15; re-check on the rebuilt DEV app.
+  Re-check (Harold, 2026-12-12, Windows DEV built with Tasks 15-17, dark mode, 10 images): the provider page shows
+  the scroll bar (image 9); the Gmail Setup dialog step text is white (image 1); "4. yes" (setup dialogs); the Gmail
+  App Password help panel is readable (image 10); light mode "OK". MV-5 PASS.
+- q23 / q24 re-check (Harold, 2026-12-12): Harold added a Gmail account by Google Sign-In (browser OAuth, images
+  1-5), not by App Password, so the gmail-imap path of Task 16 was not run on a device; its 6 unit tests cover it.
+  The Gmail API path shows "Folders: INBOX, SPAM, Unwanted" (image 6), correct for `gmail`. The scan completed with
+  "Folder not found: Unwanted" (image 8): the account has no "Unwanted" label and the default list includes it
+  (`settings_store.dart:163`); an honest, pre-existing message, not Task 16. q24: after Results, Add Account shows no
+  queued confirmation (image 9). PASS.
 - MV-1 result (Harold, 2026-12-09): "mv-1 working as expected". PASS.
 - Steps are rehearsed at 5.1.9 and re-presented in full at handover.
 - 5.1.2 open findings: none.
 
 ## Standing facts (Harold)
 
-- none yet this sprint.
+- 2026-12-12: the three GitHub repository-setting items (Codex Connector ruleset 1144995 trigger; "require code owner
+  review"; the CodeQL rule) -- Harold: "mark these as closed and do not show them again". Closed; not re-presented.
 
 ## Open questions (register)
 
