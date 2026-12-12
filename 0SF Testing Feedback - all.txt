@@ -7,6 +7,173 @@ Manual Validation complete
 Sprint 8n Manual Validation Feedback 
 
 ---------------------------------------------------------------------------------------------------------
+Sprint 87 Manual Validation Feedback and further Apple setup
+
+  Apple's page confirms the rule: "You need a registered device to create a development or ad hoc provisioning profile"
+  (https://developer.apple.com/help/account/devices/register-a-single-device). The code and the six secrets are fine: the unsigned build and its tests passed, and
+  the secrets check passed. When you register your iPhone, I re-run only the failed job, which takes about 10 minutes. Of the 120-minute limit for fixing signing, I
+  have used 62 minutes.
+
+  Step 1: Get your iPhone's UDID (needed now)
+  Apple's pages do not say where Windows shows the UDID. These steps are from memory and are unverified:
+  1. Connect the iPhone to the PC with a cable, unlock it, and tap Trust if asked.
+  2. Open the Apple Devices app (or iTunes for Windows) and select the iPhone.
+  3. Click the Serial Number text one or more times. It changes to show the UDID, a 25 or 40 character code.
+  4. If neither app shows it, tell me and I will find another way.
+
+  Step 2: Register the iPhone (needed now)
+  These are Apple's steps, quoted from the page above. Required role: Account Holder or Admin, so your account can do this.
+  1. Open https://developer.apple.com/account > Certificates, Identifiers & Profiles.
+  2. "Click Devices in the sidebar, then click the add button (+) on the top left."
+  3. "Select the platform, enter a device name, and the Unique Device Identifier (UDID)." Platform: iOS. Name: for example Harold iPhone.
+  4. "Click Continue." Then "Review the registration information, then click Register."
+  5. Tell me "device registered". You do not need to send me the UDID.
+
+  Step 3: Create the App Store Connect app record (still needed)
+  The upload step has not run yet, so the run cannot show yet whether the record is needed. The record has to exist anyway, because TestFlight lives inside it.
+  1. Open https://appstoreconnect.apple.com/ > Apps > the blue + > New App.
+  2. Fill in the form:
+     - Platforms: iOS.
+     - Name: MyEmailSpamFilter. If Apple says the name is taken, try MyEmailSpamFilter - Spam Filter.
+     - Primary Language: English (U.S.).
+     - Bundle ID: com.myemailspamfilter.
+     - SKU: myemailspamfilter-ios.
+     - User Access: Full Access.
+  3. If com.myemailspamfilter is not in the Bundle ID list, register it:
+     a. Go to Certificates, Identifiers & Profiles > Identifiers > +.
+     b. Select App IDs > App.
+     c. Description: MyEmailSpamFilter. Select Explicit and enter com.myemailspamfilter.
+     d. Leave every capability unticked, then select Continue > Register.
+  4. Select Create, and tell me "app created" plus the name you used.
+
+  Possible next failure (unverified, nothing to do now)
+  The API key has the App Manager role. Signing on the build server needs a development certificate and a cloud-managed distribution certificate. Apple's pages say
+  those certificates need extra access to Certificates, Identifiers & Profiles. I could not find whether an App Manager team key has that access.
+  - If the re-run fails with a certificate or permission error, the fix is a new key.
+    a. Create the key at App Store Connect > Users and Access > Integrations > App Store Connect API > Team Keys > +, with Access set to Admin.
+    b. Update two GitHub secrets: the key ID and the .p8 contents. The issuer ID does not change.
+  - I will give you the exact secret names if it comes to that.
+
+ What your screenshots confirm
+  - The App ID com.myemailspamfilter (name MyEmailSpamFilter) is registered.
+  - The App Store Connect record "MyEmailSpamFilter" exists: iOS 1.0, "Prepare for Submission". TestFlight builds upload into this record.
+  - I assumed you clicked Register for the iPad, because you went on to the next steps. If the run fails with the same "no devices" error, check the Devices list on
+    that page.
+
+  What I recorded (commit a296331e, pushed)
+  - docs/IOS_SETUP.md: why the first run failed, one iPad registered (the UDID is not written to the repo), the App ID and app record created, and the re-run start
+    time. It also notes that the Apple Devices app shows the UDID, which I had marked as unverified.
+  - Task 12 time record: it had stayed open from Dec 2 to now and showed 10,046 minutes. I set the end of that segment back to 01:41 on Dec 2, my last work before
+    the wait for the Apple setup. The record now shows 64 minutes, with a new segment open since 00:03.
+  - I also committed your file 0SF Testing Feedback - all.txt with a neutral message (04494a33).
+
+***NEXT***
+  When the run finishes
+  - If it passes: the build appears in App Store Connect > MyEmailSpamFilter > TestFlight after Apple processes it, which can take several minutes. Then:
+    a. Go to Internal Testing and select +. Create a group and add yourself.
+    b. Install the build on your iPhone with the TestFlight app.
+    c. Run MV-4 (the list is below).
+  - If it fails with a certificate or permission error: the API key's App Manager role is the likely cause. I could not verify this. The fix:
+    a. Create a new key with Admin access: App Store Connect > Users and Access > Integrations > App Store Connect API > Team Keys > +.
+    b. Update the GitHub secrets ASC_KEY_ID and ASC_KEY_P8. ASC_ISSUER_ID stays the same.
+
+
+mv-1 working as expected
+mv-5 see image 53 -57 - a little hard to read in dark mode. Can you make the text for #1-#5 white like the other text above and below.
+Also: for Windows app, can you add a scroll bar on the right hand side for the Choose Your Email Provider page (image 58)
+
+  6. Manual Validation steps
+  - MV-1 (F371, Windows DEV, app already running):
+    a. In the Windows DEV app, select View Scan History.
+    b. Expected: the AOL, Gmail and Yahoo background rows from today, after 11:55, read Completed.
+    - I rehearsed this from a copy of the DEV database: rows 45585-45595, 11:56-12:13, all completed.
+    - One AOL "reprocess" row at 11:58 reads "interrupted". The WinWright runner caused it by closing the app, so it is not part of F371. iCloud is off by your
+      choice.
+  - MV-5 (F374, Windows DEV): Windows is in dark mode now.
+    a. Select the Select Account (people) icon, then Add Account > Gmail > Continue > App Password (IMAP) (Recommended).
+    b. Select "How to create a Gmail App Password".
+    c. Expected: every line is readable: light text on the dark panel, numbered blue circles, white text on the red warning box. I checked this by screenshot at
+       12:12.
+    d. Switch Windows to Light (Settings > Personalization > Colors > Choose your mode). The app follows Windows. Expected: the panel is readable in light mode too.
+       The widget test covers the light theme, but I did not look at it on screen.
+    e. Switch Windows back to Dark, then select Back three times to return to the home screen.
+  - MV-2 (Fold, carried from Sprint 86): plug in the Fold any time and tell me. I pull the logs and look for the F346 powerSave= stop line and an F347 phase= line.
+    Both are written only when their event happens, so a pull can show neither.
+  - MV-3 (F373): nothing for you to do. The new-toolchain dev APK ran on the emulator and its integration tests passed (5 of 5).
+  - MV-4 (F67b, after the TestFlight install, iPhone on iOS 27.1): on your iPhone, run and send screenshots of:
+    a. The app opens to the Accounts screen.
+    b. An IMAP scan of one account, read-only.
+    c. Gmail sign-in.
+    d. The rules list.
+    e. Review No Rule Items.
+    f. Scan History.
+    g. Export to Files, then confirm the file shows in the Files app.
+    h. The notification permission prompt.
+    i. The Gmail sign-in browser fallback.
+    j. Whether content draws under the status bar.
+
+
+ Status
+  - Done and pushed: Tasks 0, 3 to 9, 11 and 14, plus all Phase 5 checks.
+  - Test suite: green on a quiet machine: 3,730 passed, 15 skipped, 0 failed. flutter analyze found no issues.
+  - WinWright sweep:
+    - The tray icon check and test_f320 passed.
+    - test_f124 and test_s75 fail when WinWright attaches to the window. This is known backlog F360. Today a direct run failed the same way, and I added that to the
+      card.
+  - App Password panel: I looked at it on the DEV build in dark mode, and it is readable.
+  - New backlog cards:
+    - F377: plugin upgrades to remove the Task 3 build workarounds.
+    - F378: the GitHub Actions Node.js 20 warnings.
+    - F379: 7 icon buttons that screen readers cannot name. All 7 predate this sprint.
+  2. Open each track's Countries/regions list: Production, Closed testing (Alpha), and Internal testing. Tell me each list. The last record, from 0.14.1, was "United
+     States only".
+  3. Open Android vitals > Overview > the "Memory" heading. For each app state shown (Foreground, User-perceived services, Background, Cached), tell me the
+     90th-percentile values for both metrics:
+     - "Memory usage (Anonymous RSS + Swap)"
+     - "Bitmap memory usage"
+       If the screen says "insufficient data", tell me that instead.
+  4. Open the App bundle explorer for 0.26.0 (versionCode 24). Tell me the DEX size and the optimization percentages shown. If none are shown, say so.
+  5. Microsoft Partner Center: open Account Settings > Legal Info > Developer tab. Tell me the value of "EU Digital Service Act compliance status".
+
+  2. Apple Developer account (Task 10 Part A, then the Apple trader step)
+  1. Open https://developer.apple.com/account and select Membership details. Tell me:
+     - the status
+     - the approval date
+     - the seller name shown
+     - the Team ID (10 characters; an identifier, not a secret)
+       This also settles whether LC644S5URF is the Team ID.
+  2. If the enrollment is NOT approved, stop here. Tasks 10, 12 and 13 then stop on stopping criterion 2.
+  3. Open App Store Connect > Business > Agreements > Compliance. Declare non-trader, the same as Play (register q11 = 1). Tell me the status and the date.
+
+  3. Google Cloud Console: iOS OAuth client (Task 10 Part B)
+  1. Open https://console.cloud.google.com/ and select the project that holds the Android client.
+  2. Go to APIs & Services > Credentials. Newer consoles show Google Auth Platform > Clients instead.
+  3. Select Create credentials > OAuth client ID (or Create client).
+  4. Application type: iOS. Name: MyEmailSpamFilter iOS. Bundle ID: com.myemailspamfilter, exactly that.
+  5. Leave App Store ID empty. Enter the Team ID if the form asks for it.
+  6. Select Create. Keep the Client ID and the iOS URL scheme (starts with com.googleusercontent.apps.) for Part D. Do not send them to me.
+  7. Tell me the date and the verification status shown for the restricted Gmail scope.
+
+  4. App Store Connect API key (Task 10 Part C)
+  1. Open https://appstoreconnect.apple.com/, then Users and Access > Integrations > App Store Connect API. Older consoles show a Keys tab instead. Select Request
+     Access if asked.
+  2. Under Team Keys, select Generate API Key. Name: GitHub iOS build. Access: App Manager.
+  3. Note the Key ID and the Issuer ID.
+  4. Select Download API Key (AuthKey_<KeyID>.p8). Apple allows only one download.
+  5. Save the file outside D:\Data\Harold\github\.
+  6. Tell me the date and the role.
+
+  5. GitHub secrets (Task 10 Part D)
+  On GitHub, go to kimmeyh/spamfilter-multi > Settings > Secrets and variables > Actions > New repository secret. Add six secrets:
+  - APPLE_TEAM_ID: the Team ID.
+  - ASC_KEY_ID: the Key ID.
+  - ASC_ISSUER_ID: the Issuer ID.
+  - ASC_KEY_P8: the full text of the .p8 file. From the folder that holds the file, in PowerShell: Get-Content .\AuthKey_ABC123.p8 -Raw | gh secret set ASC_KEY_P8
+  - IOS_GMAIL_CLIENT_ID: the Part B Client ID.
+  - IOS_GMAIL_REVERSED_CLIENT_ID: the Part B iOS URL scheme.
+
+
+---------------------------------------------------------------------------------------------------------
 Sprint 86 Manual Validation Feedback 
   - MV-1 (Windows DEV, Task 2): do this on the DEV app, not the Store app. "MyEmailSpamFilter [DEV]" is still running from 8:16 (PID 45380), on the final code build (743ffab0).
     a. Look at Review No Rule Items, the screen the app opens on. No email row should have a "Create rule" button at its right edge.

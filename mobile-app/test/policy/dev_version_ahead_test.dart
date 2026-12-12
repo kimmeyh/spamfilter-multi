@@ -187,6 +187,25 @@ void main() {
             'before building another bundle.');
   });
 
+  /// Sprint 87 7.7.1 M-4: the "Dev worktree" row says it mirrors pubspec.yaml,
+  /// and nothing checked it. A build-number-only bump (0.26.1+25 -> +26 for a
+  /// TestFlight re-upload) left the row, the Play release notes header and the
+  /// CHANGELOG at +25.
+  test('the "Dev worktree" row mirrors pubspec.yaml version+build', () {
+    final pub = RegExp(r'^version:\s*(\S+)', multiLine: true)
+        .firstMatch(pubspec.readAsStringSync())
+        ?.group(1);
+    expect(pub, isNotNull);
+    final row = RegExp(r'^\|\s*\*\*Dev worktree\*\*[^|]*\|\s*([^|\s]+)\s*\|',
+            multiLine: true)
+        .firstMatch(storeStatus.readAsStringSync());
+    expect(row, isNotNull,
+        reason: 'STORE_VERSION_STATUS.md has no "Dev worktree" row');
+    expect(row!.group(1), pub,
+        reason: 'update the "Dev worktree" row (and the Play release notes '
+            'versionCode line) in the commit that changes pubspec.yaml');
+  });
+
   test('pubspec version and msix_version agree', () {
     // They are two separate literals and nothing else makes them match. A bump
     // that updates one and not the other ships an MSIX whose Store-visible

@@ -529,6 +529,147 @@ void main() {
       return false;
     }
 
+    /// F374 (Sprint 87): remove the contents of string literals so a `(`, `)`,
+    /// `{` or `}` inside user text does not move the bracket counts.
+    String stripStrings(String line) => line.replaceAll(
+        RegExp(r"'(?:[^'\\]|\\.)*'|" r'"(?:[^"\\]|\\.)*"'), "''");
+
+    int netOpen(String line) {
+      final s = stripStrings(line);
+      return '('.allMatches(s).length - ')'.allMatches(s).length;
+    }
+
+    /// F374: the line span `[start, end]` of the WIDGET that owns the pinned
+    /// surface at line [i].
+    ///
+    /// The surface colour sits inside a `BoxDecoration(` (single line, or
+    /// wrapped), and the text it must hold is the CHILD of the `Container(` that
+    /// owns that decoration. So the walk goes outward through the enclosing
+    /// brackets, skips every opener that is a `...Decoration(`, and stops at
+    /// the first other opener. The end is the line where that opener closes: a
+    /// BRACKET span, not a line window. Returns null when no opener is found.
+    ({int start, int end})? surfaceSpan(List<String> lines, int i) {
+      var depth = 0;
+      for (var k = i - 1; k >= 0; k--) {
+        depth -= netOpen(lines[k]);
+        if (depth < 0) {
+          if (stripStrings(lines[k]).contains('Decoration(')) {
+            depth = 0;
+            continue;
+          }
+          var bal = 0;
+          for (var m = k; m < lines.length; m++) {
+            bal += netOpen(lines[m]);
+            if (bal <= 0) return (start: k, end: m);
+          }
+          return (start: k, end: lines.length - 1);
+        }
+      }
+      return null;
+    }
+
+    /// F374: the index of the same-file definition line of method [name], or
+    /// null. A line starting with `return` is a call, never a definition.
+    int? findDefinition(List<String> lines, String name) {
+      final def = RegExp(
+          r'^\s*(?!return\b)[A-Za-z_][\w<>?,]*\s+' + RegExp.escape(name) + r'\(');
+      for (var k = 0; k < lines.length; k++) {
+        if (def.hasMatch(lines[k])) return k;
+      }
+      return null;
+    }
+
+    /// F374: the line span of the body of the method defined at [def]. Reads
+    /// the block `{ ... }` form, or the `=> ... ;` form.
+    ({int start, int end}) bodySpan(List<String> lines, int def) {
+      var paren = 0;
+      var brace = 0;
+      var inBody = false;
+      for (var m = def; m < lines.length; m++) {
+        final s = stripStrings(lines[m]);
+        for (var c = 0; c < s.length; c++) {
+          final ch = s[c];
+          if (ch == '(') paren++;
+          if (ch == ')') paren--;
+          if (!inBody && paren == 0) {
+            if (ch == '{') {
+              inBody = true;
+              brace = 1;
+              continue;
+            }
+            if (ch == '=' && c + 1 < s.length && s[c + 1] == '>') {
+              // Expression body: ends at the line holding the `;`.
+              for (var e = m; e < lines.length; e++) {
+                if (stripStrings(lines[e]).contains(';')) {
+                  return (start: def, end: e);
+                }
+              }
+              return (start: def, end: lines.length - 1);
+            }
+          } else if (inBody) {
+            if (ch == '{') brace++;
+            if (ch == '}') brace--;
+            if (brace == 0) return (start: def, end: m);
+          }
+        }
+      }
+      return (start: def, end: lines.length - 1);
+    }
+
+    final buildCall = RegExp(r'(?<![\w.])(_build\w*)\(');
+
+    /// F374 (Sprint 87): follow same-file `_build*(` calls made INSIDE the
+    /// bracket span `[start, end]` of a pinned surface, and check every
+    /// `TextStyle(` in each called method with [textStyleDeclaresColour].
+    /// Calls made by a followed method are followed too (each method once).
+    ///
+    /// **Why.** The 12-line window above cannot reach text built by a helper
+    /// method defined far below the surface. That is how the Gmail App Password
+    /// panel (`_buildInstructionItem`, `_buildNumberedStep`, ~170 lines below
+    /// its `Colors.orange.shade50` panel) shipped unreadable in dark mode.
+    ///
+    /// **What it does NOT follow** (reported in `notFollowed`, never counted as
+    /// a pass): a `_build*(` call with no definition in the SAME file; a helper
+    /// defined in another file; a call made through a variable or a tear-off
+    /// (`final f = _buildX; f(...)`); a widget class instantiated by name
+    /// (`MyPanel()`); a `Text` that sets no `TextStyle` at all.
+    ({List<String> violations, List<String> followed, List<String> notFollowed})
+        followHelpers(List<String> lines, int start, int end) {
+      final violations = <String>[];
+      final followed = <String>[];
+      final notFollowed = <String>[];
+      final seen = <String>{};
+      final queue = <({int start, int end})>[(start: start, end: end)];
+
+      while (queue.isNotEmpty) {
+        final span = queue.removeLast();
+        for (var m = span.start; m <= span.end && m < lines.length; m++) {
+          for (final match in buildCall.allMatches(stripStrings(lines[m]))) {
+            final name = match.group(1)!;
+            if (!seen.add(name)) continue;
+            final def = findDefinition(lines, name);
+            if (def == null) {
+              notFollowed.add(name);
+              continue;
+            }
+            followed.add(name);
+            final body = bodySpan(lines, def);
+            for (var j = body.start; j <= body.end; j++) {
+              if (!lines[j].contains('TextStyle(')) continue;
+              if (textStyleDeclaresColour(lines, j)) continue;
+              violations.add('$name (line ${j + 1}): ${lines[j].trim()}');
+            }
+            queue.add(body);
+          }
+        }
+      }
+      return (
+        violations: violations,
+        followed: followed,
+        notFollowed: notFollowed
+      );
+    }
+
     /// Same window as F197, and for the same reason: far enough to cross a
     /// Container + padding + child into its text, not so far as to reach the
     /// next widget. Verified against all four real F210 instances.
@@ -690,12 +831,153 @@ void main() {
               'it is a genuine surface');
     });
 
+    /// F374 (Sprint 87) self-checks for the helper-following extension. Each
+    /// fixture is a small file: a pinned surface at the index named below, a
+    /// `_build*` call, and the helper definition.
+    group('helper-method following (F374)', () {
+      List<String> fixture({
+        required String callPlacement, // 'inside' | 'after'
+        required String helperStyle,
+        String call = '_buildItem',
+        bool defineHelper = true,
+      }) {
+        return [
+          'Container(',
+          '  decoration: BoxDecoration(color: Colors.orange.shade50),',
+          '  child: Column(children: [',
+          if (callPlacement == 'inside') "    $call('x'),",
+          '  ]),',
+          '),',
+          if (callPlacement == 'after') "$call('x'),",
+          if (defineHelper) ...[
+            'Widget _buildItem(String t) {',
+            '  return Padding(',
+            '    padding: EdgeInsets.zero,',
+            '    child: Text(t, style: $helperStyle),',
+            '  );',
+            '}',
+          ],
+        ];
+      }
+
+      ({List<String> violations, List<String> followed, List<String> notFollowed})
+          run(List<String> lines) {
+        final i = lines.indexWhere(isPinnedSurface);
+        expect(i, 1, reason: 'the fixture surface is on line index 1');
+        final span = surfaceSpan(lines, i)!;
+        return followHelpers(lines, span.start, span.end);
+      }
+
+      test('flags a colourless helper called inside the surface', () {
+        final r = run(fixture(
+            callPlacement: 'inside',
+            helperStyle: 'const TextStyle(fontSize: 12)'));
+        expect(r.followed, ['_buildItem'],
+            reason: 'the helper must actually be followed, not skipped');
+        expect(r.violations, hasLength(1));
+        expect(r.notFollowed, isEmpty);
+      });
+
+      test('passes a helper whose TextStyle declares a colour', () {
+        final r = run(fixture(
+            callPlacement: 'inside',
+            helperStyle: 'const TextStyle(fontSize: 12, color: Colors.black)'));
+        expect(r.followed, ['_buildItem'],
+            reason: 'a pass must come from reading the helper, not from '
+                'never reaching it');
+        expect(r.violations, isEmpty);
+      });
+
+      test('passes a colourless helper called AFTER the surface closes', () {
+        final r = run(fixture(
+            callPlacement: 'after',
+            helperStyle: 'const TextStyle(fontSize: 12)'));
+        expect(r.followed, isEmpty,
+            reason: 'the call is outside the Container( bracket span');
+        expect(r.violations, isEmpty);
+        expect(r.notFollowed, isEmpty);
+      });
+
+      test('helper call with no matching definition in the file', () {
+        // EMPTY-INPUT CASE: nothing to read. It must be reported as NOT
+        // followed -- never as a pass on a found, checked helper.
+        final r = run(fixture(
+            callPlacement: 'inside',
+            helperStyle: 'const TextStyle(fontSize: 12)',
+            call: '_buildMissing',
+            defineHelper: false));
+        expect(r.notFollowed, ['_buildMissing']);
+        expect(r.followed, isEmpty,
+            reason: 'no definition was found, so nothing was checked');
+        expect(r.violations, isEmpty);
+      });
+
+      test('a call to a method defined elsewhere is not mistaken for a '
+          'definition', () {
+        // `return _buildItem(` is a CALL line; only the real definition counts.
+        const lines = [
+          'Widget build() {',
+          '  return _buildItem(1);',
+          '}',
+          'Widget _buildItem(int n) {',
+          '  return Text("a");',
+          '}',
+        ];
+        expect(findDefinition(lines, '_buildItem'), 3);
+      });
+
+      test('follows a helper called by a helper', () {
+        const lines = [
+          'Container(',
+          '  decoration: BoxDecoration(color: Colors.orange.shade50),',
+          '  child: _buildOuter(),',
+          '),',
+          'Widget _buildOuter() {',
+          '  return _buildInner();',
+          '}',
+          'Widget _buildInner() {',
+          '  return Text("a", style: const TextStyle(fontSize: 12));',
+          '}',
+        ];
+        final span = surfaceSpan(lines, 1)!;
+        final r = followHelpers(lines, span.start, span.end);
+        expect(r.followed, ['_buildOuter', '_buildInner']);
+        expect(r.violations, hasLength(1));
+      });
+
+      test('a wrapped BoxDecoration surface resolves to the owning Container',
+          () {
+        // The real F374 shape: `color:` on its own line inside a multi-line
+        // `decoration: BoxDecoration(`. The enclosing BoxDecoration( opener is
+        // skipped; the span is the Container( that owns it.
+        const lines = [
+          'Container(',
+          '  decoration: BoxDecoration(',
+          '    color: Colors.orange.shade50,',
+          '    borderRadius: BorderRadius.circular(8),',
+          '  ),',
+          '  child: _buildItem("x (y"),',
+          '),',
+          'Widget _buildItem(String t) {',
+          '  return Text(t, style: const TextStyle(fontSize: 12));',
+          '}',
+        ];
+        final span = surfaceSpan(lines, 2)!;
+        expect(span.start, 0);
+        expect(span.end, 6);
+        final r = followHelpers(lines, span.start, span.end);
+        expect(r.violations, hasLength(1),
+            reason: 'a ( inside the string literal must not move the span');
+      });
+    });
+
     test('no pinned surface wraps text that omits its colour', () {
       final uiDir = Directory('lib/ui');
       expect(uiDir.existsSync(), isTrue,
           reason: 'run this test from the mobile-app/ directory');
 
       final violations = <String>[];
+      final notFollowedCalls = <String>[];
 
       for (final entity in uiDir.listSync(recursive: true)) {
         if (entity is! File || !entity.path.endsWith('.dart')) continue;
@@ -710,6 +992,7 @@ void main() {
           final end = i + windowLines >= lines.length
               ? lines.length
               : i + windowLines + 1;
+          var flagged = false;
           for (var j = i + 1; j < end; j++) {
             if (!lines[j].contains('TextStyle(')) continue;
             if (textStyleDeclaresColour(lines, j)) continue;
@@ -728,9 +1011,42 @@ void main() {
               'did, or by pinning the text colour if the surface must stay '
               'fixed.',
             );
+            flagged = true;
             break;
           }
+          if (flagged) continue;
+
+          // F374: the window cannot see helper methods defined below it, so
+          // follow same-file `_build*(` calls made inside the surface's bracket
+          // span and check the TextStyles of the methods they reach.
+          final span = surfaceSpan(lines, i);
+          if (span == null) continue;
+          final followedResult = followHelpers(lines, span.start, span.end);
+          for (final v in followedResult.violations) {
+            violations.add(
+              '$fileName:${i + 1} pins a surface -- ${lines[i].trim()}\n'
+              '    and its child calls a same-file helper whose TextStyle has '
+              'NO colour -- $fileName:$v\n'
+              '    The helper text inherits the THEME colour while the surface '
+              'does not flip (F374: the Gmail App Password panel). Make the '
+              'surface theme-derived (`colorScheme.surfaceContainerHighest`) '
+              'or pin the text colour in the helper.',
+            );
+          }
+          notFollowedCalls.addAll(
+              followedResult.notFollowed.map((n) => '$fileName:${i + 1} $n'));
         }
+      }
+
+      // A `_build*(` call with no same-file definition is NOT a pass: it is
+      // listed so the gap is visible. It is reported, not failed, because a
+      // private `_build*` method cannot live in another file (Dart privacy is
+      // per library), so a non-empty list means the helper is a field, a
+      // mixin member or a `part` file, which the gate cannot read.
+      if (notFollowedCalls.isNotEmpty) {
+        // ignore: avoid_print
+        print('F374 gate: helper calls NOT followed (no same-file '
+            'definition): $notFollowedCalls');
       }
 
       expect(

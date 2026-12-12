@@ -244,13 +244,14 @@ def main(argv: list | None = None) -> int:
         if args.action == "finish" and not args.model:
             raise Failure("finish needs --model (the model that executed the task, e.g. 'Opus main session')")
         root, sprint, _status = resolve(args.root)
-        if args.action == "start":
-            return cmd_start(root, sprint, args.task)
-        if args.action == "stop":
-            return cmd_stop(root, sprint, args.task)
-        if args.action == "finish":
+        if args.action == "status":
+            return cmd_status(root, sprint)
+        with tc.locked(root, sprint):  # F370: a hook may write the ledger at the same moment
+            if args.action == "start":
+                return cmd_start(root, sprint, args.task)
+            if args.action == "stop":
+                return cmd_stop(root, sprint, args.task)
             return cmd_finish(root, sprint, args.task, args.model, args.note)
-        return cmd_status(root, sprint)
     except (Failure, tc.LedgerError) as exc:
         print(f"task-clock: {exc}", file=sys.stderr)
         return 2

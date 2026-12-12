@@ -303,6 +303,91 @@ class FixtureTests(RunnerBase):
         self.assertTrue(59 < age < 62, age)
 
 
+class StateReadingIsolationTests(RunnerBase):
+    """F372 (Sprint 87): a case for a state-reading hook must point at a fixture, never at the live repo.
+    What these tests do NOT catch: a state-reading hook missing from STATE_READING_HOOKS (only the listed names
+    are checked); a fixture whose CONTENT is the wrong state."""
+
+    def setUp(self):
+        super().setUp()
+        (self.cases / "fixtures" / "fx").mkdir(parents=True)
+        self.routes = {"": "sprint-auto-advance.py"}
+        self.hook("sprint-auto-advance.py", EXIT0)
+
+    def fx(self) -> str:
+        return (self.cases / "fixtures" / "fx").as_posix()
+
+    def test_t1_case_with_cwd_at_the_live_repo_fails_and_is_named(self):
+        """T-1 (AC-2). Would NOT catch a live cwd written through a symlink that resolves under fixtures/."""
+        self.case("", "allow-1-live", {"cwd": rtc.HERE.parent.parent.as_posix()})
+        passed, failed, lines = self.run_suite(self.routes)
+        self.assertEqual((passed, failed), (0, 1), lines)
+        self.assertIn("allow-1-live", lines[0])
+        self.assertIn("outside", lines[0])
+
+    def test_case_with_cwd_under_fixtures_runs_the_hook(self):
+        self.case("", "allow-1-fx", {"cwd": self.fx()})
+        self.assertEqual(self.run_suite(self.routes)[:2], (1, 0))
+
+    def test_empty_input_case_with_no_cwd_fails_instead_of_running_in_the_live_repo(self):
+        """Sprint 86 retro i1 empty-input case: no cwd key, a blank cwd and a non-string cwd all FAIL."""
+        self.case("", "allow-1-no-cwd", {"session_id": "x"})
+        self.case("", "allow-2-blank-cwd", {"cwd": "  "})
+        self.case("", "allow-3-number-cwd", {"cwd": 7})
+        passed, failed, lines = self.run_suite(self.routes)
+        self.assertEqual((passed, failed), (0, 3), lines)
+        self.assertTrue(all("no 'cwd'" in line for line in lines), lines)
+
+    def test_unreadable_cwd_and_invalid_json_fail(self):
+        self.case("", "allow-1-missing-dir", {"cwd": self.fx() + "-nope"})
+        self.case("", "allow-2-bad-json", "{not json")
+        passed, failed, lines = self.run_suite(self.routes)
+        self.assertEqual((passed, failed), (0, 2), lines)
+
+    def test_dotdot_escape_from_fixtures_fails(self):
+        self.case("", "allow-1-dotdot", {"cwd": self.fx() + "/../../.."})
+        self.assertEqual(self.run_suite(self.routes)[:2], (0, 1))
+
+    def test_hook_that_reads_no_state_is_exempt(self):
+        """The command-text guards keep any cwd (placeholders, a missing repo path)."""
+        self.hook("block-blind-staging.py", EXIT0)
+        self.case("staging-guard", "allow-1", {"cwd": "Z:/does-not-exist"})
+        routes = {"staging-guard": "block-blind-staging.py"}
+        self.assertEqual(self.run_suite(routes)[:2], (1, 0))
+
+    def test_sprint_cards_needs_its_status_override_under_fixtures(self):
+        self.hook("require-sprint-cards.py", EXIT0)
+        status = self.cases / "fixtures" / "status.json"
+        status.write_text("{}", encoding="utf-8")
+        self.case("sprint-cards", "allow-1-ok", {"status_path_override": status.as_posix()})
+        self.case("sprint-cards", "allow-2-none", {"tool_input": {}})
+        self.case("sprint-cards", "allow-3-live", {"status_path_override": "../sprint_status.json"})
+        passed, failed, lines = self.run_suite({"sprint-cards": "require-sprint-cards.py"})
+        self.assertEqual((passed, failed), (1, 2), lines)
+
+    def test_listed_hooks_are_real_route_hooks(self):
+        self.assertTrue(set(rtc.STATE_READING_HOOKS) <= set(rtc.ROUTES.values()))
+        # The four hooks the F372 card names; dropping one would exempt its cases from the check.
+        self.assertEqual(set(rtc.STATE_READING_HOOKS),
+                         {"sprint-auto-advance.py", "verify-closeout-complete.py", "task-clock-gate.py",
+                          "require-sprint-cards.py"})
+
+    def test_every_recorded_state_reading_case_is_isolated(self):
+        """AC-1 guard on the real case folders, without running the hooks."""
+        bad = []
+        fixtures = (rtc.CASES_DIR / "fixtures").resolve().as_posix()
+        blank = {"MODIFIED": "", "STAGED": ""}
+        for route, hook in rtc.ROUTES.items():
+            folder = rtc.CASES_DIR / route if route else rtc.CASES_DIR
+            for case in sorted(folder.glob("*.json")):
+                # The runner checks the EXPANDED payload ({{FIXTURES}} filled in, Sprint 87 7.7.1 L-4).
+                text = rtc.expand(case.read_bytes().decode("utf-8-sig"), blank, None, fixtures)
+                reason = rtc.repo_state_problem(hook, text, rtc.CASES_DIR, HOOKS)
+                if reason:
+                    bad.append(f"{route}/{case.name}: {reason}")
+        self.assertEqual(bad, [])
+
+
 class RealRouteTests(unittest.TestCase):
     def test_real_staging_guard_route_passes_through_the_runner(self):
         lines: list = []

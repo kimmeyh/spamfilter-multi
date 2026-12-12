@@ -1,5 +1,5 @@
 {
-  "cwd": "D:/Data/Harold/github/spamfilter-multi/.claude/hooks/test-cases/fixtures/premerge-sprint",
+  "cwd": "{{FIXTURES}}/premerge-sprint",
   "session_id": "closeout-violation-3",
   "branch_override": "feature/20260727_Sprint_51",
   "last_assistant_message": "Sprint 51 is fully closed out. Everything through the Post-Merge and Ready-for-Next-Sprint sections is done.",

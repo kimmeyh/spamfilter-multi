@@ -1,5 +1,5 @@
 {
-  "cwd": "D:/Data/Harold/github/spamfilter-multi/.claude/hooks/test-cases/fixtures/card-results-instruction-sprint86",
+  "cwd": "{{FIXTURES}}/card-results-instruction-sprint86",
   "branch_override": "feature/20261122_Sprint_86",
   "hook_event_name": "Stop",
   "dirty_zero_files_override": "",

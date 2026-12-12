@@ -21,7 +21,11 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### Open
 
-- none
+- q25. Play bundle check fails on SCHEDULE_EXACT_ALARM and CALL_PHONE (7.7.1 M-3) -- asked 2026-12-12
+- q26. Greeting stall says "check your internet connection" (7.7.1 L1) -- asked 2026-12-12
+- q27. Dead IMAP client kept after a greeting timeout (7.7.1 L3) -- asked 2026-12-12
+- q28. Failed Agent launch can close another launch's clock segment (7.7.1 L5) -- asked 2026-12-12
+- q29. Hard-coded library compileSdk 36 (7.7.1 L-3) -- asked 2026-12-12
 
 ### Tracked (answered "e": checked against each sprint's findings at Phase 7.5)
 
@@ -30,6 +34,13 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### Closed
 
+- q23. Gmail (IMAP) first-scan folders -- answered 1, platform stored at account save, Sprint 87 Task 16 (Harold, 2026-12-11)
+- q24. Results confirmations queue up -- answered 1, hide the current one first, Sprint 87 Task 17 (Harold, 2026-12-11)
+- q22. ITMS-90683 camera and photo library purpose strings -- answered 1, both keys added, build 0.26.1+26 (Harold, 2026-12-10)
+- q21. MV-2 F346 stop line not observed -- answered a (option 1), MV-2 closed, standing `powerSave=` check (Harold, 2026-12-09)
+- q18. 0.26.0 upload status -- answered 1, both uploaded and submitted (Harold, 2026-11-30)
+- q19. Add F304 to Sprint 87 -- answered 3, F304 and the F67b device check added (Harold, 2026-11-30)
+- q20. F367 parity gates -- answered 1, Windows and iPhone gates in Task 4 (Harold, 2026-11-30)
 - i1. Every new gate has an "input empty or missing" test beside its block test -- answered a, done (Harold, 2026-11-29)
 - i2. A card that adds a diagnostic line states what happens to it at exit and with the log off -- answered a, done (Harold, 2026-11-29)
 - i3. A fix task added after 5.1.2 runs the 5.1.2 class 6 question on its own diff -- answered a, done (Harold, 2026-11-29)
@@ -63,7 +74,6 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 ## Questions
 
 ### q1. Sprint 85: how to record six task rows that have no minutes
-
 - **Asked**: 2026-11-21 04:15 at Phase 7.7.5 (Sprint 85). Old label: q-S85-min.
 - **Status**: CLOSED.
 - **Answer (Harold, 2026-11-23)**: "q1 2".
@@ -85,7 +95,6 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
   for any task ever again"). It did not choose option 1 or 2 for the six existing rows, so the question stays open.
 
 ### q2. F363: may the task-clock gates add new hook matchers to `.claude/settings.json`
-
 - **Asked**: 2026-11-23 13:49 (Sprint 85 cycle, Phase 8.3).
 - **Status**: CLOSED.
 - **Answer (Harold, 2026-11-23)**: "q2 1". F363 adds all three gates (Agent, Edit|Write|NotebookEdit, commit);
@@ -107,7 +116,6 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
      which is what failed in Sprint 85.
 
 ### q3. Where the all-items backlog details are shown when they are too long for one message
-
 - **Asked**: 2026-11-23 (Sprint 85 cycle, Phase 8.4); in full at 19:33.
 - **Status**: CLOSED.
 - **Answer (Harold, 2026-11-23)**: "q3. 2".
@@ -120,7 +128,6 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
   later. 3. A private web page with expandable details. Pro: readable, linkable. Con: outside the repo; drifts.
 
 ### q5. Commit the generated backlog slate file
-
 - **Asked**: 2026-11-23 19:33 (Sprint 85 cycle, Phase 8.4).
 - **Status**: CLOSED.
 - **Answer (Harold, 2026-11-23)**: "q5. 1".
@@ -130,7 +137,6 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
   ages. 2. Do not commit; regenerate when needed. Pro: no duplicate. Con: no record.
 
 ### q6. Sprint 86: which more items join F364, F363, F362 and F307
-
 - **Asked**: 2026-11-23 (Sprint 85 cycle, Phase 8.4 pass 2), after the all-items slate
   (`docs/sprints/SPRINT_86_BACKLOG_SLATE.md`, 50 active and 29 HOLD) was shown in 8 parts.
 - **Status**: CLOSED.
@@ -153,7 +159,6 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
   F67a-F67d and F304 wait on Apple.
 
 ### q7. Sprint 86: keep F363 (task clock) and F364 (Play policy analysis)
-
 - **Asked**: 2026-11-23, with the Sprint 86 plan for approval. **Status**: CLOSED.
 - **Answer (Harold, 2026-11-24, verbatim: "q7. 1 q8. 1 q9. 2 and track q10. 2")**: option 1, keep both. Done: Tasks 10 (F363) and 11 (F364) are in the approved plan.
 - **What it decides**: the 2026-11-23 scope list names nine items and leaves out F363 (register d2, "add to this
@@ -169,7 +174,6 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
   4. Drop both to Sprint 87. Pro: the nine-item sprint (545-855m). Con: both cons above.
 
 ### q8. F344: move the hook registrations from Python 3.12 to `py -3.14`
-
 - **Asked**: 2026-11-23, with the Sprint 86 plan. **Status**: CLOSED.
 - **Answer (Harold, 2026-11-24, verbatim: "q7. 1 q8. 1 q9. 2 and track q10. 2")**: option 1. Done in Task 9: the hook registrations move to `py -3.14` and the hook suite runs.
 - **What it decides**: F344 R-3. `.claude/settings*.json` runs every hook with `python` (3.12.10 on PATH). Harold
@@ -181,7 +185,6 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
   2. Leave the hooks on 3.12. Pro: no risk to the hooks this sprint. Con: two Python versions stay in use.
 
 ### q9. F362 R-4: does close-out block on an unanswered register question
-
 - **Asked**: 2026-11-23, with the Sprint 86 plan. **Status**: CLOSED.
 - **Answer (Harold, 2026-11-24, verbatim: "q7. 1 q8. 1 q9. 2 and track q10. 2")**: option 2, documentation only, "and track". Done in Task 1: no blocking gate. Read as "track": the close-out checklist lists every register item still Open as a report line (not a block), and the retrospective counts any question that reached close-out unanswered; a gate is proposed again if that count is above zero.
 - **What it decides**: whether `verify-closeout-complete.py` gets a check that blocks sprint close-out while a register
@@ -193,7 +196,6 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
   2. Documentation only. Pro: no new gate. Con: relies on remembering, which failed in Sprint 85.
 
 ### q11. Play trader status: keep NON-TRADER with an LLC as the developer name?
-
 - **Asked**: Sprint 86 Manual Validation (written 2026-11-24 from F364, Task 11). **Status**: CLOSED.
 - **Answer (Harold, 2026-11-24, verbatim: "q11. 1 - I am not charging for the app, therefore a non-trader q12 1
   q13. 1")**: option 1, keep NON-TRADER, no Console change. Note recorded with the answer: on Google's page, no
@@ -219,7 +221,6 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
      2027-02-01 deadline still applies.
 
 ### q12. Which F364 proposed cards (F365 to F368) join the backlog
-
 - **Asked**: Sprint 86 Manual Validation (written 2026-11-24 from F364, Task 11). **Status**: CLOSED.
 - **Answer (Harold, 2026-11-24, verbatim: "q12 1")**: option 1, all four. Done: F365-F368 added to
   `docs/ALL_SPRINTS_MASTER_PLAN.md` "Backlog from the Sprint 86 Manual Validation decisions".
@@ -246,7 +247,6 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
      change until it bites.
 
 ### q13. Retire the Android helper scripts setup-android-oauth.py and export-tokens-for-android.py?
-
 - **Asked**: Sprint 86 Manual Validation (written 2026-11-24 from the 5.1.2 review of Task 3, F336). **Status**: CLOSED.
 - **Answer (Harold, 2026-11-24, verbatim: "q13. 1")**: option 1, retire both through a backlog card. Done: F369
   added to `docs/ALL_SPRINTS_MASTER_PLAN.md` "Backlog from the Sprint 86 Manual Validation decisions".
@@ -267,7 +267,6 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
   3. Keep both as they are now. Pro: no work. Con: one script that cannot work stays in the repo.
 
 ### q16. Task clock: ledger lock and failed-agent minutes (7.7.1 L4 and M-1 rest): backlog card or now
-
 - **Asked**: Sprint 86 Phase 7.7.1, 2026-11-25. **Status**: CLOSED.
 - **What it decides**: whether two remaining task-clock gaps from the 7.7.1 reviews are fixed in Sprint 86 or in a
   backlog card. A backlog recommendation is a scope decision, so it is asked.
@@ -292,8 +291,272 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 - **Answer (Harold, 2026-11-28)**: "q16. a". Read as the first option, 1: backlog card F370 added to
   `docs/ALL_SPRINTS_MASTER_PLAN.md`.
 
-### q17. Provider IMAP greeting with no timeout (7.7.1 L8): backlog card, now, or leave
+### q29. 7.7.1 finding: the root Gradle file hard-codes compileSdk 36 for library modules
+- **Asked**: Sprint 87 Phase 7.7.1, 2026-12-12 13:05. **Status**: OPEN.
+- **What it decides**: whether to make the library-module compileSdk follow the app's value now or later.
+- **What the user sees**: nothing today. Both values are 36.
+- **Evidence**: code-reviewer L-3. `mobile-app/android/build.gradle.kts` sets `val appCompileSdk = 36` and its
+  comment calls it "the app's compileSdk", but the app reads `flutter.compileSdkVersion`. A Flutter upgrade that
+  raises the app's value would leave the library override at 36 without warning.
+- **Options**:
+  1. Backlog card: read the value from `project(":app")`'s android extension, verified by a release AAB build in
+     the sprint that does it. (Recommendation) Pro: the change is tested by a real Android build. Con: the drift
+     risk stays until then (low: Flutter upgrades are planned work).
+  2. Fix now. Pro: closes it this sprint. Con: a Gradle change after Manual Validation with no Android build or
+     device check left in the sprint.
+  3. Correct only the comment now (say it must match `flutter.compileSdkVersion`), plus option 1. Pro: no false
+     comment meanwhile. Con: none beyond a doc line.
+- **Recommendation**: 3.
 
+### q28. 7.7.1 finding: a failed Agent launch can close another launch's clock segment (same task)
+- **Asked**: Sprint 87 Phase 7.7.1, 2026-12-12 13:05. **Status**: OPEN.
+- **What it decides**: whether to fix a task-clock accuracy gap now or later.
+- **What the user sees**: nothing in the app. Only the minutes a task records can be short.
+- **Evidence**: silent-failure-hunter L5. `.claude/hooks/task-clock-gate.py:266-276` and `306-310`: on
+  `PostToolUseFailure` the hook closes the NEWEST pending segment of the task. With two agents launched for the SAME
+  task at once, one launch's failure can close the other launch's segment before its PostToolUse arrives, and that
+  agent's minutes are under-recorded. Another task's segment is never touched.
+- **Options**:
+  1. Backlog card: match the segment by the launch's tool_use_id (both events carry it), with a hook test case.
+     (Recommendation) Pro: an exact fix, tested. Con: the gap stays until then; it needs two parallel launches of
+     one task plus a failed launch.
+  2. Fix now. Pro: closes it. Con: hook change after Manual Validation; it needs the hook suite plus a new case.
+  3. Not applicable: parallel launches of one task are rare. Pro: no work. Con: the time record can be wrong.
+- **Recommendation**: 1.
+
+### q27. 7.7.1 finding: after a greeting timeout the adapter keeps the dead IMAP client
+- **Asked**: Sprint 87 Phase 7.7.1, 2026-12-12 13:05. **Status**: OPEN.
+- **What it decides**: whether a provider IMAP account that stalls on its greeting keeps retrying the connect on
+  every later operation of the scan, or stops after the first failure.
+- **What the user sees**: against a server that accepts the connection and never greets, each later operation in
+  the same scan waits up to 40 s (connect plus greeting) before it fails; a message-id lookup returns no match.
+- **Evidence**: silent-failure-hunter L3. `generic_imap_adapter.dart:433-435` sets `_imapClient` before the connect,
+  so a greeting failure leaves it set; `_checkAndReconnect` then retries before each operation. The code-reviewer
+  found the same and called it consistent: a TCP connect timeout leaves the client set too, and the retry is how a
+  scan recovers from a short network drop. The LOGIN-failure branch discards the client (to stop repeated wrong
+  password attempts), which is a different reason.
+- **Options**:
+  1. Not applicable: keep the retry, as for a TCP timeout (the greeting stall is now bounded at 20 s, F371).
+     (Recommendation) Pro: a short stall can recover inside the scan; same behavior as the sibling. Con: a server
+     that never greets costs up to 40 s per operation until the scan ends.
+  2. Discard the client on a greeting failure (mirror the LOGIN branch). Pro: the scan fails fast. Con: also stops
+     recovery from a single stall; makes greeting and TCP timeouts behave differently.
+  3. Backlog card: limit reconnect attempts per scan for both timeout kinds. Pro: fixes the cost for both. Con:
+     a design change for a later sprint.
+- **Recommendation**: 1.
+
+### q26. 7.7.1 finding: a greeting stall tells the user to check their internet connection
+- **Asked**: Sprint 87 Phase 7.7.1, 2026-12-12 13:05. **Status**: OPEN.
+- **What it decides**: whether the message for a server that connects but never greets changes now or later.
+- **What the user sees**: "Unable to connect to the email server. Please check your internet connection and try
+  again." That is also the text for a connect timeout. For a greeting stall the user's internet is fine.
+- **Evidence**: silent-failure-hunter L1. `generic_imap_adapter.dart:276-277` maps every `TimeoutException` and
+  `SocketException` to `ConnectionException('Network connection failed: ...')`; `util/error_messages.dart:66-67`
+  turns that into the text above. The CHANGELOG line for F371 (Issue #596) promised "the same connection-failure
+  message as a connect timeout", so the text matches what was approved; the diagnostic log says `phase=greeting`.
+- **Options**:
+  1. Backlog card: a separate message for a greeting stall ("The email server accepted the connection but did not
+     respond. Try again later."), carried as a typed exception so the F347 diagnostic line still records the phase.
+     (Recommendation) Pro: honest text, done with the diagnostic contract in view. Con: the generic text stays for
+     one more release.
+  2. Fix now. Pro: in this release. Con: touches the F347 diagnostic path after Manual Validation.
+  3. Not applicable: keep the approved F371 behavior. Pro: no work. Con: the text can mislead.
+- **Recommendation**: 1.
+
+### q25. 7.7.1 finding: the Play bundle check fails on two permissions Google does not restrict
+- **Asked**: Sprint 87 Phase 7.7.1, 2026-12-12 13:05. **Status**: OPEN.
+- **What it decides**: whether the release gate keeps failing a bundle that requests `SCHEDULE_EXACT_ALARM` or
+  `CALL_PHONE`.
+- **What the user sees**: nothing today. The app requests neither. A plugin upgrade that adds one would stop the
+  release build with "[FAIL] ... restricted permission".
+- **Evidence**: code-reviewer M-3, checked by a page fetch on 2026-12-12.
+  - Play Console Help 10208820 ("Use of SMS or Call Log permission groups"): the Call Log permissions it names are
+    `PROCESS_OUTGOING_CALLS`, `READ_CALL_LOG`, `WRITE_CALL_LOG`. `CALL_PHONE` appears once: "The Dial Intent doesn't
+    require the `CALL_PHONE` permission." VERIFIED: `CALL_PHONE` is not in that group.
+  - Play Console Help 9888170: `USE_EXACT_ALARM` "is a restricted permission"; `SCHEDULE_EXACT_ALARM` is offered as
+    the alternative whose "access must be granted by the user". UNVERIFIED verbatim: the fetch returned that part of
+    the page only as a summary (the page is longer than the fetch limit). Reading the page in a browser settles it.
+  - `verify-aab-play-requirements.py` `RESTRICTED_GROUPS` lists `SCHEDULE_EXACT_ALARM` under "exact alarm" and
+    `CALL_PHONE` under "call log" (F367, Sprint 87 Task 4, approved list).
+- **Options**:
+  1. Remove `CALL_PHONE` now (verified). Change `SCHEDULE_EXACT_ALARM` to a WARN line (the build continues);
+     `USE_EXACT_ALARM` stays a FAIL (already listed). (Recommendation) Pro: the gate matches the verified
+     policy; an exact-alarm request is still visible. Con: relies on the summary for the exact-alarm split.
+  2. Remove both now. Pro: matches the reviewer's reading. Con: the exact-alarm part is not verified verbatim.
+  3. Keep both (stricter than Play). Pro: no change; a human looks at any such permission. Con: can block a
+     compliant release and teach people to bypass the gate.
+  4. Backlog: decide after you read page 9888170. Pro: the decision rests on the page itself. Con: the gate stays
+     as is meanwhile.
+- **Recommendation**: 1.
+
+### q24. Safe-sender and rule confirmations queue up and keep showing on later screens
+- **Asked**: Sprint 87 Phase 5.3 (MV-4, iPad), 2026-12-11 16:51. **Status**: CLOSED.
+- **What it decides**: whether a burst of Results actions keeps showing its confirmations for minutes afterwards.
+- **What the user sees**: Harold added about 120 safe senders from the AOL Results screen (IMG_0022: "121 of 122
+  addressed"). On the Select Email Provider, Gmail Sign In Method and Gmail Account Setup screens (IMG_0023-0025,
+  4:38 pm) the bottom bar still showed older confirmations, one after another ("Added gitlab@mg.gitlab.com ...",
+  "nco.district@mvnu.edu ...", "googlenest@nest.com ..."). The record of every action (F231 session list) is kept.
+- **Evidence**: `results_display_screen.dart:2644` calls `ScaffoldMessenger.of(context).showSnackBar` with a 5 s
+  duration (8 s on failure) and no `hideCurrentSnackBar` first. Flutter's `showSnackBar` adds to a queue when one
+  is already showing, so about 120 confirmations take about 10 minutes to drain, on whatever screen is open. The
+  comment at :2648-2651 (and :373-379) says each new action REPLACES the current SnackBar; that is the reverse of
+  the behavior (mechanism comment wrong, CLAUDE.md IMP-2 class). Shared code: Windows and Android behave the same.
+  Pre-existing since F231 (Sprint 72), not added this sprint.
+- **Options**:
+  1. Call `hideCurrentSnackBar()` before each confirmation, so only the latest shows, and correct both comments;
+     add a widget test that two quick actions leave one SnackBar. One code file. The full list stays in the F231
+     session-activity view. (Recommendation) Pro: small, matches what the comment intended. Con: during a burst
+     only the last confirmation is readable (already true in practice, and the list keeps all of them).
+  2. Option 1 plus `clearSnackBars()` when leaving the Results screen. Pro: nothing follows the user to another
+     screen even for the last 5 s. Con: one more change in navigation code.
+  3. Backlog card for a later sprint. Pro: no change now. Con: the behavior stays on all platforms.
+- **Recommendation**: 1, done now as a Phase 5.3 fix task (one code file, under the size limit).
+- **Answer (Harold, 2026-12-11)**: "q24  1". Option 1: Sprint 87 Task 17.
+
+### q23. A new Gmail (IMAP) account's first scan uses the Google Sign-In folder list ("Folder not found: SPAM")
+- **Asked**: Sprint 87 Phase 5.3 (MV-4, iPad), 2026-12-11 16:51. **Status**: CLOSED.
+- **What it decides**: whether a newly added Gmail App Password (IMAP) account scans its Spam folder on its first
+  scan, and whether the Manual Scan screen shows the right folder list for it.
+- **What the user sees**: Gmail added by App Password (IMG_0025 "Platform: Gmail (IMAP) (gmail-imap)"). The Manual
+  Scan screen shows "Folders: INBOX, SPAM, Unwanted" (IMG_0026). The first scan shows the chip "Folder not found:
+  SPAM" (IMG_0027) and so did not scan Gmail's spam folder. The next scan (Scan History, IMG_0030) used INBOX,
+  Gmail/Spam, Unwanted.
+- **Evidence (mechanism from source; the iPad database was not read)**: the IMAP account id is the bare email
+  (`account_setup_screen.dart:641`). The scan screen resolves folders with `getEffectiveFolders`
+  (`scan_progress_screen.dart:1172`) BEFORE `startScan` creates the `accounts` row that stores `gmail-imap`
+  (`email_scan_provider.dart:520`, `:950`). With no row, `_providerDefaultsFor` falls back to `inferPlatformId`
+  (`settings_store.dart:223-224`), which maps any `@gmail.` address to `gmail`, the API adapter, whose default
+  list holds the API label `SPAM` (`settings_store.dart:162-163`), not the IMAP `[Gmail]/Spam` (`:129-132`). The
+  Manual Scan screen display uses `providerDefaultFolders`, the heuristic only (`:232-235`), so it shows `SPAM` for
+  this account even after the row exists. Shared code: Windows and Android behave the same for a new Gmail IMAP
+  account. Pre-existing (F202, Sprint 74), not added this sprint. The scan reports the skip (chip), so it is not
+  silent.
+- **Options**:
+  1. Write the `accounts` row with the platform id when the account is saved (in `_finishAccountAdded`), and make
+     the Manual Scan display read the stored platform; add a test that a new `gmail-imap` account with a bare
+     `@gmail.com` id resolves `[Gmail]/Spam` before its first scan. About 2-3 code files. (Recommendation) Pro:
+     fixes the first scan and the display at the cause. Con: touches account setup, a shared path.
+  2. Only change `inferPlatformId` to prefer `gmail-imap` when saved IMAP credentials exist for the id. Pro: one
+     file. Con: a heuristic on a heuristic; the display path has no credential lookup.
+  3. Backlog card for Sprint 88 with the evidence above. Pro: no change during MV. Con: every new Gmail IMAP user
+     misses Spam on the first scan until then.
+- **Recommendation**: 1, as a Phase 5.3 fix task; it changes when the `accounts` row is written (a development
+  decision), so it waits for your answer.
+- **Answer (Harold, 2026-12-11)**: "q23. 1". Option 1: Sprint 87 Task 16. Added scope from IMG_0051-0052 (Google
+  Sign-In replaced the App Password account for the same address): the stored platform is also updated on replace.
+
+### q22. Apple flagged TestFlight build 25 for missing camera and photo library purpose strings: how to fix
+- **Asked**: Sprint 87 Phase 5.3, 2026-12-09 10:18. **Status**: CLOSED.
+- **What it decides**: how Task 12 gets a TestFlight build Apple accepts. Adding an iPhone usage-description key
+  needs Harold's approval (q20 gate, `test/policy/platform_permissions_test.dart`, allowed set empty today).
+- **Evidence**: App Store Connect email, 2026-12-09 08:41, build 0.26.1 (25): "Please correct the following issues
+  and upload a new binary": ITMS-90683 missing `NSPhotoLibraryUsageDescription` and `NSCameraUsageDescription`
+  ("If you're using external libraries or SDKs, they may reference APIs that require a purpose string. While your
+  app might not use these APIs, a purpose string is still required."). Listed as not required: ITMS-90683
+  `NSLocationWhenInUseUsageDescription`, and ITMS-90725 (iOS 27 SDK from April 2027). Source of camera and photos:
+  `file_picker` 8.3.7. Its `Package.swift:28` always defines `PICKER_MEDIA`, and the app builds plugins through Swift
+  Package Manager (no Podfile), so the CocoaPods `PICKER_MEDIA=false` switch does not apply. The app calls only
+  `FileType.any`, `FileType.custom`, save and `getDirectoryPath` (`yaml_import_export_screen.dart`,
+  `settings_screen.dart:1564`), which all take the document picker (`FilePickerPlugin.m:120-160`). So the media
+  picker code is never run and the strings would never be shown. The location source was not looked up. The re-upload
+  also needs a build number above 25 (pubspec `0.26.1+25`).
+- **Options**:
+  1. Add `NSCameraUsageDescription` and `NSPhotoLibraryUsageDescription` to `ios/Runner/Info.plist` with plain
+     strings ("MyEmailSpamFilter does not use the camera. This entry is required because a file-picker component
+     in the app contains camera code."; the same for the photo library), add both keys to the allowed set in
+     `platform_permissions_test.dart`, raise the build to `0.26.1+26`, and re-run the TestFlight job
+     (Recommendation). Pro: build today; MV-4 can start; no code change. Con: two declared permissions the app never
+     asks for; App Review for a public release might question the wording (unverified; internal TestFlight builds
+     are not reviewed).
+  2. Option 1 plus `NSLocationWhenInUseUsageDescription`. Pro: clears the location warning before it becomes
+     required. Con: a third unused permission; Apple says it is not required now.
+  3. Replace `file_picker` on iOS with a document-only picker or the share sheet, so the camera and photo code is
+     not in the app. Backlog card; MV-4 waits for it. Pro: no unused permission. Con: code change in import, export
+     and folder pick; TestFlight stays blocked this sprint.
+  4. Fork `file_picker` to drop `PICKER_MEDIA` from its `Package.swift`. Pro: no unused permission, small change.
+     Con: a fork to keep current with each upgrade.
+- **Recommendation**: 1, with option 3 as a backlog card for before a public App Store release.
+- **Answer (Harold, 2026-12-10)**: "q22. 1"
+- **Done** (2026-12-10 13:36, Task 12): both keys and strings added to `ios/Runner/Info.plist`, both keys added to
+  `allowedIosUsageDescriptionKeys` in `test/policy/platform_permissions_test.dart` (its header names the reason),
+  pubspec `0.26.1+25` -> `0.26.1+26`, `flutter test test/policy` 207 passed, new signed TestFlight run dispatched.
+  The option 3 backlog card is recorded for Phase 7 (master plan backlog).
+
+### q21. MV-2 F346 stop line not observed in 7 days of Fold logs: how to close MV-2
+- **Asked**: Sprint 87 Phase 5.3, 2026-12-06. **Status**: CLOSED.
+- **What it decides**: whether MV-2 (carried from Sprint 86) closes with F347 confirmed and F346 still unseen, or
+  stays open until the phone records a stop.
+- **Evidence**: the 2026-12-06 pull (8 logs, 2026-11-29 to 12-05, 0.26.0 from 2026-11-30 19:24) has two F347
+  `phase=tcp+tls` lines (12-03 16:31, 12-05 18:09) and no F346 line. There are 0 `[worker/android]` stop lines,
+  so Android never stopped a background scan in that window. The F346 line is written only in the stop handler
+  (`android_background_scan_worker.dart` `readState`, about line 148), so no stop means no line. That is not a
+  defect. The unit tests for the line passed in Sprint 86.
+- **Options**:
+  1. Close MV-2: F347 validated, F346 validated by unit tests only. Record a standing check: every later Fold pull
+     greps for `powerSave=`, and the first stop line found is checked then (Recommendation). Pro: MV is not held by
+     an event nobody controls. Con: the field proof of F346 comes later, outside this sprint.
+  2. Keep MV-2 open in Sprint 87 and pull again before the retrospective. Pro: one more chance in the field. Con: a
+     stop has not happened in 7 days, so a few more days probably add nothing, and the sprint waits.
+  3. Try to cause a stop: turn on Power saving on the Fold during a background scan, then pull. UNVERIFIED that
+     Power saving makes Android stop the worker; it may only delay the next run. Pro: could give the line today.
+     Con: may prove nothing and costs a test round.
+- **Recommendation**: 1.
+- **Answer (Harold, 2026-12-09)**: "q21. a" (read as option 1, the first option). Done: MV-2 closed in
+  `SPRINT_87_PLAN.md`; F347 validated on the Fold, F346 by unit tests; the standing `powerSave=` check runs on every
+  later Fold pull.
+
+### q20. F367 parity gates: Windows MSIX capabilities and iPhone usage descriptions
+- **Asked**: Sprint 87 Phase 3 (plan approval), 2026-11-30. **Status**: CLOSED.
+- **What it decides**: whether Task 4 (F367) also gets the Windows and iPhone versions of "a new permission cannot
+  ship without notice", as Harold's parity rule asks (Windows app, Android app and iPhone app the same unless a
+  platform cannot). This is sprint scope (+15-30 min).
+- **Evidence**: F367 gates the Android bundle only. No test pins the Windows MSIX capabilities
+  (`mobile-app/pubspec.yaml:160`: `internetClient, internetClientServer, privateNetworkClientServer`), so a restricted
+  capability added there ships unnoticed. The iPhone `ios/Runner/Info.plist` has no `NS*UsageDescription` key today
+  and no test that would notice one.
+- **Options**:
+  1. Add both (Recommendation): one policy test, `test/policy/platform_permissions_test.dart`. The MSIX capabilities
+     must equal today's three, and Info.plist may hold no usage-description key outside an allowed set (empty
+     today). Pro: the same protection on all three platforms, and it runs in CI. Con: +15-30 min; a deliberate new
+     permission needs a one-line test edit.
+  2. Android only, as the card is written. Pro: smallest change. Con: Windows and iPhone are left without the gate,
+     against the parity rule.
+  3. Backlog card for the Windows and iPhone gates. Pro: keeps this sprint as selected. Con: the gap stays open.
+- **Recommendation**: 1.
+- **Answer (Harold, 2026-11-30)**: "q20. 1". Task 4 adds `test/policy/platform_permissions_test.dart`.
+
+### q19. Add F304 (iPhone signing and the first TestFlight build) to Sprint 87
+- **Asked**: Sprint 87 Phase 3 (plan approval), 2026-11-30. **Status**: CLOSED.
+- **What it decides**: sprint scope. F67a (Task 10) sets up the Apple account, the iOS OAuth client, the API key and
+  the six GitHub secrets, but nothing in the selected scope USES them. F304 (Priority 4, card #510) is the job that
+  signs the build and uploads it to TestFlight; F67b's device check (#523) waits on that build.
+- **Evidence**: Harold, 2026-11-30: "I believe I am all set with the Apple Developer enrollment". The unsigned
+  `macos-26` compile job already works (run 40012148625; last `ios.yml` run 42916648939 on 2026-11-10, success).
+- **Options**:
+  1. Add F304, to start only after Task 10 R-1 confirms the enrollment (Recommendation): +90-180 min plus a 120 min
+     time-boxed signing setup. Pro: the first TestFlight build, and so the iPhone device check, comes a sprint
+     earlier; the secrets are proved the same sprint they are made. Con: the sprint grows by about a third; signing
+     setup is discovery work.
+  2. Keep F304 for Sprint 88. Pro: Sprint 87 stays as selected. Con: the secrets stay unproven for a sprint, and the
+     iPhone build waits another cycle.
+  3. Add F304 and the F67b device check. Pro: the fastest path to an iPhone running the app. Con: +180-300 min more,
+     and the device check needs a TestFlight build that may not exist in time.
+- **Recommendation**: 1.
+- **Answer (Harold, 2026-11-30)**: "q19. 3". F304 (Task 12, #510) and the F67b device check (Task 13, #523) added to Sprint 87.
+
+### q18. 0.26.0 upload status: what has been uploaded to Partner Center and the Play Console
+- **Asked**: Sprint 87 Phase 3 (plan approval), 2026-11-30. **Status**: CLOSED.
+- **What it decides**: what the 3.7.0b version-bump commit records ("Last uploaded to Play" moves to 0.26.0,
+  versionCode 24, only if the bundle was uploaded), and when the carried Fold check of 0.26.0 can run (after the
+  closed-test release).
+- **Evidence**: both packages were built and verified 2026-11-29 and handed over with full paths; no upload has been
+  reported. Claude cannot open Partner Center or the Play Console.
+- **Options**:
+  1. Both uploaded and submitted. 2. MSIX only. 3. AAB only. 4. Neither yet.
+- **Recommendation**: none (a fact only Harold has).
+- **Answer (Harold, 2026-11-30)**: "q18. 1". Both uploaded and submitted; "Last uploaded to Play" moves to 0.26.0 (versionCode 24) at 3.7.0b.
+
+### q17. Provider IMAP greeting with no timeout (7.7.1 L8): backlog card, now, or leave
 - **Asked**: Sprint 86 Phase 7.7.1, 2026-11-25. **Status**: CLOSED.
 - **What it decides**: whether the AOL, Gmail (IMAP), Yahoo and iCloud connect gets a time limit on the server
   greeting. This changes how those connections behave, so it is a development decision.
@@ -315,7 +578,6 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
   `docs/ALL_SPRINTS_MASTER_PLAN.md`.
 
 ### q15. F349 Task Scheduler test timeouts: fix in Sprint 86 or keep in the backlog
-
 - **Asked**: Sprint 86 Phase 7, 2026-11-25 00:31, after the full suite at 0a2c3235. **Status**: CLOSED.
 - **What it decides**: whether the known F349 test timeouts (backlog Priority 44) are fixed in this sprint, which is
   a sprint-scope decision. No Sprint 86 commit touches the service or its test.
@@ -340,7 +602,6 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
   fixed in Sprint 86. The F349 card already holds the 2026-11-25 evidence (f8bccdaa).
 
 ### q14. Default account set during a session: apply it at once, backlog it, or keep "next start"?
-
 - **Asked**: Sprint 86 Manual Validation, 2026-11-24, after Harold's Store 0.25.0 report (verbatim: "noting repeat of
   bug reported in Dev before rollout - even after default account selected, when going to Settings it pops up screen
   to select account - but it should know which is the default"). **Status**: CLOSED.
@@ -366,7 +627,6 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
   3. Keep as designed: the default applies at the next start. Pro: no work. Con: the pop-up you reported stays.
 
 ### q10. Sprint 86 version: 0.25.1 or 0.26.0
-
 - **Asked**: 2026-11-23, with the Sprint 86 plan. **Status**: CLOSED.
 - **Answer (Harold, 2026-11-24, verbatim: "q7. 1 q8. 1 q9. 2 and track q10. 2")**: option 2, 0.26.0+24 (MINOR). Done at Phase 3.7.0b.
 - **What it decides**: the 3.7.0b bump (versionCode 24 either way).
@@ -376,7 +636,6 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
   2. 0.26.0+24, MINOR. Pro: marks the removed page as a visible change. Con: no new capability to justify a MINOR.
 
 ### q4. Which EU status was declared in Play Console
-
 - **Asked**: 2026-11-23 19:12 (Sprint 85 cycle, Phase 8.4), after Harold's "I have a EU declared development
   account".
 - **Status**: CLOSED.
@@ -388,7 +647,6 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 ## Decisions
 
 ### d1. Questions, decisions and improvements live in this register with short ids
-
 - **Harold, 2026-11-23 (verbatim)**: "your memory is good for recent items. Should be in a repository file outside
   of Sprint_??_plan.md as they could cross sprints and some are not related to the plan (improvements, some
   questions and some decisions). Make sure you can get to the questions easily via search (whatever you use) or
@@ -397,7 +655,6 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
   name this file.
 
 ### d2. F363 (task clock: minutes recorded for every task) is in Sprint 86
-
 - **Harold, 2026-11-23 (verbatim)**: "This cannot happen for any task ever again - how do you propose doing it -
   checklist at the end of each task, post start at handoff/send back, post finish at hand back - when the handback
   passe, update... Please figure it out, write a sprint card, add to this sprint as we have been tracking task
@@ -406,7 +663,6 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
   "Start of sprint". The rest of Sprint 86 scope is still selected at Phase 8.4.
 
 ### d3. Backlog refinement shows ALL open items with details for all
-
 - **Harold, 2026-11-23 (verbatim)**: "Need to tweek the backlog_refinement.md display for this and all future
   sprints - can you have it include all open backlog items in priority order, group by non-on hold the by on hold,
   then for details, include details for all of the items listed in the first part."
@@ -416,7 +672,6 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
   Details"). Replaces the F293 limit of 20.
 
 ### d4. F364 (Google Play policy and Console changes: analysis and compliance cards) is in Sprint 86
-
 - **Harold, 2026-11-23 (verbatim)**: "add to backlog for next sprint: analyze changes to google play store/console
   and their impact on this repository. Follow-up analysis with suggested additions to the backlog to bring the
   repository into compliance https://support.google.com/googleplay/android-developer/answer/18100766"
@@ -430,7 +685,6 @@ Sprint 85 improvements i1-i8 were decided on 2026-11-21 and are recorded in `doc
 (their own numbering). From Sprint 86 on, each retrospective improvement gets an `i<n>` entry here.
 
 ### i1. Every new gate has an "input empty or missing" test beside its block test
-
 - **Asked**: Sprint 86 Phase 7.5, 2026-11-28. **Status**: CLOSED.
 - **Answer (Harold, 2026-11-29)**: "A" (option a). Done: `SPRINT_PLANNING.md` card template DoD line `Empty-input case:`.
 - **What it is**: the card template's Definition of Done gains a line for any card that adds or changes a gate
@@ -459,7 +713,6 @@ Sprint 85 improvements i1-i8 were decided on 2026-11-21 and are recorded in `doc
   - f. Skip.
 
 ### i2. A card that adds a diagnostic line states what happens to it at exit and with the log off
-
 - **Asked**: Sprint 86 Phase 7.5, 2026-11-28. **Status**: CLOSED.
 - **Answer (Harold, 2026-11-29)**: "A" (option a). Done: `SPRINT_PLANNING.md` card template NFR line `Diagnostic line:`.
 - **What it is**: the card template's NFR section gains, for any card that adds a log or diagnostic line:
@@ -485,7 +738,6 @@ Sprint 85 improvements i1-i8 were decided on 2026-11-21 and are recorded in `doc
   - f. Skip.
 
 ### i3. A fix task added after 5.1.2 runs the 5.1.2 class 6 question on its own diff
-
 - **Asked**: Sprint 86 Phase 7.5, 2026-11-28. **Status**: CLOSED.
 - **Answer (Harold, 2026-11-29)**: "A" (option a). Done: `SPRINT_EXECUTION_WORKFLOW.md` 5.4 step and a `SPRINT_CHECKLIST.md` Phase 5 line.
 - **What it is**: a code task added during Manual Validation (Sprint 86 Tasks 14 and 15) runs the 5.1.2 class 6
@@ -511,7 +763,6 @@ Sprint 85 improvements i1-i8 were decided on 2026-11-21 and are recorded in `doc
   - f. Skip.
 
 ### i4. A port or rename greps every doc for the old name and the old behavior
-
 - **Asked**: Sprint 86 Phase 7.5, 2026-11-28. **Status**: CLOSED.
 - **Answer (Harold, 2026-11-29)**: "A" (option a). Done: `SPRINT_EXECUTION_WORKFLOW.md` 5.1.2 class 3 sub-step and the `SPRINT_CHECKLIST.md` 5.1.2 line.
 - **What it is**: the 5.1.2 class 3 step gains: for every file ported, renamed or removed, and every behavior a card
@@ -537,7 +788,6 @@ Sprint 85 improvements i1-i8 were decided on 2026-11-21 and are recorded in `doc
   - f. Skip.
 
 ### i5. Count every caller file before calling a shared-helper fix "under the size limit"
-
 - **Asked**: Sprint 86 Phase 7.5, 2026-11-28. **Status**: CLOSED (tracked).
 - **Answer (Harold, 2026-11-29)**: "e" (option e, skip for this sprint, track). Not built. Track: if a 7.7.1 or 5.1.2
   fix again edits 4 or more code files (callers included) without asking first, propose i5 again.
@@ -560,7 +810,6 @@ Sprint 85 improvements i1-i8 were decided on 2026-11-21 and are recorded in `doc
   - f. Skip.
 
 ### i6. Clock the 7.7.1 fix work
-
 - **Asked**: Sprint 86 Phase 7.5, 2026-11-28. **Status**: CLOSED.
 - **Answer (Harold, 2026-11-29)**: "a" (option a). Done: `SPRINT_EXECUTION_WORKFLOW.md` 3.2.2.3 and 7.7.1, a
   `SPRINT_CHECKLIST.md` Phase 7 line, and the CLAUDE.md task-clock rule.

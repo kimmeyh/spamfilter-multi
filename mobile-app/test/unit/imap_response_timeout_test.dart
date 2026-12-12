@@ -195,9 +195,12 @@ void main() {
   test('source gate: the adapter builds its plain client with the limits', () {
     final src = File('lib/adapters/email_providers/generic_imap_adapter.dart')
         .readAsStringSync();
-    final ctor = RegExp(
-        r'ImapClient\(\s*isLogEnabled: false,\s*defaultResponseTimeout: kImapResponseTimeout,\s*defaultWriteTimeout: kImapWriteTimeout,\s*\)');
-    expect(ctor.hasMatch(src), isTrue);
+    // F371 (Sprint 87): the provider client is a GreetingAwareImapClient,
+    // whose constructor carries both limits (test above).
+    expect(src.contains('final greetingClient = GreetingAwareImapClient();'),
+        isTrue);
+    expect(RegExp(r'[^a-zA-Z]ImapClient\(').hasMatch(src), isFalse,
+        reason: 'the adapter must not build a plain ImapClient');
     // No client built anywhere in lib/ without a response limit.
     final bare = RegExp(r'ImapClient\(isLogEnabled: false\)');
     for (final f in Directory('lib')

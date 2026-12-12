@@ -509,6 +509,21 @@ class WindowsTaskSchedulerService {
   /// Returns a [PowerShellResult] with success status, output, and error
   static Future<PowerShellResult> _executePowerShellScript(
     String scriptPath,
+  ) => powerShellRunner(scriptPath);
+
+  /// Test seam (Sprint 87, F349): runs a generated PowerShell script and
+  /// returns its result. The default starts a real `powershell.exe` process.
+  /// A logic test installs a fake so it never queries, creates or deletes a
+  /// real Task Scheduler task. Every caller reaches it through
+  /// [_executePowerShellScript], so one replacement covers all five.
+  @visibleForTesting
+  static Future<PowerShellResult> Function(String scriptPath) powerShellRunner =
+      _runPowerShellProcess;
+
+  /// The production runner behind [powerShellRunner]: PowerShell with
+  /// ExecutionPolicy Bypass, mapped to a [PowerShellResult]. It never throws.
+  static Future<PowerShellResult> _runPowerShellProcess(
+    String scriptPath,
   ) async {
     try {
       _logger.d('Executing PowerShell script: $scriptPath');

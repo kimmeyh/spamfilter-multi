@@ -170,7 +170,9 @@ class Project:
 
 def verify_bundle(path: Path, target: int, permissions: list[str] | None = None) -> None:
     import zipfile
-    manifest = verify.build_manifest(target, permissions if permissions is not None else [verify.INTERNET_PERMISSION])
+    # A real bundle always declares a service with a permission (Sprint 87 7.7.1 M2: zero now fails the gate).
+    manifest = verify.build_manifest(target, permissions if permissions is not None else [verify.INTERNET_PERMISSION],
+                                     ["android.permission.BIND_JOB_SERVICE"])
     with zipfile.ZipFile(path, "w") as bundle:
         bundle.writestr("BundleConfig.pb", b"x")
         bundle.writestr(verify.MANIFEST_ENTRY, manifest)

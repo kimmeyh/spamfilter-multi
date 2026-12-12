@@ -211,7 +211,7 @@ Historical sprint information lives in individual documents in `docs/sprints/` a
 
 **Sprint 74 scope -- COMPLETE 2026-09-29 (PR #440)** (Phase 8.4 pass 2, selected by Harold 2026-09-24): MV74-1 (#428), MV74-2 (#434), MV74-3 (#422, #433), F202 (#438), F222 (#437), F232 (#422), F206 (#439), F205 (#433). Plan: `docs/sprints/SPRINT_74_PLAN.md`.
 
-**Last Reviewed**: November 22, 2026 (Sprint 85 cycle, Phase 8.2 pass-1 COMPLETENESS SWEEP -- no scope selected: PR #559 merged to develop (328f6e29) and main (#576, 8f2e6f5c); Sprint 86 branch opened from the Sprint 85 branch; #560-#567 and #569-#575 closed by the merge and #568 (F307, Sprint 86 by Harold q1), #509, #510, #523 (Apple) stayed open as intended; Sprint 85 plan, retrospective and summary present; Sprint 86 stub present; CI run 2 green (44887869324) and the merges recorded in the plan and summary; shipped cards were pruned at close-out (F329-F335, F341, F350, F352, F354, F355, F357); F362 added (Harold, 2026-11-22).) Previous: November 8, 2026 (Sprint 84 cycle, Phase 8.2 pass-1 COMPLETENESS SWEEP -- no scope selected: PR #548 merged to develop (cc251012) and main (#558, 962a1b25), tagged v0.24.1; Sprint 85 branch opened from the Sprint 84 branch; #549-#557 closed by the merge and #509, #510, #523 stayed open as intended (Apple); Sprint 84 plan, retrospective and summary present; Sprint 85 stub present; shipped cards were pruned at close-out (F280, F326, F327, F328, F342, F345).) Previous: November 5, 2026 (Sprint 83 cycle, Phase 8.2 pass-1 COMPLETENESS SWEEP -- no scope selected: PR #534 merged to develop (8bee2ce0) and main (#547, 0a65fd22), tagged v0.24.0; Sprint 84 branch opened from the Sprint 83 branch; #535-#546 closed by the merge and #509, #510, #523 stayed open as intended (Apple); Sprint 83 plan, retrospective and summary present; Sprint 84 stub present; shipped cards were pruned at close-out (F237, F270, F303, F305, F308-F310, F315, F321-F325).) Previous: October 31, 2026 (Sprint 82 cycle, Phase 8.2 pass-1 COMPLETENESS SWEEP -- no scope selected: PR #521 merged to develop (f34be0d7) and main (#533, 8f588043), tagged v0.23.0; Sprint 83 branch opened from the Sprint 82 branch; #522, #525, #526, #528-#532 closed by the merge and #509, #510, #523, #524, #527 stayed open as intended (PR body "Part of"); Sprint 82 plan, retrospective and summary present; Sprint 83 stub present; shipped cards were pruned at close-out (F306, F312, F314, F317-F320); F67c and F67d targets corrected to "after Apple approval", because both need the F67b device check, which waits on enrollment `R6QG2A9SHS`.) Previous: October 27, 2026 (Sprint 81 cycle, Phase 8.2 pass-1 COMPLETENESS SWEEP -- no scope selected: PR #507 merged to develop (b79fa361) and main (#520, 763753be); Sprint 82 branch opened from the Sprint 81 branch; #508 and #511-#519 closed by the merge and #509/#510 stayed open as intended (PR body "Part of"); Sprint 81 plan, retrospective and summary present; Sprint 82 stub present; shipped cards pruned: F302, F259, F278, F271, F300, F301; F303, F67a, F67b trimmed to their remainders.) Previous: October 23, 2026 (Sprint 80 cycle, Phase 8.2 pass-1 COMPLETENESS SWEEP -- no scope selected: PR #490 merged to develop (f301cdee) and main (#506, 2d81264a), tagged v0.21.0; Sprint 81 branch opened from the Sprint 80 branch; only #491 closed on merge -- the PR body used 'Closes #491, #492, ...', and GitHub applies the keyword to the first issue only, so the template now uses one keyword per card and the other 18 are closed by hand; Sprint 80 plan, retrospective and summary present; Sprint 81 stub present; F205 pruned (classified in Sprint 80 Task 1 R-7); F300's acceptance criterion moved back from F301; F246 and F259 given effort, Phase and Platform.)
+**Last Reviewed**: November 29, 2026 (Sprint 86 cycle, Phase 8.2 pass-1 COMPLETENESS SWEEP -- no scope selected: PR #577 merged to develop (3a6870a7) and main (#589, c5786cab); Sprint 87 branch opened from the Sprint 86 branch; #568 and #578-#588 closed by the merge and #509, #510, #523 (Apple) stayed open as intended; Sprint 86 plan, retrospective and summary present; Sprint 87 stub present; the merges recorded in the plan and summary; shipped cards were pruned at close-out (F307, F336, F340, F344, F346, F347, F359, F361, F362, F363, F364).) Previous: November 22, 2026 (Sprint 85 cycle, Phase 8.2 pass-1 COMPLETENESS SWEEP -- no scope selected: PR #559 merged to develop (328f6e29) and main (#576, 8f2e6f5c); Sprint 86 branch opened from the Sprint 85 branch; #560-#567 and #569-#575 closed by the merge and #568 (F307, Sprint 86 by Harold q1), #509, #510, #523 (Apple) stayed open as intended; Sprint 85 plan, retrospective and summary present; Sprint 86 stub present; CI run 2 green (44887869324) and the merges recorded in the plan and summary; shipped cards were pruned at close-out (F329-F335, F341, F350, F352, F354, F355, F357); F362 added (Harold, 2026-11-22).) Previous: November 8, 2026 (Sprint 84 cycle, Phase 8.2 pass-1 COMPLETENESS SWEEP -- no scope selected: PR #548 merged to develop (cc251012) and main (#558, 962a1b25), tagged v0.24.1; Sprint 85 branch opened from the Sprint 84 branch; #549-#557 closed by the merge and #509, #510, #523 stayed open as intended (Apple); Sprint 84 plan, retrospective and summary present; Sprint 85 stub present; shipped cards were pruned at close-out (F280, F326, F327, F328, F342, F345).) Previous: November 5, 2026 (Sprint 83 cycle, Phase 8.2 pass-1 COMPLETENESS SWEEP -- no scope selected: PR #534 merged to develop (8bee2ce0) and main (#547, 0a65fd22), tagged v0.24.0; Sprint 84 branch opened from the Sprint 83 branch; #535-#546 closed by the merge and #509, #510, #523 stayed open as intended (Apple); Sprint 83 plan, retrospective and summary present; Sprint 84 stub present; shipped cards were pruned at close-out (F237, F270, F303, F305, F308-F310, F315, F321-F325).) Previous: October 31, 2026 (Sprint 82 cycle, Phase 8.2 pass-1 COMPLETENESS SWEEP -- no scope selected: PR #521 merged to develop (f34be0d7) and main (#533, 8f588043), tagged v0.23.0; Sprint 83 branch opened from the Sprint 82 branch; #522, #525, #526, #528-#532 closed by the merge and #509, #510, #523, #524, #527 stayed open as intended (PR body "Part of"); Sprint 82 plan, retrospective and summary present; Sprint 83 stub present; shipped cards were pruned at close-out (F306, F312, F314, F317-F320); F67c and F67d targets corrected to "after Apple approval", because both need the F67b device check, which waits on enrollment `R6QG2A9SHS`.) Previous: October 27, 2026 (Sprint 81 cycle, Phase 8.2 pass-1 COMPLETENESS SWEEP -- no scope selected: PR #507 merged to develop (b79fa361) and main (#520, 763753be); Sprint 82 branch opened from the Sprint 81 branch; #508 and #511-#519 closed by the merge and #509/#510 stayed open as intended (PR body "Part of"); Sprint 81 plan, retrospective and summary present; Sprint 82 stub present; shipped cards pruned: F302, F259, F278, F271, F300, F301; F303, F67a, F67b trimmed to their remainders.) Previous: October 23, 2026 (Sprint 80 cycle, Phase 8.2 pass-1 COMPLETENESS SWEEP -- no scope selected: PR #490 merged to develop (f301cdee) and main (#506, 2d81264a), tagged v0.21.0; Sprint 81 branch opened from the Sprint 80 branch; only #491 closed on merge -- the PR body used 'Closes #491, #492, ...', and GitHub applies the keyword to the first issue only, so the template now uses one keyword per card and the other 18 are closed by hand; Sprint 80 plan, retrospective and summary present; Sprint 81 stub present; F205 pruned (classified in Sprint 80 Task 1 R-7); F300's acceptance criterion moved back from F301; F246 and F259 given effort, Phase and Platform.)
 
 All incomplete items in relative priority order. Priority in increments of 10; items that can sprint together in increments of 2. HOLD items grouped at bottom. See [Feature and Bug Details](#feature-and-bug-details) for deep-dive specs. See [BACKLOG_REFINEMENT.md](BACKLOG_REFINEMENT.md) for presentation format rules.
 
@@ -290,6 +290,18 @@ register q11 = 1 (keep NON-TRADER) and q12 = 1 (all four cards). F369: register 
 - Tests: hook cases for the failure event, and the stress test in `.claude/hooks/tests/test_task_clock.py`.
 - Depends on: none.
 
+**F374. Gmail App Password help panel is unreadable in the dark theme (~60-90m) Priority 46 -- NEW 2026-11-30 (Harold, S24+ screenshots 2026-11-25, 0.25.0; added to Sprint 87 scope)**
+- Phase: UI
+- Platform: All (shared Dart, `account_setup_screen.dart`)
+- Account setup > Gmail (IMAP) > "How to create a Gmail App Password": the panel surface is pinned to
+  `Colors.orange.shade50` (:1329) while the step and prerequisite text sets no color (`_buildInstructionItem` :1502,
+  `_buildNumberedStep` :1536, `_buildNumberedStepWithLink` :1467), so in the dark theme it is light text on a cream
+  panel. The F210 gate (`text_contrast_test.dart:428`) missed it because the colorless text is in helper methods
+  outside its 12-line window.
+- Fix: theme-derived panel, text, headings, link and warning; a rendered contrast test in both themes; extend the
+  F210 gate to follow same-file helper calls.
+- Depends on: none.
+
 **F371. Time limit on the IMAP server greeting for AOL, Gmail (IMAP), Yahoo and iCloud (~45-60m) Priority 46 -- NEW 2026-11-28 (Harold, register q17 = a)**
 - Phase: Core
 - Platform: All (shared Dart, `generic_imap_adapter.dart`)
@@ -317,6 +329,23 @@ register q11 = 1 (keep NON-TRADER) and q12 = 1 (all four cards). F369: register 
   passes because of the live state it happens to read).
 - Depends on: none.
 
+### Backlog from the Sprint 86 Phase 8.3 store builds (2026-11-30)
+
+**F373. Android build toolchain: Gradle, Android Gradle Plugin and Kotlin to the versions Flutter will require (~60-120m, estimate unverified) Priority 44 -- NEW 2026-11-30 (0.26.0 Play bundle build log)**
+- Phase: Release Readiness (Google Play)
+- Platform: Android build only; Windows and iPhone builds unchanged
+- Evidence: the 0.26.0+24 release bundle build (2026-11-29 23:43-23:59, `flutter build appbundle` through
+  `build-with-secrets.py`) printed three warnings that "Flutter support for your project's ... version will soon be
+  dropped": Gradle 8.14.0 (upgrade to at least 9.1.0; `android/gradle/wrapper/gradle-wrapper.properties:5`), Android
+  Gradle Plugin 8.11.1 (upgrade to at least 9.0.1; `android/settings.gradle.kts:22`) and Kotlin
+  2.2.20 (upgrade to at least 2.3.20; `settings.gradle.kts:23`). The build still succeeded. No removal date is stated;
+  "soon" is Flutter's word.
+- Do: read the Flutter release notes for the version `.fvmrc` pins (3.47.4) and the next one for the stated minimums;
+  upgrade the three in one commit; build the dev debug APK and the prod release bundle with the script; run the
+  emulator integration test; never at the same time as a Windows build (shared `build/`).
+- Effort for test time (F361): +0 tests; one extra Android build.
+- Depends on: none. Sprints with F367 (both touch the Play bundle path).
+
 ### Backlog from the Sprint 85 Phase 8 cycle (Harold, 2026-11-22) -- F362, F363, F364 shipped Sprint 86; no items remain
 
 ### Backlog from the Sprint 85 retrospective (Harold, 2026-11-21) -- F361 shipped Sprint 86; no items remain
@@ -332,6 +361,14 @@ register q11 = 1 (keep NON-TRADER) and q12 = 1 (all four cards). F369: register 
   eight times run directly on the same build (Sprint 85 5.1.5). Ruled out: a background scan, a second window with
   the same title, the window state, the flag, the script. Remaining suspect: WinWright does not retry the main-window
   lookup. Investigate with WinWright's own log.
+- Sprint 87 5.1.5 (2026-12-01, DEV 0.26.1 at a7c435b9, WinWright 2.0.0.0, display 3840x2160): `test_f124_rule_labels`
+  and `test_s75_new_controls` failed 8 of 8 attempts at step 2 ("No main window found"; `test_f320` passed on retry),
+  AND `Civyk.WinWright.Mcp.exe run test_f124_rule_labels.json` run DIRECTLY failed the same way 2 of 2, so "passes
+  directly" no longer holds. Ruled out: a windowless `--background-scan` process of the same exe (a run with only
+  the UI process alive still failed). The UI app EXITED after each direct run. Interactive MCP on the same build
+  worked: `ww_attach` (PID) then `ww_query type=Button[name='Settings']` found 1 before and after `maximize`. So the
+  defect is in the CLI `run` path's attach by `attachTitle`, not in the app's tree. Also: the runner exits 0 on
+  "No tests matched pattern" (a `-TestName` that matches nothing reports success).
 - Depends on: none.
 
 ### Backlog from the Sprint 80 7.7.1 final code reviews (Harold, 2026-10-23: Q1 = 2, Q2 = 1) -- F302 shipped Sprint 81; F303 closed Sprint 83 (MV-4, #524); no items remain
@@ -359,7 +396,10 @@ Each item is fixed PREVENTION FIRST (SPRINT_EXECUTION_WORKFLOW.md 7.7.1): name h
 **F262. Gmail renewal failures named by cause; stale log line Priority 45 -- backlog (7.7.1 silent-failure M-5)**
 - Three refresh failures all read "Session expired. Please sign in again.": a build-configuration error (`ANDROID_GMAIL_CLIENT_ID is not set`, which signing in cannot fix), a revoked refresh token (`invalid_grant`), and a network drop (transient -- should not mark the account as needing sign-in). The diagnostic line "refresh token present, not used on Android" is false since Sprint 76. Prevention: classify in the existing `GmailSignInRequiredException` / `humanize` path rather than per call site.
 
-**F263. Background scan spacing: per-worker budget, Test Background Scan, sign-in skip Priority 40 -- backlog (7.7.1 review M-1, M-2, silent-failure LOW)**
+**F263. Background scan spacing: per-worker budget, Test Background Scan, sign-in skip (~60-90m, estimate unverified) Priority 40 -- backlog (7.7.1 review M-1, M-2, silent-failure LOW)**
+- Phase: Core App Quality
+- Platform: All (shared `BackgroundScanCore`); the 10-minute run limit is Android WorkManager's, so Android is where it bites
+- Effort and Phase/Platform added 2026-11-29 (Sprint 86 cycle pass 1; the card had none): SVC-EDIT in one shared file plus tests.
 - (Harold, 2026-10-06: "3. a" -- confirmed as backlog.) The 5-minute spacing and 6-minute busy cap are per ACCOUNT, so one Android worker scanning several accounts in sequence can exceed WorkManager's ~10-minute run limit and leave an `in_progress` row. Test Background Scan also waits out the spacing (up to 5 minutes with nothing visible), and an account that needs sign-in still waits before it is skipped. Prevention: one spacing budget per worker run in `BackgroundScanCore` (extends the existing `cappedBusyWait` cap), the test trigger exempt, and the sign-in check before the wait.
 
 **F279. Listener gap 2 minutes vs 5 minutes (~30-45m) Priority 50 -- backlog (Sprint 77 R76-1, was arm 6 / R77-BAT-3)**
@@ -434,7 +474,120 @@ Source: `docs/research/R76-3_HEURISTICS_ML_GENAI_SPAM_IDENTIFICATION.md` (Issue 
 - AC: with the probe forced to fail (`debugWritableOverride = false`), the diagnostic line is written and the Settings
   line shows the fallback path. Mutation-verified. Paths above are from the code; confirm on disk at card time.
 
-**F337. Windows-bound scripts: decide per file, add thin Python entry points where useful (~90-150m, estimate unverified) Priority 38 -- NEW 2026-11-01 (Sprint 83 Task 10, F321 R-6)**
+**F377. Android plugin upgrades: remove the F373 build bridges (builtInKotlin, newDsl, compileSdk override) (~90-180m, estimate unverified) Priority 40 -- NEW 2026-12-01 (Sprint 87 Task 3, F373 R-3 requires this card)**
+- Phase: Build toolchain (Android)
+- Platform: Android build only; no runtime change intended. Windows and iPhone do not use Gradle.
+- Why: Flutter states the `android.builtInKotlin=false` bridge is temporary ("Flutter plans to remove support for
+  applying KGP in a future version"); the F373 release build log already warns "Future versions of Flutter will
+  fail to build if your app uses plugins that apply KGP". A Flutter upgrade can therefore break the Play build.
+- Three bridges in place since F373 (Sprint 87), each with its evidence in the file comment:
+  - `android.builtInKotlin=false` (`android/gradle.properties`): with it on, `:battery_plus` failed to apply
+    `kotlin-android`; plugins that still apply KGP: battery_plus 5.0.3, google_sign_in_android, msal_auth,
+    package_info_plus, webview_flutter_android, workmanager_android, plus the app and our spamfilter_device_state.
+  - `android.newDsl=false`: Flutter 3.47.4's own Gradle plugin fails under the new DSL; removable only with a
+    Flutter release that supports it.
+  - `android/build.gradle.kts` `subprojects { afterEvaluate { ... } }`: raises library modules below compileSdk 36
+    to 36 (battery_plus declares 33 and failed `:battery_plus:checkReleaseAarMetadata` under AGP 9.0.1).
+- Do: per plugin, check the newest version on pub.dev (changelog plus its `android/build.gradle` at that version in
+  the pub cache) for compileSdk >= 34 and no KGP; propose the `pubspec` bumps to Harold (a dependency change is
+  always-confirm); then turn `builtInKotlin` on, remove `kotlin-android` from the app and spamfilter_device_state,
+  remove the compileSdk override; build the dev APK and the release AAB with `build-with-secrets.py`, run the
+  emulator integration tests and the bundle check.
+- AC: the release build log has no KGP or "soon be dropped" warning; the three bridges are gone (or each remaining
+  one names its blocker); integration tests and the bundle check pass.
+- Depends on: Harold's approval of the dependency bumps; `newDsl` also on a Flutter release.
+
+**F378. GitHub Actions: move off the Node.js 20 action versions (~20-40m, estimate unverified) Priority 46 -- NEW 2026-12-01 (Sprint 87 Task 3, F373 R-5 ios.yml warning grep)**
+- Phase: CI/CD
+- Platform: CI only (ci.yml Windows and Linux jobs, ios.yml); no app change.
+- Why: ios.yml run 46675043646 (2026-12-01, green) warned in three jobs: "Node.js 20 is deprecated. The following
+  actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4,
+  actions/upload-artifact@v4". The runner already forces Node 24, so a later removal of the Node 20 shim can break
+  every workflow at once.
+- Uses: `actions/checkout@v4` at `ci.yml:36,83,126` and `ios.yml:44,69,238,384`; `actions/upload-artifact@v4` at
+  `ios.yml:182,359,464`. Also seen, not from our steps: Node `punycode` (DEP0040) and `url.parse()` (DEP0169)
+  warnings inside the upload step.
+- Do: read each action's release notes for the first major version on Node 24, in the same turn; bump every use;
+  check `subosito/flutter-action` and any other action in both files the same way. Run ci.yml and ios.yml once
+  by `workflow_dispatch`.
+- AC: both runs green with no "Node.js 20 is deprecated" line; the grep of both logs is recorded.
+
+**F379. Seven icon buttons have no accessible name (~30-60m, estimate unverified) Priority 46 -- NEW 2026-12-01 (Sprint 87 5.1.5)**
+- Phase: Accessibility
+- Platform: All (shared Dart UI).
+- Why: a screen reader announces nothing for an `IconButton` with no `tooltip`. Found at the Sprint 87 dark-mode
+  look: the Gmail (IMAP) Account Setup back arrow is a UIA Button named "" (other screens show "Back"). A scan of
+  `lib/` (scratchpad `iconbtn_tooltip.py`: each `IconButton(` block without `tooltip:` or `semanticLabel`) found 7
+  of 54: `account_setup_screen.dart:1012`, `folder_selection_screen.dart:673`, `gmail_manual_token_screen.dart:130`,
+  `gmail_webview_oauth_screen.dart:172`, `rules_management_screen.dart:714`, `rule_test_screen.dart:359`,
+  `safe_senders_management_screen.dart:688`. All predate Sprint 87. No policy test checks this.
+- Do: prevention first -- a policy test in `test/policy/` that fails on an `IconButton` with no `tooltip` (with
+  a self-check that a crafted unnamed button is flagged); then a tooltip on each of the 7, read from what the
+  button does (verify each in the code). Mutation-check the gate.
+- AC: the gate is green and KILLED by removing one tooltip; a UIA dump of the Gmail (IMAP) setup screen shows the
+  back button named "Back".
+
+**F376. Prod start-up task clean-up can match the DEV background tasks (~45-75m, estimate unverified) Priority 40 -- NEW 2026-11-30 (found while reading Harold's Windows Prod 0.26.0 screenshot)**
+- Phase: Bug fix (Windows background scanning)
+- Platform: Windows Desktop only (Task Scheduler). Android and iPhone do not use it. Customer impact: none known,
+  because a Store install has no DEV build beside it; the risk is to the DEV machine's read-only background scans.
+- Defect (code, verified): `WindowsTaskSchedulerService.enumerateAccountTasks`
+  (`lib/core/services/windows_task_scheduler_service.dart:474-484`) matches `SpamFilterBackgroundScan*` when the
+  environment suffix is empty (Prod). That pattern also matches every DEV task (`SpamFilterBackgroundScan_<id>_Dev`).
+  Its doc comment says "a dev build never enumerates prod tasks and vice-versa"; the second half is false. The Prod
+  start-up reconciliation (`lib/main.dart:541-555`, release builds, MSIX included since F148) deletes each enumerated
+  name that is not in its wanted set, and with background off on every Prod account that set is empty.
+- Observed 2026-11-30, NOT consistent with the code: the Prod app started 20:13:16 and DEV background scans still
+  ran at 20:17, 20:18 and 20:40, so the DEV tasks were not deleted that time. Cause unknown. A candidate, untested:
+  the MSIX-packaged app's PowerShell does not see tasks it did not create (the Claude Code shell, same user, also
+  lists none of them). Settles it: the Prod diagnostic log line "start-up reconciliation done: N task(s) wanted"
+  plus a deletion trace, or a Prod run with the diagnostic log on and a DEV task count before and after.
+- Fix: in Prod, exclude names that end with a known non-empty suffix (`_Dev`) from the enumeration (and correct the
+  doc comment). Test through the Task 6 (F349) `powerShellRunner` seam: a fake listing a `_Dev` name, Prod
+  environment, reconciliation deletes nothing. Mutation: restore the old pattern, the test fails.
+- Depends on: none.
+
+**F375. No PowerShell scripts in use: verify, convert or delete every remaining `.ps1`, and justify each exception (~150-240m, estimate unverified) Priority 38 -- target Sprint 88 -- NEW 2026-11-30 (Harold: "verify that all powershell scripts have been re-written in python and no powershell scripts are in use. Let me know the exceptions and if there is very good reason for any exceptions.")**
+- Phase: Process / Tooling
+- Platform: Development tooling on the Windows PC; no app code. Absorbs F337 and F338 (run as one card).
+- Inventory 2026-11-30 (`git ls-files '*.ps1'`, `archive/` excluded): 19 tracked `.ps1` files. The `.ps1` copies
+  under `.claude/worktrees/` are untracked leftovers of old agent worktrees; the card deletes those folders too.
+  - Windows-only API that Python's standard library cannot reach (ADR-0051: no pip installs), so a STRONG reason to
+    stay PowerShell: `scripts/pull-phone-screenshots.ps1` (MTP through the Windows Shell COM object),
+    `mobile-app/scripts/create-test-cert.ps1` (`New-SelfSignedCertificate` into the Windows certificate store),
+    `mobile-app/scripts/launch-msix.ps1` (`Add-AppxPackage`). A Python wrapper would only call PowerShell.
+  - Windows-bound but NO strong reason (Python can run the same tools): `build-windows.ps1` (flutter and the MSVC
+    build), `run-winwright-tests.ps1` (runs the WinWright exe), `winwright-db-snapshot.ps1` (file copies),
+    `generate-appinstaller.ps1` (writes XML), `check_task.ps1` (Task Scheduler: `schtasks.exe` works from Python),
+    `scripts/enable-crash-dumps.ps1` (registry: stdlib `winreg`).
+  - Deprecated: `build-msix.ps1` (CLAUDE.md: do not use). Delete and fix references.
+  - Wrappers of Dart tools: `mobile-app/tool/rule_eval/rule_eval.ps1` (F267), `tool/rule_miner/rule_miner.ps1`
+    (F268). Convert to `.py`.
+  - One-off fixes, last changed January to March 2026 and very likely dead: `create-github-issues.ps1` (repo root),
+    `mobile-app/fix_dangling_docs.ps1`, `fix_library_directives.ps1`, `fix_test_unused.ps1`, `fix_unused_imports.ps1`,
+    and (F338) `cleanup-url-body-rules.ps1`, `fix-header-patterns.ps1`. Delete if no caller.
+- "In use" also covers callers, not only files: grep `.claude/settings.json`, `.github/workflows/`, CLAUDE.md, the
+  skills, `docs/` and the Python scripts for `powershell`, `pwsh` and `.ps1`. Known caller outside the repo: the
+  status footer (`~/.claude/scripts/status-footer.ps1`, named in the user-level CLAUDE.md); the card records it and
+  proposes a Python version to Harold, because the user-level file is his.
+- Do: per file, convert (ADR-0051 port rules: review the original for defects first, real failing-command test),
+  delete (with the old-name search), or keep with a written reason in ADR-0051. Add a policy test that fails on a
+  NEW tracked `.ps1` not on the ADR's kept list (empty-input case: an empty kept list blocks every `.ps1`).
+- AC: `git ls-files '*.ps1'` lists only the kept files, each with its reason in ADR-0051; the caller grep shows no
+  call to a converted or deleted script; the policy test is green and mutation-checked.
+- Depends on: none. F369 (Sprint 87) deletes two Python helpers and does not touch these files.
+- Input, process start-up cost measured 2026-11-30 on the dev PC (Harold asked which language is fastest; median of
+  11 timed runs of an EMPTY program after 1 warm-up, from PowerShell): Go 378 ms, C++ (MSVC /O2) 407 ms, Rust 418 ms,
+  Dart compiled exe 466 ms, pwsh 7 `-NoProfile` 917 ms, Python 3 `-I` 1,075 ms, PowerShell 5.1 `-NoProfile`
+  1,244 ms, `dart run` (JIT) 24,635 ms. Go, C++ and Rust are tied within run-to-run noise. This PC's process-start
+  floor is high (an empty C++ exe 342 ms through `Process.Start`; `cmd /c exit` 1,179 ms; cause unverified, security
+  software is a candidate). Use: a converted script that runs ONCE per command costs Python about 0.2 s more than
+  pwsh 7 and less than PowerShell 5.1, so start-up time is no reason to keep a `.ps1`. Where start-up cost does add
+  up is the HOOKS (`py -3.14` per tool call, several hooks per call): a compiled hook runner would save about 0.7 s
+  per launch. That is a separate decision, not part of this card. Toolchains installed for the measurement: Go
+  1.27.4, Rust 1.100.1. Script: session scratchpad `startup_bench.ps1` (not kept).
+
+**F337. Windows-bound scripts: decide per file, add thin Python entry points where useful (~90-150m, estimate unverified) Priority 38 -- NEW 2026-11-01 (Sprint 83 Task 10, F321 R-6) -- RUNS AS PART OF F375 (2026-11-30)**
 - Phase: Process / Tooling
 - Platform: Windows only by nature (MSIX, WinWright, Windows Error Reporting, MTP through the Windows shell).
 - Files: `mobile-app/scripts/build-windows.ps1` (577), `build-msix.ps1` (238; DEPRECATED, CLAUDE.md says do not use:
@@ -447,7 +600,7 @@ Source: `docs/research/R76-3_HEURISTICS_ML_GENAI_SPAM_IDENTIFICATION.md` (Issue 
 - AC: every file has a recorded decision in the ADR-0051 classification; the deleted script has no remaining
   reference (grep).
 
-**F338. Audit the rule-data one-off scripts: delete, keep or convert (~45-90m, estimate unverified) Priority 38 -- NEW 2026-11-01 (Sprint 83 Task 10, F321 R-6)**
+**F338. Audit the rule-data one-off scripts: delete, keep or convert (~45-90m, estimate unverified) Priority 38 -- NEW 2026-11-01 (Sprint 83 Task 10, F321 R-6) -- RUNS AS PART OF F375 (2026-11-30)**
 - Phase: Process / Tooling
 - Platform: Development process.
 - Files: `mobile-app/scripts/cleanup-url-body-rules.ps1` (129), `fix-header-patterns.ps1` (42); Dart one-offs
@@ -606,7 +759,11 @@ Source: `docs/research/R76-3_HEURISTICS_ML_GENAI_SPAM_IDENTIFICATION.md` (Issue 
 
 ### Backlog from the Sprint 74-75 retrospectives and Manual Validation
 
-**F240. Body-rule sub-type consistency Priority 40 -- backlog (Sprint 74 retro Category 14a)**
+**F240. Body-rule sub-type consistency (~90-150m, estimate unverified) Priority 40 -- backlog (Sprint 74 retro Category 14a)**
+- Phase: Core App Quality
+- Platform: All (shared rule creators and the rules database)
+- Effort and Phase/Platform added 2026-11-29 (Sprint 86 cycle pass 1; the card had none): a decision, two creator edits and a stored-row reclassification (DB migration).
+- Note 2026-11-29: the "Create rule" page was removed in Sprint 86 (F307), but quick-add code remains (`lib/core/services/rule_quick_action_service.dart`); re-check which creators write body rules before planning.
 - Quick-add and the default rule-set split store body rules as `entire_domain`; manual and imported body rules use `keyword`. Same shape as the subject-rule label fix (DB v10). Decide per body pattern kind (URL/domain vs phrase), then align the creators and reclassify stored rows.
 
 **F242. Span-replacing edit scripts assert what the span contains Priority 50 -- backlog (Sprint 74 retro IMP-5, Harold 2026-10-02: "add to backlog")**
