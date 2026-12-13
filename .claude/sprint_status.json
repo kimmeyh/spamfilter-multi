@@ -53,7 +53,7 @@
     },
     "store_release": {
         "version": "0.26.1 (MSIX 0.26.1.0, AAB versionCode 26)",
-        "state": "BUILT + VERIFIED, NOT SUBMITTED (2026-12-12 23:00): MSIX self-test PASS 6/6, AAB Play checks OK; waiting for Harold's uploads. Previous: 0.26.0 SUBMITTED (register q18 = 1, 2026-11-30).",
+        "state": "UPLOADED (Harold, 2026-12-13 14:09 read: both packages uploaded; review results not observed). Built + verified 2026-12-12 23:00: MSIX self-test PASS 6/6, AAB Play checks OK. Sprint 88 bump commit moves 'Last uploaded to Play' to versionCode 26. Previous: 0.26.0 SUBMITTED (register q18 = 1, 2026-11-30).",
         "msix": "D:\\Data\\Harold\\github\\spamfilter-multi-prod\\mobile-app\\build\\windows\\x64\\runner\\Release\\my_email_spam_filter.msix",
         "aab": "D:\\Data\\Harold\\github\\spamfilter-multi\\mobile-app\\dist\\android-0.26.1+26\\app-prod-release.aab",
         "notes": "docs/store-assets/RELEASE_NOTES_0.26.1_windows.md and _play.md; record in docs/STORE_VERSION_STATUS.md"

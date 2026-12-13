@@ -101,7 +101,8 @@ Google Play."
 
 ## 0.26.1 -- Sprint 87 cycle Phase 8.3 (2026-12-12)
 
-**BUILT + VERIFIED, NOT SUBMITTED.** Both packages wait for Harold's upload. The table rows above are unchanged:
+**UPLOADED** (Harold, 2026-12-13: "both packages uploade[d]"). Certification and review results not yet observed;
+Claude cannot open Partner Center or the Play Console. Earlier state: **BUILT + VERIFIED, NOT SUBMITTED.** The table rows above are unchanged:
 "Last uploaded to Play" moves to 0.26.1 (versionCode 26) only in the Sprint 88 bump commit, after Harold reports the
 upload. Claude cannot open Partner Center or the Play Console.
 

@@ -21,7 +21,7 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### Open
 
-- q32. Phase 8 docs: make "PR merged to develop and main. Run Phase 8." a complete prompt (Sprint 88 Phase 8.3, 2026-12-13)
+- q33. Add an iOS release to Phase 8, beside the Microsoft Store and Google Play releases (Sprint 88 Phase 8.3, 2026-12-13)
 
 ### Tracked (answered "e": checked against each sprint's findings at Phase 7.5)
 
@@ -31,6 +31,7 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### Closed
 
+- q32. Phase 8 docs and the post-merge prompt -- answered b, docs absorb the prompt, all-items slate kept (Harold, 2026-12-13)
 - q31. CodeQL on PRs to develop only -- answered a, advanced setup applied (Harold, 2026-12-12)
 - q30. Claude's Category 13 and 14 candidates -- answered a, F381-F385 added (Harold, 2026-12-12)
 - i7. Own-diff check at close-out -- answered b, backlog F380 (Harold, 2026-12-12)
@@ -301,8 +302,34 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 - **Answer (Harold, 2026-11-28)**: "q16. a". Read as the first option, 1: backlog card F370 added to
   `docs/ALL_SPRINTS_MASTER_PLAN.md`.
 
+### q33. Add an iOS release to Phase 8, beside the Microsoft Store and Google Play releases
+- **Asked**: Sprint 88 Phase 8.3, 2026-12-13 (Harold: "Should we add an ios release to the google play and microsoft
+  store release in this and future sprints?"). **Status**: OPEN.
+- **What it decides**: whether every release cycle also ships the release version to iPhone/iPad testers, and when
+  App Store submission joins the cycle.
+- **Facts** (read 2026-12-13): `.github/workflows/ios.yml` job "iOS signed build and TestFlight upload" runs from
+  `gh workflow run ios.yml --ref <branch> -f testflight=true` (last success 16 min, 2026-12-09; no Mac needed).
+  TestFlight already holds 0.26.1 (26), built from before `main` 3d43d272: 5 later commits change app code. Apple
+  needs a new build number for each upload of the same version, and the `+N` build number is shared with the Play
+  versionCode; the workflow has no build-number override, so a 0.26.1 upload from `main` needs `+27` on `main`. A
+  public App Store release needs F67d first (privacy manifest, App Privacy answers, listing and iPhone screenshots,
+  App Review; ~150-240 min plus review time), which is not started.
+- **Options**:
+  - a. (Recommendation) Add Phase 8 step "iOS TestFlight upload from `main`" from the Sprint 88 cycle on: one command,
+    about 16 min of CI, then Harold installs it on the iPad. Skip 0.26.1 (TestFlight already has a 0.26.1 build).
+    App Store submission joins the step when F67d is done; select F67d into a sprint to get there. Pro: iOS testers
+    get the same version as the other stores every cycle, at almost no cost. Con: TestFlight only, no public users
+    until F67d.
+  - b. Same as a, and also upload 0.26.1 now: needs `+27` on `main` (a commit Harold merges to `main`), or a new
+    build-number input in `ios.yml` (a code change that reaches `develop` only with the Sprint 88 PR). Pro: iPad gets
+    the exact store code now. Con: an extra `main` merge for 5 commits of fixes.
+  - c. No change: TestFlight uploads stay inside sprints when a card needs one; Phase 8 adds iOS only when F67d is
+    done. Pro: no process change. Con: the iPad build drifts behind the store versions.
+- **Recommendation**: a. If chosen, the Phase 8 doc edits for q32 = b include this step in the same commit.
+
 ### q32. Phase 8 docs: make "PR merged to develop and main. Run Phase 8." a complete prompt
-- **Asked**: Sprint 88 Phase 8.3, 2026-12-13 (Harold asked for the shortest effective post-merge prompt). **Status**: OPEN.
+- **Asked**: Sprint 88 Phase 8.3, 2026-12-13 (Harold asked for the shortest effective post-merge prompt). **Status**: CLOSED.
+- **Answer (Harold, 2026-12-13)**: "q32. b". Doc edits to be made in one commit with the q33 answer (both change Phase 8).
 - **What it decides**: whether the Phase 8 docs absorb what the post-merge prompt has had to say by hand, and how many
   items the pass-1 slate shows.
 - **Gaps found** (read 2026-12-12/13): `SPRINT_EXECUTION_WORKFLOW.md` Phase 8 "Platform scope" says the Google Play
