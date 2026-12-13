@@ -166,15 +166,20 @@ def long_segment_warnings(entry: dict) -> list[str]:
     """Sprint 87 retro i11 (Harold 2026-12-12): a segment longer than 6 hours is almost always a wait (on Harold, a
     vendor, overnight) that was not stopped. Named at finish so the number is corrected while the work is fresh.
     Sprint 87: Tasks 3 and 4 recorded 1004 and 929 min with an overnight idle span; Task 12 131 min over 10 days."""
+    # Improvement review (Sprint 87 SF L-2, L-3): the warning names the correction, and a segment with no start or
+    # end is REPORTED, not skipped (finish closes every open segment first, so one here is malformed).
     warnings = []
     for index, segment in enumerate(entry.get("segments", []), start=1):
         if not segment.get("start") or not segment.get("end"):
+            warnings.append(f"  WARN segment {index} has no start or end time; the ledger entry is malformed.")
             continue
         hours = (tc.parse_time(segment["end"]) - tc.parse_time(segment["start"])).total_seconds() / 3600
         if hours > LONG_SEGMENT_HOURS:
             warnings.append(f"  WARN segment {index} ran {hours:.1f} h ({tc.show(segment['start'])} to "
                             f"{tc.show(segment['end'])}): if work waited on Harold, a vendor or overnight, the "
-                            f"minutes are too high. Stop a task when it starts waiting (workflow 3.2.2.3).")
+                            f"minutes are too high. Run finish again with --note \"active work about N min; segment "
+                            f"{index} was a wait\" so the Executed-by line and the velocity row say so. Stop a task "
+                            f"when it starts waiting (workflow 3.2.2.3).")
     return warnings
 
 

@@ -125,6 +125,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # flutter-action's setup.sh calls `unzip`. Windows runner image 20261207.335.1 no longer has it on PATH
+      # (actions/runner-images#15504, subosito/flutter-action#408; Sprint 87 CI run 1 failed with
+      # "unzip: command not found", exit 127). Installs it only when missing, so the step does nothing once the
+      # image is fixed. Remove when #15504 is closed and a run shows "unzip present".
+      - name: Make unzip available
+        shell: pwsh
+        run: |
+          $unzip = Get-Command unzip -ErrorAction SilentlyContinue
+          if ($unzip) { "unzip present: $($unzip.Source)"; exit 0 }
+          choco install unzip -y --no-progress
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          (Get-Command unzip -ErrorAction Stop).Source
+
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
         with:
           flutter-version-file: .fvmrc

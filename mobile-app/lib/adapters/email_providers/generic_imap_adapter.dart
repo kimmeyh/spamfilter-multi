@@ -458,7 +458,9 @@ class GenericIMAPAdapter with BatchOperationsMixin
       //
       // q26 (Sprint 87): a timeout or close AFTER the socket connected is a
       // greeting stall and gets its own sentence. It is converted OUTSIDE
-      // traceConnect, so the F347 line is written first with phase=greeting.
+      // traceConnect, because traceConnect reports only a TimeoutException or
+      // SocketException; it snapshots phase=greeting before its rethrow and
+      // writes the F347 line in the background (flush before exit).
       ImapConnectTrace? seen;
       try {
         await ImapConnectDiagnostics.traceConnect<void>(
@@ -2138,6 +2140,10 @@ class GenericIMAPAdapter with BatchOperationsMixin
       // refused login keeps its meaning (wrong or changed password). The same
       // predicate makes every catch above this one rethrow them too.
       if (isSessionFatal(e)) rethrow;
+      // q26 (Sprint 87 improvement review SF M-1): a greeting stall keeps its
+      // own sentence on the reconnect too. Still a ConnectionException and not
+      // session-fatal, so every caller treats it like the wrapped one.
+      if (e is ImapGreetingStallException) rethrow;
       throw ConnectionException('IMAP reconnect failed: ${e.toString()}', e);
     }
   }

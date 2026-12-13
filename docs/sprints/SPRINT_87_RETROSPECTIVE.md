@@ -171,8 +171,9 @@ Task 20.
   Applied.
 - i10: c -- `pr-review-toolkit:comment-analyzer` runs as a third toolkit reviewer at 7.7.1 (workflow Phase 7 order
   and 7.7.1, checklist, CLAUDE.md). Applied.
-- i11: a -- `task-clock.py finish` warns on a segment longer than 6 hours (test; 2 of 2 mutants KILLED), and the wait
-  and side-work rule in workflow 3.2.2.3. Applied.
+- i11: a -- `task-clock.py finish` warns on a segment longer than 6 hours, and the wait and side-work rule in
+  workflow 3.2.2.3. Applied. Tests: the helper (2 of 2 mutants KILLED) and, after the improvement review (CR L-1),
+  `finish` itself prints the warning (KILLED by removing the print loop).
 - i12: a -- every MV step carries `Reaches: <file:line> on <platform>` (workflow 5.1.9, checklist). Applied.
 - q30: a -- backlog cards F381 (pin text), F382 (default "Unwanted" folder), F383 (iOS notifications), F384
   (`file_picker` on iOS), F385 (Xcode 27 SDK, unverified date).

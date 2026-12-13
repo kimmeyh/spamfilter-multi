@@ -245,6 +245,25 @@ void main() {
       expect(GenericIMAPAdapter.greetingStall(
           const HandshakeException('x'), 'greeting'), isNull);
     });
+    test('a greeting stall on the mid-scan reconnect keeps its own sentence '
+        '(improvement review SF M-1)', () async {
+      final server = await FakeImapServer.implicitTls(serverContext);
+      addTearDown(server.close);
+      final adapter = adapterFor(server.port);
+      await adapter.loadCredentials(credentials);
+
+      server.silentGreeting = true;
+      Object? caught;
+      try {
+        await adapter.debugReconnectNow();
+      } catch (e) {
+        caught = e;
+      }
+      expect(caught, isA<ImapGreetingStallException>());
+      expect(ErrorMessages.humanize(caught!),
+          ImapGreetingStallException.userMessage);
+      expect(isSessionFatal(caught), isFalse);
+    });
     // NOT caught: the Custom IMAP path (ImapTlsConnector) still shows the
     // generic network text for a greeting stall; q26 named the provider path.
   });

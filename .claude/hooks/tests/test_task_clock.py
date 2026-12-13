@@ -119,16 +119,18 @@ class LibTests(unittest.TestCase):
         self.assertEqual(tc.minutes(entry), 13)  # 12 overlapping + 1 s rounded up
 
     def test_long_segment_warns_at_finish(self):
-        # Sprint 87 retro i11: a segment over 6 h is named; 6 h exactly and an open segment are not.
+        # Sprint 87 retro i11: a segment over 6 h is named; 6 h exactly is not.
         t0 = datetime(2026, 12, 1, 9, 0, 0)
         entry = {"segments": [
             {"start": tc.now_text(t0), "end": tc.now_text(t0 + timedelta(hours=6)), "by": "main"},
-            {"start": tc.now_text(t0), "end": tc.now_text(t0 + timedelta(hours=6, minutes=1)), "by": "main"},
-            {"start": tc.now_text(t0), "end": None, "by": "main"}]}
+            {"start": tc.now_text(t0), "end": tc.now_text(t0 + timedelta(hours=6, minutes=1)), "by": "main"}]}
         warnings = cli.long_segment_warnings(entry)
         self.assertEqual(len(warnings), 1, warnings)
         self.assertIn("WARN segment 2 ran 6.0 h", warnings[0])
         self.assertEqual(cli.long_segment_warnings({"segments": []}), [])
+        malformed = cli.long_segment_warnings({"segments": [{"start": None, "end": None, "by": "main"}]})
+        self.assertEqual(len(malformed), 1)
+        self.assertIn("malformed", malformed[0])
         # NOT caught: a wait shorter than 6 h, or idle time inside a segment that is shorter.
 
     def test_task_refs_ignore_other_sprints(self):
@@ -527,6 +529,18 @@ class CliTests(RepoCase):
         self.assertLess(velocity.index("| Task 2: F307"), velocity.index("## Next"))
         status = json.loads((self.root / ".claude" / "sprint_status.json").read_text(encoding="utf-8"))
         self.assertEqual(status["current_sprint"]["task_status"]["2"], "DONE")
+
+    def test_finish_prints_long_segment_warning(self):
+        # Improvement review CR L-1: the warning must reach finish's output, not only the helper.
+        run_cli("start", "2", "--root", str(self.root))
+        ledger = tc.load(self.root, 86)
+        segment = ledger["tasks"]["2"]["segments"][0]
+        segment["start"] = tc.now_text(tc.parse_time(segment["start"]) - timedelta(hours=7))
+        tc.save(self.root, 86, ledger)
+        code, out = run_cli("finish", "2", "--model", "x", "--root", str(self.root))
+        self.assertEqual(code, 0, out)
+        self.assertIn("WARN segment 1 ran 7.0 h", out)
+        self.assertIn("--note", out)
 
     def test_finish_without_start_fails(self):
         code, out = run_cli("finish", "1", "--model", "x", "--root", str(self.root))

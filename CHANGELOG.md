@@ -28,6 +28,7 @@ Format: `- **type**: Description (Issue #N)` where type is feat|fix|chore|docs
 
 ### 2026-12-12 (Sprint 87)
 
+- **chore**: CI Windows build installs `unzip` when the runner lacks it (Windows runner image 20261207.335.1 removed it; actions/runner-images#15504)
 - **fix**: An AOL, Gmail (IMAP), Yahoo or iCloud server that accepts the connection but never answers now shows "The email server accepted the connection but did not respond. Try again later." instead of asking the user to check their internet connection (Sprint 87 final review, register q26)
 - **chore**: The Play bundle check no longer fails on `CALL_PHONE` (not in Google Play's Call Log group) and reports `SCHEDULE_EXACT_ALARM` as a warning, not a failure; `USE_EXACT_ALARM` still fails (register q25)
 - **fix**: Results screen confirmations no longer pile up when the account acts on mail (not read-only): the "Re-processed" summary of each action also queued, so a burst still left confirmations showing for minutes. Every message on the Results screen now replaces the one before it. A failed safe-sender or block-rule save now shows for 8 seconds and is listed under "What happened in this session", so it cannot disappear unseen (Sprint 87 final review)

@@ -914,6 +914,19 @@ on a segment longer than 6 hours, plus the wait and side-work rule in 3.2.2.3. R
 **Step-types**: DOCS, FIX, TEST
 **Est-Effort**: 45-75m [estimate unverified]
 
+### Task 21 -- Phase 7.7.1 improvement-review fixes (no card)
+
+**Value**: Fixes the 7.7.1 improvement-review findings on `5872b267..HEAD` (Tasks 19 and 20).
+**Requirements**: R-1 (SF M-1): a greeting stall on the mid-scan reconnect keeps `ImapGreetingStallException`. R-2
+(SF L-1): the exception's doc states only what the code knows. R-3 (SF L-2, L-3): the task-clock warning names the
+correction, and a segment with no start or end is reported, not skipped. Plus any code-reviewer finding under the
+size limit.
+**Acceptance criteria**: AC-1: a reconnect test asserts the stall sentence, mutation-checked. AC-2: suites green.
+**Model**: Opus 5.5 main session -- *why not Sonnet*: follows the review analysis in this session.
+**Executed-by**: Opus 5.5 main session -- 13 min (task clock 2026-12-12 21:16 to 2026-12-12 21:29, 1 segment(s))
+**Step-types**: FIX, TEST
+**Est-Effort**: 30-60m [estimate unverified]
+
 ## Execution order
 
 1. Task 0 (version), then Tasks 1, 2 and 10 R-1 in one Harold console sitting early (Play Console, then Apple).
@@ -1014,7 +1027,19 @@ Windows and Android builds are never run at the same time.
   live mode; MV ran read-only, which never reaches that line. Commits: 5872b267 (both Copilot threads answered and
   resolved); Task 19 applies Harold's q25-q29 answers ("q25. 1 q26 2 q27. 1 q28. 1 q29 3", 2026-12-12): q25 and q26
   fixed (5 of 5 mutants KILLED), q29 comment fixed, q28 and q29 follow-ups in F370 and F377, q27 N/A; full suite
-  3757 passed, 15 skipped; improvement review:
+  3757 passed, 15 skipped; improvement review 2026-12-12 on `5872b267..HEAD` (Tasks 19 and 20; Task 19's code had
+  no other review): code-reviewer 0 C / 0 H / 2 M / 2 L (files given 18 / read 18), silent-failure-hunter 0 C / 0 H /
+  1 M / 3 L (8 / 8). All fixed in Task 21, none over the size limit (2 code files): the mid-scan reconnect kept
+  wrapping a greeting stall as "check your internet connection" (CR M-2 = SF M-1; rethrow plus a reconnect test);
+  the adapter comment repeated the "written first" claim Sprint 86 M-2 corrected (CR M-1); the exception doc said
+  the user's internet works (SF L-1); the i11 test never ran `finish` (CR L-1); the warning named no correction (SF
+  L-2); a malformed segment was skipped silently (SF L-3); the docs still said three reviewers (CR L-2). 3 of 3
+  mutants KILLED. Not reviewed again (rule); CI run 1 (49055263983, 2026-12-13 02:14Z on 10292c33) FAILED, two causes,
+  both fixed in Task 21: (1) Analyze and Test, `progress_and_restart_block_test` anchor "into both toolkit prompts"
+  no longer matched after the i10 doc edit (3746 + 1 failed; anchor updated); (2) Windows Build Verification,
+  `unzip: command not found` (exit 127) in flutter-action's setup.sh: Windows runner image 20261207.335.1 dropped
+  unzip from PATH (actions/runner-images#15504, open; subosito/flutter-action#408). ci.yml now installs unzip only
+  when missing. Android Build Verification passed. Run 1 again after the fix:
   pending; CI run 1: pending.
 
 ## Manual Validation (Phase 5.3) -- drafted at 5.1.9

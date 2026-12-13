@@ -493,8 +493,9 @@ class UserFacingConnectionException extends ConnectionException {
 
 /// q26 (Sprint 87, Harold "q26 2"): the IMAP server accepted the connection
 /// (TCP and TLS finished) but sent no greeting in time, or closed the
-/// connection before it. The user's internet works, so the generic "check your
-/// internet connection" text is wrong for it.
+/// connection before it. The network reached the server, so the generic "check
+/// your internet connection" text is usually wrong for it. (A local network
+/// drop in the same second also lands here; "Try again later" still fits.)
 ///
 /// Deliberately NOT a [UserFacingConnectionException]: that type is
 /// session-fatal ([isSessionFatal]), and a greeting stall keeps the reconnect
