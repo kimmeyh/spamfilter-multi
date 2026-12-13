@@ -6,7 +6,7 @@ Scope: Windows 11 only. macOS/Linux to be documented later.
 
 ## You Will Install
 - Flutter SDK (3.38.3 stable)
-- Microsoft OpenJDK 17
+- Microsoft OpenJDK 17 (17 is the minimum for Android Gradle Plugin 9.0 and Gradle 9.1.0; the Gradle wrapper downloads Gradle 9.1.0 on first Android build)
 - Android SDK (CLI tools, platform-tools, build-tools, optional emulator)
 - VS Code with Flutter/Dart extensions
 

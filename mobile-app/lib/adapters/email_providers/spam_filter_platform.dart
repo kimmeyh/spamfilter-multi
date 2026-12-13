@@ -491,6 +491,23 @@ class UserFacingConnectionException extends ConnectionException {
       [super.originalError]);
 }
 
+/// q26 (Sprint 87, Harold "q26 2"): the IMAP server accepted the connection
+/// (TCP and TLS finished) but sent no greeting in time, or closed the
+/// connection before it. The network reached the server, so the generic "check
+/// your internet connection" text is usually wrong for it. (A local network
+/// drop in the same second also lands here; "Try again later" still fits.)
+///
+/// Deliberately NOT a [UserFacingConnectionException]: that type is
+/// session-fatal ([isSessionFatal]), and a greeting stall keeps the reconnect
+/// retry a TCP timeout has (register q27 = 1).
+class ImapGreetingStallException extends ConnectionException {
+  /// Plain-language text for the screen.
+  static const String userMessage = 'The email server accepted the '
+      'connection but did not respond. Try again later.';
+
+  ImapGreetingStallException(super.message, [super.originalError]);
+}
+
 /// Sprint 77 final review: true for a failure that belongs to the whole
 /// account SESSION, not to one message, folder or chunk.
 ///

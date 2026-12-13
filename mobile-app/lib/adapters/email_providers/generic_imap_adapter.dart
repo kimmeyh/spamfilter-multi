@@ -264,7 +264,8 @@ class GenericIMAPAdapter with BatchOperationsMixin
       // F192 (Sprint 77): a connection failure that already carries its own
       // user-facing sentence (STARTTLS refused) passes through unchanged.
       // Without this it would be re-wrapped below and the sentence lost.
-      if (e is UserFacingConnectionException) {
+      // q26 (Sprint 87): a greeting stall keeps its own type and sentence.
+      if (e is UserFacingConnectionException || e is ImapGreetingStallException) {
         rethrow;
       }
 
@@ -428,11 +429,10 @@ class GenericIMAPAdapter with BatchOperationsMixin
     } else {
       // Sprint 79 R-8: a stalled command fails after kImapResponseTimeout
       // instead of hanging the scan (see the constant).
-      client = ImapClient(
-        isLogEnabled: false,
-        defaultResponseTimeout: kImapResponseTimeout,
-        defaultWriteTimeout: kImapWriteTimeout,
-      );
+      // F371 (Sprint 87): a GreetingAwareImapClient (the same constructor
+      // arguments as before), so the greeting can be bounded below.
+      final greetingClient = GreetingAwareImapClient();
+      client = greetingClient;
       _imapClient = client;
 
       // Always SSL/TLS here: the constructor refuses any other encryption for
@@ -440,21 +440,48 @@ class GenericIMAPAdapter with BatchOperationsMixin
       // (_resolveCustomServer). Never a cleartext connect.
       //
       // F347 (Sprint 86): a TimeoutException or SocketException is logged with
-      // the phase and network type and rethrown unchanged. The library hides
-      // the TCP/TLS split, so the phase is the inferred `tcp+tls`. The 20 s
-      // limit is the library default (enough_mail 2.1.7 client_base.dart:103),
-      // not changed here. NOT caught (Sprint 86 7.7.1 L8, library behavior
-      // that predates F347): `connectToServer` then waits for the greeting
-      // with NO timeout (client_base.dart:117-121), and a connection that
-      // closes during it does not complete that wait (imap_client.dart:331-336),
-      // so a greeting stall gives no exception and no F347 line; `tcp+tls`
-      // also covers the greeting on this path.
-      await ImapConnectDiagnostics.traceConnect<Object?>(
-        host: _imapHost,
-        port: _imapPort,
-        providerPath: true,
-        body: (_) => client.connectToServer(_imapHost, _imapPort, isSecure: true),
-      );
+      // the phase and network type and rethrown unchanged. `connectToServer`
+      // hides the TCP/TLS split, so that part is the inferred `tcp+tls`; the
+      // 20 s limit is the library default (enough_mail 2.1.7
+      // client_base.dart:103), not changed here.
+      //
+      // F371 (Sprint 87): the greeting is bounded too. The library waits for it
+      // with NO timeout (client_base.dart:117-121) and a connection that closes
+      // during it never completes that wait (imap_client.dart:331-336), so a
+      // greeting stall used to give no exception and no F347 line.
+      // `connectAndAwaitGreeting` waits on the greeting itself for
+      // [providerGreetingTimeout]: a stall is a `TimeoutException` (socket
+      // closed first), a close is a `SocketException`; both are mapped in
+      // loadCredentials like a connect timeout, and the diagnostic line says
+      // `phase=greeting`. Custom IMAP bounds its greeting the same way in
+      // `ImapTlsConnector`. Shared Dart: the same on Windows, Android, iPhone.
+      //
+      // q26 (Sprint 87): a timeout or close AFTER the socket connected is a
+      // greeting stall and gets its own sentence. It is converted OUTSIDE
+      // traceConnect, because traceConnect reports only a TimeoutException or
+      // SocketException; it snapshots phase=greeting before its rethrow and
+      // writes the F347 line in the background (flush before exit).
+      ImapConnectTrace? seen;
+      try {
+        await ImapConnectDiagnostics.traceConnect<void>(
+          host: _imapHost,
+          port: _imapPort,
+          providerPath: true,
+          body: (trace) {
+            seen = trace;
+            return greetingClient.connectAndAwaitGreeting(
+              _imapHost,
+              _imapPort,
+              greetingTimeout: providerGreetingTimeout,
+              onGreetingStart: () => trace.begin('greeting'),
+            );
+          },
+        );
+      } on Exception catch (e) {
+        final stall = greetingStall(e, seen?.currentPhase);
+        if (stall != null) throw stall;
+        rethrow;
+      }
     }
 
     _logger.i('[IMAP] IMAP login attempt for $displayName');
@@ -492,6 +519,25 @@ class GenericIMAPAdapter with BatchOperationsMixin
   }
 
   static const Duration _discardCloseLimit = Duration(seconds: 10);
+
+  /// F371: how long a provider connect (AOL, Gmail IMAP, Yahoo, iCloud) waits
+  /// for the server greeting. Tests shorten it.
+  @visibleForTesting
+  static Duration providerGreetingTimeout = kImapGreetingTimeout;
+
+  /// q26 (Sprint 87): the [ImapGreetingStallException] for [error] when the
+  /// connect failed in the `greeting` phase (TCP and TLS done, no greeting in
+  /// time, or the connection closed before it); otherwise `null`, and the
+  /// caller rethrows [error] unchanged. Any other phase is a network failure
+  /// and keeps the "check your internet connection" text.
+  @visibleForTesting
+  static ImapGreetingStallException? greetingStall(
+      Object error, String? phase) {
+    if (phase != 'greeting') return null;
+    if (error is! TimeoutException && error is! SocketException) return null;
+    return ImapGreetingStallException(
+        'IMAP server sent no greeting: ${error.runtimeType}', error);
+  }
 
   /// Sends LOGIN and maps a refusal to the right exception.
   ///
@@ -2094,6 +2140,10 @@ class GenericIMAPAdapter with BatchOperationsMixin
       // refused login keeps its meaning (wrong or changed password). The same
       // predicate makes every catch above this one rethrow them too.
       if (isSessionFatal(e)) rethrow;
+      // q26 (Sprint 87 improvement review SF M-1): a greeting stall keeps its
+      // own sentence on the reconnect too. Still a ConnectionException and not
+      // session-fatal, so every caller treats it like the wrapped one.
+      if (e is ImapGreetingStallException) rethrow;
       throw ConnectionException('IMAP reconnect failed: ${e.toString()}', e);
     }
   }

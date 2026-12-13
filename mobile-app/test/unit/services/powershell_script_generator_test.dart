@@ -232,10 +232,14 @@ void main() {
               reason: '$interval minutes: ${result.stdout} ${result.stderr}');
         }
       },
-          // Three powershell.exe starts, each loading the ScheduledTasks module,
-          // take 5-9 s apiece on the dev machine (measured 2026-11-24), so the
-          // default 30 s limit was exceeded under full-suite CPU load.
-          timeout: const Timeout(Duration(minutes: 2)),
+          // Three powershell.exe starts, each loading the ScheduledTasks module.
+          // Sprint 87 F349 re-measurement on the dev machine (2026-11-30): this
+          // test alone took 53 s (about 17 s per start; a bare start is 2.6 s,
+          // the module load adds about 4 s, the rest is machine load). The
+          // earlier 5-9 s per start figure (2026-11-24) was optimistic. The
+          // limit is 4 minutes, about 4.5 times the measured 53 s, to leave
+          // room for full-suite CPU load.
+          timeout: const Timeout(Duration(minutes: 4)),
           skip: !Platform.isWindows ? 'needs Windows Task Scheduler cmdlets' : false);
 
       test('script includes error handling', () async {

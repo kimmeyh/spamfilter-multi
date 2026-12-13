@@ -159,6 +159,30 @@ def checklist(root: Path, sprint: int, task: str, total: int) -> list:
     return lines
 
 
+LONG_SEGMENT_HOURS = 6
+
+
+def long_segment_warnings(entry: dict) -> list[str]:
+    """Sprint 87 retro i11 (Harold 2026-12-12): a segment longer than 6 hours is almost always a wait (on Harold, a
+    vendor, overnight) that was not stopped. Named at finish so the number is corrected while the work is fresh.
+    Sprint 87: Tasks 3 and 4 recorded 1004 and 929 min with an overnight idle span; Task 12 131 min over 10 days."""
+    # Improvement review (Sprint 87 SF L-2, L-3): the warning names the correction, and a segment with no start or
+    # end is REPORTED, not skipped (finish closes every open segment first, so one here is malformed).
+    warnings = []
+    for index, segment in enumerate(entry.get("segments", []), start=1):
+        if not segment.get("start") or not segment.get("end"):
+            warnings.append(f"  WARN segment {index} has no start or end time; the ledger entry is malformed.")
+            continue
+        hours = (tc.parse_time(segment["end"]) - tc.parse_time(segment["start"])).total_seconds() / 3600
+        if hours > LONG_SEGMENT_HOURS:
+            warnings.append(f"  WARN segment {index} ran {hours:.1f} h ({tc.show(segment['start'])} to "
+                            f"{tc.show(segment['end'])}): if work waited on Harold, a vendor or overnight, the "
+                            f"minutes are too high. Run finish again with --note \"active work about N min; segment "
+                            f"{index} was a wait\" so the Executed-by line and the velocity row say so. Stop a task "
+                            f"when it starts waiting (workflow 3.2.2.3).")
+    return warnings
+
+
 def cmd_finish(root: Path, sprint: int, task: str, model: str, note: str | None, now=None) -> int:
     ledger = tc.load(root, sprint)
     entry = ledger["tasks"].get(task)
@@ -208,6 +232,8 @@ def cmd_finish(root: Path, sprint: int, task: str, model: str, note: str | None,
 
     failed = 0
     print(f"Task {task} finished: {total} min.")
+    for line in long_segment_warnings(entry):
+        print(line)
     for ok, text in checklist(root, sprint, task, total):
         print(f"  {'OK  ' if ok else 'FAIL'} {text}")
         failed += 0 if ok else 1
@@ -244,13 +270,14 @@ def main(argv: list | None = None) -> int:
         if args.action == "finish" and not args.model:
             raise Failure("finish needs --model (the model that executed the task, e.g. 'Opus main session')")
         root, sprint, _status = resolve(args.root)
-        if args.action == "start":
-            return cmd_start(root, sprint, args.task)
-        if args.action == "stop":
-            return cmd_stop(root, sprint, args.task)
-        if args.action == "finish":
+        if args.action == "status":
+            return cmd_status(root, sprint)
+        with tc.locked(root, sprint):  # F370: a hook may write the ledger at the same moment
+            if args.action == "start":
+                return cmd_start(root, sprint, args.task)
+            if args.action == "stop":
+                return cmd_stop(root, sprint, args.task)
             return cmd_finish(root, sprint, args.task, args.model, args.note)
-        return cmd_status(root, sprint)
     except (Failure, tc.LedgerError) as exc:
         print(f"task-clock: {exc}", file=sys.stderr)
         return 2

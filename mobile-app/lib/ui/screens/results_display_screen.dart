@@ -367,13 +367,35 @@ class ReProcessOutcome {
   return (message: message, background: background);
 }
 
+/// q24 (Sprint 87): show [snackBar] as the ONLY SnackBar on [messenger].
+///
+/// Flutter's `showSnackBar` QUEUES a new SnackBar behind the one that is
+/// showing; it does not replace it. A burst of ~120 safe-sender actions on the
+/// iPad (MV-4, IMG_0023-0025) therefore took ~10 minutes to drain and kept
+/// showing on every screen opened afterwards.
+///
+/// `clearSnackBars` empties the WHOLE queue and hides the current one.
+/// `hideCurrentSnackBar` alone is not enough (7.7.1 H1): it reverses only the
+/// first entry, so any SnackBar queued by another path stays behind it. Every
+/// SnackBar on this screen goes through this helper (a source test pins it).
+///
+/// A SnackBar can still be cut short by the next one. Per-item outcomes and
+/// rule-save failures are therefore recorded in `_sessionActivity` (F231)
+/// before they are shown; see `_showActionOutcome` and `_showRecordedFailure`.
+void showLatestSnackBar(ScaffoldMessengerState messenger, SnackBar snackBar) {
+  messenger
+    ..clearSnackBars()
+    ..showSnackBar(snackBar);
+}
+
 class _ResultsDisplayScreenState extends State<ResultsDisplayScreen> {
   /// F231 (Sprint 72): every action outcome from this session, newest last.
   ///
   /// **Why a list and not a longer toast.** Harold: *"I did a few and it went
   /// past faster than I could see it"*, and he TIMED it at about one second
   /// each -- the nominal 3s includes enter/exit animation, and each new action
-  /// REPLACES the current SnackBar rather than queueing, so in a burst every
+  /// hides the current SnackBar before showing its own (`_showActionOutcome`;
+  /// Flutter itself would QUEUE them, q24 Sprint 87), so in a burst every
   /// toast but the last is cut short. Worse, acting from the top of the list
   /// auto-advances into the NEXT item's dialog, which covers the toast
   /// entirely: *"you don't see any of them."*
@@ -814,7 +836,8 @@ class _ResultsDisplayScreenState extends State<ResultsDisplayScreen> {
       logger.e('[FAIL] Export failed: $e');
 
       if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
+        showLatestSnackBar(
+          ScaffoldMessenger.of(context),
           SnackBar(
             content: Text('Export failed: $e'),
             backgroundColor: Colors.red,
@@ -2612,6 +2635,30 @@ class _ResultsDisplayScreenState extends State<ResultsDisplayScreen> {
   /// The batch summary inside `_reProcessAffectedEmails` already did this
   /// correctly (`failCount == 0 ? green : orange`) and is deliberately left
   /// alone -- it is the model this follows, not something to unify away.
+  /// 7.7.1 H2 (Sprint 87): a rule-save failure is recorded in
+  /// `_sessionActivity` BEFORE it is shown, as `_showActionOutcome` does.
+  /// The next item's outcome replaces the SnackBar (showLatestSnackBar), so
+  /// without the record a failed save could vanish from the screen and the
+  /// user would believe the rule exists. 8 s matches the F231 failure time.
+  void _showRecordedFailure(String message) {
+    if (!mounted) return;
+    setState(() {
+      _sessionActivity.add(
+        '${TimeOfDay.fromDateTime(DateTime.now()).format(context)}  $message',
+      );
+    });
+    showLatestSnackBar(
+      ScaffoldMessenger.of(context),
+      SnackBar(
+        content: Text(message),
+        backgroundColor: Colors.red,
+        duration: const Duration(seconds: 8),
+        behavior: SnackBarBehavior.floating,
+        margin: const EdgeInsets.only(bottom: 80, left: 16, right: 16),
+      ),
+    );
+  }
+
   void _showActionOutcome({
     required String baseMessage,
     required String progressSuffix,
@@ -2641,14 +2688,17 @@ class _ResultsDisplayScreenState extends State<ResultsDisplayScreen> {
       );
     });
 
-    ScaffoldMessenger.of(context).showSnackBar(
+    // q24 (Sprint 87): showLatestSnackBar empties the SnackBar queue first;
+    // a plain showSnackBar QUEUES, and a burst kept showing for minutes.
+    showLatestSnackBar(
+      ScaffoldMessenger.of(context),
       SnackBar(
         content: Text(message),
         backgroundColor: background,
         // F231 (Sprint 72): a failure needs longer than a success. Harold
         // measured ~1s of readable time on the old 3s value, because the
-        // duration includes animation and each new action REPLACES the
-        // current SnackBar rather than queueing.
+        // duration includes animation and, in a burst, the next action hides
+        // the current SnackBar (showLatestSnackBar). Recorded above first.
         duration: Duration(seconds: outcome.anyFailed ? 8 : 5),
         behavior: SnackBarBehavior.floating,
         margin: const EdgeInsets.only(bottom: 80, left: 16, right: 16),
@@ -2783,9 +2833,8 @@ class _ResultsDisplayScreenState extends State<ResultsDisplayScreen> {
         ScanCoordinator.instance.requestCancel(
             accountId: widget.accountId,
             reason: 'user tapped Stop (Results)');
-    final messenger = ScaffoldMessenger.of(context);
-    messenger.hideCurrentSnackBar();
-    messenger.showSnackBar(
+    showLatestSnackBar(
+      ScaffoldMessenger.of(context),
       SnackBar(
         content: Text(requested
             // PR #435 review I-3: the earlier wording promised the scan
@@ -3280,7 +3329,10 @@ class _ResultsDisplayScreenState extends State<ResultsDisplayScreen> {
       final message = failCount == 0
           ? 'Re-processed $successCount email${successCount == 1 ? '' : 's'}'
           : 'Re-processed $successCount of $total ($failCount failed)';
-      ScaffoldMessenger.of(context).showSnackBar(
+      // 7.7.1 H1: one summary per ACTION in live mode, not one per run, so a
+      // plain showSnackBar queued one extra SnackBar per action.
+      showLatestSnackBar(
+        ScaffoldMessenger.of(context),
         SnackBar(
           content: Text(message),
           backgroundColor: failCount == 0 ? Colors.green : Colors.orange,
@@ -3362,17 +3414,8 @@ class _ResultsDisplayScreenState extends State<ResultsDisplayScreen> {
 
     if (!result.success) {
       logger.e('[FAIL] Failed to add safe sender: ${result.error}');
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(result.displayMessage),
-            backgroundColor: Colors.red,
-            duration: const Duration(seconds: 3),
-            behavior: SnackBarBehavior.floating,
-            margin: const EdgeInsets.only(bottom: 80, left: 16, right: 16),
-          ),
-        );
-      }
+      // q24 / 7.7.1 H2: recorded, then shown as the only SnackBar.
+      _showRecordedFailure(result.displayMessage);
       return;
     }
 
@@ -3470,17 +3513,8 @@ class _ResultsDisplayScreenState extends State<ResultsDisplayScreen> {
 
     if (!result.success) {
       logger.e('[FAIL] Failed to create block rule: ${result.error}');
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(result.displayMessage),
-            backgroundColor: Colors.red,
-            duration: const Duration(seconds: 3),
-            behavior: SnackBarBehavior.floating,
-            margin: const EdgeInsets.only(bottom: 80, left: 16, right: 16),
-          ),
-        );
-      }
+      // q24 / 7.7.1 H2: recorded, then shown as the only SnackBar.
+      _showRecordedFailure(result.displayMessage);
       return;
     }
 

@@ -1,5 +1,5 @@
 {
-  "cwd": "D:/Data/Harold/github/spamfilter-multi/.claude/hooks/test-cases/fixtures/final-review-missing-sprint",
+  "cwd": "{{FIXTURES}}/final-review-missing-sprint",
   "branch_override": "feature/20261010_Sprint_77",
   "hook_event_name": "Stop",
   "dirty_zero_files_override": "",

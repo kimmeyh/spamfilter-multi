@@ -166,6 +166,12 @@ Converted in Sprint 85 (originals deleted in the same change; port review and te
   `build-with-secrets-clean` deleted); `run-emulator`, `start-emulator`, `setup-android-oauth`, `export-tokens-for-android`,
   `capture-diagnostic-logs`, `enable-screen-reader-flag`, `fix-flutter-git`, `r76_battery_arm.sh` (F336);
   `cleanup-url-body-rules`, `fix-header-patterns` (F338).
+  - Dated note (2026-11-30, F369, Sprint 87): `setup-android-oauth.py` and `export-tokens-for-android.py` were DELETED.
+    The export script's premise was false: the app keeps its OAuth tokens in a DPAPI-encrypted
+    `flutter_secure_storage.dat` file, not in Windows Credential Manager, so its `cmdkey` lookup could not find a token.
+    The setup wizard's Android premise had been stale since issue #575 (the Android build no longer reads the Desktop
+    client secret). The still-true guidance (the OAuth Playground token steps and the invalid_client troubleshooting)
+    moved to `docs/OAUTH_SETUP.md`. Decision: register q13 (option 1, Harold 2026-11-24).
 - Windows-bound (F337): `build-windows`, `build-msix` (deprecated; delete candidate), `launch-msix`,
   `create-test-cert`, `generate-appinstaller`, `run-winwright-tests`, `winwright-db-snapshot`.
 - Already Python: `r76_battery_summarize.py`, `rebuild_rules_yaml.py`, `send-test-emails.py`. Dart one-offs that stay

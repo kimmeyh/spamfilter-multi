@@ -1,7 +1,7 @@
 {
   "hook_event_name": "PreToolUse",
   "tool_name": "Bash",
-  "cwd": "D:/Data/Harold/github/spamfilter-multi/.claude/hooks/test-cases/fixtures/taskclock-phase4-no-ledger",
+  "cwd": "{{FIXTURES}}/taskclock-phase4-no-ledger",
   "tool_input": {
     "command": "git commit -m \"docs: Sprint 85 Task 2 note\""
   },

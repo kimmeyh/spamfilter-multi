@@ -51,6 +51,10 @@
 	<true/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>MyEmailSpamFilter does not use the camera. This entry is required because a file-picker component in the app contains camera code.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>MyEmailSpamFilter does not use your photo library. This entry is required because a file-picker component in the app contains photo library code.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

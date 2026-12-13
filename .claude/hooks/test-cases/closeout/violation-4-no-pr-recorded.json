@@ -1,5 +1,5 @@
 {
-  "cwd": "D:/Data/Harold/github/spamfilter-multi/.claude/hooks/test-cases/fixtures/no-pr-sprint",
+  "cwd": "{{FIXTURES}}/no-pr-sprint",
   "branch_override": "feature/20260727_Sprint_51",
   "hook_event_name": "Stop",
   "dirty_zero_files_override": "",

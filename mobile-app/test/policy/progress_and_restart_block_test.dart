@@ -32,7 +32,7 @@ const _launchAnchors = [
   'Every delegated prompt carries', // 4.1 delegated tasks
   'Each toolkit prompt carries', // Phase 7 order step 1 and step 5
   'each prompt carrying the', // 7.7.1 improvement review bullet
-  'Paste the Progress and restart block into both toolkit prompts', // 7.7.1 start
+  'Paste the Progress and restart block into every toolkit prompt', // 7.7.1 start (3 agents since Sprint 87 i10)
   'A background CI-fix agent carries', // 7.7.1 CI run 1
   'the prompt carries the Progress and restart block', // 5.1.1 procedure
 ];

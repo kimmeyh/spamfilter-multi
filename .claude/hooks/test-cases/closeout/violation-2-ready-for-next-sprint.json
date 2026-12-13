@@ -1,1 +1,8 @@
-{"session_id": "violation-2-ready-for-next-sprint", "cwd": "D:/Data/Harold/github/spamfilter-multi", "hook_event_name": "Stop", "branch_override": "feature/20260727_Sprint_51", "last_assistant_message": "The close-out is complete and we are ready for the next sprint."}
+{
+  "session_id": "violation-2-ready-for-next-sprint",
+  "cwd": "{{FIXTURES}}/no-pr-sprint",
+  "hook_event_name": "Stop",
+  "branch_override": "feature/20260727_Sprint_51",
+  "last_assistant_message": "The close-out is complete and we are ready for the next sprint.",
+  "dirty_zero_files_override": ""
+}
