@@ -133,7 +133,8 @@ applied per Harold's answers (Task 19). Full disposition: `SPRINT_87_PLAN.md` "7
 - **Product Owner**: Very Good
 - **Scrum Master**: Very Good
 - **Lead Developer**: Very Good
-- **Claude Code Development Team**: No issues -- expectations met. q25-q29 are answered; q30 and i7-i12 are asked.
+- **Claude Code Development Team**: No issues -- expectations met. q25-q29, q30 and i7-i12 are answered; the
+  register has no open item.
 
 ### 12. Architecture Maintenance
 
@@ -161,7 +162,20 @@ applied per Harold's answers (Task 19). Full disposition: `SPRINT_87_PLAN.md` "7
 ## Improvement Decisions
 
 Proposals i7-i12 and question q30 presented 2026-12-12, written in full to `docs/DECISION_REGISTER.md`. Harold's
-answers: (pending).
+answers (2026-12-12, verbatim per item): i7 "b", i8 "e", i9 "a", i10 "c", i11 "a", i12 "a", q30 "a". Applied as
+Task 20.
+
+- i7: b -- backlog card F380 (close-out check that every fix task added after 5.1.2 is in the own-diff line).
+- i8: e -- skip this sprint, track. Trigger: a `scripts/tests` failure first seen at 7.7.1 or in CI, not at 5.2.
+- i9: a -- `Scan-mode reach:` and `Sibling sites left unchanged:` lines in the `SPRINT_PLANNING.md` card template.
+  Applied.
+- i10: c -- `pr-review-toolkit:comment-analyzer` runs as a third toolkit reviewer at 7.7.1 (workflow Phase 7 order
+  and 7.7.1, checklist, CLAUDE.md). Applied.
+- i11: a -- `task-clock.py finish` warns on a segment longer than 6 hours (test; 2 of 2 mutants KILLED), and the wait
+  and side-work rule in workflow 3.2.2.3. Applied.
+- i12: a -- every MV step carries `Reaches: <file:line> on <platform>` (workflow 5.1.9, checklist). Applied.
+- q30: a -- backlog cards F381 (pin text), F382 (default "Unwanted" folder), F383 (iOS notifications), F384
+  (`file_picker` on iOS), F385 (Xcode 27 SDK, unverified date).
 
 ## Completeness Validation (Phase 7.3/7.4 exit gate)
 

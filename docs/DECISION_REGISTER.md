@@ -21,21 +21,23 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### Open
 
-- q30. Claude's Category 13 and 14 candidates (five backlog cards) -- asked 2026-12-12
-- i7. Own-diff check names every task added after 5.1.2, checked at close-out -- asked 2026-12-12
-- i8. Python script tests in the local 5.2 suite -- asked 2026-12-12
-- i9. Live-mode-only fix names it and tests that path -- asked 2026-12-12
-- i10. comment-analyzer at 5.1.2 -- asked 2026-12-12
-- i11. Task clock: stop during waits, start for side work, warn on long segments -- asked 2026-12-12
-- i12. Each MV step names the code it reaches on its platform -- asked 2026-12-12
+- (none)
 
 ### Tracked (answered "e": checked against each sprint's findings at Phase 7.5)
 
+- i8. Run the Python script tests in the local 5.2 suite -- trigger: a `scripts/tests` failure is first seen at 7.7.1 or in CI, not at 5.2 -> propose again (Sprint 87)
 - i5. Count every caller file before calling a shared-helper fix "under the size limit" -- trigger: a 7.7.1 or 5.1.2
   fix again edits 4 or more code files (callers included) without asking first -> propose again (Sprint 86)
 
 ### Closed
 
+- q30. Claude's Category 13 and 14 candidates -- answered a, F381-F385 added (Harold, 2026-12-12)
+- i7. Own-diff check at close-out -- answered b, backlog F380 (Harold, 2026-12-12)
+- i8. Script tests in local 5.2 -- answered e, tracked (Harold, 2026-12-12)
+- i9. Scan-mode reach and sibling-reason card lines -- answered a, applied (Harold, 2026-12-12)
+- i10. comment-analyzer -- answered c, third reviewer at 7.7.1 (Harold, 2026-12-12)
+- i11. Task clock waits and long-segment warning -- answered a, applied (Harold, 2026-12-12)
+- i12. MV step `Reaches:` line -- answered a, applied (Harold, 2026-12-12)
 - q25. Play bundle check permissions -- answered 1, CALL_PHONE removed, SCHEDULE_EXACT_ALARM a WARN, Task 19 (Harold, 2026-12-12)
 - q26. Greeting stall message -- answered 2, own message now, Task 19 (Harold, 2026-12-12)
 - q27. Dead IMAP client after a greeting timeout -- answered 1, N/A, retry kept (Harold, 2026-12-12)
@@ -299,7 +301,8 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
   `docs/ALL_SPRINTS_MASTER_PLAN.md`.
 
 ### q30. Sprint 87 retrospective: Claude's Category 13 and 14 candidates
-- **Asked**: Sprint 87 Phase 7.5, 2026-12-12. **Status**: OPEN.
+- **Asked**: Sprint 87 Phase 7.5, 2026-12-12. **Status**: CLOSED.
+- **Answer (Harold, 2026-12-12)**: "a". Option a: F381-F385 added to `docs/ALL_SPRINTS_MASTER_PLAN.md`.
 - **What it decides**: whether these items, seen during Sprint 87 and not on the backlog, become backlog cards.
   Harold answered "none" for Categories 13 and 14, so they are asked here, not added.
 - **Items** (none in `docs/ALL_SPRINTS_MASTER_PLAN.md` today, checked 2026-12-12; iOS background scanning is already
@@ -865,7 +868,8 @@ Sprint 85 improvements i1-i8 were decided on 2026-11-21 and are recorded in `doc
   - f. Skip.
 
 ### i7. Every fix task added after 5.1.2 is named in the own-diff check, checked at close-out
-- **Asked**: Sprint 87 Phase 7.5, 2026-12-12. **Status**: OPEN.
+- **Asked**: Sprint 87 Phase 7.5, 2026-12-12. **Status**: CLOSED.
+- **Answer (Harold, 2026-12-12)**: "b". Option b: backlog card F380.
 - **What it is**: a close-out check (`verify-closeout-complete.py`) that every task card added after 5.1.2 ran (a card
   with `**Added after 5.1.2**: yes`) is named in the plan's `Own-diff check` line with its result.
 - **Source**: 7.7.1 class "a failure the user does not see" (SF M1) and Claude team Category 9.
@@ -890,7 +894,8 @@ Sprint 85 improvements i1-i8 were decided on 2026-11-21 and are recorded in `doc
   - f. Skip.
 
 ### i8. Run the Python script tests in the local 5.2 suite
-- **Asked**: Sprint 87 Phase 7.5, 2026-12-12. **Status**: OPEN.
+- **Asked**: Sprint 87 Phase 7.5, 2026-12-12. **Status**: CLOSED.
+- **Answer (Harold, 2026-12-12)**: "e". Option e: skip, tracked (Index, Tracked list).
 - **What it is**: Phase 5.2 runs `python -I -m pytest scripts/tests -q` beside `flutter test`, and the hook suite, in
   `SPRINT_CHECKLIST.md`, `SPRINT_EXECUTION_WORKFLOW.md` 5.2 and the `/full-test` skill.
 - **Source**: Claude team Categories 2 and 9 (a stale test not run).
@@ -913,7 +918,8 @@ Sprint 85 improvements i1-i8 were decided on 2026-11-21 and are recorded in `doc
   - f. Skip.
 
 ### i9. A fix on a live-mode-only path names it and tests that path
-- **Asked**: Sprint 87 Phase 7.5, 2026-12-12. **Status**: OPEN.
+- **Asked**: Sprint 87 Phase 7.5, 2026-12-12. **Status**: CLOSED.
+- **Answer (Harold, 2026-12-12)**: "a". Option a: `Scan-mode reach:` and `Sibling sites left unchanged:` lines in the `SPRINT_PLANNING.md` card template.
 - **What it is**: the card template gains `Scan-mode reach: <read-only | live only | both>`. A "live only" path needs a
   test that drives it, because Manual Validation on the read-only Windows accounts cannot reach it. A sibling site
   the walk finds and leaves unchanged gets a reason with the `file:line` of the condition that makes it safe.
@@ -937,7 +943,8 @@ Sprint 85 improvements i1-i8 were decided on 2026-11-21 and are recorded in `doc
   - f. Skip.
 
 ### i10. Run the comment-analyzer agent on the changed code at 5.1.2
-- **Asked**: Sprint 87 Phase 7.5, 2026-12-12. **Status**: OPEN.
+- **Asked**: Sprint 87 Phase 7.5, 2026-12-12. **Status**: CLOSED.
+- **Answer (Harold, 2026-12-12)**: "c". Option c: `pr-review-toolkit:comment-analyzer` is a third toolkit reviewer at 7.7.1 (workflow, checklist, CLAUDE.md).
 - **What it is**: 5.1.2 class 3 (docs and comments) runs `pr-review-toolkit:comment-analyzer` on the sprint's
   changed code files, and its findings are fixed before Manual Validation.
 - **Source**: 7.7.1 class "docs or comments that state what the code does not do" and Claude team Category 8.
@@ -958,7 +965,8 @@ Sprint 85 improvements i1-i8 were decided on 2026-11-21 and are recorded in `doc
   - f. Skip.
 
 ### i11. The task clock stops during waits and starts for work done beside another task
-- **Asked**: Sprint 87 Phase 7.5, 2026-12-12. **Status**: OPEN.
+- **Asked**: Sprint 87 Phase 7.5, 2026-12-12. **Status**: CLOSED.
+- **Answer (Harold, 2026-12-12)**: "a". Option a: `task-clock.py finish` warns on a segment over 6 h (test, 2 of 2 mutants KILLED); wait and side-work rule in workflow 3.2.2.3.
 - **What it is**: `task-clock.py finish` prints a [WARN] when the open segment is longer than 6 hours, and
   `SPRINT_EXECUTION_WORKFLOW.md` 3.2.2.3 says: `finish` when a task starts waiting on Harold or a vendor; `start` the
   task whose work you are doing, even while another task is open.
@@ -980,7 +988,8 @@ Sprint 85 improvements i1-i8 were decided on 2026-11-21 and are recorded in `doc
   - f. Skip.
 
 ### i12. Each Manual Validation step names the code it reaches, on the platform it runs on
-- **Asked**: Sprint 87 Phase 7.5, 2026-12-12. **Status**: OPEN.
+- **Asked**: Sprint 87 Phase 7.5, 2026-12-12. **Status**: CLOSED.
+- **Answer (Harold, 2026-12-12)**: "a". Option a: `Reaches: <file:line> on <platform>` for every MV step (workflow 5.1.9, checklist).
 - **What it is**: each MV step in the plan, including a step marked "not rehearsable", carries
   `Reaches: <file:line> on <platform>`. A step with no code on that platform is removed or rewritten before handover.
 - **Source**: Claude team Category 4.

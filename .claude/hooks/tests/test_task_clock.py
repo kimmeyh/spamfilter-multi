@@ -118,6 +118,19 @@ class LibTests(unittest.TestCase):
              "by": "main"}]}
         self.assertEqual(tc.minutes(entry), 13)  # 12 overlapping + 1 s rounded up
 
+    def test_long_segment_warns_at_finish(self):
+        # Sprint 87 retro i11: a segment over 6 h is named; 6 h exactly and an open segment are not.
+        t0 = datetime(2026, 12, 1, 9, 0, 0)
+        entry = {"segments": [
+            {"start": tc.now_text(t0), "end": tc.now_text(t0 + timedelta(hours=6)), "by": "main"},
+            {"start": tc.now_text(t0), "end": tc.now_text(t0 + timedelta(hours=6, minutes=1)), "by": "main"},
+            {"start": tc.now_text(t0), "end": None, "by": "main"}]}
+        warnings = cli.long_segment_warnings(entry)
+        self.assertEqual(len(warnings), 1, warnings)
+        self.assertIn("WARN segment 2 ran 6.0 h", warnings[0])
+        self.assertEqual(cli.long_segment_warnings({"segments": []}), [])
+        # NOT caught: a wait shorter than 6 h, or idle time inside a segment that is shorter.
+
     def test_task_refs_ignore_other_sprints(self):
         self.assertEqual(tc.task_refs("Sprint 85 Task 3 and Task 4, Sprint 86 Task 5, Task 4", 86), ["4", "5"])
         self.assertEqual(tc.task_refs("Tasks 10 and 11", 86), [])

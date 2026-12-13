@@ -901,6 +901,19 @@ script tests green.
 **Step-types**: FIX, TEST, DOCS
 **Est-Effort**: 30-60m [estimate unverified]
 
+### Task 20 -- Retrospective improvements i7-i12 and q30 (no card)
+
+**Value**: Applies Harold's improvement answers (2026-12-12: "i7 b, i8 e, i9 a, i10 c, i11 a, i12 a, q30 a").
+**Requirements**: R-1 (i9 a): card template `Scan-mode reach:` line and sibling-reason line. R-2 (i10 c):
+`pr-review-toolkit:comment-analyzer` is a third toolkit reviewer at 7.7.1. R-3 (i11 a): `task-clock.py finish` warns
+on a segment longer than 6 hours, plus the wait and side-work rule in 3.2.2.3. R-4 (i12 a): each MV step carries
+`Reaches: <file:line> on <platform>`. R-5: i7 b and q30 a become backlog cards; i8 e goes to the Tracked list.
+**Acceptance criteria**: AC-1: the i11 warning has a test, mutation-checked. AC-2: hook tests and hook suite green.
+**Model**: Opus 5.5 main session -- *why not Haiku*: edits the process docs this session's retrospective produced.
+**Executed-by**: Opus 5.5 main session -- 7 min (task clock 2026-12-12 21:07 to 2026-12-12 21:13, 1 segment(s))
+**Step-types**: DOCS, FIX, TEST
+**Est-Effort**: 45-75m [estimate unverified]
+
 ## Execution order
 
 1. Task 0 (version), then Tasks 1, 2 and 10 R-1 in one Harold console sitting early (Play Console, then Apple).

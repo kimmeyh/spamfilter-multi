@@ -535,6 +535,68 @@ Source: `docs/research/R76-3_HEURISTICS_ML_GENAI_SPAM_IDENTIFICATION.md` (Issue 
 - AC: the gate is green and KILLED by removing one tooltip; a UIA dump of the Gmail (IMAP) setup screen shows the
   back button named "Back".
 
+**F380. Close-out check: every fix task added after 5.1.2 is named in the own-diff check (~60-90m, estimate unverified) Priority 44 -- NEW 2026-12-12 (Sprint 87 retro i7 = b, Harold)**
+- Phase: Process
+- Platform: development tooling only (`.claude/hooks/verify-closeout-complete.py`, `docs/SPRINT_PLANNING.md`)
+- Why: Sprint 86 i3 (a fix added after 5.1.2 runs classes 6 and 3 on its own diff) was skipped for 3 of 4 eligible
+  tasks in Sprint 87: the plan's own-diff line names only Task 14, while Tasks 15-17 changed app code. Two 7.7.1
+  findings came from them (SF M1, a platform write logged only; CR H-1, a live-mode sibling).
+- Do: a card field `**Added after 5.1.2**: yes` in the template; a close-out check that each such card is named in
+  the plan's `Own-diff check` line with a result. Empty-input case: a plan with such a card and no own-diff line
+  BLOCKS. Hook cases for block, allow and empty input; mutation-check the check.
+- AC: close-out blocks a plan where a marked card is missing from the own-diff line; the hook suite is green.
+- Depends on: none.
+
+**F381. Settings text for "Pin Google OAuth certificates" names only Android (~15-30m, estimate unverified) Priority 46 -- NEW 2026-12-12 (Sprint 87 retro q30 = a; seen on the iPad, MV-4)**
+- Phase: UI text
+- Platform: All (shared Dart UI); the text was seen on the iPad build 0.26.1 (26).
+- Why: the setting's description speaks only of Android, so an iPhone or Windows user cannot tell whether it applies
+  to them.
+- Where: the per-platform subtitle at `settings_screen.dart:113` (Sprint 77) has Windows and Android text; the iPad
+  showed the Android text (that the iPhone falls into the Android branch is inferred, not yet read).
+- Do: read what the pin does on the iPhone (`certificate_pinner.dart`, the iOS sign-in path) and add iPhone text, or
+  hide the switch where it does not apply; customer-facing text, US English.
+- AC: the description is true on Windows, Android and iPhone, each claim traced to `file:line`.
+
+**F382. New Gmail account: first scan shows "Folder not found: Unwanted" (~30-60m, estimate unverified) Priority 46 -- NEW 2026-12-12 (Sprint 87 retro q30 = a; MV-4 iPad re-check)**
+- Phase: Scanning UX
+- Platform: All.
+- Why: the default Gmail folder list includes "Unwanted" (`settings_store.dart:163`). A new Gmail account does not
+  have that folder, so its first scan reports it as not found. The message is honest but noisy for a new user.
+- Do: decide with Harold (decision class: a default changes): drop "Unwanted" from the default for a NEW account, or
+  skip a default folder the server does not have without a message (a folder the user selected still reports).
+- AC: a new Gmail account's first scan shows no "Folder not found" for a default folder; a user-selected missing
+  folder still shows the message.
+
+**F383. iOS notifications (~120-240m, estimate unverified) Priority 30 -- NEW 2026-12-12 (Sprint 87 retro q30 = a; MV-4 step 8)**
+- Phase: iOS parity (ADR-0050)
+- Platform: iPhone.
+- Why: the iPhone build has no notification code, so no permission prompt and no scan-result notification. MV-4
+  step 8 asked for a prompt that cannot appear.
+- Do: scope with F67c (iOS background scanning), since most notifications come from background scans; add the
+  ADR-0050 entry for what differs.
+- Depends on: F67c for background notifications.
+
+**F384. Replace file_picker on iOS (~60-120m, estimate unverified) Priority 40 -- NEW 2026-12-12 (Sprint 87 retro q30 = a; q22, ITMS-90683)**
+- Phase: iOS build
+- Platform: iPhone.
+- Why: `file_picker` forces the camera and photo library purpose strings in Info.plist (q22: Apple rejected the
+  upload until both keys were added), although the app never uses the camera or photos.
+- Do: find what the app uses `file_picker` for (rule import and export), choose a document-only picker or a share
+  sheet for iOS, remove the two purpose strings, and confirm with a TestFlight upload that Apple raises no
+  ITMS-90683.
+- Depends on: Harold's approval of the dependency change.
+
+**F385. Xcode 27 SDK requirement for App Store uploads (~30-60m plus the toolchain update, estimate unverified) Priority 40 -- NEW 2026-12-12 (Sprint 87 retro q30 = a)**
+- Phase: iOS build
+- Platform: iPhone (the macOS build machine and the `ios.yml` workflow).
+- Why: UNVERIFIED -- Apple has required the newest Xcode SDK for uploads each April; if it does again, uploads built
+  with the current Xcode stop being accepted around April 2027.
+- Do: read Apple's "Upcoming requirements" page first and record the date and wording; then size the update of the
+  CI runner image and the local Xcode, and run a TestFlight upload with it.
+- AC: the requirement and its date are quoted from Apple's page; the upload path builds with the required SDK
+  before that date.
+
 **F376. Prod start-up task clean-up can match the DEV background tasks (~45-75m, estimate unverified) Priority 40 -- NEW 2026-11-30 (found while reading Harold's Windows Prod 0.26.0 screenshot)**
 - Phase: Bug fix (Windows background scanning)
 - Platform: Windows Desktop only (Task Scheduler). Android and iPhone do not use it. Customer impact: none known,
