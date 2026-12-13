@@ -63,6 +63,10 @@ class ErrorMessages {
       // F192: the adapter already wrote a safe sentence for this failure.
       return error.userMessage;
     }
+    if (error is ImapGreetingStallException) {
+      // q26 (Sprint 87): connected, no greeting; the internet is fine.
+      return ImapGreetingStallException.userMessage;
+    }
     if (error is ConnectionException) {
       return 'Unable to connect to the email server. Please check your internet connection and try again.';
     }

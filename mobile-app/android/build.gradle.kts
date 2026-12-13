@@ -27,8 +27,12 @@ subprojects {
 // F373 (Sprint 87): under AGP 9.0.1 the release bundle fails
 // ":battery_plus:checkReleaseAarMetadata" -- battery_plus 5.0.3 declares
 // compileSdkVersion 33 while its own androidx dependencies need 34 or later.
-// Raise any Android library plugin module below the app's compileSdk to it
-// (no pubspec change). Remove when the plugin itself declares 34 or later.
+// Raise any Android library plugin module below 36 to 36 (no pubspec change).
+// Remove when the plugin itself declares 34 or later.
+// [WARNING] 36 is written here by hand. The app module reads its value from
+// flutter.compileSdkVersion (app/build.gradle.kts), so a Flutter upgrade can
+// change the app's value without changing this one. Keep the two equal
+// (register q29 = 3, Sprint 87; backlog card to read the app's value).
 subprojects {
     if (project.name != "app") {
         afterEvaluate {

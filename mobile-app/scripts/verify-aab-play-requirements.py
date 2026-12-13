@@ -91,12 +91,13 @@ RESTRICTED_GROUPS = [
         "android.permission.SEND_SMS",
         "android.permission.WRITE_SMS",
     ]),
-    # Page 10208820, group CALL_LOG (exact names as listed there).
+    # Page 10208820, group CALL_LOG (exact names as listed there). CALL_PHONE is NOT in it: the page says only
+    # "The Dial Intent doesn't require the CALL_PHONE permission" (Sprint 87 7.7.1 M-3, verified 2026-12-12; register
+    # q25 = 1, Harold).
     ("call log", PLAY_SMS_CALL_LOG_PAGE, [
         "android.permission.READ_CALL_LOG",
         "android.permission.WRITE_CALL_LOG",
         "android.permission.PROCESS_OUTGOING_CALLS",
-        "android.permission.CALL_PHONE",
     ]),
     # Page 9888170: "may only request the MANAGE_EXTERNAL_STORAGE permission ...", and READ_MEDIA_IMAGES and
     # READ_MEDIA_VIDEO: "may only request the READ_MEDIA_IMAGES and READ_MEDIA_VIDEO permissions ...".
@@ -110,12 +111,16 @@ RESTRICTED_GROUPS = [
     ("installed packages", PLAY_SENSITIVE_PAGE, [
         "android.permission.QUERY_ALL_PACKAGES",
     ]),
-    # Page 9888170: "USE_EXACT_ALARM is a restricted permission and apps must only declare this permission ...";
-    # SCHEDULE_EXACT_ALARM: "evaluate if using SCHEDULE_EXACT_ALARM as an alternative is an option".
+    # Page 9888170: "USE_EXACT_ALARM is a restricted permission and apps must only declare this permission ...".
     ("exact alarm", PLAY_SENSITIVE_PAGE, [
         "android.permission.USE_EXACT_ALARM",
-        "android.permission.SCHEDULE_EXACT_ALARM",
     ]),
+]
+# Requested permissions that do NOT fail the gate but are named in a [WARN] line so a person looks at them.
+# SCHEDULE_EXACT_ALARM: page 9888170 offers it as the alternative to USE_EXACT_ALARM, "access must be granted by the
+# user" (Sprint 87 7.7.1 M-3; that part of the page was read as a fetch summary, not verbatim; register q25 = 1).
+WARN_PERMISSIONS = [
+    ("exact alarm (user-granted alternative)", PLAY_SENSITIVE_PAGE, "android.permission.SCHEDULE_EXACT_ALARM"),
 ]
 MANIFEST_ENTRY = "base/manifest/AndroidManifest.xml"
 MAX_MANIFEST_BYTES = 32 * 1024 * 1024  # a real manifest is a few KB; this bounds a hostile zip entry
@@ -304,6 +309,11 @@ def check_facts(facts: dict, minimum: int) -> tuple[bool, list[str]]:
     if restricted_found == 0:
         messages.append("[OK] no Google Play restricted permission requested (%d groups checked)."
                         % len(RESTRICTED_GROUPS))
+    # Sprint 87 q25 = 1: named for a person to look at; never changes ok.
+    for group, page, name in WARN_PERMISSIONS:
+        if any(p.lower() == name.lower() for p in permissions):
+            messages.append("[WARN] %s is requested (%s; %s). Allowed, but confirm it is needed."
+                            % (name, group, page))
     # F367 (Sprint 87): an accessibility service is a <service> bound with BIND_ACCESSIBILITY_SERVICE. An empty
     # service list is a valid answer (no services), so it passes this rule and the other rules still decide.
     if any(p.lower() == ACCESSIBILITY_PERMISSION.lower() for p in service_permissions):
@@ -457,10 +467,10 @@ def run_self_test(aab_path: Path | None, minimum: int) -> int:
         ("contacts", "READ_CONTACTS"), ("contacts", "WRITE_CONTACTS"), ("contacts", "MANAGE_CONTACTS"),
         ("SMS", "READ_SMS"), ("SMS", "RECEIVE_MMS"), ("SMS", "RECEIVE_SMS"), ("SMS", "RECEIVE_WAP_PUSH"),
         ("SMS", "SEND_SMS"), ("SMS", "WRITE_SMS"), ("call log", "READ_CALL_LOG"), ("call log", "WRITE_CALL_LOG"),
-        ("call log", "PROCESS_OUTGOING_CALLS"), ("call log", "CALL_PHONE"),
+        ("call log", "PROCESS_OUTGOING_CALLS"),
         ("storage and media", "MANAGE_EXTERNAL_STORAGE"), ("storage and media", "READ_MEDIA_IMAGES"),
         ("storage and media", "READ_MEDIA_VIDEO"), ("installed packages", "QUERY_ALL_PACKAGES"),
-        ("exact alarm", "USE_EXACT_ALARM"), ("exact alarm", "SCHEDULE_EXACT_ALARM"),
+        ("exact alarm", "USE_EXACT_ALARM"),
     ]
     for group, short in expected_restricted:
         permission = "android.permission." + short
@@ -468,6 +478,12 @@ def run_self_test(aab_path: Path | None, minimum: int) -> int:
         ok, messages = check_facts(facts, minimum)
         expect("crafted %s %s fails and is named" % (group, short),
                not ok and any(permission in m and m.startswith("[FAIL]") for m in messages))
+    # Sprint 87 q25 = 1: not restricted by Play. CALL_PHONE passes silently; SCHEDULE_EXACT_ALARM passes with a WARN.
+    for short, warned in (("CALL_PHONE", False), ("SCHEDULE_EXACT_ALARM", True)):
+        permission = "android.permission." + short
+        ok, messages = check_facts(get_manifest_facts(build_manifest(36, internet + [permission], [])), minimum)
+        named = any(permission in m and m.startswith("[WARN]") for m in messages)
+        expect("crafted %s passes%s" % (short, " with a WARN" if warned else ""), ok and named == warned)
     accessibility = get_manifest_facts(build_manifest(36, internet, [ACCESSIBILITY_PERMISSION]))
     ok, messages = check_facts(accessibility, minimum)
     expect("crafted accessibility service fails and is named",

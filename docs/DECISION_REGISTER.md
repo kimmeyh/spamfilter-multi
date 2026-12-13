@@ -21,11 +21,13 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### Open
 
-- q25. Play bundle check fails on SCHEDULE_EXACT_ALARM and CALL_PHONE (7.7.1 M-3) -- asked 2026-12-12
-- q26. Greeting stall says "check your internet connection" (7.7.1 L1) -- asked 2026-12-12
-- q27. Dead IMAP client kept after a greeting timeout (7.7.1 L3) -- asked 2026-12-12
-- q28. Failed Agent launch can close another launch's clock segment (7.7.1 L5) -- asked 2026-12-12
-- q29. Hard-coded library compileSdk 36 (7.7.1 L-3) -- asked 2026-12-12
+- q30. Claude's Category 13 and 14 candidates (five backlog cards) -- asked 2026-12-12
+- i7. Own-diff check names every task added after 5.1.2, checked at close-out -- asked 2026-12-12
+- i8. Python script tests in the local 5.2 suite -- asked 2026-12-12
+- i9. Live-mode-only fix names it and tests that path -- asked 2026-12-12
+- i10. comment-analyzer at 5.1.2 -- asked 2026-12-12
+- i11. Task clock: stop during waits, start for side work, warn on long segments -- asked 2026-12-12
+- i12. Each MV step names the code it reaches on its platform -- asked 2026-12-12
 
 ### Tracked (answered "e": checked against each sprint's findings at Phase 7.5)
 
@@ -34,6 +36,11 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### Closed
 
+- q25. Play bundle check permissions -- answered 1, CALL_PHONE removed, SCHEDULE_EXACT_ALARM a WARN, Task 19 (Harold, 2026-12-12)
+- q26. Greeting stall message -- answered 2, own message now, Task 19 (Harold, 2026-12-12)
+- q27. Dead IMAP client after a greeting timeout -- answered 1, N/A, retry kept (Harold, 2026-12-12)
+- q28. Failed Agent launch closes another clock segment -- answered 1, backlog card (Harold, 2026-12-12)
+- q29. Hard-coded library compileSdk 36 -- answered 3, comment fixed, backlog card (Harold, 2026-12-12)
 - q23. Gmail (IMAP) first-scan folders -- answered 1, platform stored at account save, Sprint 87 Task 16 (Harold, 2026-12-11)
 - q24. Results confirmations queue up -- answered 1, hide the current one first, Sprint 87 Task 17 (Harold, 2026-12-11)
 - q22. ITMS-90683 camera and photo library purpose strings -- answered 1, both keys added, build 0.26.1+26 (Harold, 2026-12-10)
@@ -291,8 +298,28 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 - **Answer (Harold, 2026-11-28)**: "q16. a". Read as the first option, 1: backlog card F370 added to
   `docs/ALL_SPRINTS_MASTER_PLAN.md`.
 
+### q30. Sprint 87 retrospective: Claude's Category 13 and 14 candidates
+- **Asked**: Sprint 87 Phase 7.5, 2026-12-12. **Status**: OPEN.
+- **What it decides**: whether these items, seen during Sprint 87 and not on the backlog, become backlog cards.
+  Harold answered "none" for Categories 13 and 14, so they are asked here, not added.
+- **Items** (none in `docs/ALL_SPRINTS_MASTER_PLAN.md` today, checked 2026-12-12; iOS background scanning is already
+  F67c, so it is not listed):
+  1. Settings "Pin Google OAuth certificates" text speaks only of Android (seen on the iPad, MV-4).
+  2. The default Gmail folder list includes "Unwanted". A new Gmail account does not have it, so its first scan
+     shows "Folder not found: Unwanted" (honest, `settings_store.dart:163`, but noisy for a new user).
+  3. iOS notifications: the iPhone build has no notification code (MV-4 step 8).
+  4. Replace `file_picker` on iOS: it forces the camera and photo library purpose strings (q22, ITMS-90683).
+  5. Xcode 27 SDK before April 2027. UNVERIFIED: based on Apple's yearly pattern (new SDK required each April); to
+     be confirmed on Apple's "Upcoming requirements" page before the card is sized.
+- **Options**:
+  - a. (Recommendation) Add all five as backlog cards (about 20 min, 1 file). Pro: nothing seen is lost. Con: five
+    more cards to rank in refinement.
+  - b. Add only the ones you name (answer like "q30. b 1 3"). Pro: a shorter backlog. Con: the others are dropped.
+  - f. Add none.
+- **Recommendation**: a.
+
 ### q29. 7.7.1 finding: the root Gradle file hard-codes compileSdk 36 for library modules
-- **Asked**: Sprint 87 Phase 7.7.1, 2026-12-12 13:05. **Status**: OPEN.
+- **Asked**: Sprint 87 Phase 7.7.1, 2026-12-12 13:05. **Status**: ANSWERED 2026-12-12.
 - **What it decides**: whether to make the library-module compileSdk follow the app's value now or later.
 - **What the user sees**: nothing today. Both values are 36.
 - **Evidence**: code-reviewer L-3. `mobile-app/android/build.gradle.kts` sets `val appCompileSdk = 36` and its
@@ -307,9 +334,10 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
   3. Correct only the comment now (say it must match `flutter.compileSdkVersion`), plus option 1. Pro: no false
      comment meanwhile. Con: none beyond a doc line.
 - **Recommendation**: 3.
+- **Answer (Harold, 2026-12-12)**: "q29 3". Option 3: the comment in `mobile-app/android/build.gradle.kts` is corrected (Sprint 87 Task 19), plus the option 1 backlog card.
 
 ### q28. 7.7.1 finding: a failed Agent launch can close another launch's clock segment (same task)
-- **Asked**: Sprint 87 Phase 7.7.1, 2026-12-12 13:05. **Status**: OPEN.
+- **Asked**: Sprint 87 Phase 7.7.1, 2026-12-12 13:05. **Status**: ANSWERED 2026-12-12.
 - **What it decides**: whether to fix a task-clock accuracy gap now or later.
 - **What the user sees**: nothing in the app. Only the minutes a task records can be short.
 - **Evidence**: silent-failure-hunter L5. `.claude/hooks/task-clock-gate.py:266-276` and `306-310`: on
@@ -323,9 +351,10 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
   2. Fix now. Pro: closes it. Con: hook change after Manual Validation; it needs the hook suite plus a new case.
   3. Not applicable: parallel launches of one task are rare. Pro: no work. Con: the time record can be wrong.
 - **Recommendation**: 1.
+- **Answer (Harold, 2026-12-12)**: "q28. 1". Option 1: backlog card in `docs/ALL_SPRINTS_MASTER_PLAN.md`.
 
 ### q27. 7.7.1 finding: after a greeting timeout the adapter keeps the dead IMAP client
-- **Asked**: Sprint 87 Phase 7.7.1, 2026-12-12 13:05. **Status**: OPEN.
+- **Asked**: Sprint 87 Phase 7.7.1, 2026-12-12 13:05. **Status**: ANSWERED 2026-12-12.
 - **What it decides**: whether a provider IMAP account that stalls on its greeting keeps retrying the connect on
   every later operation of the scan, or stops after the first failure.
 - **What the user sees**: against a server that accepts the connection and never greets, each later operation in
@@ -344,9 +373,10 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
   3. Backlog card: limit reconnect attempts per scan for both timeout kinds. Pro: fixes the cost for both. Con:
      a design change for a later sprint.
 - **Recommendation**: 1.
+- **Answer (Harold, 2026-12-12)**: "q27. 1". Option 1: not applicable, the retry is kept (also kept for the new greeting-stall exception, which is not session-fatal).
 
 ### q26. 7.7.1 finding: a greeting stall tells the user to check their internet connection
-- **Asked**: Sprint 87 Phase 7.7.1, 2026-12-12 13:05. **Status**: OPEN.
+- **Asked**: Sprint 87 Phase 7.7.1, 2026-12-12 13:05. **Status**: ANSWERED 2026-12-12.
 - **What it decides**: whether the message for a server that connects but never greets changes now or later.
 - **What the user sees**: "Unable to connect to the email server. Please check your internet connection and try
   again." That is also the text for a connect timeout. For a greeting stall the user's internet is fine.
@@ -362,9 +392,10 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
   2. Fix now. Pro: in this release. Con: touches the F347 diagnostic path after Manual Validation.
   3. Not applicable: keep the approved F371 behavior. Pro: no work. Con: the text can mislead.
 - **Recommendation**: 1.
+- **Answer (Harold, 2026-12-12)**: "q26 2". Option 2, fixed now: `ImapGreetingStallException` (provider path), message "The email server accepted the connection but did not respond. Try again later."; the F347 line still says `phase=greeting`. Sprint 87 Task 19.
 
 ### q25. 7.7.1 finding: the Play bundle check fails on two permissions Google does not restrict
-- **Asked**: Sprint 87 Phase 7.7.1, 2026-12-12 13:05. **Status**: OPEN.
+- **Asked**: Sprint 87 Phase 7.7.1, 2026-12-12 13:05. **Status**: ANSWERED 2026-12-12.
 - **What it decides**: whether the release gate keeps failing a bundle that requests `SCHEDULE_EXACT_ALARM` or
   `CALL_PHONE`.
 - **What the user sees**: nothing today. The app requests neither. A plugin upgrade that adds one would stop the
@@ -388,6 +419,7 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
   4. Backlog: decide after you read page 9888170. Pro: the decision rests on the page itself. Con: the gate stays
      as is meanwhile.
 - **Recommendation**: 1.
+- **Answer (Harold, 2026-12-12)**: "q25. 1". Option 1: `CALL_PHONE` removed from the call-log group; `SCHEDULE_EXACT_ALARM` is a [WARN] line; `USE_EXACT_ALARM` stays a FAIL. Sprint 87 Task 19.
 
 ### q24. Safe-sender and rule confirmations queue up and keep showing on later screens
 - **Asked**: Sprint 87 Phase 5.3 (MV-4, iPad), 2026-12-11 16:51. **Status**: CLOSED.
@@ -829,5 +861,140 @@ Sprint 85 improvements i1-i8 were decided on 2026-11-21 and are recorded in `doc
     on the step being followed.
   - b. Backlog: extend the task-clock edit gate to Phase 7.7.1 (hook change, about 60 min, 2 files plus cases, +1-2 s
     to the hook suite, estimated). Pro: enforced. Con: retrospective doc edits would also need an open task.
+  - e. Skip for this sprint, track.
+  - f. Skip.
+
+### i7. Every fix task added after 5.1.2 is named in the own-diff check, checked at close-out
+- **Asked**: Sprint 87 Phase 7.5, 2026-12-12. **Status**: OPEN.
+- **What it is**: a close-out check (`verify-closeout-complete.py`) that every task card added after 5.1.2 ran (a card
+  with `**Added after 5.1.2**: yes`) is named in the plan's `Own-diff check` line with its result.
+- **Source**: 7.7.1 class "a failure the user does not see" (SF M1) and Claude team Category 9.
+- **What it prevents and/or catches**: a fix added during Manual Validation that skips the 5.1.2 questions. Sprint 87:
+  the i3 rule (Sprint 86) was live, but the own-diff line names only Task 14. Tasks 15, 16 and 17 changed app code
+  and were never checked. Task 16's platform write failed only to the log (SF M1, a class 6 question), and Task 17
+  left a live-mode sibling (H1, found by all three reviewers).
+- **Prevention or control**: control (blocks close-out); the card field makes it a prevention prompt at the card.
+- **Extends**: Sprint 86 i3 (the own-diff rule), the `verify-closeout-complete.py` card checks (3d-2, 3d-3).
+- **Long-term value**: the late fixes, the ones no other gate sees, get the same questions as planned work.
+- **Evidence**: i3 skipped for 3 of 4 eligible tasks in its first sprint. The two findings cost a fix round in
+  Phase 7 (about 45 min with tests and mutations) that the own-diff check would have moved before the MV rebuild.
+- **Effort**: about 60-90 min, 2 code files (the close-out hook, the card template) plus 2 hook cases. Test time added:
+  hook suite +1-2 s (estimated: 2 cases at under 1 s each); CI +0 (CI does not run the hook suite).
+- **Options**:
+  - a. (Recommendation) Build it now. Pro: enforced from Sprint 88 on; the rule already failed once unenforced. Con:
+    one more close-out check and a field to fill.
+  - b. Backlog card for Sprint 88. Pro: no Phase 7 code change. Con: Sprint 88 MV fixes are unguarded.
+  - c. Checklist line only: at MV handover, list the tasks added since 5.1.2 and run the check on each (10 min). Pro:
+    cheap. Con: the same kind of rule that was just skipped.
+  - e. Skip for this sprint, track.
+  - f. Skip.
+
+### i8. Run the Python script tests in the local 5.2 suite
+- **Asked**: Sprint 87 Phase 7.5, 2026-12-12. **Status**: OPEN.
+- **What it is**: Phase 5.2 runs `python -I -m pytest scripts/tests -q` beside `flutter test`, and the hook suite, in
+  `SPRINT_CHECKLIST.md`, `SPRINT_EXECUTION_WORKFLOW.md` 5.2 and the `/full-test` skill.
+- **Source**: Claude team Categories 2 and 9 (a stale test not run).
+- **What it prevents and/or catches**: a red script test that nobody sees until 7.7.1. Sprint 87: Task 4 (F367)
+  changed `verify-aab-play-requirements.py`; the self-test test went red (stand-in bundle with no service, a pinned
+  count of 8 that was really 38) and stayed red through 5.2 and Manual Validation. CI runs these tests
+  (`ci.yml:58`), but CI run 1 comes only at the 7.7.1 improvement review.
+- **Prevention or control**: control (testing stage, 4 phases earlier than today).
+- **Extends**: the 5.2 "Full test suite passing" checklist line and `/full-test`.
+- **Long-term value**: every script change is tested in the same sprint phase as the app code.
+- **Evidence**: 1 instance this sprint (2 tests: the self-test test, then the e2e AAB test after the 7.7.1 guard).
+  About 20 min of Phase 7 diagnosis.
+- **Effort**: about 15 min, 3 doc files. Test time added: local +75 s per 5.2 run (measured today: 71.5 s and 74.9 s
+  for `pytest scripts/tests`); CI +0 (already runs).
+- **Options**:
+  - a. (Recommendation) Add it now, every 5.2 run. Pro: catches script regressions at 5.2. Con: +75 s per run.
+  - c. Run it at 5.2 only when the sprint changed `scripts/` or `mobile-app/scripts/`. Pro: +0 most sprints. Con: a
+    judgment call, and a hook or helper change can break a script test without touching `scripts/`.
+  - e. Skip for this sprint, track.
+  - f. Skip.
+
+### i9. A fix on a live-mode-only path names it and tests that path
+- **Asked**: Sprint 87 Phase 7.5, 2026-12-12. **Status**: OPEN.
+- **What it is**: the card template gains `Scan-mode reach: <read-only | live only | both>`. A "live only" path needs a
+  test that drives it, because Manual Validation on the read-only Windows accounts cannot reach it. A sibling site
+  the walk finds and leaves unchanged gets a reason with the `file:line` of the condition that makes it safe.
+- **Source**: 7.7.1 class "a sibling left on the old pattern" (CR H-1 = SF H1 = Copilot 1) and Claude team
+  Categories 1, 2 and 10.
+- **What it prevents and/or catches**: Sprint 87 Task 17: the sibling grep FOUND the "Re-processed" SnackBar and
+  dismissed it as "one per run" without checking live mode, where it fires per action. The tests ran the helper
+  alone. Harold's re-check was on read-only accounts, so it passed. The Android closed test (the only build that acts
+  on mail) would have shipped it.
+- **Prevention or control**: prevention (card and development stage).
+- **Extends**: CLAUDE.md Sprint 72 IMP-1 (grep every caller) and Sprint 73 (fixing an instance is not a class).
+- **Long-term value**: the scan-mode split, which MV cannot cover on Windows, is named on every card that touches it.
+- **Evidence**: the sibling class is RECURRING (Sprints 73, 75, 86 and 87). This instance cost one extra fix round
+  across three reviewers.
+- **Effort**: about 15 min, 1-2 doc files. Test time added: +0 (each future live-only test is written with its card).
+- **Options**:
+  - a. (Recommendation) Add both template lines now. Pro: prevention at the card; cheap. Con: no mechanical check.
+  - c. Add only the sibling-reason line (`file:line` of the condition). Pro: smaller. Con: the read-only MV gap
+    stays unnamed.
+  - e. Skip for this sprint, track.
+  - f. Skip.
+
+### i10. Run the comment-analyzer agent on the changed code at 5.1.2
+- **Asked**: Sprint 87 Phase 7.5, 2026-12-12. **Status**: OPEN.
+- **What it is**: 5.1.2 class 3 (docs and comments) runs `pr-review-toolkit:comment-analyzer` on the sprint's
+  changed code files, and its findings are fixed before Manual Validation.
+- **Source**: 7.7.1 class "docs or comments that state what the code does not do" and Claude team Category 8.
+- **What it prevents and/or catches**: Sprint 87: "Nothing is lost" (a failure the next action hid), "every color"
+  (one color is fixed), "the app's compileSdk" (a hand-written 36), "exact names as listed there" (a name not in the
+  list), and version rows at +25. Five findings, all reaching 7.7.1.
+- **Prevention or control**: control (development stage, before MV instead of after it).
+- **Extends**: 5.1.2 class 3 and Sprint 86 i4 (old-name and old-behavior search).
+- **Long-term value**: comment rot is caught by a reviewer built for it, a sprint phase earlier.
+- **Evidence**: RECURRING: Sprint 84, Sprint 85, Sprint 86 class D (6 findings), Sprint 87 (5). Each costs a fix
+  and a commit in Phase 7.
+- **Effort**: about 10 min, 2 doc files; each sprint about 5-10 min of agent time. Test time added: +0.
+- **Options**:
+  - a. (Recommendation) Add it to 5.1.2 now. Pro: an independent read of comments before MV. Con: agent time each
+    sprint; it can also report noise.
+  - c. Add it to 7.7.1 as a third toolkit reviewer instead. Pro: one review pass. Con: findings still land in Phase 7.
+  - e. Skip for this sprint, track.
+  - f. Skip.
+
+### i11. The task clock stops during waits and starts for work done beside another task
+- **Asked**: Sprint 87 Phase 7.5, 2026-12-12. **Status**: OPEN.
+- **What it is**: `task-clock.py finish` prints a [WARN] when the open segment is longer than 6 hours, and
+  `SPRINT_EXECUTION_WORKFLOW.md` 3.2.2.3 says: `finish` when a task starts waiting on Harold or a vendor; `start` the
+  task whose work you are doing, even while another task is open.
+- **Source**: Claude team Category 3.
+- **What it prevents and/or catches**: numbers that cannot be used. Sprint 87: Task 13 recorded 1 min (its iPad
+  analysis ran while Tasks 15-17 were open); Task 12 recorded 131 min across 10 days of waiting on Apple; Tasks 3
+  and 4 recorded 1004 and 929 min with an overnight idle span.
+- **Prevention or control**: both (the rule prevents, the warning catches).
+- **Extends**: F363 task clock and Sprint 86 i6.
+- **Long-term value**: the effort numbers that feed estimates are true.
+- **Evidence**: 4 of 19 Sprint 87 tasks have unusable numbers. First sprint with waits on a vendor.
+- **Effort**: about 30 min, 2 code files (`task_clock.py`, its test) plus 1 doc. Test time added: hook unit tests
+  +1 s (estimated: 1 case).
+- **Options**:
+  - a. (Recommendation) The warning and the rule now. Pro: catches the large errors at `finish`. Con: a small hook
+    change in Phase 7.
+  - c. The rule only (10 min, docs). Pro: no code. Con: nothing catches a miss.
+  - e. Skip for this sprint, track.
+  - f. Skip.
+
+### i12. Each Manual Validation step names the code it reaches, on the platform it runs on
+- **Asked**: Sprint 87 Phase 7.5, 2026-12-12. **Status**: OPEN.
+- **What it is**: each MV step in the plan, including a step marked "not rehearsable", carries
+  `Reaches: <file:line> on <platform>`. A step with no code on that platform is removed or rewritten before handover.
+- **Source**: Claude team Category 4.
+- **What it prevents and/or catches**: Sprint 87 MV-4 step 8 asked for a notification prompt on the iPad. The iPhone
+  build has no notification code, so the step could not pass. It was marked "not rehearsable" and so was never traced.
+- **Prevention or control**: prevention (sprint process, before handover).
+- **Extends**: CLAUDE.md Sprint 75 IMP-5 (trace each MV step) and Sprint 77 IMP-1 (5.1.9 rehearsal).
+- **Long-term value**: device-only steps, the costliest to repeat, are traced like the rest.
+- **Evidence**: RECURRING for MV steps (Sprints 75, 77, 87). This instance cost one step of Harold's iPad session and
+  a follow-up explanation.
+- **Effort**: about 10 min, 2 doc files. Test time added: +0.
+- **Options**:
+  - a. (Recommendation) Add the field now. Pro: prevention; cheap. Con: no mechanical check.
+  - b. Field now plus a check in the F193 evidence gate that every MV step has a `Reaches:` line (backlog, about
+    45 min, 1 hook plus cases, +1 s to the hook suite, estimated). Pro: enforced. Con: more work.
   - e. Skip for this sprint, track.
   - f. Skip.

@@ -104,6 +104,19 @@ class CraftedBundleTests(unittest.TestCase):
             aab = write_aab(Path(tmp), "t.aab", tool.build_manifest(target, permissions, services))
             return run_main(["--aab-path", str(aab)])
 
+    def test_unrestricted_permissions_pass(self) -> None:
+        # Sprint 87 q25 = 1: CALL_PHONE is not in Play's call-log group; SCHEDULE_EXACT_ALARM is the user-granted
+        # alternative, named in a WARN. USE_EXACT_ALARM still fails.
+        code, out = self.run_case(36, [INTERNET, "android.permission.CALL_PHONE"])
+        self.assertEqual(code, 0, out)
+        self.assertNotIn("CALL_PHONE", out)
+        code, out = self.run_case(36, [INTERNET, "android.permission.SCHEDULE_EXACT_ALARM"])
+        self.assertEqual(code, 0, out)
+        self.assertIn("[WARN] android.permission.SCHEDULE_EXACT_ALARM is requested", out)
+        code, out = self.run_case(36, [INTERNET, "android.permission.USE_EXACT_ALARM"])
+        self.assertEqual(code, 1, out)
+        self.assertIn("[FAIL] android.permission.USE_EXACT_ALARM is a Google Play restricted permission", out)
+
     def test_no_services_read_fails(self) -> None:
         # 7.7.1 M2: zero services means the reader read nothing; the accessibility rule must not pass silently.
         code, out = self.run_case(36, [INTERNET], services=[])

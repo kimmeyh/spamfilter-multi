@@ -288,6 +288,11 @@ register q11 = 1 (keep NON-TRADER) and q12 = 1 (all four cards). F369: register 
   PostToolUseFailure (https://code.claude.com/docs/en/hooks), so the denied-launch case stays a known gap; name it
   in the gate docstring. Sprint 86 7.7.1 already stops such a segment from opening the edit gate (M-1).
 - Tests: hook cases for the failure event, and the stress test in `.claude/hooks/tests/test_task_clock.py`.
+- Sprint 87 status: the failure event and the lock file shipped in Sprint 86-87 (Task 18 made the lock release
+  nonce-owned). Remaining (register q28 = 1, Harold 2026-12-12): `task-clock-gate.py:266-276` and `306-310` close
+  the NEWEST pending segment of the task on `PostToolUseFailure`, so with two launches of the SAME task one launch's
+  failure can close the other's segment. Match the segment by the launch's `tool_use_id` (both events carry it);
+  add a hook case with two launches of one task and one failure.
 - Depends on: none.
 
 **F374. Gmail App Password help panel is unreadable in the dark theme (~60-90m) Priority 46 -- NEW 2026-11-30 (Harold, S24+ screenshots 2026-11-25, 0.25.0; added to Sprint 87 scope)**
@@ -488,6 +493,9 @@ Source: `docs/research/R76-3_HEURISTICS_ML_GENAI_SPAM_IDENTIFICATION.md` (Issue 
     Flutter release that supports it.
   - `android/build.gradle.kts` `subprojects { afterEvaluate { ... } }`: raises library modules below compileSdk 36
     to 36 (battery_plus declares 33 and failed `:battery_plus:checkReleaseAarMetadata` under AGP 9.0.1).
+    Register q29 = 3 (Harold 2026-12-12): 36 is written by hand while the app reads `flutter.compileSdkVersion`.
+    If this bridge must stay, read the value from `project(":app")`'s android extension instead, proven by a
+    release AAB build in that sprint. (The comment was corrected in Sprint 87 Task 19.)
 - Do: per plugin, check the newest version on pub.dev (changelog plus its `android/build.gradle` at that version in
   the pub cache) for compileSdk >= 34 and no KGP; propose the `pubspec` bumps to Harold (a dependency change is
   always-confirm); then turn `builtInKotlin` on, remove `kotlin-android` from the app and spamfilter_device_state,

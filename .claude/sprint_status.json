@@ -6,7 +6,7 @@
     "current_sprint": {
         "number": 87,
         "branch": "feature/20261129_Sprint_87",
-        "status": "Phase 7.3 Sprint Retrospective -- 2026-12-12 12:39; Manual Validation complete, all tasks DONE; 7.7.1 final code reviews running on draft PR #590; retrospective prompt sent",
+        "status": "Phase 7.5 Improvement Proposals -- 2026-12-12 20:54; Manual Validation complete; 7.7.1 fixes committed (Tasks 18, 19); retrospective recorded; i7-i12 and q30 asked, awaiting Harold; draft PR #590",
         "status_detail": "Approved by Harold 2026-11-30 with F374 (Task 11), F304 (Task 12) and F67b device check (Task 13) added. Tasks 0-13 in docs/sprints/SPRINT_87_PLAN.md.",
         "plan_approved": true,
         "pr_number": 590,
@@ -30,7 +30,8 @@
             "17": "DONE",
             "16": "DONE",
             "15": "DONE",
-            "18": "DONE"
+            "18": "DONE",
+            "19": "DONE"
         }
     },
     "previous_sprint": {

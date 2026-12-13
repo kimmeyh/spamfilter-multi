@@ -885,6 +885,22 @@ and line count. AC-2: analyzer clean, full suite green, mutation check for each 
 **Step-types**: FIX, TEST
 **Est-Effort**: 60-120m [estimate unverified]
 
+### Task 19 -- 7.7.1 answered findings: q25, q26, q29 (no card)
+
+**Value**: This applies Harold's answers to the 7.7.1 questions (2026-12-12: "q25. 1 q26 2 q27. 1 q28. 1 q29 3").
+**Requirements**: R-1 (q25 = 1): the Play bundle check no longer lists `CALL_PHONE`; `SCHEDULE_EXACT_ALARM` is a WARN
+that does not fail the build; `USE_EXACT_ALARM` stays a FAIL. R-2 (q26 = 2): a provider server that connects but never
+sends its greeting shows its own message ("The email server accepted the connection but did not respond. Try again
+later."), and the F347 diagnostic line still records `phase=greeting`. R-3 (q29 = 3): the root Gradle comment says the
+value must match `flutter.compileSdkVersion`; backlog card for reading it. q27 = 1 (N/A) and q28 = 1 (backlog card)
+are recorded.
+**Acceptance criteria**: AC-1: tests for each of R-1 and R-2, mutation-checked. AC-2: analyzer, Flutter suite, hook and
+script tests green.
+**Model**: Opus 5.5 main session -- *why not Sonnet*: follows the main session's own review analysis.
+**Executed-by**: Opus 5.5 main session -- 14 min (task clock 2026-12-12 20:45 to 2026-12-12 20:58, 1 segment(s))
+**Step-types**: FIX, TEST, DOCS
+**Est-Effort**: 30-60m [estimate unverified]
+
 ## Execution order
 
 1. Task 0 (version), then Tasks 1, 2 and 10 R-1 in one Harold console sitting early (Play Console, then Apple).
@@ -982,7 +998,10 @@ Windows and Android builds are never run at the same time.
   SF L1 greeting-stall text, SF L3 dead client (recommend N/A), SF L5 same-task clock segment, CR L-3 compileSdk.
   Note only: the non-atomic update-then-insert in `upsertPlatform` (CR, a UNIQUE error would be shown by fix 3).
   Class: the Task 17 sibling grep wrote "re-process summary (one per run)" and missed that a run is one per action in
-  live mode; MV ran read-only, which never reaches that line. Commits: (filled at commit); improvement review:
+  live mode; MV ran read-only, which never reaches that line. Commits: 5872b267 (both Copilot threads answered and
+  resolved); Task 19 applies Harold's q25-q29 answers ("q25. 1 q26 2 q27. 1 q28. 1 q29 3", 2026-12-12): q25 and q26
+  fixed (5 of 5 mutants KILLED), q29 comment fixed, q28 and q29 follow-ups in F370 and F377, q27 N/A; full suite
+  3757 passed, 15 skipped; improvement review:
   pending; CI run 1: pending.
 
 ## Manual Validation (Phase 5.3) -- drafted at 5.1.9

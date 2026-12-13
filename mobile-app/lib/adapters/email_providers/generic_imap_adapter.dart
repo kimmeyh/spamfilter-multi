@@ -264,7 +264,8 @@ class GenericIMAPAdapter with BatchOperationsMixin
       // F192 (Sprint 77): a connection failure that already carries its own
       // user-facing sentence (STARTTLS refused) passes through unchanged.
       // Without this it would be re-wrapped below and the sentence lost.
-      if (e is UserFacingConnectionException) {
+      // q26 (Sprint 87): a greeting stall keeps its own type and sentence.
+      if (e is UserFacingConnectionException || e is ImapGreetingStallException) {
         rethrow;
       }
 
@@ -454,17 +455,31 @@ class GenericIMAPAdapter with BatchOperationsMixin
       // loadCredentials like a connect timeout, and the diagnostic line says
       // `phase=greeting`. Custom IMAP bounds its greeting the same way in
       // `ImapTlsConnector`. Shared Dart: the same on Windows, Android, iPhone.
-      await ImapConnectDiagnostics.traceConnect<void>(
-        host: _imapHost,
-        port: _imapPort,
-        providerPath: true,
-        body: (trace) => greetingClient.connectAndAwaitGreeting(
-          _imapHost,
-          _imapPort,
-          greetingTimeout: providerGreetingTimeout,
-          onGreetingStart: () => trace.begin('greeting'),
-        ),
-      );
+      //
+      // q26 (Sprint 87): a timeout or close AFTER the socket connected is a
+      // greeting stall and gets its own sentence. It is converted OUTSIDE
+      // traceConnect, so the F347 line is written first with phase=greeting.
+      ImapConnectTrace? seen;
+      try {
+        await ImapConnectDiagnostics.traceConnect<void>(
+          host: _imapHost,
+          port: _imapPort,
+          providerPath: true,
+          body: (trace) {
+            seen = trace;
+            return greetingClient.connectAndAwaitGreeting(
+              _imapHost,
+              _imapPort,
+              greetingTimeout: providerGreetingTimeout,
+              onGreetingStart: () => trace.begin('greeting'),
+            );
+          },
+        );
+      } on Exception catch (e) {
+        final stall = greetingStall(e, seen?.currentPhase);
+        if (stall != null) throw stall;
+        rethrow;
+      }
     }
 
     _logger.i('[IMAP] IMAP login attempt for $displayName');
@@ -507,6 +522,20 @@ class GenericIMAPAdapter with BatchOperationsMixin
   /// for the server greeting. Tests shorten it.
   @visibleForTesting
   static Duration providerGreetingTimeout = kImapGreetingTimeout;
+
+  /// q26 (Sprint 87): the [ImapGreetingStallException] for [error] when the
+  /// connect failed in the `greeting` phase (TCP and TLS done, no greeting in
+  /// time, or the connection closed before it); otherwise `null`, and the
+  /// caller rethrows [error] unchanged. Any other phase is a network failure
+  /// and keeps the "check your internet connection" text.
+  @visibleForTesting
+  static ImapGreetingStallException? greetingStall(
+      Object error, String? phase) {
+    if (phase != 'greeting') return null;
+    if (error is! TimeoutException && error is! SocketException) return null;
+    return ImapGreetingStallException(
+        'IMAP server sent no greeting: ${error.runtimeType}', error);
+  }
 
   /// Sends LOGIN and maps a refusal to the right exception.
   ///

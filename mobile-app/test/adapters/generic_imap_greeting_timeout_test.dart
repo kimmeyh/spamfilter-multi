@@ -32,6 +32,7 @@ import 'package:my_email_spam_filter/adapters/email_providers/generic_imap_adapt
 import 'package:my_email_spam_filter/adapters/email_providers/spam_filter_platform.dart';
 import 'package:my_email_spam_filter/core/security/imap_certificate_trust.dart';
 import 'package:my_email_spam_filter/core/security/imap_connect_diagnostics.dart';
+import 'package:my_email_spam_filter/util/error_messages.dart';
 
 import '../helpers/database_test_helper.dart';
 import '../helpers/fake_imap_server.dart';
@@ -128,9 +129,10 @@ void main() {
     final adapter = adapterFor(server.port);
 
     final watch = Stopwatch()..start();
+    // q26 (Sprint 87): its own type and sentence, not "check your internet".
     await expectLater(
       adapter.loadCredentials(credentials),
-      throwsA(isA<ConnectionException>().having(
+      throwsA(isA<ImapGreetingStallException>().having(
           (e) => e.originalError, 'cause', isA<TimeoutException>())),
     );
     watch.stop();
@@ -157,7 +159,7 @@ void main() {
     final watch = Stopwatch()..start();
     await expectLater(
       adapter.loadCredentials(credentials),
-      throwsA(isA<ConnectionException>().having(
+      throwsA(isA<ImapGreetingStallException>().having(
           (e) => e.originalError, 'cause', isA<SocketException>())),
     );
     watch.stop();
@@ -196,5 +198,54 @@ void main() {
         onTimeout: () => fail('the abandoned socket was left open'));
     // NOT caught: a leak of some OTHER socket, or the half-closed state where
     // only the write side is shut (the server stream ends in both cases).
+  });
+
+  group('q26 (Sprint 87): greeting stall has its own message', () {
+    test('the user sees the greeting sentence, not "check your internet"',
+        () async {
+      final server = await _TlsServer.start(serverContext, (_) {});
+      addTearDown(server.close);
+      Object? caught;
+      try {
+        await adapterFor(server.port).loadCredentials(credentials);
+      } catch (e) {
+        caught = e;
+      }
+      final text = ErrorMessages.humanize(caught!);
+      expect(text, ImapGreetingStallException.userMessage);
+      expect(text, isNot(contains('internet')));
+      // A greeting stall keeps the reconnect retry (register q27 = 1).
+      expect(isSessionFatal(caught), isFalse);
+    });
+
+    test('a refused connection (no socket) keeps the network message',
+        () async {
+      // Bind and close a port so nothing listens on it.
+      final probe = await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);
+      final port = probe.port;
+      await probe.close();
+      Object? caught;
+      try {
+        await adapterFor(port).loadCredentials(credentials);
+      } catch (e) {
+        caught = e;
+      }
+      expect(caught, isA<ConnectionException>());
+      expect(caught, isNot(isA<ImapGreetingStallException>()));
+      expect(ErrorMessages.humanize(caught!), contains('internet connection'));
+    });
+
+    test('greetingStall maps only the greeting phase', () {
+      final t = TimeoutException('x');
+      expect(GenericIMAPAdapter.greetingStall(t, 'greeting'), isNotNull);
+      expect(GenericIMAPAdapter.greetingStall(
+          const SocketException('x'), 'greeting'), isNotNull);
+      expect(GenericIMAPAdapter.greetingStall(t, 'tcp+tls'), isNull);
+      expect(GenericIMAPAdapter.greetingStall(t, null), isNull);
+      expect(GenericIMAPAdapter.greetingStall(
+          const HandshakeException('x'), 'greeting'), isNull);
+    });
+    // NOT caught: the Custom IMAP path (ImapTlsConnector) still shows the
+    // generic network text for a greeting stall; q26 named the provider path.
   });
 }
