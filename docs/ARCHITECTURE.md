@@ -369,9 +369,14 @@ integration tests in Sprint 86) and then bounds the greeting with `greetingRecei
 enough_mail 2.1.7 `connectToServer` waited for the greeting with no limit (`client_base.dart:117-121`) and a close
 during it never ended that wait (`imap_client.dart:331-336`), so a server that accepted the connection and never greeted
 stalled the account with no error and no F347 line. Now a stall is a `TimeoutException` (the socket is closed first)
-and a close is `SocketException('IMAP connection closed before the greeting')`; both are mapped in
-`loadCredentials` like a connect timeout (`ConnectionException: Network connection failed`) and the F347 line says
-`phase=greeting`. Shared Dart: identical on Windows, Android and iPhone (ADR-0042, no exception).
+and a close is `SocketException('IMAP connection closed before the greeting')`; the F347 line says `phase=greeting`.
+Since 7.7.1 q26 (Harold, 2026-12-12) the adapter then converts either one, OUTSIDE `traceConnect` and only when the
+trace's phase is `greeting`, into `ImapGreetingStallException` (`spam_filter_platform.dart`; a
+`ConnectionException` subtype, NOT session-fatal, so the reconnect retry stays, q27 = 1).
+`ErrorMessages.humanize` shows "The email server accepted the connection but did not respond. Try again later."
+`loadCredentials` and the mid-scan reconnect (`_checkAndReconnect`) rethrow it unchanged; a failure in any other
+phase keeps the "check your internet connection" text. The Custom IMAP path (`ImapTlsConnector`) is unchanged.
+Shared Dart: identical on Windows, Android and iPhone (ADR-0042, no exception).
 
 **One timeout ends the session** (7.7.1 Q2 and Q1, Harold): every command with a limit (SELECT, UID SEARCH, UID
 FETCH, UID STORE, LIST, UID MOVE) goes through `GenericIMAPAdapter._endSessionOnTimeout`. A response timeout (`ImapException('timeout')`)

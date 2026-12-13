@@ -1040,7 +1040,8 @@ Windows and Android builds are never run at the same time.
   `unzip: command not found` (exit 127) in flutter-action's setup.sh: Windows runner image 20261207.335.1 dropped
   unzip from PATH (actions/runner-images#15504, open; subosito/flutter-action#408). ci.yml now installs unzip only
   when missing. Android Build Verification passed. Run 1 again after the fix:
-  pending; CI run 1: pending.
+  49056628931 (workflow_dispatch on 564ea791), all three jobs success (3,749 passed / 23 skipped; unzip installed by
+  the new step). CI run 1: green.
 
 ## Manual Validation (Phase 5.3) -- drafted at 5.1.9
 

@@ -1,16 +1,16 @@
 {
     "_description": "Sprint status file that persists across context compaction. Update after each phase/sub-phase completion.",
-    "_last_updated": "2026-12-01 12:17",
+    "_last_updated": "2026-12-12 21:40",
     "_usage": "Read this file after context compaction to restore sprint approval state and progress.",
     "_staleness_note": "This file had drifted 15 sprints (last updated at Sprint 35, 2026-04-19) before being refreshed at Sprint 50 close-out. It is a Phase 7.7 checklist item -- update it at every sprint close-out, not opportunistically.",
     "current_sprint": {
         "number": 87,
         "branch": "feature/20261129_Sprint_87",
-        "status": "Phase 7.5 Improvement Proposals -- 2026-12-12 20:54; Manual Validation complete; 7.7.1 fixes committed (Tasks 18, 19); retrospective recorded; i7-i12 and q30 asked, awaiting Harold; draft PR #590",
+        "status": "Phase 7.7 Retrospective Improvements -- 2026-12-12 21:40; Manual Validation complete; 7.7.1 fixes committed (Tasks 18, 19); retrospective recorded; i9-i12 applied (Task 20), i7 -> F380, i8 tracked, q30 -> F381-F385; improvement review fixes and CI run 1 fixes (Task 21, 564ea791); CI run 1 retry 49056628931 green; next: 7.7 Step 7b docs, then 7.7.5 gh pr ready 590 and CI run 2; draft PR #590",
         "status_detail": "Approved by Harold 2026-11-30 with F374 (Task 11), F304 (Task 12) and F67b device check (Task 13) added. Tasks 0-13 in docs/sprints/SPRINT_87_PLAN.md.",
         "plan_approved": true,
         "pr_number": 590,
-        "version": "0.26.0+24 (bump for Sprint 87 at its 3.7.0b)",
+        "version": "0.26.1+26",
         "task_status": {
             "0": "DONE",
             "1": "DONE",
@@ -67,13 +67,13 @@
     },
     "_github_issues_note": "Sprint 66 cards created at Phase 3.3.1 (2026-09-07): #387 GP-19, #388 GP-4. Close by hand at Post-Merge Cleanup.",
     "test_metrics": {
-        "suite": "3,730 passed / 15 skipped / 0 failed at a7c435b9 (Sprint 87 Phase 5.2, 2026-12-01 11:10-11:16, quiet machine, 3m50s); the F349 timeouts are gone (Task 6). A run under load at 10:53 was red (64 timeouts, 11m45s) -- see the plan's 5.2 note",
-        "policy_suite": "hook cases 237/237, hook unit tests 200 OK, script tests 499 OK / 2 skipped (2026-11-29, improvement review); release_notes_test + stale_footer_test 7/7 after the 7.7 re-derive",
+        "suite": "3,757 passed / 15 skipped / 0 failed (Sprint 87 Task 19 full run, 2026-12-12); Task 21: test/policy 210 passed, greeting tests 10 passed; CI run 1 retry: 3,749 passed / 23 skipped on ubuntu",
+        "policy_suite": "hook cases 239/239, hook unit tests 218 OK (task clock 61), script tests 479 OK (2026-12-12, Tasks 19-21)",
         "winwright": "2026-11-29 19:43-19:56 sweep-head bef5f1fd: 3/3 PASS (f124, f320, s75 27/27); tray icon PASS; DB drift none; unlocked, 0 mouse steps skipped",
-        "analyzer": "clean (2026-12-01, Sprint 87 Task 3)",
-        "mutations": "Sprint 86: 7.7.1 round 1 8/8 and round 2 6/6 KILLED",
-        "as_of": "2026-11-29, Sprint 86 Phase 7.7",
-        "ci": "CI run 1 46324048900 (workflow_dispatch on 1fe5dbb4): Analyze and Test, Windows Build, Android Build success; CI run 2 46332227860 (ready_for_review on 03d69fea) all three jobs success"
+        "analyzer": "clean (2026-12-12, Sprint 87 Task 21)",
+        "mutations": "Sprint 87: Task 19 5/5, Task 20 2/2, Task 21 3/3 KILLED",
+        "as_of": "2026-12-12, Sprint 87 Phase 7.7",
+        "ci": "CI run 1 49055263983 (on 10292c33) FAILED: policy anchor + Windows runner unzip (actions/runner-images#15504); fixed in 564ea791; retry 49056628931 all three jobs success; CI run 2 pending (7.7.5)"
     },
     "store_release": {
         "version": "0.26.0 (MSIX 0.26.0.0, AAB versionCode 24)",
@@ -89,8 +89,9 @@
     ],
     "blocking_issues": [],
     "next_actions": [
-        "Sprint 87 Phase 4: Task 0 (version bump 0.26.1+25), then the plan's execution order.",
-        "Register: q18-q20 answered 2026-11-30; Open list empty; Tracked: i5."
+        "Sprint 87 Phase 7.7 Step 7b: SPRINT_87_SUMMARY.md, master plan Past Sprint row, Last Completed Sprint, Sprint 87 scope line, prune shipped cards; commit and push.",
+        "7.7.5: gh pr ready 590; gh pr checks 590 --watch (CI run 2 green); update PR body if needed; announce.",
+        "Register: Open list empty; Tracked: i5, i8."
     ],
     "next_sprint_targeted": {
         "number": 87,
