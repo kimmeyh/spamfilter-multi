@@ -22,6 +22,7 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 ### Open
 
 - q33. Add an iOS release to Phase 8, beside the Microsoft Store and Google Play releases (Sprint 88 Phase 8.3, 2026-12-13)
+- q34. Refresh the Microsoft Store and Google Play listing screenshots (Sprint 88 Phase 8.3, 2026-12-13)
 
 ### Tracked (answered "e": checked against each sprint's findings at Phase 7.5)
 
@@ -301,6 +302,30 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 - **Recommendation**: 1.
 - **Answer (Harold, 2026-11-28)**: "q16. a". Read as the first option, 1: backlog card F370 added to
   `docs/ALL_SPRINTS_MASTER_PLAN.md`.
+
+### q34. Refresh the Microsoft Store and Google Play listing screenshots
+- **Asked**: Sprint 88 Phase 8.3, 2026-12-13 (Harold: "Should we update any of the store listings to have updated
+  images?"). **Status**: OPEN.
+- **What it decides**: whether, when and by whom the 7 Partner Center and 5 Play phone screenshots are retaken.
+- **Evidence** (read 2026-12-13): the Windows set (`docs/store-assets/windows/`, 7 files) was captured from 0.5.7 on
+  2026-07-25 (Sprint 50, F-WINSTORE-ASSETS); the Play set (`docs/store-assets/android/phone_01`-`05`) on 2026-09-08
+  (Sprint 66). The 0.26.1 dev build (live capture 2026-12-13 14:2x) opens on the cross-account "Review No Rule Items"
+  screen with Account, Folder and Sort chips, a version label and a different app bar icon set; none of the Windows
+  images show it. Since the Play set: suspicious-email signals on Review No Rule Items, the rule pop-up, and the
+  "Create rule" page removed (Issue #568), so `phone_03_review_no_rule.png` shows a screen that no longer looks like
+  that. The app follows the system theme (`main.dart:708`); the old sets are light theme. No open backlog card covers
+  this. Listing images change without a new package in both stores (Sprint 50 was a listing-only update).
+- **Options**:
+  - a. (Recommendation) New card F386 "Refresh store listing screenshots" in Sprint 88: Claude captures the 7 Windows
+    images from a prod-mode build in Demo Mode, light theme, 1920x1080 (no `[DEV]`, no real mail; prod data is backed
+    up and restored around it); Harold captures the Play phone images in Demo Mode on the S24+ and Claude pulls them
+    over MTP; Claude checks each against the store size rules and the iPhone set is left to F67d. About 60-90 min
+    for Claude plus about 15 min of Harold's phone time. Pro: listings match the app testers install. Con: one more
+    card in Sprint 88.
+  - b. Same as a, but the Windows set only, now in Phase 8 before scope selection; Play later. Pro: the most stale set
+    is fixed first. Con: Phase 8 work outside a sprint card and clock.
+  - c. Backlog only (F386 at a low priority). Pro: no Sprint 88 cost. Con: both listings keep showing an older app.
+- **Recommendation**: a.
 
 ### q33. Add an iOS release to Phase 8, beside the Microsoft Store and Google Play releases
 - **Asked**: Sprint 88 Phase 8.3, 2026-12-13 (Harold: "Should we add an ios release to the google play and microsoft
