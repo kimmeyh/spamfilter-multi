@@ -21,7 +21,7 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### Open
 
-- (none)
+- q31. CodeQL: keep it on PRs to develop, turn it off on PRs to main (Sprint 87 Phase 8, 2026-12-12)
 
 ### Tracked (answered "e": checked against each sprint's findings at Phase 7.5)
 
@@ -299,6 +299,32 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 - **Recommendation**: 1.
 - **Answer (Harold, 2026-11-28)**: "q16. a". Read as the first option, 1: backlog card F370 added to
   `docs/ALL_SPRINTS_MASTER_PLAN.md`.
+
+### q31. CodeQL: keep it on PRs to develop, turn it off on PRs to main
+- **Asked**: Sprint 87 Phase 8, 2026-12-12 (Harold's question after PR #590 merged). **Status**: OPEN.
+- **What it decides**: how CodeQL is limited so it runs on PRs into develop but not on PRs into main.
+- **Facts (read 2026-12-12)**:
+  - CodeQL is GitHub "default setup" (repo setting, configured 2026-12-09; no workflow file). It ran on PR #590
+    (to develop) and PR #602 (develop to main): 4 language jobs plus the CodeQL check on each.
+  - GitHub docs (https://docs.github.com/en/code-security/concepts/code-scanning/setup-types): default setup scans
+    "On each push to the repository's default branch, or any protected branch" and on "a pull request based against
+    the repository's default branch, or any protected branch". main and develop are both protected. Its only
+    settings are languages, query suite and threat models; for anything else "you should instead configure
+    advanced setup".
+  - Ruleset "PR Rules (All Branches)" targets the default branch, main and develop, and has a `code_scanning` rule
+    (CodeQL, alerts errors, security high or higher). The docs do not say what that rule does to a PR on which
+    CodeQL never runs (UNVERIFIED; it may block or wait).
+- **Options**:
+  - a. (Recommendation) Switch to advanced setup: a `.github/workflows/codeql.yml` with `pull_request: branches:
+    [develop]`, `push: branches: [develop]` and the weekly schedule, same languages and query suite; turn default
+    setup off; move main out of the `code_scanning` rule (split the ruleset, so main keeps deletion and
+    non-fast-forward). About 30-45 min; Claude writes the workflow, the two settings changes are Harold's or done
+    by Claude on his yes. Pro: does exactly what was asked; main's PR only re-scanned code develop already scanned.
+    Con: one more workflow file to keep current (action versions, F378).
+  - b. Same as a, but keep the scan on push to main (only the PR scan is off). Pro: the release commit is still
+    scanned once. Con: a scan of code develop already scanned.
+  - c. Leave it as is. Pro: no work. Con: every develop-to-main PR waits about 1 minute for a duplicate scan.
+- **Recommendation**: a.
 
 ### q30. Sprint 87 retrospective: Claude's Category 13 and 14 candidates
 - **Asked**: Sprint 87 Phase 7.5, 2026-12-12. **Status**: CLOSED.

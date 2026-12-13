@@ -1,18 +1,24 @@
 # Release notes -- 0.26.1 -- Microsoft Store
 
-PROVISIONAL, written at Sprint 87 Phase 3.7.0b (2026-11-30) from the approved plan. Derive again from the CHANGELOG
-`[Unreleased]` block at Phase 5 and at Phase 8.3 (STORE_RELEASE_PROCESS.md Step 1b).
+Derived 2026-12-12 at Sprint 87 Phase 8.2 from the finished CHANGELOG `[Unreleased]` block (STORE_RELEASE_PROCESS.md
+Step 1b). Replaces the provisional text written at Phase 3.7.0b.
 
-**Range**: everything after 0.26.0. If 0.26.0 was never published to the Store, widen the range at Phase 8.3 to
-everything after the live Store version (`STORE_VERSION_STATUS.md`).
+**Range**: everything after 0.26.0 (0.26.0.0 submitted 2026-11-30, register q18 = 1).
 
 **Excluded from this file**:
-- Android-only: the Android build toolchain update and the bundle permission check.
-- Developer tools and `chore` entries: the version bump, test and hook changes, and the two retired Android helper
-  scripts.
+- Android-only: the Android build toolchain update and the Play bundle permission check.
+- iPhone-only: the camera and photo library purpose strings for the TestFlight build.
+- Developer tools and `chore` / `test` / `docs` entries: the version bump, the CI runner fix, test, hook and task
+  clock changes, trader-status docs, and the two retired Android helper scripts.
 
 ---
 
-The steps for creating a Gmail App Password (Add account, Gmail (IMAP)) are now easy to read when Windows uses dark mode.
+If an email server accepts the connection but never answers, the scan now stops waiting after 20 seconds and says "The email server accepted the connection but did not respond. Try again later." instead of asking you to check your internet connection. The other accounts continue.
 
-If an email server accepts the connection but never answers, the scan now stops waiting after 20 seconds, reports a connection failure for that account, and continues with the others.
+A new Gmail account added with an App Password now scans its Spam folder on the first scan.
+
+When you add many safe senders or block rules in a row from the Results screen, each new confirmation now replaces the one on screen, so they no longer keep appearing for minutes afterwards.
+
+Dark mode: the "How to create a Gmail App Password" help panel and the numbered steps in each provider's Setup dialog are now easy to read. The Choose Your Email Provider page always shows its scroll bar.
+
+If adding an account cannot save its sign-in type, the app now tells you.
