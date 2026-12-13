@@ -6,7 +6,7 @@
     "current_sprint": {
         "number": 88,
         "branch": "feature/20261212_Sprint_88",
-        "status": "Phase 8.2 Backlog Refinement pass 1 (completeness sweep) -- 2026-12-12 22:19",
+        "status": "Phase 8.3 Store release -- 2026-12-12 23:01; pass 1 sweep done, slate presented (SPRINT_88_BACKLOG_SLATE.md); 0.26.1 MSIX and AAB built and verified, waiting for Harold's uploads; then Phase 8.4 scope selection",
         "status_detail": "Sprint 87 cycle Phase 8. Branch opened from the Sprint 87 branch 2026-12-12 (6.6). Harold asked: close-out, then q31 = a (CodeQL advanced setup, PRs to develop only) before refinement, then the next 20 in priority order with the recommendation first, then the Microsoft Store and Google Play 0.26.1 release prep, before scope selection (pass 2).",
         "plan_approved": false,
         "pr_number": null,
