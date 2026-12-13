@@ -35,8 +35,10 @@ Phase 3; this stub only records what Sprint 87 carried in.
 
 ## Carry-ins from Sprint 87 Phase 8
 
-- **q31 = a (Harold, 2026-12-12)**: CodeQL advanced setup, PRs to develop only. Done at Sprint 87 Phase 8 before
-  backlog refinement; see `docs/DECISION_REGISTER.md` q31 for the result.
+- **q31 = a (Harold, 2026-12-12)**: CodeQL advanced setup, PRs to develop only. Applied at Sprint 87 Phase 8
+  (`.github/workflows/codeql.yml`, default setup off, main in its own ruleset without code scanning). **Check at
+  Phase 3.3.1**: the Sprint 88 draft PR into develop is its first run; four Analyze jobs pass and upload, and the
+  CodeQL ruleset check passes. If it fails, fix it before Task 1. Details: `docs/DECISION_REGISTER.md` q31.
 
 ## Backlog created in Sprint 87 (for Phase 8.4 scope selection)
 
