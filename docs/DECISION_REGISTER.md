@@ -21,7 +21,7 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### Open
 
-- (none)
+- q32. Phase 8 docs: make "PR merged to develop and main. Run Phase 8." a complete prompt (Sprint 88 Phase 8.3, 2026-12-13)
 
 ### Tracked (answered "e": checked against each sprint's findings at Phase 7.5)
 
@@ -300,6 +300,26 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 - **Recommendation**: 1.
 - **Answer (Harold, 2026-11-28)**: "q16. a". Read as the first option, 1: backlog card F370 added to
   `docs/ALL_SPRINTS_MASTER_PLAN.md`.
+
+### q32. Phase 8 docs: make "PR merged to develop and main. Run Phase 8." a complete prompt
+- **Asked**: Sprint 88 Phase 8.3, 2026-12-13 (Harold asked for the shortest effective post-merge prompt). **Status**: OPEN.
+- **What it decides**: whether the Phase 8 docs absorb what the post-merge prompt has had to say by hand, and how many
+  items the pass-1 slate shows.
+- **Gaps found** (read 2026-12-12/13): `SPRINT_EXECUTION_WORKFLOW.md` Phase 8 "Platform scope" says the Google Play
+  track "is NOT part of this cycle today" (Play has shipped every cycle since Sprint 66); the slate is shown at pass 2
+  in the docs, but Harold reads it during the releases (end of pass 1); no doc places the recommendation; the
+  item count is all open items (`BACKLOG_REFINEMENT.md` 1.6), while the last two slates showed the next 20 on request.
+- **Options**:
+  - a. (Recommendation) Edit the docs (about 20-30 min, docs only, +0 test time): Phase 8 gains step 8.3b Google Play
+    release (`GOOGLE_PLAY_RELEASE_PROCESS.md`, after the MSIX build, never in parallel); pass 1 ends by presenting the
+    slate, recommendation first; pass 2 is selection only; the checklist and the backlog-refinement skill match; the
+    slate shows the next 20 active items plus every HOLD line (rest on request), replacing the all-items rule. The
+    prompt becomes "PR merged to develop and main. Run Phase 8." Pro: a 10-word prompt; the docs match what is done.
+    Con: the next-20 limit reverses the 2026-11-23 all-items rule.
+  - b. Same as a, but keep the all-items slate (several messages). Pro: nothing hidden. Con: a slate of about 78
+    cards to read while releasing.
+  - c. No doc change; use the 41-word prompt. Pro: no work. Con: the Play gap stays in the docs.
+- **Recommendation**: a.
 
 ### q31. CodeQL: keep it on PRs to develop, turn it off on PRs to main
 - **Asked**: Sprint 87 Phase 8, 2026-12-12 (Harold's question after PR #590 merged). **Status**: CLOSED.
