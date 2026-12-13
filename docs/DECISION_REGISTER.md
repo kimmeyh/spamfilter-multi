@@ -309,7 +309,7 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 - **What it decides**: whether, when and by whom the 7 Partner Center and 5 Play phone screenshots are retaken.
 - **Evidence** (read 2026-12-13): the Windows set (`docs/store-assets/windows/`, 7 files) was captured from 0.5.7 on
   2026-07-25 (Sprint 50, F-WINSTORE-ASSETS); the Play set (`docs/store-assets/android/phone_01`-`05`) on 2026-09-08
-  (Sprint 66). The 0.26.1 dev build (live capture 2026-12-13 14:2x) opens on the cross-account "Review No Rule Items"
+  (Sprint 66). The 0.26.1 dev build (live capture 2026-12-13, between 14:10 and 14:17) opens on the cross-account "Review No Rule Items"
   screen with Account, Folder and Sort chips, a version label and a different app bar icon set; none of the Windows
   images show it. Since the Play set: suspicious-email signals on Review No Rule Items, the rule pop-up, and the
   "Create rule" page removed (Issue #568), so `phone_03_review_no_rule.png` shows a screen that no longer looks like
