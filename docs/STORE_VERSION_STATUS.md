@@ -99,6 +99,31 @@ Google Play."
   2.5 (read 2026-12-01) state no memory threshold; the nearest text is 2.4.2, apps should not "put unnecessary
   strain on device resources". No App Store build exists yet.
 
+## 0.26.1 -- Sprint 87 cycle Phase 8.3 (2026-12-12)
+
+**BUILT + VERIFIED, NOT SUBMITTED.** Both packages wait for Harold's upload. The table rows above are unchanged:
+"Last uploaded to Play" moves to 0.26.1 (versionCode 26) only in the Sprint 88 bump commit, after Harold reports the
+upload. Claude cannot open Partner Center or the Play Console.
+
+- **MSIX 0.26.1.0 -- BUILT + VERIFIED** (2026-12-12 22:28-22:40): prod worktree pulled (60 commits behind, no local
+  changes) to `main` 3d43d272 (tag `v0.26.1`, annotated, pushed); release policy gates (`version_consistency_test`,
+  `dev_version_ahead_test`, `release_notes_test`) 14/14 at Phase 8.2; `flutter clean`, `pub get`, `msix:create`;
+  build log shows `flutter build windows --dart-define=APP_ENV=prod --dart-define-from-file=secrets.prod.json`;
+  `--release-self-test --expected-version=0.26.1` RESULT: PASS (6/6); manifest Identity `Version="0.26.1.0"`; 17.8 MB.
+  `D:\Data\Harold\github\spamfilter-multi-prod\mobile-app\build\windows\x64\runner\Release\my_email_spam_filter.msix`.
+  Pre-release: the Sprint 87 5.1.5 WinWright sweep ran unlocked, 0 mouse steps skipped. Open: the Step 4.2 Gmail
+  sign-in URL check on the installed Store build.
+- **AAB 0.26.1 (versionCode 26) -- BUILT + VERIFIED** (2026-12-12 22:41-22:59): dev worktree on
+  `feature/20261212_Sprint_88` (`git diff origin/main -- mobile-app/lib mobile-app/android mobile-app/pubspec.yaml`
+  empty, so the app code is identical to `main` 3d43d272); the script's IMP-2 check "versionCode 26 is above the last
+  uploaded (24)"; bundle check: targetSdkVersion 36, `AD_ID` absent (9 permissions read), no Play restricted
+  permission (8 groups), no accessibility service (3 services); read from the artifact: versionName 0.26.1, no `.dev`
+  package, Gmail OAuth scheme present; 68.4 MB. First Play bundle from the F373 toolchain (AGP 9.0.1): the F366
+  bundle-explorer re-read is due on it. Build warnings: the plugins that still apply the Kotlin Gradle Plugin (F377).
+  `D:\Data\Harold\github\spamfilter-multi\mobile-app\dist\android-0.26.1+26\app-prod-release.aab`.
+- Release notes: `docs/store-assets/RELEASE_NOTES_0.26.1_windows.md` and `_play.md` (both cover the changes after
+  0.26.0, the last version each store received); re-derived at Phase 8.2 from the final CHANGELOG.
+
 ## 0.26.0 -- Sprint 86 cycle Phase 8.3 (2026-11-29 / 2026-11-30)
 
 **SUBMITTED** (Harold, register q18 = 1, 2026-11-30: both uploaded and submitted). Earlier state: **BUILT + VERIFIED, NOT SUBMITTED.** Both packages waited for Harold's upload. The table rows above are unchanged:
