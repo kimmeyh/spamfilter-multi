@@ -587,6 +587,7 @@ def replay_cases(test_case, hook_file: str, folder: str, stub_gh: bool = False):
             fixtures[key] = str(folder_path).replace("\\", "/")
         for key, value in make_velocity_repos(Path(tmp) / "repos").items():
             fixtures["REPO_" + key] = value
+        fixtures["FIXTURES"] = (HOOKS / "test-cases" / "fixtures").resolve().as_posix()  # Sprint 87 7.7.1 L-4
         for case in files:
             text = case.read_text(encoding="utf-8").replace(RECORDED_REPO, REPO_POSIX)
             for key, value in fixtures.items():

@@ -19,6 +19,7 @@ import json
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -116,6 +117,21 @@ class LibTests(unittest.TestCase):
             {"start": tc.now_text(t0 + timedelta(minutes=20)), "end": tc.now_text(t0 + timedelta(minutes=20, seconds=1)),
              "by": "main"}]}
         self.assertEqual(tc.minutes(entry), 13)  # 12 overlapping + 1 s rounded up
+
+    def test_long_segment_warns_at_finish(self):
+        # Sprint 87 retro i11: a segment over 6 h is named; 6 h exactly is not.
+        t0 = datetime(2026, 12, 1, 9, 0, 0)
+        entry = {"segments": [
+            {"start": tc.now_text(t0), "end": tc.now_text(t0 + timedelta(hours=6)), "by": "main"},
+            {"start": tc.now_text(t0), "end": tc.now_text(t0 + timedelta(hours=6, minutes=1)), "by": "main"}]}
+        warnings = cli.long_segment_warnings(entry)
+        self.assertEqual(len(warnings), 1, warnings)
+        self.assertIn("WARN segment 2 ran 6.0 h", warnings[0])
+        self.assertEqual(cli.long_segment_warnings({"segments": []}), [])
+        malformed = cli.long_segment_warnings({"segments": [{"start": None, "end": None, "by": "main"}]})
+        self.assertEqual(len(malformed), 1)
+        self.assertIn("malformed", malformed[0])
+        # NOT caught: a wait shorter than 6 h, or idle time inside a segment that is shorter.
 
     def test_task_refs_ignore_other_sprints(self):
         self.assertEqual(tc.task_refs("Sprint 85 Task 3 and Task 4, Sprint 86 Task 5, Task 4", 86), ["4", "5"])
@@ -362,6 +378,142 @@ class AgentClockTests(RepoCase):
         self.assertEqual(verdict.code, 0)
 
 
+class FailedLaunchTests(RepoCase):
+    """F370 R-2 and the empty-input case."""
+
+    agent = AgentClockTests.agent
+
+    def failure(self, description="Sprint 86 Task 2 -- F307", tool="Agent", **extra):
+        payload = {"hook_event_name": "PostToolUseFailure", "cwd": str(self.root), "error": "launch failed",
+                   "tool_input": {"description": description, "prompt": "do it"}}
+        if tool is not None:
+            payload["tool_name"] = tool
+        payload.update(extra)
+        return gate.decide(payload)
+
+    def test_failed_launch_closes_its_pending_segment(self):
+        """Does NOT catch a failure whose payload names no Task N (nothing can be matched; it stays open)."""
+        self.agent("PreToolUse")
+        self.assertEqual(len(tc.open_segments(self.ledger(), "2")), 1)
+        self.assertEqual(self.failure().code, 0)
+        self.assertEqual(tc.open_segments(self.ledger(), "2"), [])
+
+    def test_failure_never_closes_a_running_background_agent_or_another_task(self):
+        """Does NOT catch two launches of ONE task failing in the other order (the newest pending closes)."""
+        self.agent("PreToolUse")
+        self.agent("PostToolUse", response={"status": "async_launched", "agentId": "bg1"})
+        self.agent("PreToolUse", description="Sprint 86 Task 1 -- F362")
+        self.failure()  # Task 2 has only a live background segment: nothing to close
+        self.assertEqual(len(tc.open_segments(self.ledger(), "2")), 1)
+        self.assertEqual(len(tc.open_segments(self.ledger(), "1")), 1)
+
+    def test_failure_with_no_tool_name_or_no_match_changes_nothing(self):
+        """Does NOT catch a malformed tool_input type (only a missing one is covered)."""
+        self.agent("PreToolUse")
+        before = tc.ledger_path(self.root, 86).read_bytes()
+        for payload in (dict(tool=None), dict(tool="Bash"), dict(description="no task here"),
+                        dict(description="Sprint 86 Task 7 -- never started")):
+            self.assertEqual(self.failure(**payload).code, 0)
+        self.assertEqual(gate.decide({"hook_event_name": "PostToolUseFailure", "cwd": str(self.root)}).code, 0)
+        self.assertEqual(tc.ledger_path(self.root, 86).read_bytes(), before)
+
+
+class LedgerLockTests(RepoCase):
+    """F370 R-1."""
+
+    def test_20_processes_each_add_a_segment_and_all_20_survive(self):
+        """Without the lock this wrote 8 of 20 (Sprint 87 stress run). Does NOT catch a lost write between a
+        hook and a process that does not take the lock (a hand edit of the file)."""
+        worker = self.root / "worker.py"
+        worker.write_text(
+            "import sys, importlib.util\n"
+            "from pathlib import Path\n"
+            "hooks, go, n, root = sys.argv[1:5]\n"
+            "sys.path.insert(0, hooks + '/lib')\n"
+            "spec = importlib.util.spec_from_file_location('g', hooks + '/task-clock-gate.py')\n"
+            "g = importlib.util.module_from_spec(spec); spec.loader.exec_module(g)\n"
+            "while not Path(go).exists():\n    pass\n"
+            "g.decide({'hook_event_name': 'PreToolUse', 'tool_name': 'Agent', 'cwd': root,\n"
+            "          'tool_input': {'description': 'Sprint 86 Task ' + n, 'prompt': 'x'}})\n",
+            encoding="utf-8")
+        go = self.root / "go"
+        procs = [subprocess.Popen([sys.executable, "-I", str(worker), str(HOOKS), str(go), str(n), str(self.root)],
+                                  stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) for n in range(1, 21)]
+        time.sleep(1.5)  # every process is waiting on the go file by now
+        go.write_text("go", encoding="utf-8")
+        for proc in procs:
+            proc.wait(timeout=100)
+        segments = sum(len(task["segments"]) for task in self.ledger()["tasks"].values())
+        self.assertEqual(segments, 20)
+
+    def test_lock_excludes_a_second_holder_and_is_released(self):
+        """Does NOT catch a holder that crashes before release (see the stale test)."""
+        old = tc.LOCK_WAIT_SECONDS
+        tc.LOCK_WAIT_SECONDS = 0.2
+        try:
+            with tc.locked(self.root, 86):
+                with self.assertRaises(tc.LedgerError):
+                    with tc.locked(self.root, 86):
+                        pass
+            with tc.locked(self.root, 86):  # released: takes again at once
+                pass
+        finally:
+            tc.LOCK_WAIT_SECONDS = old
+
+    def test_stale_lock_is_taken_over(self):
+        """Does NOT catch a lock that is old but whose holder is still working (30 s is far above a hook run)."""
+        old = tc.LOCK_STALE_SECONDS
+        tc.LOCK_STALE_SECONDS = -1.0  # every existing lock file counts as stale
+        try:
+            with tc.locked(self.root, 86):
+                with tc.locked(self.root, 86):
+                    pass
+        finally:
+            tc.LOCK_STALE_SECONDS = old
+
+    def test_taken_over_holder_does_not_release_the_new_holders_lock(self):
+        """7.7.1 (Sprint 87): the old holder's release must not delete the lock that replaced its own.
+        Does NOT catch the microsecond window of two waiters renaming at once (the mtime re-check covers it)."""
+        old = tc.LOCK_STALE_SECONDS
+        tc.LOCK_STALE_SECONDS = -1.0
+        try:
+            first, second = tc.locked(self.root, 86), tc.locked(self.root, 86)
+            first.__enter__()
+            second.__enter__()  # takes the "stale" lock over
+            first.__exit__(None, None, None)
+            tc.LOCK_STALE_SECONDS = old
+            tc.LOCK_WAIT_SECONDS, wait = 0.2, tc.LOCK_WAIT_SECONDS
+            try:
+                with self.assertRaises(tc.LedgerError, msg="the second holder's lock must still be held"):
+                    with tc.locked(self.root, 86):
+                        pass
+            finally:
+                tc.LOCK_WAIT_SECONDS = wait
+            second.__exit__(None, None, None)
+            with tc.locked(self.root, 86):  # released by its owner: takes again at once
+                pass
+        finally:
+            tc.LOCK_STALE_SECONDS = old
+
+    def test_save_retries_a_transient_windows_replace_refusal(self):
+        """Does NOT catch a refusal that lasts beyond 40 tries (it raises LedgerError, by design)."""
+        real, calls = tc.os.replace, []
+
+        def flaky(src, dst):
+            calls.append(src)
+            if len(calls) < 3:
+                raise PermissionError(5, "Access is denied")
+            return real(src, dst)
+
+        tc.os.replace = flaky
+        try:
+            tc.save(self.root, 86, tc.empty_ledger(86))
+        finally:
+            tc.os.replace = real
+        self.assertEqual(len(calls), 3)
+        self.assertTrue(tc.ledger_path(self.root, 86).exists())
+
+
 class CliTests(RepoCase):
     def test_finish_writes_plan_velocity_status(self):
         run_cli("start", "2", "--root", str(self.root))
@@ -377,6 +529,18 @@ class CliTests(RepoCase):
         self.assertLess(velocity.index("| Task 2: F307"), velocity.index("## Next"))
         status = json.loads((self.root / ".claude" / "sprint_status.json").read_text(encoding="utf-8"))
         self.assertEqual(status["current_sprint"]["task_status"]["2"], "DONE")
+
+    def test_finish_prints_long_segment_warning(self):
+        # Improvement review CR L-1: the warning must reach finish's output, not only the helper.
+        run_cli("start", "2", "--root", str(self.root))
+        ledger = tc.load(self.root, 86)
+        segment = ledger["tasks"]["2"]["segments"][0]
+        segment["start"] = tc.now_text(tc.parse_time(segment["start"]) - timedelta(hours=7))
+        tc.save(self.root, 86, ledger)
+        code, out = run_cli("finish", "2", "--model", "x", "--root", str(self.root))
+        self.assertEqual(code, 0, out)
+        self.assertIn("WARN segment 1 ran 7.0 h", out)
+        self.assertIn("--note", out)
 
     def test_finish_without_start_fails(self):
         code, out = run_cli("finish", "1", "--model", "x", "--root", str(self.root))

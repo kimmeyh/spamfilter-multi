@@ -1,6 +1,6 @@
 """Task clock gates and automatic subagent clocking (F363, Sprint 86; register q2 = 1).
 
-One hook file, registered for four events (see .claude/settings.json):
+One hook file, registered for five events (see .claude/settings.json):
 
   PreToolUse  Edit|Write|NotebookEdit  R-3: BLOCK an edit to a file in the repo when no task clock is open.
   PreToolUse  Bash|PowerShell          R-4: BLOCK a `git commit` whose message has `Closes #<card>` for a task
@@ -8,9 +8,14 @@ One hook file, registered for four events (see .claude/settings.json):
   PreToolUse  Agent                    R-2: START the clock of the task the prompt names (`Task <N>`).
   PostToolUse Agent                    R-2: a foreground run that completed STOPS its segment; a background run
                                        (status async_launched) records its agentId for SubagentStop.
+  PostToolUseFailure Agent             F370 R-2: the launch FAILED; closes the pending segment (one with no agentId)
+                                       through the same `_close_pending` the completed foreground run uses.
   SubagentStop                         R-2: STOPS the segment of the background agent that finished. It fires
                                        again each time the agent stops after waiting on its own background
                                        work; a later stop moves the segment end forward (Sprint 86 Task 2).
+
+Every ledger change is one load, change and save under `tc.locked` (F370 R-1): 20 parallel hook processes
+lost 12 of 20 segments without it, and a lost write is how Sprint 87 Task 6's agentId was lost.
 
 Only during Phases 4-5 of an approved plan (current_sprint.status starts "Phase 4" or "Phase 5" and
 plan_approved is true); outside that window every event is allowed and nothing is written.
@@ -26,7 +31,11 @@ git ignores (scratch probes, build output). A file outside the repo (the session
 Facts relied on (https://code.claude.com/docs/en/hooks, read 2026-11-24 through a claude-code-guide agent):
 the subagent tool is named `Agent`, its tool_input has `prompt` and `description`; PostToolUse tool_response
 has `status` "completed" (foreground) or "async_launched" (background) and `agentId`; SubagentStop input has
-`agent_id`; project hooks also fire for tool calls made inside subagents. Edit and Write carry
+`agent_id`; PostToolUseFailure carries the same `tool_name` and `tool_input` as PostToolUse plus top-level `error`,
+`is_interrupt` and `duration_ms` (read 2026-11-30 from https://code.claude.com/docs/en/hooks: "PostToolUseFailure
+hooks receive the same `tool_name` and `tool_input` fields as PostToolUse, along with error information as
+top-level fields"; this handler reads only those two, so a payload with no tool_name or no matching pending
+segment changes nothing); project hooks also fire for tool calls made inside subagents. Edit and Write carry
 `tool_input.file_path`; NotebookEdit's field is UNVERIFIED, so both `file_path` and `notebook_path` are read.
 
 What this does NOT catch: work on task B while task A's clock is open (the gate asks only that SOME task is
@@ -36,6 +45,9 @@ Set-Content, a Python script) rather than Edit/Write, which this hook does not s
 -F (it cannot run in this non-interactive harness); a `Closes #N` for a card in neither the plan header nor a task
 heading (allowed with a notice naming the card); the MINUTES of an Agent launch that was denied or failed (its
 segment stays open until `finish` and is counted; it no longer opens the edit gate for the main session, M-1).
+A permission DENIAL fires neither PostToolUse nor PostToolUseFailure (same page: "This event doesn't fire for
+tool calls rejected before execution: ... a permission denial. ... Permission denials fire `PreToolUse` but not
+this event"), so a denied launch is the one failed launch this hook cannot close.
 Tests: .claude/hooks/test-cases/task-clock/ and
 .claude/hooks/tests/test_task_clock.py.
 """
@@ -251,53 +263,78 @@ def _agent_task(payload: dict, sprint: int) -> str | None:
     return None
 
 
+def _close_pending(ledger: dict, task: str) -> bool:
+    """Close the newest agent segment of `task` that has no agent id: a launch that never became a background
+    agent (a foreground run that completed, or a launch that FAILED). One function for both, so a failed launch
+    cannot be closed differently from a completed one. Never touches a segment that has an agent id (a live
+    background agent) or another task's segment. Returns True when a segment was closed."""
+    pending = [seg for _k, seg in tc.open_segments(ledger, task)
+               if seg.get("by") == "agent" and not seg.get("agent_id")]
+    if not pending:
+        return False
+    pending[-1]["end"] = tc.now_text()
+    return True
+
+
 def agent_event(payload: dict) -> hooklib.Verdict:
-    event = str(payload.get("hook_event_name") or "")
+    """Every ledger change below is one load -> change -> save under the ledger lock (F370: parallel hooks lost
+    writes without it)."""
     try:
-        state = _state(payload)
-        if state is None:
+        root = tc.find_root(hooklib.cwd_of(payload) or None)
+        sprint = tc.active_sprint(tc.read_status(root)) if root is not None else None
+        if sprint is None:
             return hooklib.allow()
-        root, sprint, ledger = state
-        if event == "SubagentStop":
-            agent_id = str(payload.get("agent_id") or "")
-            task = ledger["agents"].get(agent_id) if agent_id else None
-            if task and (tc.stop(ledger, task, agent_id=agent_id)
-                         or tc.extend_agent_stop(ledger, task, agent_id)):
-                tc.save(root, sprint, ledger)
-            return hooklib.allow()
-        task = _agent_task(payload, sprint)
-        if task is None:
-            return hooklib.allow()
-        if event == "PostToolUse":
-            response = payload.get("tool_response") if isinstance(payload.get("tool_response"), dict) else {}
-            status = str(response.get("status") or "")
-            agent_id = str(response.get("agentId") or "")
-            pending = [seg for _k, seg in tc.open_segments(ledger, task)
-                       if seg.get("by") == "agent" and not seg.get("agent_id")]
-            if status == "async_launched" and agent_id:
-                if pending:
-                    pending[-1]["agent_id"] = agent_id
-                ledger["agents"][agent_id] = task
-            elif status == "async_launched":
-                # Sprint 86 7.7.1 L3: closing the segment here would record 0 minutes for a background agent.
-                hooklib.notice(f"F363 task clock: a background agent on Task {task} has no agentId; its segment "
-                               "stays open until 'finish'")
-            elif pending:
-                pending[-1]["end"] = tc.now_text()
-            tc.save(root, sprint, ledger)
-            return hooklib.allow()
-        # PreToolUse: open an agent segment (a second agent on the same task gets its own segment).
-        entry = tc.task_entry(ledger, task)
-        if entry.get("finished"):
-            hooklib.notice(f"F363 task clock: Task {task} is already finished; this agent's time is not recorded")
-            return hooklib.allow()
-        entry["segments"].append({"start": tc.now_text(), "end": None, "by": "agent", "agent_id": None})
-        tc.save(root, sprint, ledger)
-        hooklib.notice(f"F363 task clock: Task {task} started for this agent")
-        return hooklib.allow()
+        with tc.locked(root, sprint):
+            return _agent_event_locked(payload, root, sprint, tc.load(root, sprint))
     except tc.LedgerError as exc:
         hooklib.notice(f"F363 task clock: {exc}; this agent's time was NOT recorded")
         return hooklib.allow()
+
+
+def _agent_event_locked(payload: dict, root: Path, sprint: int, ledger: dict) -> hooklib.Verdict:
+    event = str(payload.get("hook_event_name") or "")
+    if event == "SubagentStop":
+        agent_id = str(payload.get("agent_id") or "")
+        task = ledger["agents"].get(agent_id) if agent_id else None
+        if task and (tc.stop(ledger, task, agent_id=agent_id)
+                     or tc.extend_agent_stop(ledger, task, agent_id)):
+            tc.save(root, sprint, ledger)
+        return hooklib.allow()
+    task = _agent_task(payload, sprint)
+    if task is None:
+        return hooklib.allow()
+    if event == "PostToolUseFailure":
+        # F370 R-2: the launch failed, so nothing is running; stop counting its minutes.
+        if _close_pending(ledger, task):
+            tc.save(root, sprint, ledger)
+        return hooklib.allow()
+    if event == "PostToolUse":
+        response = payload.get("tool_response") if isinstance(payload.get("tool_response"), dict) else {}
+        status = str(response.get("status") or "")
+        agent_id = str(response.get("agentId") or "")
+        if status == "async_launched" and agent_id:
+            pending = [seg for _k, seg in tc.open_segments(ledger, task)
+                       if seg.get("by") == "agent" and not seg.get("agent_id")]
+            if pending:
+                pending[-1]["agent_id"] = agent_id
+            ledger["agents"][agent_id] = task
+        elif status == "async_launched":
+            # Sprint 86 7.7.1 L3: closing the segment here would record 0 minutes for a background agent.
+            hooklib.notice(f"F363 task clock: a background agent on Task {task} has no agentId; its segment "
+                           "stays open until 'finish'")
+        else:
+            _close_pending(ledger, task)
+        tc.save(root, sprint, ledger)
+        return hooklib.allow()
+    # PreToolUse: open an agent segment (a second agent on the same task gets its own segment).
+    entry = tc.task_entry(ledger, task)
+    if entry.get("finished"):
+        hooklib.notice(f"F363 task clock: Task {task} is already finished; this agent's time is not recorded")
+        return hooklib.allow()
+    entry["segments"].append({"start": tc.now_text(), "end": None, "by": "agent", "agent_id": None})
+    tc.save(root, sprint, ledger)
+    hooklib.notice(f"F363 task clock: Task {task} started for this agent")
+    return hooklib.allow()
 
 
 def decide(payload: dict) -> hooklib.Verdict:

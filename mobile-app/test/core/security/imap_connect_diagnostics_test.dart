@@ -484,7 +484,7 @@ void main() {
       src,
       matches(RegExp(
           r'ImapConnectDiagnostics\.traceConnect[\s\S]{0,400}?'
-          r'client\.connectToServer\(_imapHost, _imapPort')),
+          r'greetingClient\.connectAndAwaitGreeting\(\s*_imapHost,\s*_imapPort')),
     );
   }); // What this does NOT catch: a call that is present but unreachable.
 }

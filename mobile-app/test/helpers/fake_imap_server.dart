@@ -113,8 +113,16 @@ class FakeImapServer {
     return server;
   }
 
+  /// When true, a NEW connection gets no greeting: the server accepts TCP and
+  /// TLS and stays silent (Sprint 87 q26, reconnect greeting stall).
+  bool silentGreeting = false;
+
   void _serve(Socket socket, {required bool tls}) {
     connections++;
+    if (silentGreeting) {
+      socket.listen((_) {}, onError: (_) {});
+      return;
+    }
     socket.write('* OK [CAPABILITY IMAP4rev1 STARTTLS] fake server ready\r\n');
     _listen(socket, tls: tls);
   }

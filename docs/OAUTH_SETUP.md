@@ -239,6 +239,24 @@ Sources: [Improving user safety in OAuth flows through new OAuth Custom URI sche
 restrictions](https://developers.googleblog.com/improving-user-safety-in-oauth-flows-through-new-oauth-custom-uri-scheme-restrictions/),
 [OAuth 2.0 for Mobile & Desktop Apps](https://developers.google.com/identity/protocols/oauth2/native-app).
 
+### Manual Token Entry with the OAuth Playground (fallback)
+
+Use this when the WebView sign-in cannot be used. The tokens are typed into the app's Manual Token Entry screen. The
+Windows Credential Manager does not hold these tokens (the app keeps them in a DPAPI-encrypted file), so no script can
+read them back.
+
+1. Visit https://developers.google.com/oauthplayground/
+2. Click the gear icon and check "Use your own OAuth credentials"
+3. Enter your Desktop Client ID and Client Secret from `mobile-app/secrets.dev.json`
+4. Step 1: select Gmail API v1 and the scopes `https://www.googleapis.com/auth/gmail.modify` and
+   `https://www.googleapis.com/auth/userinfo.email`, then click "Authorize APIs"
+5. Step 2: click "Exchange authorization code for tokens"
+6. Copy the Access token and the Refresh token
+7. In the Android app, open Gmail > Manual Token Entry, paste the Access token (required) and the Refresh token
+   (recommended), then tap "Validate & Continue"
+
+If a token does not validate, repeat the steps with YOUR credentials and copy BOTH tokens.
+
 ### Android Emulator Requirements
 
 The emulator MUST use a Google APIs image (not AOSP):
@@ -418,7 +436,8 @@ the change to propagate, and verify with a Google account that has never authori
 **Solution**:
 1. Verify client ID matches Google Cloud Console
 2. Check client is enabled (not disabled/deleted)
-3. Try resetting the client secret in Google Cloud Console
+3. Confirm you are using the Desktop app client, not the Android one
+4. Try resetting the client secret in Google Cloud Console
 
 ### Windows: Port 8080 already in use
 

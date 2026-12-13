@@ -1,1 +1,8 @@
-{"session_id": "allow-3-task-complete-only", "cwd": "D:/Data/Harold/github/spamfilter-multi", "hook_event_name": "Stop", "branch_override": "feature/20260727_Sprint_51", "last_assistant_message": "Task 2 is complete: all three mutators now load on demand. Moving to Task 3."}
+{
+  "session_id": "allow-3-task-complete-only",
+  "cwd": "{{FIXTURES}}/premerge-sprint",
+  "hook_event_name": "Stop",
+  "branch_override": "feature/20260727_Sprint_51",
+  "last_assistant_message": "Task 2 is complete: all three mutators now load on demand. Moving to Task 3.",
+  "dirty_zero_files_override": ""
+}

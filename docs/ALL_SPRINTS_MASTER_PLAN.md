@@ -4,7 +4,7 @@
 
 **Audience**: Claude Code models planning sprints; User prioritizing future work
 
-**Last Updated**: 2026-11-29 (Sprint 86 Phase 7.7: Past Sprint Summary row, Last Completed Sprint, Sprint 86 scope line; F307, F336, F340, F344, F346, F347, F359, F361, F362, F363, F364 removed (shipped); F365-F372 added this sprint (F370, F371 from register q16, q17; F372 from the improvement review). Previous: 2026-11-08 (Sprint 84 Phase 7.7).)
+**Last Updated**: 2026-12-12 (Sprint 87 Phase 7.7: Past Sprint Summary row, Last Completed Sprint, Sprint 87 scope line; F365, F367, F369, F371, F372, F373, F374, F349, F67a, F304, F67b removed (shipped); F366 and F370 trimmed to their remainders; F67c and F67d targets updated (Apple prerequisite met); F375-F385 added this sprint (F375, F376 at planning 2026-11-30; F377-F379 from F373 and 5.1.5; F380-F385 from the retrospective). Previous: 2026-11-29 (Sprint 86 Phase 7.7).)
 
 ## How to Maintain This Document
 
@@ -154,6 +154,7 @@ Historical sprint information lives in individual documents in `docs/sprints/` a
 | 84 | docs/sprints/SPRINT_84_SUMMARY.md | [OK] Complete | Nov 5-8, 2026 (PR #548 -> develop; 0.24.1+22. F342 Scan History reason for a stopped background scan (row closed when Android stops the worker), F280 not reproduced and reverted, F326/F327/F328 hooks ported to Python, F345 iOS Simulator CI and privacy manifest, small-screen fixes (Rule Test, Scan History chips, empty states); F341 Android leg done, rest to F341; MV-4 channels PASS, MV-3c (MV-5) carried; close-out hook time budget and watchdog; F67a/F304/F67b wait on Apple) |
 | 85 | docs/sprints/SPRINT_85_SUMMARY.md | [OK] Complete | Nov 8-21, 2026 (PR #559 -> develop; 0.25.0+23. F352 default email account (ADR-0052), F354 Windows DEV credential separation, F350 risk-based test inventory, F329-F335 tooling ported to Python (ADR-0051) with CI running the script tests, Play bundle without the Windows Gmail secret, account-row buttons reachable by screen readers; F355 not repeated, F357 no code, F341 check 6 -> F358; F307 removal to Sprint 86; retro i1-i7 applied incl. close-out check 3d-4) |
 | 86 | docs/sprints/SPRINT_86_SUMMARY.md | [OK] Complete | Nov 22-29, 2026 (PR #577 -> develop; 0.26.0+24. F363 task clock (every task timed by script and gate), F362 decision register, F307 Create-rule page removed, F346 device state on a worker stop, F347 IMAP connect-failure phase line, F359 Android emulator integration test, F336 Android helper ports, F340, F344 subagent-brief tool, F361 test-time in improvement Effort, F364 Play policy analysis (F365-F368); MV fixes: default account used at once (q14), F347 proved on the emulator; F349 kept in the backlog (q15); F370-F372 added; retro i1-i4, i6 applied, i5 tracked) |
+| 87 | docs/sprints/SPRINT_87_SUMMARY.md | [OK] Complete | Nov 29-Dec 12, 2026 (PR #590 -> develop; 0.26.1+26. First iPad TestFlight build and device check (F67a, F304, F67b; ADR-0050 items settled), F373 Android toolchain to Gradle 9.1.0 / AGP 9.0.1 / Kotlin 2.3.20, F367 Play restricted-permission gate and platform permission test, F371 IMAP greeting limit, F374 App Password help readable in dark mode, F365 trader status record, F366 vitals memory record, F349 Task Scheduler tests on a runner seam, F372 hook fixtures, F370 task-clock lock and failure event, F369 two scripts retired; MV fixes: Setup dialog text and scroll bar, q23 platform at save, q24 latest confirmation; 7.7.1 fixes and q25-q29; F377-F385 added; retro i9-i12 applied, i7 to F380, i8 tracked) |
 
 **Key Achievements**: See CHANGELOG.md for detailed feature history.
 
@@ -161,29 +162,34 @@ Historical sprint information lives in individual documents in `docs/sprints/` a
 
 ## Last Completed Sprint
 
-**Sprint 86** (2026-11-22 -- 2026-11-29; PR #577 -> develop; version 0.26.0+24)
-- **Type**: process tooling (task clock, decision register, subagent briefs), Android diagnostics for the Fold
-  findings, and an Android emulator test for paths only a phone had found. Windows + Android + iPhone parity on
-  every card (ADR-0042, ADR-0049, ADR-0050).
-- **F363 (#587)** task clock: `scripts/task-clock.py` and the `task-clock-gate.py` hook time every task; close-out
-  3d-3 checks every card against the ledger (Tasks 1-11: 910 min against 785-1245 estimated). **F362 (#579)**
-  `docs/DECISION_REGISTER.md` holds every question, decision and improvement in full. **F307 (#568)** Create-rule
-  page removed. **F346 (#582)** device state on a WorkManager stop line. **F347 (#583)** IMAP connect-failure line
-  with phase, network type and DNS recheck. **F359 (#584)** Android emulator integration test (MV-2 passed there).
-  **F336 (#580)** Android helper scripts ported to Python. **F340 (#585)** memory scripts audited. **F344 (#586)**
-  `scripts/subagent-brief.py`. **F361 (#581)** improvement Effort states the test time it adds. **F364 (#588)** Play
-  policy analysis, cards F365-F368. **Version (#578)**. MV fixes: Task 14 default account used at once (q14), Task
-  15 F347 line proved on the emulator.
-- **Open**: F349 local Task Scheduler test timeouts (q15, backlog); Apple Tasks (#509, #510, #523) wait on
-  enrollment `R6QG2A9SHS`; the Fold check of 0.26.0 after the closed-test release.
-- **7.7.1 final code reviews**: Copilot 1 M; code-reviewer 2 M / 4 L; silent-failure-hunter 6 M / 12 L; all fixed
-  (8f73ddd5) except q16 and q17, which became F370 and F371. Improvement review 0 H / 6 M / 6 L in the docs, all
-  fixed (Tasks 16, 17). CI run 1 46324048900 green. Details: `SPRINT_86_PLAN.md` "Phase 7 evidence".
-- **Results**: suite 3,699 passed / 15 skipped / 3 failed (the 3 known F349 tests, q15; 0a2c3235); analyzer clean
-  (2026-11-29); hook cases 237/237; hook unit tests 200 OK; script tests 499 OK. Retro: Harold all categories Very
-  Good; i1-i4, i6 applied; i5 tracked; F370-F372 added.
+**Sprint 87** (2026-11-29 -- 2026-12-12; PR #590 -> develop; version 0.26.1+26)
+- **Type**: Google Play compliance and Android toolchain, test and hook reliability, the first iPhone-family device
+  check (iPad, TestFlight), and Manual Validation fixes. Windows + Android + iPhone parity on every card (ADR-0042,
+  ADR-0049, ADR-0050).
+- **F67a (#509)** Apple enrollment confirmed (Team ID recorded), iOS OAuth client, App Store Connect API key and six
+  GitHub secrets. **F304 (#510)** first signed TestFlight build 0.26.1 (26). **F67b (#523)** device check on the iPad:
+  MV-4 closed, three ADR-0050 UNVERIFIED items settled. **F373 (#594)** Android toolchain to Gradle 9.1.0, AGP 9.0.1
+  and Kotlin 2.3.20 (bridges tracked in F377). **F367 (#595)** Play restricted-permission gate and
+  `platform_permissions_test`. **F371 (#596)** 20 s IMAP greeting limit. **F374 (#601)** App Password help readable
+  in both themes. **F365 (#592)** and **F366 (#593)** trader status and vitals memory recorded. **F349 (#597)** Task
+  Scheduler tests on a runner seam. **F372 (#598)** hook cases on fixtures. **F370 (#599)** task-clock lock and
+  failure event. **F369 (#600)** two scripts retired. **Version (#591)**. Tasks 14-21 (no card): 5.1.2 fix, MV fixes
+  (Setup dialog text and scroll bar, q23 platform at save, q24 latest confirmation), 7.7.1 fixes and answers
+  q25-q29, retrospective improvements, improvement-review fixes.
+- **Open**: F366 re-read before 2027-02-01; F370 q28 remainder; F367 and F373 follow-ups F377-F379; the Fold check
+  of F346 (no stop line in 7 days, q21 = a).
+- **7.7.1 final code reviews**: Copilot 2 findings; code-reviewer 1 H / 4 M / 4 L; silent-failure-hunter 2 H / 2 M /
+  5 L; 11 fixed (5872b267), q25-q29 answered and applied (Task 19). Improvement review 0 H / 2 M / 2 L (code-reviewer)
+  and 0 H / 1 M / 3 L (silent-failure-hunter), all fixed in Task 21. CI run 1 49056628931 green. Details:
+  `SPRINT_87_PLAN.md` "Phase 5 evidence".
+- **Results**: Flutter suite 3,757 passed / 15 skipped locally (2026-12-12); CI run 1 49056628931 green (Linux 3,749
+  passed / 23 skipped; Windows and Android builds green); hook cases 239/239; hook unit tests 218; script tests 479
+  passed. Retro: Harold all categories Very Good; i9, i10 (option c), i11, i12 applied; i7 to F380; i8 tracked; q30
+  added F381-F385.
 
 ## Next Sprint Candidates
+
+**Sprint 87 scope -- COMPLETE 2026-12-12 (PR #590)**: version (#591), F365 (#592), F366 (#593), F373 (#594), F367 (#595), F371 (#596), F349 (#597), F372 (#598), F370 (#599), F369 (#600), F374 (#601), F67a (#509), F304 (#510), F67b (#523), plus Tasks 14-21 (no card: 5.1.2 fix, Manual Validation fixes, 7.7.1 fixes and answers q25-q29, retrospective improvements i7-i12, improvement-review fixes). Open: F366 re-read (deadline 2027-02-01), F370 q28 remainder. New from the sprint: F373 follow-ups F377-F379, F380-F385 (F375 and F376 were found at planning, 2026-11-30). Plan: `docs/sprints/SPRINT_87_PLAN.md`.
 
 **Sprint 86 scope -- COMPLETE 2026-11-29 (PR #577)**: version (#578), F362 (#579), F307 (#568), F336 (#580), F361 (#581), F346 (#582), F347 (#583), F359 (#584), F340 (#585), F344 (#586), F363 (#587), F364 (#588), plus Tasks 12-17 (5.1.2 fixes, MV decisions, q14 default account, MV-2 on the emulator, improvement-review fixes). Open: F349 (q15), the Apple cards #509, #510, #523. New from the sprint: F365-F372. Plan: `docs/sprints/SPRINT_86_PLAN.md`.
 
@@ -211,46 +217,25 @@ Historical sprint information lives in individual documents in `docs/sprints/` a
 
 **Sprint 74 scope -- COMPLETE 2026-09-29 (PR #440)** (Phase 8.4 pass 2, selected by Harold 2026-09-24): MV74-1 (#428), MV74-2 (#434), MV74-3 (#422, #433), F202 (#438), F222 (#437), F232 (#422), F206 (#439), F205 (#433). Plan: `docs/sprints/SPRINT_74_PLAN.md`.
 
-**Last Reviewed**: November 22, 2026 (Sprint 85 cycle, Phase 8.2 pass-1 COMPLETENESS SWEEP -- no scope selected: PR #559 merged to develop (328f6e29) and main (#576, 8f2e6f5c); Sprint 86 branch opened from the Sprint 85 branch; #560-#567 and #569-#575 closed by the merge and #568 (F307, Sprint 86 by Harold q1), #509, #510, #523 (Apple) stayed open as intended; Sprint 85 plan, retrospective and summary present; Sprint 86 stub present; CI run 2 green (44887869324) and the merges recorded in the plan and summary; shipped cards were pruned at close-out (F329-F335, F341, F350, F352, F354, F355, F357); F362 added (Harold, 2026-11-22).) Previous: November 8, 2026 (Sprint 84 cycle, Phase 8.2 pass-1 COMPLETENESS SWEEP -- no scope selected: PR #548 merged to develop (cc251012) and main (#558, 962a1b25), tagged v0.24.1; Sprint 85 branch opened from the Sprint 84 branch; #549-#557 closed by the merge and #509, #510, #523 stayed open as intended (Apple); Sprint 84 plan, retrospective and summary present; Sprint 85 stub present; shipped cards were pruned at close-out (F280, F326, F327, F328, F342, F345).) Previous: November 5, 2026 (Sprint 83 cycle, Phase 8.2 pass-1 COMPLETENESS SWEEP -- no scope selected: PR #534 merged to develop (8bee2ce0) and main (#547, 0a65fd22), tagged v0.24.0; Sprint 84 branch opened from the Sprint 83 branch; #535-#546 closed by the merge and #509, #510, #523 stayed open as intended (Apple); Sprint 83 plan, retrospective and summary present; Sprint 84 stub present; shipped cards were pruned at close-out (F237, F270, F303, F305, F308-F310, F315, F321-F325).) Previous: October 31, 2026 (Sprint 82 cycle, Phase 8.2 pass-1 COMPLETENESS SWEEP -- no scope selected: PR #521 merged to develop (f34be0d7) and main (#533, 8f588043), tagged v0.23.0; Sprint 83 branch opened from the Sprint 82 branch; #522, #525, #526, #528-#532 closed by the merge and #509, #510, #523, #524, #527 stayed open as intended (PR body "Part of"); Sprint 82 plan, retrospective and summary present; Sprint 83 stub present; shipped cards were pruned at close-out (F306, F312, F314, F317-F320); F67c and F67d targets corrected to "after Apple approval", because both need the F67b device check, which waits on enrollment `R6QG2A9SHS`.) Previous: October 27, 2026 (Sprint 81 cycle, Phase 8.2 pass-1 COMPLETENESS SWEEP -- no scope selected: PR #507 merged to develop (b79fa361) and main (#520, 763753be); Sprint 82 branch opened from the Sprint 81 branch; #508 and #511-#519 closed by the merge and #509/#510 stayed open as intended (PR body "Part of"); Sprint 81 plan, retrospective and summary present; Sprint 82 stub present; shipped cards pruned: F302, F259, F278, F271, F300, F301; F303, F67a, F67b trimmed to their remainders.) Previous: October 23, 2026 (Sprint 80 cycle, Phase 8.2 pass-1 COMPLETENESS SWEEP -- no scope selected: PR #490 merged to develop (f301cdee) and main (#506, 2d81264a), tagged v0.21.0; Sprint 81 branch opened from the Sprint 80 branch; only #491 closed on merge -- the PR body used 'Closes #491, #492, ...', and GitHub applies the keyword to the first issue only, so the template now uses one keyword per card and the other 18 are closed by hand; Sprint 80 plan, retrospective and summary present; Sprint 81 stub present; F205 pruned (classified in Sprint 80 Task 1 R-7); F300's acceptance criterion moved back from F301; F246 and F259 given effort, Phase and Platform.)
+**Last Reviewed**: November 29, 2026 (Sprint 86 cycle, Phase 8.2 pass-1 COMPLETENESS SWEEP -- no scope selected: PR #577 merged to develop (3a6870a7) and main (#589, c5786cab); Sprint 87 branch opened from the Sprint 86 branch; #568 and #578-#588 closed by the merge and #509, #510, #523 (Apple) stayed open as intended; Sprint 86 plan, retrospective and summary present; Sprint 87 stub present; the merges recorded in the plan and summary; shipped cards were pruned at close-out (F307, F336, F340, F344, F346, F347, F359, F361, F362, F363, F364).) Previous: November 22, 2026 (Sprint 85 cycle, Phase 8.2 pass-1 COMPLETENESS SWEEP -- no scope selected: PR #559 merged to develop (328f6e29) and main (#576, 8f2e6f5c); Sprint 86 branch opened from the Sprint 85 branch; #560-#567 and #569-#575 closed by the merge and #568 (F307, Sprint 86 by Harold q1), #509, #510, #523 (Apple) stayed open as intended; Sprint 85 plan, retrospective and summary present; Sprint 86 stub present; CI run 2 green (44887869324) and the merges recorded in the plan and summary; shipped cards were pruned at close-out (F329-F335, F341, F350, F352, F354, F355, F357); F362 added (Harold, 2026-11-22).) Previous: November 8, 2026 (Sprint 84 cycle, Phase 8.2 pass-1 COMPLETENESS SWEEP -- no scope selected: PR #548 merged to develop (cc251012) and main (#558, 962a1b25), tagged v0.24.1; Sprint 85 branch opened from the Sprint 84 branch; #549-#557 closed by the merge and #509, #510, #523 stayed open as intended (Apple); Sprint 84 plan, retrospective and summary present; Sprint 85 stub present; shipped cards were pruned at close-out (F280, F326, F327, F328, F342, F345).) Previous: November 5, 2026 (Sprint 83 cycle, Phase 8.2 pass-1 COMPLETENESS SWEEP -- no scope selected: PR #534 merged to develop (8bee2ce0) and main (#547, 0a65fd22), tagged v0.24.0; Sprint 84 branch opened from the Sprint 83 branch; #535-#546 closed by the merge and #509, #510, #523 stayed open as intended (Apple); Sprint 83 plan, retrospective and summary present; Sprint 84 stub present; shipped cards were pruned at close-out (F237, F270, F303, F305, F308-F310, F315, F321-F325).) Previous: October 31, 2026 (Sprint 82 cycle, Phase 8.2 pass-1 COMPLETENESS SWEEP -- no scope selected: PR #521 merged to develop (f34be0d7) and main (#533, 8f588043), tagged v0.23.0; Sprint 83 branch opened from the Sprint 82 branch; #522, #525, #526, #528-#532 closed by the merge and #509, #510, #523, #524, #527 stayed open as intended (PR body "Part of"); Sprint 82 plan, retrospective and summary present; Sprint 83 stub present; shipped cards were pruned at close-out (F306, F312, F314, F317-F320); F67c and F67d targets corrected to "after Apple approval", because both need the F67b device check, which waits on enrollment `R6QG2A9SHS`.) Previous: October 27, 2026 (Sprint 81 cycle, Phase 8.2 pass-1 COMPLETENESS SWEEP -- no scope selected: PR #507 merged to develop (b79fa361) and main (#520, 763753be); Sprint 82 branch opened from the Sprint 81 branch; #508 and #511-#519 closed by the merge and #509/#510 stayed open as intended (PR body "Part of"); Sprint 81 plan, retrospective and summary present; Sprint 82 stub present; shipped cards pruned: F302, F259, F278, F271, F300, F301; F303, F67a, F67b trimmed to their remainders.) Previous: October 23, 2026 (Sprint 80 cycle, Phase 8.2 pass-1 COMPLETENESS SWEEP -- no scope selected: PR #490 merged to develop (f301cdee) and main (#506, 2d81264a), tagged v0.21.0; Sprint 81 branch opened from the Sprint 80 branch; only #491 closed on merge -- the PR body used 'Closes #491, #492, ...', and GitHub applies the keyword to the first issue only, so the template now uses one keyword per card and the other 18 are closed by hand; Sprint 80 plan, retrospective and summary present; Sprint 81 stub present; F205 pruned (classified in Sprint 80 Task 1 R-7); F300's acceptance criterion moved back from F301; F246 and F259 given effort, Phase and Platform.)
 
 All incomplete items in relative priority order. Priority in increments of 10; items that can sprint together in increments of 2. HOLD items grouped at bottom. See [Feature and Bug Details](#feature-and-bug-details) for deep-dive specs. See [BACKLOG_REFINEMENT.md](BACKLOG_REFINEMENT.md) for presentation format rules.
 
 ### Backlog from the Sprint 86 Manual Validation decisions (Harold, 2026-11-24)
 
 Source for F365-F368: `docs/GOOGLE_PLAY_POLICY_2026-10-29_ANALYSIS.md` "Proposed cards" (F364, Sprint 86 Task 11);
-register q11 = 1 (keep NON-TRADER) and q12 = 1 (all four cards). F369: register q13 = 1.
-
-**F365. Trader status: confirm the Play Console declaration and gate EEA/UK distribution (~20-30m) Priority 22 -- NEW 2026-11-24 (Harold, register q12 = 1); DEADLINE 2027-02-01**
-- Phase: Release Readiness (Google Play)
-- Platform: Android (Play Console); no app code
-- Decided: stay NON-TRADER (register q11 = 1). Harold, 2026-11-24: "I am not charging for the app, therefore a
-  non-trader". On Google's page (answer/17594752) no charge meets the profit criterion; the condition the page
-  states for a non-trader is no distribution in the EEA or the UK.
-- R-1: Harold opens the Console declaration screen and the Play country list for every track; record both. The last
-  recorded list (US only) is from 0.14.1 and was not re-checked.
-- R-2: add a step to `docs/STORE_RELEASE_PROCESS.md` and the Play country-change procedure: adding an EEA or UK
-  country, a price, an in-app product or ads re-decides trader status first.
-- Windows and iPhone: no shared code. A Microsoft Store or Apple App Store trader equivalent is unverified.
-- Depends on: none.
+register q11 = 1 (keep NON-TRADER) and q12 = 1 (all four cards). F369: register q13 = 1. F365, F367, F369 and F372
+shipped in Sprint 87; F366 keeps a remainder; F368 is untouched.
 
 **F366. Android vitals memory check before February 2027 (~20-30m) Priority 42 -- NEW 2026-11-24 (Harold, register q12 = 1); DEADLINE before 2027-02-01**
 - Phase: Release Readiness (Google Play)
 - Platform: Android (Play Console); a fix, if one is needed, is shared Dart code
-- Harold opens Play Console > Android vitals > overview > "Memory", and the App bundle explorer. Record the
-  90th-percentile values per state and the optimization percentage, or "insufficient data". If a value is near a
-  threshold (answer/17492799), open a fix card.
-- Depends on: none.
-
-**F367. Fail the AAB check on a Play-restricted permission (~45-60m) Priority 44 -- NEW 2026-11-24 (Harold, register q12 = 1)**
-- Phase: Release Readiness (Google Play)
-- Platform: Android only by necessity (reads the Android bundle manifest)
-- Extend `mobile-app/scripts/verify-aab-play-requirements.py` (F204; it already parses `uses-permission`) to fail
-  when the bundle requests a permission that needs a Play declaration: ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION,
-  ACCESS_BACKGROUND_LOCATION, ACCESS_LOCAL_NETWORK, READ_CONTACTS, WRITE_CONTACTS, MANAGE_CONTACTS, the SMS and call
-  log groups, MANAGE_EXTERNAL_STORAGE, READ_MEDIA_IMAGES, READ_MEDIA_VIDEO, QUERY_ALL_PACKAGES, USE_EXACT_ALARM,
-  SCHEDULE_EXACT_ALARM, and an accessibility service. Today only AD_ID is caught; a plugin upgrade could add one
-  silently.
-- Effort for test time (F361, estimate): about 4-6 script unittests, under 1 s locally and in CI.
+- Sprint 87: Task 2 recorded the Memory values as "Not enough data for the selected configuration" (closed test only,
+  100 or fewer installs), the DEX and bundle explorer values, and the Windows and iPhone "N/A" results, dated
+  2026-12-02, in `docs/STORE_VERSION_STATUS.md` "Android vitals memory check (F366, Sprint 87)". No fix card was needed.
+- Remainder: re-read Android vitals > Memory when the app has production installs, and re-read the bundle explorer
+  on the first bundle uploaded from 0.26.1 (AGP 9.0.1). A value within 20 percent of a threshold (answer/17492799)
+  opens a fix card. Must be done before 2027-02-01.
 - Depends on: none.
 
 **F368. targetSdk 37 readiness: Local Network access for a custom IMAP host (~60-120m, unverified) Priority 90 -- NEW 2026-11-24 (Harold, register q12 = 1)**
@@ -263,59 +248,19 @@ register q11 = 1 (keep NON-TRADER) and q12 = 1 (all four cards). F369: register 
   (unverified), whichever comes first.
 - Depends on: none.
 
-**F369. Retire `setup-android-oauth.py` and `export-tokens-for-android.py` (~15-30m) Priority 46 -- NEW 2026-11-24 (Harold, register q13 = 1)**
-- Phase: Process
-- Platform: development scripts only; no app code
-- Delete both scripts from `mobile-app/scripts/`, their tests in `scripts/tests/test_android_helpers.py`, and every
-  reference (grep the repo; record the count). Move the useful printed guidance to a doc (for example
-  `docs/OAUTH_SETUP.md`).
-- Evidence (register q13): the export script looks in Windows Credential Manager, but the app stores tokens in a
-  DPAPI file (`flutter_secure_storage_windows` 4.1.0, `flutter_secure_storage_windows_ffi.dart:234`, `:388-404`);
-  the setup script writes a Windows-only secret, and its Android premise is stale since #575.
-- Keep the shared key constants in `android_support.py` and the test that every Gmail key in the secrets templates
-  is read by `lib/` (Sprint 86 Task 12).
-- Depends on: none.
-
 **F370. Task clock robustness: ledger write race and failed Agent launches (~60-90m) Priority 46 -- NEW 2026-11-28 (Harold, register q16 = a)**
 - Phase: Process
 - Platform: development tooling only (`.claude/hooks/`, `scripts/task-clock.py`); no app code
-- Stress test first: 20 processes append segments to one ledger at once through `lib/task_clock.py`; add a lock
-  file around the read-modify-write ONLY if a segment is lost (record the count). Sprint 86 evidence: four agent
-  launches within 11 s and four Task 12 agents within 39 s lost no segment; whether Claude Code runs hooks
-  concurrently is unverified.
-- Register `PostToolUseFailure` for the Agent tool in `.claude/settings.json` and close the pending segment, so a
-  launch that fails does not keep counting minutes until `finish`. A permission DENIAL fires neither PostToolUse nor
-  PostToolUseFailure (https://code.claude.com/docs/en/hooks), so the denied-launch case stays a known gap; name it
-  in the gate docstring. Sprint 86 7.7.1 already stops such a segment from opening the edit gate (M-1).
-- Tests: hook cases for the failure event, and the stress test in `.claude/hooks/tests/test_task_clock.py`.
+- Sprint 87 (Task 8, #599, plus Task 18): shipped the ledger lock (20 of 20 segments in the stress test; 8 of 20
+  without it), the `PostToolUseFailure` registration for the Agent tool and its hook cases. A permission denial fires
+  neither event; that gap is named in the gate docstring.
+- Remaining (register q28 = 1, Harold 2026-12-12): `task-clock-gate.py:266-276` and `306-310` close
+  the NEWEST pending segment of the task on `PostToolUseFailure`, so with two launches of the SAME task one launch's
+  failure can close the other's segment. Match the segment by the launch's `tool_use_id` (both events carry it);
+  add a hook case with two launches of one task and one failure.
 - Depends on: none.
 
-**F371. Time limit on the IMAP server greeting for AOL, Gmail (IMAP), Yahoo and iCloud (~45-60m) Priority 46 -- NEW 2026-11-28 (Harold, register q17 = a)**
-- Phase: Core
-- Platform: All (shared Dart, `generic_imap_adapter.dart`)
-- enough_mail 2.1.7 waits for the greeting with no timeout (`client_base.dart:117-121`), and `onConnectionError`
-  (`imap_client.dart:331-336`) never completes that wait. A server that accepts the connection and never greets,
-  or closes during the greeting, leaves the connect waiting with no exception and no F347 line. Predates Sprint 86;
-  no such stall is known in the Fold logs; the adapter comment names it (Sprint 86 7.7.1 L8).
-- Add a 20 s timeout around the greeting wait in the adapter, map it the same way as the connect timeout, and give
-  the F347 line a `phase=greeting` value.
-- Tests: a local test server that accepts and never greets, and one that closes during the greeting; both must end
-  in the mapped timeout within the limit. Re-read the enough_mail source at the version `pubspec.lock` resolves.
-- Depends on: none.
-
-**F372. Hook test cases that read the live repo instead of a fixture (~30-60m) Priority 46 -- NEW 2026-11-29 (Sprint 86 7.7.1 improvement review, Task 17)**
-- Phase: Tooling
-- Platform: N/A (`.claude/hooks/test-cases/`)
-- 14 cases point `"cwd"` at the real repo root, not a fixture: top-level `allow-1`, `allow-3` to `allow-10` (9 files,
-  sprint-auto-advance), and `closeout/allow-1` to `allow-3`, `violation-1`, `violation-2`. Their result depends on the live
-  plan and `sprint_status.json`. Seen 2026-11-29 18:57: `run-test-cases.py` gave 232/237 while the Task 17 card was in
-  the plan with no CODING_VELOCITY row yet (the same live state in which the F193 gate blocked a Stop that turn), and
-  237/237 on the rerun after `task-clock.py finish 17` wrote the row. The exact 5 failing names were not saved (the
-  output was cut to its last line); a rerun with a task open would settle it.
-- Point each case at a fixture under `test-cases/fixtures/` (the runner's own rule, `run-test-cases.py:33`), and add
-  a runner check that fails on a case whose `cwd` is outside `test-cases/fixtures/` (empty-input class: a case that
-  passes because of the live state it happens to read).
-- Depends on: none.
+### Backlog from the Sprint 86 Phase 8.3 store builds (2026-11-30) -- F373 shipped Sprint 87; no items remain
 
 ### Backlog from the Sprint 85 Phase 8 cycle (Harold, 2026-11-22) -- F362, F363, F364 shipped Sprint 86; no items remain
 
@@ -332,6 +277,14 @@ register q11 = 1 (keep NON-TRADER) and q12 = 1 (all four cards). F369: register 
   eight times run directly on the same build (Sprint 85 5.1.5). Ruled out: a background scan, a second window with
   the same title, the window state, the flag, the script. Remaining suspect: WinWright does not retry the main-window
   lookup. Investigate with WinWright's own log.
+- Sprint 87 5.1.5 (2026-12-01, DEV 0.26.1 at a7c435b9, WinWright 2.0.0.0, display 3840x2160): `test_f124_rule_labels`
+  and `test_s75_new_controls` failed 8 of 8 attempts at step 2 ("No main window found"; `test_f320` passed on retry),
+  AND `Civyk.WinWright.Mcp.exe run test_f124_rule_labels.json` run DIRECTLY failed the same way 2 of 2, so "passes
+  directly" no longer holds. Ruled out: a windowless `--background-scan` process of the same exe (a run with only
+  the UI process alive still failed). The UI app EXITED after each direct run. Interactive MCP on the same build
+  worked: `ww_attach` (PID) then `ww_query type=Button[name='Settings']` found 1 before and after `maximize`. So the
+  defect is in the CLI `run` path's attach by `attachTitle`, not in the app's tree. Also: the runner exits 0 on
+  "No tests matched pattern" (a `-TestName` that matches nothing reports success).
 - Depends on: none.
 
 ### Backlog from the Sprint 80 7.7.1 final code reviews (Harold, 2026-10-23: Q1 = 2, Q2 = 1) -- F302 shipped Sprint 81; F303 closed Sprint 83 (MV-4, #524); no items remain
@@ -359,7 +312,10 @@ Each item is fixed PREVENTION FIRST (SPRINT_EXECUTION_WORKFLOW.md 7.7.1): name h
 **F262. Gmail renewal failures named by cause; stale log line Priority 45 -- backlog (7.7.1 silent-failure M-5)**
 - Three refresh failures all read "Session expired. Please sign in again.": a build-configuration error (`ANDROID_GMAIL_CLIENT_ID is not set`, which signing in cannot fix), a revoked refresh token (`invalid_grant`), and a network drop (transient -- should not mark the account as needing sign-in). The diagnostic line "refresh token present, not used on Android" is false since Sprint 76. Prevention: classify in the existing `GmailSignInRequiredException` / `humanize` path rather than per call site.
 
-**F263. Background scan spacing: per-worker budget, Test Background Scan, sign-in skip Priority 40 -- backlog (7.7.1 review M-1, M-2, silent-failure LOW)**
+**F263. Background scan spacing: per-worker budget, Test Background Scan, sign-in skip (~60-90m, estimate unverified) Priority 40 -- backlog (7.7.1 review M-1, M-2, silent-failure LOW)**
+- Phase: Core App Quality
+- Platform: All (shared `BackgroundScanCore`); the 10-minute run limit is Android WorkManager's, so Android is where it bites
+- Effort and Phase/Platform added 2026-11-29 (Sprint 86 cycle pass 1; the card had none): SVC-EDIT in one shared file plus tests.
 - (Harold, 2026-10-06: "3. a" -- confirmed as backlog.) The 5-minute spacing and 6-minute busy cap are per ACCOUNT, so one Android worker scanning several accounts in sequence can exceed WorkManager's ~10-minute run limit and leave an `in_progress` row. Test Background Scan also waits out the spacing (up to 5 minutes with nothing visible), and an account that needs sign-in still waits before it is skipped. Prevention: one spacing budget per worker run in `BackgroundScanCore` (extends the existing `cappedBusyWait` cap), the test trigger exempt, and the sign-in check before the wait.
 
 **F279. Listener gap 2 minutes vs 5 minutes (~30-45m) Priority 50 -- backlog (Sprint 77 R76-1, was arm 6 / R77-BAT-3)**
@@ -434,7 +390,185 @@ Source: `docs/research/R76-3_HEURISTICS_ML_GENAI_SPAM_IDENTIFICATION.md` (Issue 
 - AC: with the probe forced to fail (`debugWritableOverride = false`), the diagnostic line is written and the Settings
   line shows the fallback path. Mutation-verified. Paths above are from the code; confirm on disk at card time.
 
-**F337. Windows-bound scripts: decide per file, add thin Python entry points where useful (~90-150m, estimate unverified) Priority 38 -- NEW 2026-11-01 (Sprint 83 Task 10, F321 R-6)**
+**F377. Android plugin upgrades: remove the F373 build bridges (builtInKotlin, newDsl, compileSdk override) (~90-180m, estimate unverified) Priority 40 -- NEW 2026-12-01 (Sprint 87 Task 3, F373 R-3 requires this card)**
+- Phase: Build toolchain (Android)
+- Platform: Android build only; no runtime change intended. Windows and iPhone do not use Gradle.
+- Why: Flutter states the `android.builtInKotlin=false` bridge is temporary ("Flutter plans to remove support for
+  applying KGP in a future version"); the F373 release build log already warns "Future versions of Flutter will
+  fail to build if your app uses plugins that apply KGP". A Flutter upgrade can therefore break the Play build.
+- Three bridges in place since F373 (Sprint 87), each with its evidence in the file comment:
+  - `android.builtInKotlin=false` (`android/gradle.properties`): with it on, `:battery_plus` failed to apply
+    `kotlin-android`; plugins that still apply KGP: battery_plus 5.0.3, google_sign_in_android, msal_auth,
+    package_info_plus, webview_flutter_android, workmanager_android, plus the app and our spamfilter_device_state.
+  - `android.newDsl=false`: Flutter 3.47.4's own Gradle plugin fails under the new DSL; removable only with a
+    Flutter release that supports it.
+  - `android/build.gradle.kts` `subprojects { afterEvaluate { ... } }`: raises library modules below compileSdk 36
+    to 36 (battery_plus declares 33 and failed `:battery_plus:checkReleaseAarMetadata` under AGP 9.0.1).
+    Register q29 = 3 (Harold 2026-12-12): 36 is written by hand while the app reads `flutter.compileSdkVersion`.
+    If this bridge must stay, read the value from `project(":app")`'s android extension instead, proven by a
+    release AAB build in that sprint. (The comment was corrected in Sprint 87 Task 19.)
+- Do: per plugin, check the newest version on pub.dev (changelog plus its `android/build.gradle` at that version in
+  the pub cache) for compileSdk >= 34 and no KGP; propose the `pubspec` bumps to Harold (a dependency change is
+  always-confirm); then turn `builtInKotlin` on, remove `kotlin-android` from the app and spamfilter_device_state,
+  remove the compileSdk override; build the dev APK and the release AAB with `build-with-secrets.py`, run the
+  emulator integration tests and the bundle check.
+- AC: the release build log has no KGP or "soon be dropped" warning; the three bridges are gone (or each remaining
+  one names its blocker); integration tests and the bundle check pass.
+- Depends on: Harold's approval of the dependency bumps; `newDsl` also on a Flutter release.
+
+**F378. GitHub Actions: move off the Node.js 20 action versions (~20-40m, estimate unverified) Priority 46 -- NEW 2026-12-01 (Sprint 87 Task 3, F373 R-5 ios.yml warning grep)**
+- Phase: CI/CD
+- Platform: CI only (ci.yml Windows and Linux jobs, ios.yml); no app change.
+- Why: ios.yml run 46675043646 (2026-12-01, green) warned in three jobs: "Node.js 20 is deprecated. The following
+  actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4,
+  actions/upload-artifact@v4". The runner already forces Node 24, so a later removal of the Node 20 shim can break
+  every workflow at once.
+- Uses: `actions/checkout@v4` at `ci.yml:36,83,126` and `ios.yml:44,69,238,384`; `actions/upload-artifact@v4` at
+  `ios.yml:182,359,464`. Also seen, not from our steps: Node `punycode` (DEP0040) and `url.parse()` (DEP0169)
+  warnings inside the upload step.
+- Do: read each action's release notes for the first major version on Node 24, in the same turn; bump every use;
+  check `subosito/flutter-action` and any other action in both files the same way. Run ci.yml and ios.yml once
+  by `workflow_dispatch`.
+- AC: both runs green with no "Node.js 20 is deprecated" line; the grep of both logs is recorded.
+
+**F379. Seven icon buttons have no accessible name (~30-60m, estimate unverified) Priority 46 -- NEW 2026-12-01 (Sprint 87 5.1.5)**
+- Phase: Accessibility
+- Platform: All (shared Dart UI).
+- Why: a screen reader announces nothing for an `IconButton` with no `tooltip`. Found at the Sprint 87 dark-mode
+  look: the Gmail (IMAP) Account Setup back arrow is a UIA Button named "" (other screens show "Back"). A scan of
+  `lib/` (scratchpad `iconbtn_tooltip.py`: each `IconButton(` block without `tooltip:` or `semanticLabel`) found 7
+  of 54: `account_setup_screen.dart:1012`, `folder_selection_screen.dart:673`, `gmail_manual_token_screen.dart:130`,
+  `gmail_webview_oauth_screen.dart:172`, `rules_management_screen.dart:714`, `rule_test_screen.dart:359`,
+  `safe_senders_management_screen.dart:688`. All predate Sprint 87. No policy test checks this.
+- Do: prevention first -- a policy test in `test/policy/` that fails on an `IconButton` with no `tooltip` (with
+  a self-check that a crafted unnamed button is flagged); then a tooltip on each of the 7, read from what the
+  button does (verify each in the code). Mutation-check the gate.
+- AC: the gate is green and KILLED by removing one tooltip; a UIA dump of the Gmail (IMAP) setup screen shows the
+  back button named "Back".
+
+**F380. Close-out check: every fix task added after 5.1.2 is named in the own-diff check (~60-90m, estimate unverified) Priority 44 -- NEW 2026-12-12 (Sprint 87 retro i7 = b, Harold)**
+- Phase: Process
+- Platform: development tooling only (`.claude/hooks/verify-closeout-complete.py`, `docs/SPRINT_PLANNING.md`)
+- Why: Sprint 86 i3 (a fix added after 5.1.2 runs classes 6 and 3 on its own diff) was skipped for 3 of 4 eligible
+  tasks in Sprint 87: the plan's own-diff line names only Task 14, while Tasks 15-17 changed app code. Two 7.7.1
+  findings came from them (SF M1, a platform write logged only; CR H-1, a live-mode sibling).
+- Do: a card field `**Added after 5.1.2**: yes` in the template; a close-out check that each such card is named in
+  the plan's `Own-diff check` line with a result. Empty-input case: a plan with such a card and no own-diff line
+  BLOCKS. Hook cases for block, allow and empty input; mutation-check the check.
+- AC: close-out blocks a plan where a marked card is missing from the own-diff line; the hook suite is green.
+- Depends on: none.
+
+**F381. Settings text for "Pin Google OAuth certificates" names only Android (~15-30m, estimate unverified) Priority 46 -- NEW 2026-12-12 (Sprint 87 retro q30 = a; seen on the iPad, MV-4)**
+- Phase: UI text
+- Platform: All (shared Dart UI); the text was seen on the iPad build 0.26.1 (26).
+- Why: the setting's description speaks only of Android, so an iPhone or Windows user cannot tell whether it applies
+  to them.
+- Where: the per-platform subtitle at `settings_screen.dart:113` (Sprint 77) has Windows and Android text; the iPad
+  showed the Android text (that the iPhone falls into the Android branch is inferred, not yet read).
+- Do: read what the pin does on the iPhone (`certificate_pinner.dart`, the iOS sign-in path) and add iPhone text, or
+  hide the switch where it does not apply; customer-facing text, US English.
+- AC: the description is true on Windows, Android and iPhone, each claim traced to `file:line`.
+
+**F382. New Gmail account: first scan shows "Folder not found: Unwanted" (~30-60m, estimate unverified) Priority 46 -- NEW 2026-12-12 (Sprint 87 retro q30 = a; MV-4 iPad re-check)**
+- Phase: Scanning UX
+- Platform: All.
+- Why: the default Gmail folder list includes "Unwanted" (`settings_store.dart:163`). A new Gmail account does not
+  have that folder, so its first scan reports it as not found. The message is honest but noisy for a new user.
+- Do: decide with Harold (decision class: a default changes): drop "Unwanted" from the default for a NEW account, or
+  skip a default folder the server does not have without a message (a folder the user selected still reports).
+- AC: a new Gmail account's first scan shows no "Folder not found" for a default folder; a user-selected missing
+  folder still shows the message.
+
+**F383. iOS notifications (~120-240m, estimate unverified) Priority 30 -- NEW 2026-12-12 (Sprint 87 retro q30 = a; MV-4 step 8)**
+- Phase: iOS parity (ADR-0050)
+- Platform: iPhone.
+- Why: the iPhone build has no notification code, so no permission prompt and no scan-result notification. MV-4
+  step 8 asked for a prompt that cannot appear.
+- Do: scope with F67c (iOS background scanning), since most notifications come from background scans; add the
+  ADR-0050 entry for what differs.
+- Depends on: F67c for background notifications.
+
+**F384. Replace file_picker on iOS (~60-120m, estimate unverified) Priority 40 -- NEW 2026-12-12 (Sprint 87 retro q30 = a; q22, ITMS-90683)**
+- Phase: iOS build
+- Platform: iPhone.
+- Why: `file_picker` forces the camera and photo library purpose strings in Info.plist (q22: Apple rejected the
+  upload until both keys were added), although the app never uses the camera or photos.
+- Do: find what the app uses `file_picker` for (rule import and export), choose a document-only picker or a share
+  sheet for iOS, remove the two purpose strings, and confirm with a TestFlight upload that Apple raises no
+  ITMS-90683.
+- Depends on: Harold's approval of the dependency change.
+
+**F385. Xcode 27 SDK requirement for App Store uploads (~30-60m plus the toolchain update, estimate unverified) Priority 40 -- NEW 2026-12-12 (Sprint 87 retro q30 = a)**
+- Phase: iOS build
+- Platform: iPhone (the macOS build machine and the `ios.yml` workflow).
+- Why: UNVERIFIED -- Apple has required the newest Xcode SDK for uploads each April; if it does again, uploads built
+  with the current Xcode stop being accepted around April 2027.
+- Do: read Apple's "Upcoming requirements" page first and record the date and wording; then size the update of the
+  CI runner image and the local Xcode, and run a TestFlight upload with it.
+- AC: the requirement and its date are quoted from Apple's page; the upload path builds with the required SDK
+  before that date.
+
+**F376. Prod start-up task clean-up can match the DEV background tasks (~45-75m, estimate unverified) Priority 40 -- NEW 2026-11-30 (found while reading Harold's Windows Prod 0.26.0 screenshot)**
+- Phase: Bug fix (Windows background scanning)
+- Platform: Windows Desktop only (Task Scheduler). Android and iPhone do not use it. Customer impact: none known,
+  because a Store install has no DEV build beside it; the risk is to the DEV machine's read-only background scans.
+- Defect (code, verified): `WindowsTaskSchedulerService.enumerateAccountTasks`
+  (`lib/core/services/windows_task_scheduler_service.dart:474-484`) matches `SpamFilterBackgroundScan*` when the
+  environment suffix is empty (Prod). That pattern also matches every DEV task (`SpamFilterBackgroundScan_<id>_Dev`).
+  Its doc comment says "a dev build never enumerates prod tasks and vice-versa"; the second half is false. The Prod
+  start-up reconciliation (`lib/main.dart:541-555`, release builds, MSIX included since F148) deletes each enumerated
+  name that is not in its wanted set, and with background off on every Prod account that set is empty.
+- Observed 2026-11-30, NOT consistent with the code: the Prod app started 20:13:16 and DEV background scans still
+  ran at 20:17, 20:18 and 20:40, so the DEV tasks were not deleted that time. Cause unknown. A candidate, untested:
+  the MSIX-packaged app's PowerShell does not see tasks it did not create (the Claude Code shell, same user, also
+  lists none of them). Settles it: the Prod diagnostic log line "start-up reconciliation done: N task(s) wanted"
+  plus a deletion trace, or a Prod run with the diagnostic log on and a DEV task count before and after.
+- Fix: in Prod, exclude names that end with a known non-empty suffix (`_Dev`) from the enumeration (and correct the
+  doc comment). Test through the Task 6 (F349) `powerShellRunner` seam: a fake listing a `_Dev` name, Prod
+  environment, reconciliation deletes nothing. Mutation: restore the old pattern, the test fails.
+- Depends on: none.
+
+**F375. No PowerShell scripts in use: verify, convert or delete every remaining `.ps1`, and justify each exception (~150-240m, estimate unverified) Priority 38 -- target Sprint 88 -- NEW 2026-11-30 (Harold: "verify that all powershell scripts have been re-written in python and no powershell scripts are in use. Let me know the exceptions and if there is very good reason for any exceptions.")**
+- Phase: Process / Tooling
+- Platform: Development tooling on the Windows PC; no app code. Absorbs F337 and F338 (run as one card).
+- Inventory 2026-11-30 (`git ls-files '*.ps1'`, `archive/` excluded): 19 tracked `.ps1` files. The `.ps1` copies
+  under `.claude/worktrees/` are untracked leftovers of old agent worktrees; the card deletes those folders too.
+  - Windows-only API that Python's standard library cannot reach (ADR-0051: no pip installs), so a STRONG reason to
+    stay PowerShell: `scripts/pull-phone-screenshots.ps1` (MTP through the Windows Shell COM object),
+    `mobile-app/scripts/create-test-cert.ps1` (`New-SelfSignedCertificate` into the Windows certificate store),
+    `mobile-app/scripts/launch-msix.ps1` (`Add-AppxPackage`). A Python wrapper would only call PowerShell.
+  - Windows-bound but NO strong reason (Python can run the same tools): `build-windows.ps1` (flutter and the MSVC
+    build), `run-winwright-tests.ps1` (runs the WinWright exe), `winwright-db-snapshot.ps1` (file copies),
+    `generate-appinstaller.ps1` (writes XML), `check_task.ps1` (Task Scheduler: `schtasks.exe` works from Python),
+    `scripts/enable-crash-dumps.ps1` (registry: stdlib `winreg`).
+  - Deprecated: `build-msix.ps1` (CLAUDE.md: do not use). Delete and fix references.
+  - Wrappers of Dart tools: `mobile-app/tool/rule_eval/rule_eval.ps1` (F267), `tool/rule_miner/rule_miner.ps1`
+    (F268). Convert to `.py`.
+  - One-off fixes, last changed January to March 2026 and very likely dead: `create-github-issues.ps1` (repo root),
+    `mobile-app/fix_dangling_docs.ps1`, `fix_library_directives.ps1`, `fix_test_unused.ps1`, `fix_unused_imports.ps1`,
+    and (F338) `cleanup-url-body-rules.ps1`, `fix-header-patterns.ps1`. Delete if no caller.
+- "In use" also covers callers, not only files: grep `.claude/settings.json`, `.github/workflows/`, CLAUDE.md, the
+  skills, `docs/` and the Python scripts for `powershell`, `pwsh` and `.ps1`. Known caller outside the repo: the
+  status footer (`~/.claude/scripts/status-footer.ps1`, named in the user-level CLAUDE.md); the card records it and
+  proposes a Python version to Harold, because the user-level file is his.
+- Do: per file, convert (ADR-0051 port rules: review the original for defects first, real failing-command test),
+  delete (with the old-name search), or keep with a written reason in ADR-0051. Add a policy test that fails on a
+  NEW tracked `.ps1` not on the ADR's kept list (empty-input case: an empty kept list blocks every `.ps1`).
+- AC: `git ls-files '*.ps1'` lists only the kept files, each with its reason in ADR-0051; the caller grep shows no
+  call to a converted or deleted script; the policy test is green and mutation-checked.
+- Depends on: none. F369 (Sprint 87) deletes two Python helpers and does not touch these files.
+- Input, process start-up cost measured 2026-11-30 on the dev PC (Harold asked which language is fastest; median of
+  11 timed runs of an EMPTY program after 1 warm-up, from PowerShell): Go 378 ms, C++ (MSVC /O2) 407 ms, Rust 418 ms,
+  Dart compiled exe 466 ms, pwsh 7 `-NoProfile` 917 ms, Python 3 `-I` 1,075 ms, PowerShell 5.1 `-NoProfile`
+  1,244 ms, `dart run` (JIT) 24,635 ms. Go, C++ and Rust are tied within run-to-run noise. This PC's process-start
+  floor is high (an empty C++ exe 342 ms through `Process.Start`; `cmd /c exit` 1,179 ms; cause unverified, security
+  software is a candidate). Use: a converted script that runs ONCE per command costs Python about 0.2 s more than
+  pwsh 7 and less than PowerShell 5.1, so start-up time is no reason to keep a `.ps1`. Where start-up cost does add
+  up is the HOOKS (`py -3.14` per tool call, several hooks per call): a compiled hook runner would save about 0.7 s
+  per launch. That is a separate decision, not part of this card. Toolchains installed for the measurement: Go
+  1.27.4, Rust 1.100.1. Script: session scratchpad `startup_bench.ps1` (not kept).
+
+**F337. Windows-bound scripts: decide per file, add thin Python entry points where useful (~90-150m, estimate unverified) Priority 38 -- NEW 2026-11-01 (Sprint 83 Task 10, F321 R-6) -- RUNS AS PART OF F375 (2026-11-30)**
 - Phase: Process / Tooling
 - Platform: Windows only by nature (MSIX, WinWright, Windows Error Reporting, MTP through the Windows shell).
 - Files: `mobile-app/scripts/build-windows.ps1` (577), `build-msix.ps1` (238; DEPRECATED, CLAUDE.md says do not use:
@@ -447,7 +581,7 @@ Source: `docs/research/R76-3_HEURISTICS_ML_GENAI_SPAM_IDENTIFICATION.md` (Issue 
 - AC: every file has a recorded decision in the ADR-0051 classification; the deleted script has no remaining
   reference (grep).
 
-**F338. Audit the rule-data one-off scripts: delete, keep or convert (~45-90m, estimate unverified) Priority 38 -- NEW 2026-11-01 (Sprint 83 Task 10, F321 R-6)**
+**F338. Audit the rule-data one-off scripts: delete, keep or convert (~45-90m, estimate unverified) Priority 38 -- NEW 2026-11-01 (Sprint 83 Task 10, F321 R-6) -- RUNS AS PART OF F375 (2026-11-30)**
 - Phase: Process / Tooling
 - Platform: Development process.
 - Files: `mobile-app/scripts/cleanup-url-body-rules.ps1` (129), `fix-header-patterns.ps1` (42); Dart one-offs
@@ -522,26 +656,6 @@ Source: `docs/research/R76-3_HEURISTICS_ML_GENAI_SPAM_IDENTIFICATION.md` (Issue 
   For each, either apply the fix or record why it cannot get short. The estimate above covers the first four only.
 - Do: apply the 36b724ac scrollable layout to the four screens with a short-viewport widget test each; sprint with F351.
 
-**F349. Windows Task Scheduler tests time out on the dev machine (~45-60m) Priority 44 -- NEW 2026-11-06 (Sprint 84 Phase 5.2)**
-- Phase: Core App Quality
-- Platform: Windows Desktop (the tests run real PowerShell; CI ubuntu does not run them).
-- Evidence: Sprint 83 7.7.1 and Sprint 84 5.2 full suites (`--concurrency=4`): 3 tests time out at 30 s
-  (`windows_task_scheduler_service_test` taskExists / getScheduleStatus for a missing task, and
-  `powershell_script_generator_test` "the real New-ScheduledTaskTrigger gets a StartBoundary in the past"). They pass
-  alone. Timed 2026-11-06 14:58: `Get-ScheduledTask` for a missing task takes 7.1 s in-process and 8 to 13 s with a
-  PowerShell start; a bare PowerShell start takes 0.9 s. So the query is slow, not the process start. Last boot
-  2026-10-30, so the Sprint 83 "re-time after a reboot" check has not run. Code and tests unchanged since b00669e4.
-- Evidence (Sprint 86 Phase 7, 2026-11-25 00:31): AFTER a reboot (last boot 2026-11-23 04:20) the query for a missing
-  task still takes 7.9 s with a PowerShell start (bare start 2.0 s), so the reboot check is done and the slowness
-  stays. The full suite at 0a2c3235 failed 3 of 3,717, all in `windows_task_scheduler_service_test` (getScheduleStatus,
-  getNextScheduledTime, taskExists "when task does not exist"), and run ALONE the file now also fails 1
-  (getScheduleStatus). Each of these tests deletes then queries the legacy name `SpamFilterBackgroundScan_Dev`, which
-  does not exist (the real DEV tasks are per account and were not touched: all 3 present and running at 00:28-00:31),
-  so each test makes two slow missing-task queries. Decision on when to fix: register q15.
-- Do: re-time after a reboot; if still slow, find why the query is slow (cause unknown), then either give these
-  tests a timeout sized from the measurement with the reason in a comment, or replace the real query with the
-  existing seam. Do not raise the timeout without the measurement.
-
 **F351. AppBar action icons overflow on narrow phones (~60-120m) Priority 46 -- NEW 2026-11-06 (Sprint 84 5.1.9 rehearsal)**
 - Phase: Core App Quality
 - Platform: All (shared `StandardAppBarActions` builder); seen in widget tests at phone widths.
@@ -606,7 +720,11 @@ Source: `docs/research/R76-3_HEURISTICS_ML_GENAI_SPAM_IDENTIFICATION.md` (Issue 
 
 ### Backlog from the Sprint 74-75 retrospectives and Manual Validation
 
-**F240. Body-rule sub-type consistency Priority 40 -- backlog (Sprint 74 retro Category 14a)**
+**F240. Body-rule sub-type consistency (~90-150m, estimate unverified) Priority 40 -- backlog (Sprint 74 retro Category 14a)**
+- Phase: Core App Quality
+- Platform: All (shared rule creators and the rules database)
+- Effort and Phase/Platform added 2026-11-29 (Sprint 86 cycle pass 1; the card had none): a decision, two creator edits and a stored-row reclassification (DB migration).
+- Note 2026-11-29: the "Create rule" page was removed in Sprint 86 (F307), but quick-add code remains (`lib/core/services/rule_quick_action_service.dart`); re-check which creators write body rules before planning.
 - Quick-add and the default rule-set split store body rules as `entire_domain`; manual and imported body rules use `keyword`. Same shape as the subject-rule label fix (DB v10). Decide per body pattern kind (URL/domain vs phrase), then align the creators and reclassify stored rows.
 
 **F242. Span-replacing edit scripts assert what the span contains Priority 50 -- backlog (Sprint 74 retro IMP-5, Harold 2026-10-02: "add to backlog")**
@@ -981,60 +1099,7 @@ F67b starts by generating the iOS project.
 
 Source: `docs/research/F295_IOS_READINESS.md`. These replace the iOS parts of F67 and F95 (ADR-0050 accepted 2026-10-22); Linux and macOS stay on F67, and the Windows/Android multi-variant polish stays on F95.
 
-**F67a. iOS prerequisites: Apple Developer enrollment, build machine, test iPhone, iOS OAuth client (~45-90m plus Apple lead time) Priority 2 -- target Sprint 81 (OFF HOLD 2026-10-23) -- REMAINDER TO SPRINT 83 (waits on Apple's enrollment approval `R6QG2A9SHS`; card open)**
-- Sprint 81 status: walkthroughs DONE (`docs/IOS_SETUP.md` Parts A-D). AC-2/AC-3 (enrollment, iOS OAuth client, App
-  Store Connect API key) moved to Sprint 82 by Harold, 2026-10-26: *"move to next sprint"*. Creating a new Apple
-  Account on the web failed about six times 2026-10-26/27 (Apple's generic refusal). Harold 2026-10-27: enroll with his
-  EXISTING Apple ID (the iCloud test email account). The Apple Developer Program License Agreement PDF is dated
-  2026-10-27 and kept outside the repo (path in `docs/IOS_SETUP.md`). Sprint 82 starts with Part A.
-- Phase: Multi-Platform Readiness
-- Platform: iOS
-- **Harold 2026-10-23**: Individual (Q1 = 1); build machine = GitHub `macos-26` runner (Q2 = 1); he has an iPhone on iOS 26 (Q3 = 1). Selected for Sprint 81 with F304 and the F67b code.
-- Scope: enroll in the Apple Developer Program (99 USD per year) on the account type Harold chooses. Individual needs
-  no D-U-N-S Number. Organization needs one: D&B "allow up to 5 business days", then "allow up to 2 business days"
-  for Apple (developer.apple.com/help/account/membership/D-U-N-S/, read 2026-10-23), plus a domain website and
-  domain email the LLC does not have (`docs/LEGAL_ENTITY.md`). Choose the build machine (F304). Confirm a test
-  iPhone on iOS 26. Create the iOS OAuth client in Google Cloud Console with bundle ID `com.myemailspamfilter`
-  (mirrors the Android applicationId; ADR-0026) and record the restricted Gmail scope verification status for it.
-- Claude writes the console walkthroughs and records the results; Harold performs the console steps.
-- Settles UNVERIFIED items: enrollment processing time, seller name shown for the chosen account type, Gmail
-  verification for the iOS client.
-- Depends on: none (Harold's go decision 2026-10-23; ADR-0050 accepted 2026-10-22).
-
-**F304. iOS build machine and signed build pipeline to TestFlight (~90-180m plus a 120m time-boxed signing setup) Priority 4 -- target Sprint 81 (NEW 2026-10-23) -- REMAINDER TO SPRINT 83 (waits on Apple's enrollment approval `R6QG2A9SHS`; card open)**
-- Sprint 81 status: the unsigned `macos-26` compile job is DONE (run 40012148625 green). Signing and the first
-  TestFlight build moved to Sprint 82 with F67a (they need the Apple account and API key).
-- Phase: Build and Release Infrastructure
-- Platform: iOS (build tooling)
-- Value: the project has no Mac. Without a build machine nothing in F67b-F67d can run.
-- Scope, by Harold's build-machine answer: (a) a GitHub Actions `macos-26` runner (the runner-images README, read
-  2026-10-23, lists macOS 26.6.2 with Xcode 26.6 as default) with a `workflow_dispatch` job that builds, signs with
-  an App Store Connect API key, and uploads to TestFlight; certificate, provisioning profile and API key live in
-  repository secrets, never in the tree; or (b) an owned or rented Mac with interactive Xcode.
-- UNVERIFIED: whether macOS runner minutes are free on this public repository. GitHub's billing page says Actions is
-  free "for public repositories that use standard GitHub-hosted runners" and does not say whether macOS is one.
-- Signing setup is discovery: time-box it at 120m; do not estimate it.
-- AC: one command produces a signed build that installs on Harold's iPhone through TestFlight internal testing.
-- Depends on: F67a (enrollment and account type).
-
-**F67b. iOS first build and foreground parity validation (~180-300m) Priority 6 -- target Sprint 81 (code), Sprint 83 (device check, waits on the first TestFlight build; #523 open) (OFF HOLD 2026-10-23)**
-- Sprint 81 status: code DONE (#511 closed: project, Info.plist, AppDelegate, `PlatformCapabilities` iOS answers;
-  unsigned build green, run 40012148625). REMAINDER: the device check (smoke test, IMAP scan, Gmail sign-in, rules,
-  review screens, export to Files, notification permission) once F304 delivers a TestFlight build.
-- Phase: Multi-Platform Readiness
-- Platform: iOS
-- Scope: generate the iOS project first (`flutter create --platforms=ios`; whether this runs on Windows is
-  UNVERIFIED), bundle ID `com.myemailspamfilter`. The plist, AppDelegate and `PlatformCapabilities` work below needs
-  no Mac to write, only to compile, so it lands in Sprint 81.
-- `flutter build ios` on Xcode 26 with Swift Package Manager; deployment target iOS 14 (plugin floor);
-  Info.plist (`GIDClientID`, reversed-client-ID URL scheme, background modes `fetch`, `BGTaskSchedulerPermittedIdentifiers`,
-  `UIFileSharingEnabled`, `LSSupportsOpeningDocumentsInPlace`); AppDelegate lines for notifications and workmanager;
-  fill every `PlatformCapabilities` iOS answer from ADR-0050; smoke test, IMAP scan, Gmail sign-in, rules, review
-  screens, export to Files, notification permission.
-- Settles UNVERIFIED items: custom-scheme browser fallback, Files app visibility, `drawsUnderSystemBars`.
-- Depends on: F67a; F304 for the device check; F294 seam (merged Sprint 80).
-
-**F67c. iOS background scan spike on a real iPhone (~120-240m plus a 7-day observation window) Priority 8 -- target: the sprint after Apple approves enrollment `R6QG2A9SHS` (was Sprint 82; not started, it needs the F67b device check) (OFF HOLD 2026-10-23)**
+**F67c. iOS background scan spike on a real iPhone (~120-240m plus a 7-day observation window) Priority 8 -- target: the sprint after Apple approves enrollment `R6QG2A9SHS` (prerequisite MET: enrollment approved 2026-11-24, first TestFlight build 0.26.1 (26) installed and the F67b device check closed 2026-12-12, Sprint 87; not started) (OFF HOLD 2026-10-23)**
 - Phase: Multi-Platform Readiness
 - Platform: iOS
 - Scope: `BGAppRefreshTask` per the ADR-0050 exception (interval is a floor; a time-boxed scan slice that resumes
@@ -1046,7 +1111,7 @@ Source: `docs/research/F295_IOS_READINESS.md`. These replace the iOS parts of F6
   keychain accessibility, background notification.
 - Depends on: F67b; a test iPhone. Start the 7-day window early in Sprint 82. Outcome may change the Gmail renewal design (a Class 2 decision to surface).
 
-**F67d. iOS store readiness: privacy manifest, App Privacy, listing, TestFlight, upload (~150-240m plus App Review time) Priority 12 -- target: after the F67b device check, which waits on Apple's enrollment approval `R6QG2A9SHS` (was Sprint 83) (OFF HOLD 2026-10-23)**
+**F67d. iOS store readiness: privacy manifest, App Privacy, listing, TestFlight, upload (~150-240m plus App Review time) Priority 12 -- target: after the F67b device check (prerequisite MET: enrollment `R6QG2A9SHS` approved 2026-11-24, the F67b device check closed 2026-12-12, Sprint 87) (OFF HOLD 2026-10-23)**
 - Phase: Build and Release Infrastructure
 - Platform: iOS
 - Scope: Xcode privacy report on an archive; app `PrivacyInfo.xcprivacy` with the required-reason entries the report

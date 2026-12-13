@@ -14,8 +14,9 @@
 /// showed it in full.
 ///
 /// **F231**: Harold TIMED the toasts at about one second each, not the nominal
-/// three -- the duration includes animation and each action REPLACES the
-/// current SnackBar rather than queueing. And acting from the top of the list
+/// three -- the duration includes animation and, in a burst, each action hides
+/// the current SnackBar (`showLatestSnackBar`, q24 Sprint 87; Flutter alone
+/// would QUEUE them). And acting from the top of the list
 /// auto-advances into the next item's dialog, which covers the toast
 /// completely: *"you don't see any of them."*
 ///
@@ -177,8 +178,9 @@ void main() {
 
     test('recording happens BEFORE the toast is shown', () {
       final recordIdx = source.indexOf('_sessionActivity.add(');
-      final toastIdx = source.indexOf(
-          'ScaffoldMessenger.of(context).showSnackBar(', recordIdx);
+      // q24 (Sprint 87): the toast now goes through showLatestSnackBar.
+      final toastIdx = source.indexOf('showLatestSnackBar(', recordIdx);
+      expect(toastIdx, greaterThan(-1));
       expect(recordIdx, lessThan(toastIdx),
           reason: 'the record must not depend on the toast succeeding');
     });

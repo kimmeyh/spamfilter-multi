@@ -83,6 +83,10 @@ These keep user-visible parity. They are listed so that the seam's iOS answers a
   default (`unlocked`) and must change before database encryption (SEC-11b) ships on iOS. A seam entry (or a
   shared `IOSOptions` constant with a policy test) keeps every store on the same class.
 - `drawsUnderSystemBars`: not settled by this research; checked at the first iOS build.
+- **Device check, 2026-12-11/12 (Sprint 87, F67b, TestFlight 0.26.1 (26) on an iPad)**: Files app visibility
+  VERIFIED (exported YAML files show in Files > Recents). `drawsUnderSystemBars`: VERIFIED, no content under the
+  status bar on any screen checked. Browser OAuth: Harold observed the sign-in take the browser route. Evidence:
+  `docs/sprints/SPRINT_87_PLAN.md`, MV-4.
 
 ### Store and distribution facts (no exception)
 

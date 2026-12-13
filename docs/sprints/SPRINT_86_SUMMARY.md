@@ -7,7 +7,7 @@
 timeouts, register q15, local only) | Analyzer clean (2026-11-29) | Hook cases 237/237 | Hook unit tests 200 OK |
 Script tests 499 OK (2 skipped) | CI run 1 (46324048900, workflow_dispatch on 1fe5dbb4): Analyze and Test, Windows
 Build and Android Build green. CI run 2 (46332227860, `ready_for_review` on 03d69fea, 2026-11-29): all three jobs green. Details: `SPRINT_86_PLAN.md` "Phase 7 evidence"
-**Merged**: not yet (Harold merges at Phase 8)
+**Merged**: 2026-11-29 by Harold -- develop 3a6870a7 (PR #577), main c5786cab (PR #589)
 
 ## What this sprint was for
 

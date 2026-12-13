@@ -31,6 +31,35 @@ platforms, but a version may advance without being submitted everywhere). Ask be
   notification listener ("Scan when new mail arrives"). Before the FIRST production release that
   carries it: (1) the store listing describes the feature and that only the posting app's name is
   read; (2) the Data safety form is reviewed for it. Closed testing does not need either.
+- **Trader status before any distribution or money change (F365, Sprint 87).** The account is
+  declared NON-TRADER (register q11 = 1, 2026-11-24: nothing is charged). Google's "Trader status
+  declaration" page (support.google.com/googleplay/android-developer/answer/17594752, read
+  2026-11-30) says: "If you don't distribute apps in the European Economic Area or the United
+  Kingdom, you can declare as a non-trader", and a trader is "any natural or legal person acting
+  for purposes relating to their trade, business, craft or profession". It also says: "You are
+  solely legally responsible for ensuring that your declaration remains accurate, truthful, and
+  current at all times." So see "Changing countries, price, purchases or ads" below BEFORE any of
+  those changes.
+
+### Changing countries, price, purchases or ads (F365, Sprint 87)
+
+Run this BEFORE you add a country or region in the EEA or the UK to any track, or before you add a
+price, an in-app product, a subscription or ads. Each of these can change trader status.
+
+1. Stop. Do not save the change in Play Console yet.
+2. Ask Harold to re-decide trader status, and give him the change and the quotes above. Record the
+   question and his answer in `docs/DECISION_REGISTER.md`.
+3. If the answer is TRADER: in Play Console, go to Manage account > Account details > About you and
+   update the declaration. Then confirm it for each app at Monitor and improve > Policy and programs
+   > App content (Google's page gives both paths). A trader shows a contact phone number on Google
+   Play, and for a personal account the address is shown in public too. Harold decides on that
+   before he saves.
+4. Make the country, price, purchase or ads change.
+5. Record the new country list of each track, and the declaration, with the date, in
+   `docs/STORE_VERSION_STATUS.md` "Trader status and distribution".
+6. Make the same re-decision in App Store Connect (Business > Agreements > Compliance) and check
+   Partner Center (Account Settings > Legal Info > Developer tab), so the three stores match
+   (ADR-0042).
 
 ---
 
@@ -179,6 +208,14 @@ already received on any track. After every upload, update that row in the same c
 `com.google.android.gms.permission.AD_ID` permission is absent, and exits non-zero if either fails. Gap 3
 (16 KB alignment, due 2027-02-01) stays in the backlog. Re-run the helper's own proof with
 `python mobile-app\scripts\verify-aab-play-requirements.py --self-test`.
+
+**Sprint 87 (F367)**: the check now also FAILS when the bundle requests a Google Play restricted permission
+(location, local network, contacts, SMS and call log, all-files and media, package visibility, exact alarm; the
+list and its source pages are in `RESTRICTED_GROUPS` in the script) or declares an accessibility service (a
+`<service>` with `android.permission.BIND_ACCESSIBILITY_SERVICE`). Each FAIL line names the permission found.
+A failure here is a Play declaration or policy question to resolve before upload, not a script bug. The
+Windows and iPhone equivalents are the `test/policy/platform_permissions_test.dart` gate (MSIX capabilities
+and iOS usage-description keys).
 
 Approx 67 MB (0.15.2: 66.9 MB; 0.16.0: 67.0 MB -- the older "53 MB" figure was Sprint 66's
 bundle and is stale). **Note this is the DEV worktree** -- unlike the Windows MSIX, the Play bundle is
