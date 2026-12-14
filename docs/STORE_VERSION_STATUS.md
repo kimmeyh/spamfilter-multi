@@ -101,8 +101,10 @@ Google Play."
 
 ## 0.26.1 -- Sprint 87 cycle Phase 8.3 (2026-12-12)
 
-**UPLOADED** (Harold, 2026-12-13: "both packages uploade[d]"). Certification and review results not yet observed;
-Claude cannot open Partner Center or the Play Console. Earlier state: **BUILT + VERIFIED, NOT SUBMITTED.** The table rows above are unchanged:
+**Play: LIVE to testers; Windows: IN CERTIFICATION** (Harold, 2026-12-13, read 22:35: "Google Play update occurred
+and updated on phone ... Windows load is complete but still watiing on certification to complete"). Before that:
+**UPLOADED** (Harold, 2026-12-13: "both packages uploade[d]"). Claude cannot open Partner Center or the Play Console;
+the installed phone version was not read by Claude. Earlier state: **BUILT + VERIFIED, NOT SUBMITTED.** The table rows above are unchanged:
 "Last uploaded to Play" moves to 0.26.1 (versionCode 26) only in the Sprint 88 bump commit, after Harold reports the
 upload. Claude cannot open Partner Center or the Play Console.
 

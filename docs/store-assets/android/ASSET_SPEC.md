@@ -6,7 +6,10 @@ capture, at WHAT dimensions, and under WHICH EXACT FILENAME -- so the policy gat
 exists, and so a missing asset is a visible failure rather than a silent gap discovered
 at upload.
 
-**Scope boundary (Sprint 65 plan, Task 4)**: capturing the screenshots is Harold's work.
+**Who captures (updated 2026-12-13, register q34 = a)**: Claude captures from the `pixel34_updated` AVD, as
+F386 does. The 2026-09-08 set came from that AVD and was accepted by the Play Console, so a real phone is not needed.
+
+**Scope boundary (Sprint 65 plan, Task 4, historical)**: capturing the screenshots is Harold's work.
 This document, the listing copy, the cross-store comparison and the gates are the coding
 deliverables. Nothing here can be produced by building the app on this machine, because a
 Play screenshot must come from the real Android build on a real device or emulator (R-3).

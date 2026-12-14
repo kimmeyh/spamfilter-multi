@@ -1930,10 +1930,15 @@ Runs after EVERY sprint PR merge to `develop`. Not conditional on what the sprin
 |---|------|-------|-----------|
 | 1 | Sprint PR merged to `develop` | Harold | Starts the cycle |
 | 2 | `develop` merged to `main` | Harold | **NO** -- runs in parallel; see the dependency note |
-| 3 | **Backlog Refinement pass 1 -- COMPLETENESS SWEEP** | Claude | Yes, before step 4 |
-| 4 | **Microsoft Store release** (`STORE_RELEASE_PROCESS.md`) | Claude builds, Harold uploads | Yes, before step 5 |
-| 5 | **Backlog Refinement pass 2 -- SCOPE SELECTION** | Claude presents, Harold selects | Yes, before step 6 |
+| 3 | **Backlog Refinement pass 1 -- COMPLETENESS SWEEP**, ending with the slate shown to Harold (recommendation first) | Claude | Yes, before step 4 |
+| 4 | **Microsoft Store release** (`STORE_RELEASE_PROCESS.md`) | Claude builds, Harold uploads | Yes, before step 4b |
+| 4b | **Google Play release** (`GOOGLE_PLAY_RELEASE_PROCESS.md`), after the MSIX build finishes, never in parallel | Claude builds, Harold uploads | Yes, before step 5 |
+| 4c | **iOS TestFlight upload from `main`** (see "Platform scope") | Claude starts the workflow, Harold installs on the iPad | No -- runs in CI beside 4b |
+| 5 | **Backlog Refinement pass 2 -- SCOPE SELECTION** (selection only; the slate was shown in step 3) | Harold selects | Yes, before step 6 |
 | 6 | Phase 3 planning for the next sprint | Claude | -- |
+
+**The post-merge prompt (register q32 = b, Harold 2026-12-13)**: "PR merged to develop and main. Run Phase 8."
+is a complete instruction. This section, and the documents it names, hold everything that prompt used to say by hand.
 
 ### The `main`-merge dependency (Harold, 2026-08-17)
 
@@ -1986,19 +1991,36 @@ They share a document (`BACKLOG_REFINEMENT.md`) and a format, but not a purpose:
 
 | | Pass 1 -- Completeness Sweep | Pass 2 -- Scope Selection |
 |---|---|---|
-| **When** | Immediately after the merge | After the Store submission is in process |
-| **Purpose** | Confirm every sprint-close step was captured and completed | Choose the next sprint's scope |
-| **Output** | Corrections and gap-fills; the backlog reflects reality | A Product-Owner-selected slate feeding Phase 3 |
-| **Selection?** | **NO** -- selecting scope here is premature | **YES** -- this is where it happens |
+| **When** | Immediately after the merge | After the Store submissions are in process |
+| **Purpose** | Confirm every sprint-close step was captured and completed, then show the slate | Choose the next sprint's scope |
+| **Output** | Corrections and gap-fills; then the slate (`BACKLOG_REFINEMENT.md` "Backlog Presentation Format", all items), with Claude's recommendation for the next sprint placed BEFORE the slate | A Product-Owner-selected scope feeding Phase 3 |
+| **Selection?** | **NO** -- Harold reads the slate while the releases run; selecting here is premature | **YES** -- selection only; the slate is not presented again unless Harold asks |
+
+**Why the slate moved to pass 1 (register q32 = b, Harold 2026-12-13)**: Harold reads it during the store releases,
+so showing it at pass 2 made him wait. Pass 1 still selects nothing.
 
 Running only one pass is the failure mode this distinction prevents: scope gets picked while
 close-out gaps are still open, and those gaps then surface mid-sprint.
 
 ### Platform scope
 
-The Store release covers the **Windows** app. The Android / Google Play track (F94, GP-*) is a
-SEPARATE future release path and is NOT part of this cycle today. When Play releases begin, this
-section gains an Android branch rather than being silently assumed to cover both.
+Every cycle releases on three platforms (register q32 = b and q33 = a, Harold 2026-12-13):
+
+- **Windows**: step 4, the MSIX from the prod worktree on `main` (`STORE_RELEASE_PROCESS.md`).
+- **Android**: step 4b, the AAB built with `python mobile-app\scripts\build-with-secrets.py --build-type release
+  --output aab` and checked with `verify-aab-play-requirements.py` (`GOOGLE_PLAY_RELEASE_PROCESS.md`). It starts
+  only after the MSIX build finishes: the two builds share `mobile-app/build/` and must never run together. Play
+  has shipped every cycle since Sprint 66; the earlier text here, "NOT part of this cycle today", was stale.
+- **iOS**: step 4c, `gh workflow run ios.yml --ref main -f testflight=true` (job "iOS signed build and TestFlight
+  upload", about 16 minutes in CI, no Mac needed). Then Harold installs the build from TestFlight on the iPad.
+  - Apple needs a new build number for each upload. The `+N` in `pubspec.yaml` is shared with the Play versionCode,
+    and `ios.yml` has no override, so step 4c uploads the same `+N` that step 4b built. If TestFlight already holds
+    that build number (for example a build uploaded during the sprint), skip 4c for this cycle and record why.
+  - Step 4c is TestFlight only. App Store submission joins this step when F67d (privacy manifest, App Privacy
+    answers, listing with iPhone screenshots, App Review) is done.
+  - First cycle with this step: the Sprint 88 cycle. The Sprint 87 cycle (0.26.1) skipped it, because TestFlight
+    already held 0.26.1 (26).
+- Record every platform's result in `docs/STORE_VERSION_STATUS.md` and `.claude/sprint_status.json` `store_release`.
 
 ### Tooling that knows about this window
 

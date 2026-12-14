@@ -4,7 +4,7 @@
 
 **Audience**: Claude Code models planning sprints; User prioritizing future work
 
-**Last Updated**: 2026-12-12 (Sprint 87 Phase 7.7: Past Sprint Summary row, Last Completed Sprint, Sprint 87 scope line; F365, F367, F369, F371, F372, F373, F374, F349, F67a, F304, F67b removed (shipped); F366 and F370 trimmed to their remainders; F67c and F67d targets updated (Apple prerequisite met); F375-F385 added this sprint (F375, F376 at planning 2026-11-30; F377-F379 from F373 and 5.1.5; F380-F385 from the retrospective). Previous: 2026-11-29 (Sprint 86 Phase 7.7).)
+**Last Updated**: 2026-12-13 (Sprint 88 Phase 8.3: F386 added, register q34 = a). Previous: 2026-12-12 (Sprint 87 Phase 7.7: Past Sprint Summary row, Last Completed Sprint, Sprint 87 scope line; F365, F367, F369, F371, F372, F373, F374, F349, F67a, F304, F67b removed (shipped); F366 and F370 trimmed to their remainders; F67c and F67d targets updated (Apple prerequisite met); F375-F385 added this sprint (F375, F376 at planning 2026-11-30; F377-F379 from F373 and 5.1.5; F380-F385 from the retrospective). Previous: 2026-11-29 (Sprint 86 Phase 7.7).)
 
 ## How to Maintain This Document
 
@@ -507,6 +507,21 @@ Source: `docs/research/R76-3_HEURISTICS_ML_GENAI_SPAM_IDENTIFICATION.md` (Issue 
   CI runner image and the local Xcode, and run a TestFlight upload with it.
 - AC: the requirement and its date are quoted from Apple's page; the upload path builds with the required SDK
   before that date.
+
+**F386. Refresh store listing screenshots (~60-90m, estimate unverified) Priority 30 -- NEW 2026-12-13 (register q34 = a, Harold)**
+- Phase: Store listings
+- Platform: Windows Desktop and Android (the store listings; the iPhone set stays with F67d).
+- Why: the 7 Microsoft Store images are from 0.5.7 (2026-07-25) and the 5 Play phone images from 2026-09-08. The
+  0.26.1 app opens on the cross-account Review No Rule Items screen, which no listing image shows, and
+  `phone_03_review_no_rule.png` shows a screen changed since (suspicious-email signals, the rule pop-up, the
+  "Create rule" page removed in Issue #568).
+- Do: Windows -- capture 7 images from a prod-mode build in Demo Mode, light theme, 1920 x 1080, no `[DEV]`, no real
+  mail; back up the prod data folder before and restore it after. Android -- capture 5 images from a signed
+  release build on the `pixel34_updated` AVD (1080 x 2340) in Demo Mode, light theme (the source of the accepted
+  2026-09-08 set). Re-check each slot against `docs/store-assets/android/ASSET_SPEC.md` and the Windows slot list,
+  and update both where a screen changed. Claude captures both sets; no phone time for Harold.
+- AC: every image passes `play_listing_assets_test.dart` and the Windows size rules; no real address, subject or
+  `[DEV]` appears in any image; Harold uploads both sets (listing-only change, no new package).
 
 **F376. Prod start-up task clean-up can match the DEV background tasks (~45-75m, estimate unverified) Priority 40 -- NEW 2026-11-30 (found while reading Harold's Windows Prod 0.26.0 screenshot)**
 - Phase: Bug fix (Windows background scanning)

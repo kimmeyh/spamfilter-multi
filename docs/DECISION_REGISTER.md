@@ -21,8 +21,7 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### Open
 
-- q33. Add an iOS release to Phase 8, beside the Microsoft Store and Google Play releases (Sprint 88 Phase 8.3, 2026-12-13)
-- q34. Refresh the Microsoft Store and Google Play listing screenshots (Sprint 88 Phase 8.3, 2026-12-13)
+- (none)
 
 ### Tracked (answered "e": checked against each sprint's findings at Phase 7.5)
 
@@ -32,6 +31,8 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### Closed
 
+- q34. Store listing screenshots -- answered a, card F386; Claude captures the Play set from the emulator (Harold, 2026-12-13)
+- q33. iOS in Phase 8 -- answered a, step 8.3c TestFlight upload from main, from the Sprint 88 cycle (Harold, 2026-12-13)
 - q32. Phase 8 docs and the post-merge prompt -- answered b, docs absorb the prompt, all-items slate kept (Harold, 2026-12-13)
 - q31. CodeQL on PRs to develop only -- answered a, advanced setup applied (Harold, 2026-12-12)
 - q30. Claude's Category 13 and 14 candidates -- answered a, F381-F385 added (Harold, 2026-12-12)
@@ -305,7 +306,13 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### q34. Refresh the Microsoft Store and Google Play listing screenshots
 - **Asked**: Sprint 88 Phase 8.3, 2026-12-13 (Harold: "Should we update any of the store listings to have updated
-  images?"). **Status**: OPEN.
+  images?"). **Status**: CLOSED.
+- **Answer (Harold, 2026-12-13)**: "q34 a - can't you capture the images from the android emulator?". Done: card
+  F386 added to `docs/ALL_SPRINTS_MASTER_PLAN.md` for Sprint 88. On the emulator question: yes. The current Play set
+  was itself captured from the `pixel34_updated` AVD (1080 x 2340, Android 34 Google Play image), and those five
+  images were accepted by the Play Console on 2026-09-08 (`docs/store-assets/android/ASSET_SPEC.md`). "Harold
+  captures" was a Sprint 65 scope choice, not a technical limit. So F386 has Claude capture both sets: the Play set
+  from a signed release build on that AVD in Demo Mode; Harold's phone time is not needed.
 - **What it decides**: whether, when and by whom the 7 Partner Center and 5 Play phone screenshots are retaken.
 - **Evidence** (read 2026-12-13): the Windows set (`docs/store-assets/windows/`, 7 files) was captured from 0.5.7 on
   2026-07-25 (Sprint 50, F-WINSTORE-ASSETS); the Play set (`docs/store-assets/android/phone_01`-`05`) on 2026-09-08
@@ -329,7 +336,10 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### q33. Add an iOS release to Phase 8, beside the Microsoft Store and Google Play releases
 - **Asked**: Sprint 88 Phase 8.3, 2026-12-13 (Harold: "Should we add an ios release to the google play and microsoft
-  store release in this and future sprints?"). **Status**: OPEN.
+  store release in this and future sprints?"). **Status**: CLOSED.
+- **Answer (Harold, 2026-12-13)**: "q33 a". Done in the same commit as the q32 = b doc edits:
+  `SPRINT_EXECUTION_WORKFLOW.md` Phase 8 step 4c and "Platform scope", `SPRINT_CHECKLIST.md` 8.3c. First run: the
+  Sprint 88 cycle; 0.26.1 is skipped.
 - **What it decides**: whether every release cycle also ships the release version to iPhone/iPad testers, and when
   App Store submission joins the cycle.
 - **Facts** (read 2026-12-13): `.github/workflows/ios.yml` job "iOS signed build and TestFlight upload" runs from
