@@ -33,14 +33,17 @@ by ADR-0049). Tooling-only cards say "N/A -- tooling only".
   Recommendation a.
 - q40. F67d: how far the App Store step goes this sprint. Recommendation a.
 
-The cards below are written for the recommended answers. A different answer changes the card it names; that card is
-corrected before approval.
+**Answered (Harold, 2026-12-14)**: q35 a ("to be measured and we may decide later after measure for a couple of
+sprints"), q36 a, q37 a, q38 b (iPad only), q39 a, q40 a. Cards corrected for q38 = b: the 7-day run and device
+checks are on the iPad (Tasks 2-4); the iPhone screenshots come from the iOS Simulator in the `ios.yml` macOS runner
+(Task 6). q35 = a: the round-robin time box is built and MEASURED; the design is revisited after a couple of sprints
+of measurements (Task 2 R-9, R-11).
 
 ## Harold's actions in this sprint
 
 - Answer q35-q40 (before approval).
-- Install each TestFlight build on the iPhone (and iPad), keep the iPhone on a charger and locked for the 7-day
-  window, and allow notifications when asked (Tasks 2-3).
+- Install each TestFlight build on the iPad, keep the iPad on a charger and locked for the 7-day window, and allow
+  notifications when asked (Tasks 2-3). Send the iPad screenshots if its screen size is one Apple accepts (Task 6).
 - Play Console screenshots for F366: Android vitals > Memory, and App bundle explorer for versionCode 26 (Task 7).
 - App Store Connect: enter the App Privacy answers Claude prepares, the listing text and images, and submit for App
   Review (Task 5). Claude cannot open App Store Connect.
@@ -51,7 +54,7 @@ corrected before approval.
 GitHub cards: Task 1 #603, Task 2 #604, Task 3 #605, Task 4 #606, Task 5 #607, Task 6 #608, Task 7 #609,
 Task 8 #610.
 
-Sprint total: 860-1470 min of Claude work (about 14-25 h), plus the 7-day F67c observation window and Apple's
+Sprint total: 890-1530 min of Claude work (about 15-26 h; +30-60m for the q38 = b Simulator capture step), plus the 7-day F67c observation window and Apple's
 review time, both of which run in parallel with later tasks.
 
 Model summary (cheapest-first): Haiku x2 (Tasks 1, 7), Sonnet x5 (Tasks 3, 4, 5, 6, 8), Fable/Opus x1 (Task 2).
@@ -118,10 +121,14 @@ single commit if a dispatched run fails for a reason not fixable in this task.
 
 ---
 
-### Task 2 -- F67c: iOS background scans on a real iPhone (Priority 8)
+### Task 2 -- F67c: iOS background scans, measured on the iPad (Priority 8)
 
-**Value**: This enables background scanning on the iPhone, the one platform where the Settings switch today says
-"this device cannot run background scans".
+**Value**: This enables background scanning on iPhone and iPad, the one platform where the Settings switch today
+says "this device cannot run background scans".
+
+**Device (q38 = b)**: the device runs and the 7-day window are on Harold's iPad (iPadOS 26). iPadOS uses the same
+`BGTaskScheduler` API; whether it grants refresh as often as an iPhone is UNVERIFIED, so the result is recorded as
+"iPad" and an iPhone run stays a later item.
 
 **Requirements**:
 - R-1: Audit first (research 2026-12-13, re-check at start): Info.plist already has
@@ -151,19 +158,24 @@ single commit if a dispatched run fails for a reason not fixable in this task.
 - R-7: Settings > Background, on iOS, shows a warning when Background App Refresh is off for the app
   (`hasBackgroundRefreshSetting` capability proposed at ADR-0050:77-79). Text: "Background App Refresh is off for
   this app. Turn it on in iPhone Settings > General > Background App Refresh, or background scans will not run."
-  A button "Open Settings" opens the app's settings page. Windows and Android do not show it (the capability is
+  (Device-neutral wording, since it shows on iPhone and iPad: "Turn it on in Settings > General > Background App
+  Refresh".) A button "Open Settings" opens the app's settings page. Windows and Android do not show it (the capability is
   false).
 - R-8: Every iOS background launch writes one line to the diagnostic log (context `worker/ios`): launch time,
   account, result (completed, stopped at time limit, skipped with reason, failed with reason), elapsed ms. Same
   shape as the Android `worker/android` lines (`android_background_scan_worker.dart:125-127,411-413,561-575`).
-- R-9: 7-day observation on the iPhone, locked and on a charger: two Gmail accounts and one IMAP account. Record per
+- R-9: 7-day observation on the iPad (q38 = b), locked and on a charger: two Gmail accounts and one IMAP account.
+  Per q35 = a this is a MEASUREMENT: the per-run elapsed time and per-account completion are the data for the design
+  review after a couple of sprints. Record per
   day: launches, completed scans, time-limit stops, failures, and whether Gmail renewed while locked
   (`renewsGmailWithStoredRefreshToken`, ADR-0050:66-69). The log is pulled by Harold through the Files app
   (export folder) and read by Claude.
 - R-10: Decide `BGContinuedProcessingTask` (iOS 26) for keeping a MANUAL scan alive when the user leaves the app:
   read Apple's page in the same turn, quote it, and record the decision in ADR-0050. Implementing it is a backlog
   card if the decision is yes.
-- R-11: Amend ADR-0050 (Exception 1 text to match q35, the two plugin defects, the measured numbers); fix the
+- R-11: Amend ADR-0050 (Exception 1 text to match q35 = a, "to be measured and we may decide later after measure for a
+  couple of sprints" -- Harold, 2026-12-14; the two plugin defects; the measured numbers); add a backlog card
+  "Review the iOS background slice design with N sprints of measurements" to the master plan; fix the
   stale "Sprint 82" text at ADR-0050:8-9, `background_scan_scheduler.dart:152-154`,
   `platform_capabilities.dart:271-274`, `AppDelegate.swift:9`.
 
@@ -199,7 +211,7 @@ returns `enabled`; Windows and Android unchanged.
 plus the new Background App Refresh warning with "Open Settings" (iOS only).
 
 **Signal fires on**: Fires when iOS reports `backgroundRefreshStatus` is not `available` for the app; on DEV data
-N/A (iOS only, no DEV data source), checked on the iPhone with the switch off and on. Inputs that mean "could not
+N/A (iOS only, no DEV data source), checked on the iPad (q38 = b) with the switch off and on. Inputs that mean "could not
 check": the status call fails or returns an unknown value; for these it shows nothing (no warning).
 
 **Scan-mode reach**: both -- the background worker honors each account's scan mode through
@@ -213,7 +225,7 @@ every"); a warning row appears when Background App Refresh is off.
 **Parity (ADR-0042)**: same Settings controls, same core scan, same result records and log line shape on all three.
 Declared exceptions R-6 (a)-(c) and R-7 (iOS-only warning), each with a capability getter and both-answer tests.
 
-**Dependencies / blockers**: q35 answer; a test iPhone (q38); Task 1 (build-number input) before upload 1.
+**Dependencies / blockers**: Harold's iPad (q38 = b); Task 1 (build-number input) before upload 1.
 
 **Non-functional requirements**:
 - Account-scoping: round-robin order and per-account results keyed by account id.
@@ -222,13 +234,13 @@ Declared exceptions R-6 (a)-(c) and R-7 (iOS-only warning), each with a capabili
   not computed; a failed read inside it: writes "state unavailable: <error type>".
 
 **Acceptance criteria**:
-- AC-1: on the iPhone, a background run with the app closed completes one account scan and writes its R-8 line
+- AC-1: on the iPad, a background run with the app closed completes one account scan and writes its R-8 line
   (log excerpt recorded).
 - AC-2: after a run, the next run is scheduled with earliest begin = "Scan every" (log line with the requested
   date, from R-3).
 - AC-3: 7-day table (R-9) recorded in this card: launches per day, completed, time-limit stops, failures, Gmail
   renewal while locked yes/no.
-- AC-4: Given Background App Refresh is off for the app, When Settings > Background opens on iPhone, Then the R-7
+- AC-4: Given Background App Refresh is off for the app, When Settings > Background opens on iPad, Then the R-7
   warning and "Open Settings" show; on Windows and Android they never show.
 - AC-5: ADR-0050 amended and the four stale "Sprint 82" sites fixed (grep "Sprint 82" in those files = 0).
 
@@ -241,7 +253,7 @@ Declared exceptions R-6 (a)-(c) and R-7 (iOS-only warning), each with a capabili
   platform's answer.
 - T-4 (AC-4) -- TEST-WIDGET `test/widget/settings_background_refresh_warning_test.dart`: warning shown only when the
   capability is true and the status is off; nothing on "could not check".
-- T-5 (AC-1, AC-3) -- device run on the iPhone (TestFlight upload 1), read from the pulled log.
+- T-5 (AC-1, AC-3) -- device run on the iPad (TestFlight upload 1), read from the pulled log.
 
 **Definition of Done**: default task-level DoD PLUS: each new test mutation-checked; the 7-day table recorded; the
 Gmail-renewal result surfaced to Harold as a Class 2 decision if renewal fails while locked.
@@ -316,7 +328,7 @@ body (existing); iOS prompt timing equals Android's (no exception).
 **Acceptance criteria**:
 - AC-1: Given a fresh iPhone install, When the user turns on background scanning, Then the iOS permission prompt
   appears once and not at app start.
-- AC-2: after a manual scan and after a background run with results, the iPhone shows a notification whose text
+- AC-2: after a manual scan and after a background run with results, the iPad (q38 = b) shows a notification whose text
   matches the Android text for the same counts (screenshot plus the test).
 - AC-3: tapping it opens the same screen as Android.
 
@@ -324,7 +336,7 @@ body (existing); iOS prompt timing equals Android's (no exception).
 - T-1 (AC-2, R-4, R-6) -- TEST-UNIT `test/unit/core/services/scan_complete_notifier_ios_test.dart`.
 - T-2 (AC-1, R-3) -- TEST-UNIT `test/unit/core/services/background_scan_enabler_test.dart` (iOS case).
 - T-3 (AC-3) -- TEST-UNIT `test/unit/core/services/notification_tap_handler_test.dart` (iOS case).
-- T-4 -- device check on the iPhone with TestFlight upload 1.
+- T-4 -- device check on the iPad (q38 = b) with TestFlight upload 1.
 
 **Definition of Done**: default task-level DoD PLUS: each new test mutation-checked.
 
@@ -388,7 +400,7 @@ files). The only change: the iPhone app no longer declares camera and photo acce
   (emulator) as before.
 - AC-2: TestFlight upload 2 is accepted with no ITMS-90683 email (Harold confirms) and Info.plist has 0
   `*UsageDescription` keys for camera and photos.
-- AC-3: export and import work on the iPhone (Files app shows the exported YAML; import reads it back).
+- AC-3: export and import work on the iPad (q38 = b; Files app shows the exported YAML; import reads it back).
 
 **Tests to write**:
 - T-1 (AC-1) -- existing `test/widget/yaml_import_export_screen_test.dart` and settings tests, updated to the 13.x
@@ -501,7 +513,10 @@ public until Harold releases.
 - R-3: Play: 5 images from a signed release build on the `pixel34_updated` AVD in Demo Mode, light theme. Slot 3
   stays the results screen filtered to "No rule" (ASSET_SPEC.md:63-78) unless the current Demo Mode reaches the
   Review No Rule Items screen with items; check first.
-- R-4: iPhone and iPad sets (q38, q39): captured as answered there, in Demo Mode, light theme, at an R-1 size.
+- R-4: iPhone and iPad sets (q38 = b, q39 = a): the iPhone set is captured by a new `ios.yml` job that runs the app
+  in the iOS Simulator (a large-display iPhone model) in Demo Mode, light appearance, and uploads the PNGs as an
+  artifact; the iPad 13-inch set comes from Harold's iPad if its screen size is an accepted size (Apple's page re-read
+  in the same turn), else from the same Simulator job with a 13-inch iPad model. Demo Mode, light theme, an R-1 size.
   New `docs/store-assets/ios/ASSET_SPEC.md`.
 - R-5: Windows gate: `test/policy/windows_listing_assets_test.dart` mirroring the Play gate (7 named files, PNG,
   each side at least 1366 x 768, no alpha).
@@ -509,7 +524,8 @@ public until Harold releases.
 
 **Affected components / files**: `docs/store-assets/windows/*`, `docs/store-assets/android/phone_0*.png`,
 `docs/store-assets/android/ASSET_SPEC.md`, new `docs/store-assets/ios/`, new
-`mobile-app/test/policy/windows_listing_assets_test.dart`.
+`mobile-app/test/policy/windows_listing_assets_test.dart`, `.github/workflows/ios.yml` (Simulator screenshot job,
+`workflow_dispatch` only, no upload to App Store Connect).
 
 **Existing code reused**: the Play gate's PNG header reader (`play_listing_assets_test.dart:59`) -- moved to a
 shared test helper and called by both gates, not copied.
@@ -540,7 +556,7 @@ restore, theme restore).
 interactively)
 **Executed-by**: (filled at completion)
 **Step-types**: DOCS, TEST-UNIT, NATIVE-WIN
-**Est-Effort**: 120-210m
+**Est-Effort**: 150-270m (+30-60m for the q38 = b Simulator capture job)
 _**Risk & rollback**_: prod data touched by the capture build -> backup verified before launch, restore verified after
 (file count and size); a theme left changed -> restore step checked.
 

@@ -21,12 +21,7 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### Open
 
-- q35. F67c: how a time-boxed iOS background run makes progress (Sprint 88 Phase 3, 2026-12-13)
-- q36. Build numbers for TestFlight uploads during a sprint (Sprint 88 Phase 3, 2026-12-13)
-- q37. F384: upgrade file_picker to 13.x on all three platforms, or replace it (Sprint 88 Phase 3, 2026-12-13)
-- q38. Which Apple devices are available for Sprint 88 (Sprint 88 Phase 3, 2026-12-13)
-- q39. Keep the iPad in the App Store listing, or limit the app to iPhone (Sprint 88 Phase 3, 2026-12-13)
-- q40. F67d: how far the App Store step goes in Sprint 88 (Sprint 88 Phase 3, 2026-12-13)
+- (none)
 
 ### Tracked (answered "e": checked against each sprint's findings at Phase 7.5)
 
@@ -36,6 +31,12 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### Closed
 
+- q40. F67d -- answered a, submit with manual release (Harold, 2026-12-14)
+- q39. Keep the iPad in the App Store listing, or limit the app to iPhone -- answered a, keep iPad (Harold, 2026-12-14)
+- q38. Which Apple devices are available for Sprint 88 -- answered b, iPad only; iPhone screenshots from the Simulator (Harold, 2026-12-14)
+- q37. F384 -- answered a, upgrade to 13.6.3 (Harold, 2026-12-14)
+- q36. Build numbers for TestFlight uploads during a sprint -- answered a, build_number input (Harold, 2026-12-14)
+- q35. F67c -- answered a, measure then decide after a couple of sprints (Harold, 2026-12-14)
 - q34. Store listing screenshots -- answered a, card F386; Claude captures the Play set from the emulator (Harold, 2026-12-13)
 - q33. iOS in Phase 8 -- answered a, step 8.3c TestFlight upload from main, from the Sprint 88 cycle (Harold, 2026-12-13)
 - q32. Phase 8 docs and the post-merge prompt -- answered b, docs absorb the prompt, all-items slate kept (Harold, 2026-12-13)
@@ -310,7 +311,8 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
   `docs/ALL_SPRINTS_MASTER_PLAN.md`.
 
 ### q40. F67d: how far the App Store step goes in Sprint 88
-- **Asked**: Sprint 88 Phase 3, 2026-12-13 (plan approval). **Status**: OPEN.
+- **Asked**: Sprint 88 Phase 3, 2026-12-13 (plan approval). **Status**: CLOSED.
+- **Answer (Harold, 2026-12-14)**: "q40 ... a". Task 5 prepares; Harold submits upload 2 for App Review with manual release.
 - **What it decides**: whether Sprint 88 ends with an App Review submission, and who presses release.
 - **Facts**: the first build for external testers and every App Store build go through App Review (F295 Q6). Claude
   cannot open App Store Connect; entering App Privacy answers, listing text, images and pressing Submit are Harold's.
@@ -325,7 +327,8 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 - **Recommendation**: a.
 
 ### q39. Keep the iPad in the App Store listing, or limit the app to iPhone
-- **Asked**: Sprint 88 Phase 3, 2026-12-13. **Status**: OPEN.
+- **Asked**: Sprint 88 Phase 3, 2026-12-13. **Status**: CLOSED.
+- **Answer (Harold, 2026-12-14)**: "q39 ... a". iPad stays in the listing; Task 6 captures a 13-inch iPad set.
 - **What it decides**: whether the App Store listing needs a 13-inch iPad screenshot set.
 - **Facts**: the app targets iPhone and iPad today (`TARGETED_DEVICE_FAMILY = "1,2"`, project.pbxproj) and ran on
   Harold's iPad in Sprint 87 (MV-4). Apple's screenshot page (fetch summary 2026-12-13, to be re-read): "iPad (if
@@ -339,7 +342,8 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 - **Recommendation**: a.
 
 ### q38. Which Apple devices are available for Sprint 88
-- **Asked**: Sprint 88 Phase 3, 2026-12-13. **Status**: OPEN.
+- **Asked**: Sprint 88 Phase 3, 2026-12-13. **Status**: CLOSED.
+- **Answer (Harold, 2026-12-14)**: "q38 ... b". Only the iPad: the 7-day run and device checks are on the iPad (Tasks 2-4); the iPhone screenshots come from an iOS Simulator job in `ios.yml` (Task 6, +30-60m).
 - **What it decides**: where the F67c 7-day background run happens and how the iPhone and iPad screenshots are
   captured (no Mac on this machine; iPhones do not connect over MTP).
 - **Options** (answer with the model names if you can):
@@ -354,7 +358,8 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### q37. F384: upgrade file_picker to 13.x on all three platforms, or replace it
 - **Asked**: Sprint 88 Phase 3, 2026-12-13 (Harold: "This needs your approval of the dependency change").
-  **Status**: OPEN.
+  **Status**: CLOSED.
+- **Answer (Harold, 2026-12-14)**: "q37 ... a". Task 4 upgrades file_picker 8.3.7 -> 13.6.3 on all three platforms and removes both strings; the TestFlight upload is the test.
 - **What it decides**: how the app drops the camera and photo-library purpose strings it does not need.
 - **Evidence** (2026-12-13): the app uses file_picker 8.3.7 for YAML export (`saveFile`), YAML import
   (`pickFiles`) and the CSV export folder (`getDirectoryPath`); no media type is used. The iOS build uses Swift
@@ -377,7 +382,8 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 - **Recommendation**: a.
 
 ### q36. Build numbers for TestFlight uploads during a sprint
-- **Asked**: Sprint 88 Phase 3, 2026-12-13. **Status**: OPEN.
+- **Asked**: Sprint 88 Phase 3, 2026-12-13. **Status**: CLOSED.
+- **Answer (Harold, 2026-12-14)**: "q36 ... a". Task 1 adds the `build_number` input to `ios.yml`; mid-sprint uploads use <N>.<k>.
 - **What it decides**: how mid-sprint TestFlight uploads get the new build number Apple requires, without spending
   Play versionCodes or blocking the release-cycle iOS step (Phase 8 step 4c, q33 = a).
 - **Facts**: the `+N` in pubspec is shared by the iOS build number and the Play versionCode; `ios.yml` has no
@@ -394,7 +400,8 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 - **Recommendation**: a.
 
 ### q35. F67c: how a time-boxed iOS background run makes progress
-- **Asked**: Sprint 88 Phase 3, 2026-12-13. **Status**: OPEN. Class 1 (changes an accepted ADR).
+- **Asked**: Sprint 88 Phase 3, 2026-12-13. **Status**: CLOSED. Class 1 (changes an accepted ADR).
+- **Answer (Harold, 2026-12-14)**: "q35 ... a - to be measured and we may decide later after measure for a couple of sprints". Task 2 builds the one-account round-robin time box and measures it for 7 days on the iPad; ADR-0050 amended; a backlog card reviews the design after a couple of sprints of measurements.
 - **What it decides**: what one iOS background run scans, given that iOS gives a background refresh about 30 seconds.
 - **Evidence** (2026-12-13): ADR-0050 Exception 1 says each run "scans a time-boxed slice and resumes from the
   existing cursor (ADR-0039)". The code has no such cursor: Gmail's `gmail_history_id` moves only after a whole scan
