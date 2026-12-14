@@ -504,6 +504,8 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
   workflow_dispatch run is refused until the file is on the default branch (HTTP 404), so the first run is the
   Sprint 88 draft PR into develop (pull_request runs on drafts). Check at Sprint 88 Phase 3.3.1: four Analyze jobs
   pass and upload, and the CodeQL ruleset check passes. Until Sprint 88 merges, develop has no scheduled scan.
+  **Proved 2026-12-13 (Sprint 88 Phase 3.3.1)**: the first `codeql.yml` run on draft PR #611, run 49213179250, completed
+  success: Analyze actions, c-cpp, javascript-typescript and python all success; the "CodeQL" PR check passed.
 - **What it decides**: how CodeQL is limited so it runs on PRs into develop but not on PRs into main.
 - **Facts (read 2026-12-12)**:
   - CodeQL is GitHub "default setup" (repo setting, configured 2026-12-09; no workflow file). It ran on PR #590
