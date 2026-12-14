@@ -9,7 +9,7 @@
         "status": "Phase 3.7 Plan approval -- 2026-12-13 23:27; scope selected by Harold (F67c, F383, F384, F366, F380, F378, F386, F67d); plan drafted, cards #603-#610, draft PR created; waiting for Harold's approval and q35-q40",
         "status_detail": "Sprint 87 cycle Phase 8. Branch opened from the Sprint 87 branch 2026-12-12 (6.6). Harold asked: close-out, then q31 = a (CodeQL advanced setup, PRs to develop only) before refinement, then the next 20 in priority order with the recommendation first, then the Microsoft Store and Google Play 0.26.1 release prep, before scope selection (pass 2).",
         "plan_approved": false,
-        "pr_number": null,
+        "pr_number": 611,
         "version": "0.26.1+26 (bump for Sprint 88 at its 3.7.0b)"
     },
     "previous_sprint": {
