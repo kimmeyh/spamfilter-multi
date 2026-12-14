@@ -21,7 +21,12 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### Open
 
-- (none)
+- q35. F67c: how a time-boxed iOS background run makes progress (Sprint 88 Phase 3, 2026-12-13)
+- q36. Build numbers for TestFlight uploads during a sprint (Sprint 88 Phase 3, 2026-12-13)
+- q37. F384: upgrade file_picker to 13.x on all three platforms, or replace it (Sprint 88 Phase 3, 2026-12-13)
+- q38. Which Apple devices are available for Sprint 88 (Sprint 88 Phase 3, 2026-12-13)
+- q39. Keep the iPad in the App Store listing, or limit the app to iPhone (Sprint 88 Phase 3, 2026-12-13)
+- q40. F67d: how far the App Store step goes in Sprint 88 (Sprint 88 Phase 3, 2026-12-13)
 
 ### Tracked (answered "e": checked against each sprint's findings at Phase 7.5)
 
@@ -303,6 +308,111 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 - **Recommendation**: 1.
 - **Answer (Harold, 2026-11-28)**: "q16. a". Read as the first option, 1: backlog card F370 added to
   `docs/ALL_SPRINTS_MASTER_PLAN.md`.
+
+### q40. F67d: how far the App Store step goes in Sprint 88
+- **Asked**: Sprint 88 Phase 3, 2026-12-13 (plan approval). **Status**: OPEN.
+- **What it decides**: whether Sprint 88 ends with an App Review submission, and who presses release.
+- **Facts**: the first build for external testers and every App Store build go through App Review (F295 Q6). Claude
+  cannot open App Store Connect; entering App Privacy answers, listing text, images and pressing Submit are Harold's.
+- **Options**:
+  - a. (Recommendation) Submit TestFlight upload 2 for App Review with "manually release this version". Claude
+    prepares every text, answer and image (Task 5, Task 6); Harold enters them and submits; nothing goes public until
+    Harold presses release. Pro: public iPhone users as soon as Apple approves, with Harold's hand on release. Con:
+    a rejection can arrive after the sprint ends (handled as a fix card).
+  - b. TestFlight external group only (also goes through App Review for the first build); public listing next sprint.
+    Pro: smaller step. Con: a second review cycle later.
+  - c. Prepare only, no submission. Pro: no review risk. Con: no iPhone users outside TestFlight.
+- **Recommendation**: a.
+
+### q39. Keep the iPad in the App Store listing, or limit the app to iPhone
+- **Asked**: Sprint 88 Phase 3, 2026-12-13. **Status**: OPEN.
+- **What it decides**: whether the App Store listing needs a 13-inch iPad screenshot set.
+- **Facts**: the app targets iPhone and iPad today (`TARGETED_DEVICE_FAMILY = "1,2"`, project.pbxproj) and ran on
+  Harold's iPad in Sprint 87 (MV-4). Apple's screenshot page (fetch summary 2026-12-13, to be re-read): "iPad (if
+  your app supports iPadOS): At least one screenshot for iPad 13-inch display" -- "Required if app runs on iPad".
+- **Options**:
+  - a. (Recommendation) Keep iPad. Capture a 13-inch-size iPad set in Task 6 (from Harold's iPad if its screen size
+    matches an accepted size, else from the iOS Simulator in the `ios.yml` macOS runner). Pro: the iPad already works
+    and stays offered. Con: one more screenshot set.
+  - b. iPhone only: set `TARGETED_DEVICE_FAMILY = 1`. Pro: one screenshot set. Con: iPad users get the iPhone app
+    in compatibility mode or cannot find it; the iPad testing done in Sprint 87 is set aside.
+- **Recommendation**: a.
+
+### q38. Which Apple devices are available for Sprint 88
+- **Asked**: Sprint 88 Phase 3, 2026-12-13. **Status**: OPEN.
+- **What it decides**: where the F67c 7-day background run happens and how the iPhone and iPad screenshots are
+  captured (no Mac on this machine; iPhones do not connect over MTP).
+- **Options** (answer with the model names if you can):
+  - a. A real iPhone is available (model: ___) and the iPad (model: ___). The 7-day run is on the iPhone; Harold
+    captures the iPhone and iPad screenshots in Demo Mode and sends them (AirDrop to a computer, or the Photos
+    import in Windows); Claude checks sizes.
+  - b. Only the iPad. The 7-day run is on the iPad (iPadOS has the same Background App Refresh rules -- unverified
+    for scheduling frequency); iPhone screenshots come from the iOS Simulator in the `ios.yml` macOS runner (a CI
+    capture step, about +30-60 min in Task 6).
+  - c. Neither is available this sprint: F67c device steps and the 7-day window move to a later sprint (scope change).
+- **Recommendation**: a, if an iPhone is available.
+
+### q37. F384: upgrade file_picker to 13.x on all three platforms, or replace it
+- **Asked**: Sprint 88 Phase 3, 2026-12-13 (Harold: "This needs your approval of the dependency change").
+  **Status**: OPEN.
+- **What it decides**: how the app drops the camera and photo-library purpose strings it does not need.
+- **Evidence** (2026-12-13): the app uses file_picker 8.3.7 for YAML export (`saveFile`), YAML import
+  (`pickFiles`) and the CSV export folder (`getDirectoryPath`); no media type is used. The iOS build uses Swift
+  Package Manager, and 8.3.7's Package.swift hard-codes `PICKER_MEDIA` and DKImagePickerController (no switch). The
+  pub.dev changelog for 12.0.0: "Removed DKImagePickerController / DKPhotoGallery dependency chain." 13.6.3's
+  `file_picker_darwin/Package.swift` has no media defines, but its README still has a photo-library picker, so
+  Apple may still ask for the strings (UNVERIFIED until an upload). `file_selector` 1.1.0 supports no save location
+  on Android or iOS and no directory on iOS. `share_plus` shares files on all three.
+- **Options**:
+  - a. (Recommendation) Upgrade file_picker 8.3.7 -> 13.6.3 on all three platforms, remove both strings, and let
+    TestFlight upload 2 be the test. If Apple raises ITMS-90683 again, restore the strings and come back with b.
+    Parity: one package, one code path. About 90-180 min. Pro: smallest change, no new package. Con: five major
+    versions; Apple's answer is known only after the upload.
+  - b. Replace file_picker with file_selector (import on all three; save location and folder on Windows) plus
+    share_plus (export on Android and iOS), and write the CSV export to the app's Documents folder on iOS (visible in
+    the Files app; `UIFileSharingEnabled` is already on). Parity: three declared exceptions. About 180-300 min. Pro:
+    no photo code at all. Con: two new packages and three platform forks against your parity rule.
+  - c. Keep 8.3.7 and the two strings (close F384 as "kept, with reason"). Pro: no work. Con: an App Store reviewer
+    can question purpose strings for features the app does not have.
+- **Recommendation**: a.
+
+### q36. Build numbers for TestFlight uploads during a sprint
+- **Asked**: Sprint 88 Phase 3, 2026-12-13. **Status**: OPEN.
+- **What it decides**: how mid-sprint TestFlight uploads get the new build number Apple requires, without spending
+  Play versionCodes or blocking the release-cycle iOS step (Phase 8 step 4c, q33 = a).
+- **Facts**: the `+N` in pubspec is shared by the iOS build number and the Play versionCode; `ios.yml` has no
+  override. Sprint 88 needs two TestFlight uploads before the release. If each takes a new `+N`, the release `+N` is
+  already in TestFlight at Phase 8, and step 4c is skipped every cycle (Sprint 87 hit this with 0.26.1 (26)).
+  Apple allows a build number of one to three period-separated integers (CFBundleVersion; UNVERIFIED that `flutter
+  build ios --build-number` passes a dotted value through -- Task 1 proves it).
+- **Options**:
+  - a. (Recommendation) Add a `build_number` input to `ios.yml` (Task 1). Mid-sprint uploads use `<N>.<k>` (for
+    0.27.0+27: 27.1, 27.2); the release upload at step 4c uses plain `27`. Play versionCodes are not touched. Pro:
+    release builds stay on the same number on every store; step 4c always runs. Con: a small workflow change.
+  - b. Bump `+N` for each mid-sprint upload. Pro: no workflow change. Con: spends Play versionCodes; step 4c finds the
+    release number taken and is skipped.
+- **Recommendation**: a.
+
+### q35. F67c: how a time-boxed iOS background run makes progress
+- **Asked**: Sprint 88 Phase 3, 2026-12-13. **Status**: OPEN. Class 1 (changes an accepted ADR).
+- **What it decides**: what one iOS background run scans, given that iOS gives a background refresh about 30 seconds.
+- **Evidence** (2026-12-13): ADR-0050 Exception 1 says each run "scans a time-boxed slice and resumes from the
+  existing cursor (ADR-0039)". The code has no such cursor: Gmail's `gmail_history_id` moves only after a whole scan
+  completes (`email_scanner.dart:1196-1215`); IMAP has no progress cursor, only the `oldest_no_rule_uid` anchor
+  (`email_scanner.dart:2218-2238`). The shared core waits up to 5 min between accounts with a 6-min budget
+  (`background_scan_core.dart:302,306`). So a run stopped at 30 s makes no progress today.
+- **Options**:
+  - a. (Recommendation) One account per run, round-robin, inside a time box (start at 25 s, set from the device
+    measurement). A run stopped by the time box records "stopped at time limit" and that account goes first next run.
+    Amend ADR-0050 to say this. About +30 min over the card. Pro: no new cursor; uses today's per-account scan
+    unchanged; the 7-day window measures whether one account fits. Con: with three accounts, each is scanned every
+    third run; a mailbox too big for one run never completes in the background (the 7-day result shows this).
+  - b. A new per-folder, per-message checkpoint so a stopped run resumes where it stopped. Pro: progress on any
+    mailbox size. Con: new architecture in the scanner shared by all platforms (about +240-480 min); risk to Windows
+    and Android scans.
+  - c. Measure only: schedule runs, log launches and elapsed time for 7 days, scan nothing; design next sprint. Pro:
+    lowest risk. Con: no iPhone background scans this sprint.
+- **Recommendation**: a.
 
 ### q34. Refresh the Microsoft Store and Google Play listing screenshots
 - **Asked**: Sprint 88 Phase 8.3, 2026-12-13 (Harold: "Should we update any of the store listings to have updated

@@ -1,49 +1,678 @@
-# Sprint 88 Plan -- STUB (carry-ins from Sprint 87)
+# Sprint 88 Plan -- iOS background scans, notifications and App Store readiness; listing refresh; release tooling
 
-**Status**: STUB, not approved. Scope is selected at Phase 8.4 (Backlog Refinement pass 2) and planned at
-Phase 3; this stub only records what Sprint 87 carried in.
+**Status**: DRAFT for Phase 3.7 approval (written 2026-12-13 23:27). Not approved.
+**Branch**: `feature/20261212_Sprint_88` (opened 2026-12-12 from the Sprint 87 branch, Phase 6.6).
+**Scope selected by**: Harold, Phase 8.4, 2026-12-13: F67c, F383, F384, F366, F380, F378, F386, F67d.
+**Planner model**: Opus 5.5 (top tier, SPRINT_PLANNING.md "Activities Requiring Fable/Opus").
 
-## Start of sprint
+## Objective
 
-- **0.26.1 store updates** (Phase 8.3 of the Sprint 87 cycle) -- the Microsoft Store MSIX 0.26.1.0 and the Google
-  Play closed-test AAB 0.26.1+26 (versionCode 26; 25 went only to the rejected TestFlight upload)
-  (`docs/store-assets/RELEASE_NOTES_0.26.1_*.md`, derived 2026-12-12). Build both from HEAD of `main` after the
-  merge (3d43d272). Serialize the Windows and Android builds. Store state before this sprint: 0.26.0 submitted to
-  both stores (register q18 = 1, 2026-11-30).
-- **The version bump for Sprint 88** happens at its Phase 3.7.0b, after Harold reports the 0.26.1 uploads, so
-  `STORE_VERSION_STATUS.md` "Last uploaded to Play" moves to 0.26.1 (versionCode 26) in the same commit.
+Make the iPhone app match the Windows and Android apps for background scans, scan notifications and file
+import/export, and get it ready for the public App Store. Refresh all store listing images. Close the Node.js 20
+action risk in CI, the Android vitals deadline item, and the own-diff close-out gap.
 
-## Manual Validation carried from Sprint 87
+## Harold's parity directive (verbatim, 2026-12-13) -- applies to every card
 
-- None. MV-1 to MV-5 closed (MV-4 iPad device check CLOSED 2026-12-12; step 8 N/A on that build, now F383).
-- **F346 Fold stop line**: no worker stop happened in 7 days of Fold logs; closed by q21 = a with unit tests. If a
-  stop happens on the Fold later, read its line then. Not a carry-in.
+> "everything needs to take into account the Windows App, Android app and the iPhone app with the ADR stating that
+> everything should be functionally and UI the same unless it cannot be - and where it cannot be it should be
+> implemented as a platform exception for what is needed -- this applies to all backend code, frontend code, data,
+> architecture, development, security, testing, deployment."
 
-## Carry-ins from the Sprint 87 retrospective (Harold, 2026-12-12)
+Every card carries a **Parity (ADR-0042)** line: what is the same on Windows, Android and iPhone, and each declared
+exception with its `PlatformCapabilities` / `PlatformPolicy` getter and the test of each answer (ADR-0042 as amended
+by ADR-0049). Tooling-only cards say "N/A -- tooling only".
 
-- Category 13: none (Harold). Claude's candidates became backlog cards F381-F385 (q30 = a).
-- **i9 (live)**: the card template has `**Scan-mode reach**:` and `- Sibling sites left unchanged:` lines
-  (`SPRINT_PLANNING.md`). Every Sprint 88 card fills them.
-- **i10 (live)**: `pr-review-toolkit:comment-analyzer` is the fourth reviewer at 7.7.1, with Copilot,
-  code-reviewer and silent-failure-hunter.
-- **i11 (live)**: `task-clock.py finish` warns on a segment longer than 6 hours; correct it with `finish --note`.
-  Waits and side work follow workflow 3.2.2.3.
-- **i12 (live)**: every Manual Validation step carries `Reaches: <file:line> on <platform>` (workflow 5.1.9).
-- **i8 (tracked)**: run the Python script tests in the local 5.2 suite if a `scripts/tests` failure is first seen at
-  7.7.1 or in CI. Checked at 7.5 from the register's Tracked list. (i5 is still tracked too.)
-- **i7**: backlog card F380.
+## Decisions needed before approval (full text in `docs/DECISION_REGISTER.md`)
 
-## Carry-ins from Sprint 87 Phase 8
+- q35. F67c: how a time-boxed iOS background run makes progress (ADR-0050 says "resumes from the existing cursor";
+  the code has no such cursor). Recommendation a.
+- q36. Build numbers for TestFlight uploads during the sprint. Recommendation a.
+- q37. F384: upgrade `file_picker` to 13.x on all three platforms, or replace it. Recommendation a.
+- q38. Which Apple devices are available (F67c 7-day window, iPhone and iPad screenshots).
+- q39. Keep the iPad in the App Store listing (needs a 13-inch iPad screenshot set) or limit the app to iPhone.
+  Recommendation a.
+- q40. F67d: how far the App Store step goes this sprint. Recommendation a.
 
-- **q31 = a (Harold, 2026-12-12)**: CodeQL advanced setup, PRs to develop only. Applied at Sprint 87 Phase 8
-  (`.github/workflows/codeql.yml`, default setup off, main in its own ruleset without code scanning). **Check at
-  Phase 3.3.1**: the Sprint 88 draft PR into develop is its first run; four Analyze jobs pass and upload, and the
-  CodeQL ruleset check passes. If it fails, fix it before Task 1. Details: `docs/DECISION_REGISTER.md` q31.
+The cards below are written for the recommended answers. A different answer changes the card it names; that card is
+corrected before approval.
 
-## Backlog created in Sprint 87 (for Phase 8.4 scope selection)
+## Harold's actions in this sprint
 
-F375 no PowerShell scripts in use; F376 prod start-up task clean-up can match DEV tasks; F377 remove the F373
-Android build bridges; F378 GitHub Actions off Node.js 20; F379 seven icon buttons with no accessible name; F380
-close-out check for post-5.1.2 fix tasks (i7); F381-F385 from q30 (pin text, "Unwanted" default folder, iOS
-notifications, file_picker on iOS, Xcode 27 SDK). Remainders kept: F366 (vitals memory re-read when production
-installs exist; deadline 2027-02-01), F370 (q28: match the segment by `tool_use_id`).
+- Answer q35-q40 (before approval).
+- Install each TestFlight build on the iPhone (and iPad), keep the iPhone on a charger and locked for the 7-day
+  window, and allow notifications when asked (Tasks 2-3).
+- Play Console screenshots for F366: Android vitals > Memory, and App bundle explorer for versionCode 26 (Task 7).
+- App Store Connect: enter the App Privacy answers Claude prepares, the listing text and images, and submit for App
+  Review (Task 5). Claude cannot open App Store Connect.
+- Upload the refreshed listing images in Partner Center and the Play Console (Task 6). Listing-only change.
+
+## Tasks (in execution order)
+
+GitHub cards: Task 1 #603, Task 2 #604, Task 3 #605, Task 4 #606, Task 5 #607, Task 6 #608, Task 7 #609,
+Task 8 #610.
+
+Sprint total: 860-1470 min of Claude work (about 14-25 h), plus the 7-day F67c observation window and Apple's
+review time, both of which run in parallel with later tasks.
+
+Model summary (cheapest-first): Haiku x2 (Tasks 1, 7), Sonnet x5 (Tasks 3, 4, 5, 6, 8), Fable/Opus x1 (Task 2).
+Expected to run largely as one interactive session (SPRINT_PLANNING.md "Single-session sprints", option a):
+assignments reflect task shape; Tasks 1 and 7 are batched to be delegable. `Executed-by` cites this line when the
+session model runs a task.
+
+Upload plan: TestFlight upload 1 after Tasks 2-3 (starts the 7-day window as early as possible); upload 2 after
+Tasks 4-5 (the App Review candidate). Each uses a dotted build number under q36 = a.
+
+---
+
+### Task 1 -- F378: GitHub Actions off Node.js 20, plus an iOS build-number input (Priority 46)
+
+**Value**: This prevents every workflow from breaking at once when GitHub removes the Node.js 20 shim, and lets
+mid-sprint TestFlight uploads use their own build numbers (q36).
+
+**Requirements**:
+- R-1: Audit first: for each action below, read its release notes IN THE SAME TURN and record the first major
+  version that runs on Node 24 (quote and URL). Uses (21 lines): `actions/checkout@v4` at `ci.yml:36,83,126`,
+  `codeql.yml:44`, `ios.yml:44,69,238,384`; `actions/setup-java@v4` at `ci.yml:85`;
+  `actions/upload-artifact@v4` at `ios.yml:182,359,464`; `github/codeql-action/init@v4` and `/analyze@v4` at
+  `codeql.yml:47,54`; `subosito/flutter-action@1a449444... # v2.23.0` at `ci.yml:60,90,141`,
+  `ios.yml:46,71,240,386`.
+- R-2: Bump every use that runs on Node 20 to the first Node 24 major; keep SHA pinning where it exists.
+- R-3: (q36 = a) `ios.yml` gains a `workflow_dispatch` input `build_number` (string, optional). When set, the
+  `flutter build ios` step passes `--build-number=<value>`; when empty, the pubspec `+N` is used as today. The
+  input is validated as one to three dot-separated integers before the build; anything else fails the job with a
+  message naming the input.
+- R-4: Run `ci.yml` and `ios.yml` (`testflight=false`, so no build number is spent) by `workflow_dispatch` once.
+
+**Affected components / files**: `.github/workflows/ci.yml`, `codeql.yml`, `ios.yml`;
+`docs/SPRINT_EXECUTION_WORKFLOW.md` Phase 8 "Platform scope" iOS bullet (build-number text);
+`docs/SPRINT_CHECKLIST.md` 8.3c.
+
+**Existing behavior relied on**: the iOS build number comes from the pubspec `+N` and `ios.yml` has no override --
+verified at `ios.yml:122-123,177` (research 2026-12-13).
+
+**Old name search**: N/A -- no file, command or setting is renamed; action versions change in place.
+
+**Parity (ADR-0042)**: N/A -- tooling only (CI).
+
+**Dependencies / blockers**: None.
+
+**Acceptance criteria**:
+- AC-1: the R-1 table (action, old major, Node 24 major, quote, URL) is in this card at completion.
+- AC-2: both dispatched runs are green and a grep of both logs for "Node.js 20 is deprecated" finds 0 lines; the
+  run ids and grep counts are recorded.
+- AC-3: an `ios.yml` dispatch with `build_number=abc` fails at the validation step; one with an empty input builds
+  with the pubspec number (log line from `ios.yml:177`).
+
+**Tests to write**:
+- T-1 (AC-3) -- CI run: the two dispatches above (no unit-test harness exists for workflow YAML).
+
+**Definition of Done**: default task-level DoD PLUS: Empty-input case: `ios.yml dispatch with build_number empty`.
+
+**Model**: Haiku -- mechanical version bumps after R-1 is read; the input is a small, specified YAML change.
+**Delegation checklist included in the sub-agent prompt**: yes
+**Executed-by**: (filled at completion)
+**Step-types**: CI, DOCS
+**Est-Effort**: 30-60m
+_**Risk & rollback**_: a new major changes inputs -> read each release note's breaking changes in R-1; revert the
+single commit if a dispatched run fails for a reason not fixable in this task.
+
+---
+
+### Task 2 -- F67c: iOS background scans on a real iPhone (Priority 8)
+
+**Value**: This enables background scanning on the iPhone, the one platform where the Settings switch today says
+"this device cannot run background scans".
+
+**Requirements**:
+- R-1: Audit first (research 2026-12-13, re-check at start): Info.plist already has
+  `BGTaskSchedulerPermittedIdentifiers` = `com.myemailspamfilter.backgroundscan` and `UIBackgroundModes` = `fetch`
+  (Info.plist:40-47); `PlatformCapabilities.backgroundScanMechanism` already returns `bgAppRefresh` for iOS
+  (`platform_capabilities.dart:145-152`); the scheduler factory sends `bgAppRefresh` to
+  `UnsupportedPlatformScheduler` (`background_scan_scheduler.dart:146-162`). Build only the gaps.
+- R-2: Register plugins in the background engine: `AppDelegate.swift` calls
+  `WorkmanagerPlugin.setPluginRegistrantCallback` so sqflite, secure storage and notifications exist in the
+  background isolate (`WorkmanagerPlugin.swift:36,56-64,349,383`). Proven by the first device run's log, before the
+  7-day window starts.
+- R-3: Keep the interval: `AppDelegate.swift:26-27` registers with no earliest begin, and
+  `registerLaunchHandlerOnce` (`WorkmanagerPlugin.swift:880-888`) keeps that registration, so every later run is
+  rescheduled with no earliest begin (:513). Fix so the user's "Scan every" value is the earliest begin of every
+  run, including reschedules after a run and after a change in Settings.
+- R-4: An `IosBackgroundScanScheduler` behind the existing `BackgroundScanScheduler` interface: schedule, cancel,
+  reschedule on interval change, and `Workmanager().initialize` on iOS (`main.dart:352-362` runs it only for
+  `workManager` today).
+- R-5: (q35 = a) One iOS run covers the enabled accounts in round-robin order, one account per run, inside a
+  time box below the iOS limit (budget constant named, value from the device measurement in R-9, starting at 25 s).
+  The account whose turn it is gets a scan; the next run starts at the next account. A run stopped by the time box
+  records "stopped at time limit" for that account and the account is retried first next run. Gmail's
+  `gmail_history_id` still moves only on a completed scan (`email_scanner.dart:1196-1215`).
+- R-6: Declared exceptions (ADR-0042, ADR-0050 Exception 1): (a) one BGTask id for all accounts versus Android's
+  per-account unique work (`background_scan_scheduler.dart:447-455`); (b) the time box and round-robin;
+  (c) the interval is a floor, not a schedule. Each is a `PlatformCapabilities` getter with a test of each answer.
+- R-7: Settings > Background, on iOS, shows a warning when Background App Refresh is off for the app
+  (`hasBackgroundRefreshSetting` capability proposed at ADR-0050:77-79). Text: "Background App Refresh is off for
+  this app. Turn it on in iPhone Settings > General > Background App Refresh, or background scans will not run."
+  A button "Open Settings" opens the app's settings page. Windows and Android do not show it (the capability is
+  false).
+- R-8: Every iOS background launch writes one line to the diagnostic log (context `worker/ios`): launch time,
+  account, result (completed, stopped at time limit, skipped with reason, failed with reason), elapsed ms. Same
+  shape as the Android `worker/android` lines (`android_background_scan_worker.dart:125-127,411-413,561-575`).
+- R-9: 7-day observation on the iPhone, locked and on a charger: two Gmail accounts and one IMAP account. Record per
+  day: launches, completed scans, time-limit stops, failures, and whether Gmail renewed while locked
+  (`renewsGmailWithStoredRefreshToken`, ADR-0050:66-69). The log is pulled by Harold through the Files app
+  (export folder) and read by Claude.
+- R-10: Decide `BGContinuedProcessingTask` (iOS 26) for keeping a MANUAL scan alive when the user leaves the app:
+  read Apple's page in the same turn, quote it, and record the decision in ADR-0050. Implementing it is a backlog
+  card if the decision is yes.
+- R-11: Amend ADR-0050 (Exception 1 text to match q35, the two plugin defects, the measured numbers); fix the
+  stale "Sprint 82" text at ADR-0050:8-9, `background_scan_scheduler.dart:152-154`,
+  `platform_capabilities.dart:271-274`, `AppDelegate.swift:9`.
+
+**Affected components / files**: `mobile-app/ios/Runner/AppDelegate.swift`;
+`lib/core/services/background_scan_scheduler.dart`; `lib/core/platform/platform_capabilities.dart`;
+`lib/main.dart:352-362,594-596`; new `lib/core/services/background_scan_ios_worker.dart` (mirrors the Windows and
+Android workers); `lib/core/services/background_scan_core.dart` (time-box parameter); `lib/ui/screens/
+settings_screen.dart` (warning row); `docs/adr/0050-ios-parity-exceptions.md`; `docs/ARCHITECTURE.md`.
+
+**Existing abstraction checked**: `BackgroundScanScheduler` (factory at `background_scan_scheduler.dart:146`),
+`PlatformCapabilities`, `BackgroundScanCore.scanAccount` / `completeAccount` (`background_scan_core.dart:99`) --
+the iOS worker CALLS the core; it does not copy it.
+
+**Existing code reused**: `BackgroundScanCore` -- the new worker calls it (grep: `BackgroundScanCore(`);
+`DiagnosticLogger` for R-8; `BackgroundScanEnabler` for the Settings switch path.
+
+**Existing behavior relied on**: the core's spacing and budget are 5 min and 6 min (`background_scan_core.dart:
+302,306`) -- the iOS path passes its own time box and must not inherit these.
+
+**Port of existing code**: N/A -- new iOS worker that calls the shared core; no code is translated.
+
+**Callers of any guard being changed**: the scheduler factory's `bgAppRefresh` branch (only caller: `main.dart:
+594-596`); `BackgroundScanEnabler` result `unsupported` (callers: `settings_screen.dart:1603-1638`) -- iOS now
+returns `enabled`; Windows and Android unchanged.
+- Tooling that launches or kills the same executable: N/A -- iOS only; no Windows runner or build script change.
+- Sibling sites left unchanged: Android per-account scheduling (`background_scan_scheduler.dart:447-455`) and the
+  Windows Task Scheduler block (`main.dart:374`) -- unchanged because the iOS branch is selected by
+  `backgroundScanMechanism == bgAppRefresh` (`platform_capabilities.dart:145-152`).
+- Catches between any NEW throw (or early exit) and the code meant to handle it: the time-box stop -- listed at
+  completion with file:line for each catch in `BackgroundScanCore` and the scanner's per-folder catch.
+
+**User-reachable control**: Settings > Background > "Enable background scanning" switch and "Scan every" (existing),
+plus the new Background App Refresh warning with "Open Settings" (iOS only).
+
+**Signal fires on**: Fires when iOS reports `backgroundRefreshStatus` is not `available` for the app; on DEV data
+N/A (iOS only, no DEV data source), checked on the iPhone with the switch off and on. Inputs that mean "could not
+check": the status call fails or returns an unknown value; for these it shows nothing (no warning).
+
+**Scan-mode reach**: both -- the background worker honors each account's scan mode through
+`SettingsStore.getEffectiveScanMode`; live-only paths tested by: `background_scan_ios_worker_test` (live-mode case).
+
+**Observable behavior -- before / after**: BEFORE: on iPhone, turning on background scanning shows "Background
+scanning is on, but this device cannot run background scans." and no scan runs. AFTER: the switch turns on
+without that message; scans run while the phone is locked (as often as iOS allows, not more often than "Scan
+every"); a warning row appears when Background App Refresh is off.
+
+**Parity (ADR-0042)**: same Settings controls, same core scan, same result records and log line shape on all three.
+Declared exceptions R-6 (a)-(c) and R-7 (iOS-only warning), each with a capability getter and both-answer tests.
+
+**Dependencies / blockers**: q35 answer; a test iPhone (q38); Task 1 (build-number input) before upload 1.
+
+**Non-functional requirements**:
+- Account-scoping: round-robin order and per-account results keyed by account id.
+- Platform: all forks through `PlatformCapabilities`; no `Platform.is*` outside `host_platform.dart:18-20`.
+- Diagnostic line: reaches the file before the iOS run ends: flushed before `setTaskCompleted`; with the log off:
+  not computed; a failed read inside it: writes "state unavailable: <error type>".
+
+**Acceptance criteria**:
+- AC-1: on the iPhone, a background run with the app closed completes one account scan and writes its R-8 line
+  (log excerpt recorded).
+- AC-2: after a run, the next run is scheduled with earliest begin = "Scan every" (log line with the requested
+  date, from R-3).
+- AC-3: 7-day table (R-9) recorded in this card: launches per day, completed, time-limit stops, failures, Gmail
+  renewal while locked yes/no.
+- AC-4: Given Background App Refresh is off for the app, When Settings > Background opens on iPhone, Then the R-7
+  warning and "Open Settings" show; on Windows and Android they never show.
+- AC-5: ADR-0050 amended and the four stale "Sprint 82" sites fixed (grep "Sprint 82" in those files = 0).
+
+**Tests to write**:
+- T-1 (AC-2, R-3, R-4) -- TEST-UNIT `test/unit/core/services/background_scan_scheduler_ios_test.dart`: schedule,
+  reschedule and cancel pass the interval as the earliest begin.
+- T-2 (R-5) -- TEST-UNIT `test/unit/core/services/background_scan_ios_worker_test.dart`: round-robin order,
+  time-box stop records "stopped at time limit" and retries that account first, live and read-only modes.
+- T-3 (R-6, R-7) -- TEST-UNIT `test/unit/core/platform/platform_capabilities_test.dart`: each new getter, each
+  platform's answer.
+- T-4 (AC-4) -- TEST-WIDGET `test/widget/settings_background_refresh_warning_test.dart`: warning shown only when the
+  capability is true and the status is off; nothing on "could not check".
+- T-5 (AC-1, AC-3) -- device run on the iPhone (TestFlight upload 1), read from the pulled log.
+
+**Definition of Done**: default task-level DoD PLUS: each new test mutation-checked; the 7-day table recorded; the
+Gmail-renewal result surfaced to Harold as a Class 2 decision if renewal fails while locked.
+
+**Model**: Fable/Opus -- *why not the cheaper tier*: native iOS plugin-registration and scheduling defects across
+Swift and Dart, a time-boxed design that amends an accepted ADR, and a 7-day device result to interpret.
+**Delegation checklist included in the sub-agent prompt**: N/A (session model)
+**Executed-by**: (filled at completion)
+**Step-types**: NATIVE-IOS, SVC-EDIT, UI-MOVE, TEST-UNIT, TEST-WIDGET, DOCS
+**Est-Effort**: 240-360m (re-estimated from 120-240m, Phase 3.2.2.2: research found the plugin-registration and
+interval defects, no iOS scheduler, and no slice cursor) plus the 7-day window
+_**Risk & rollback**_: iOS may launch rarely or never in 7 days -> the result is still recorded and decides the help
+text (F67d); rollback: the capability getter returns `unsupported` again (one line), restoring today's behavior.
+_**Decision-class interrupts**_: q35 (Class 1, before approval); Gmail renewal while locked fails -> Class 2, surface
+with the 7-day result.
+
+---
+
+### Task 3 -- F383: Scan notifications on the iPhone, same as Windows and Android (Priority 30)
+
+**Value**: This enables the scan-complete notification and its permission prompt on the iPhone, which today has
+neither.
+
+**Requirements**:
+- R-1: Audit first: `flutter_local_notifications` 22.3.2 supports iOS (`IOSFlutterLocalNotificationsPlugin`); the
+  UNUserNotificationCenter delegate is already set (`AppDelegate.swift:19`); `notificationDelivery` returns
+  `iosAlert` and `requestsNotificationPermissionAtRuntime` is true for mobile (`platform_capabilities.dart:267,
+  276-282`). Build only the gaps below.
+- R-2: Add Darwin initialization settings to `scan_complete_notifier.dart:156-164` with all three
+  `request*Permission` flags false, so no prompt appears at startup.
+- R-3: The permission prompt appears when the user turns on background scanning (the same moment as Android):
+  `BackgroundScanEnabler.requestNotificationPermissionIfNeeded` (`background_scan_enabler.dart:58-65`) resolves the
+  iOS implementation too. A denied permission shows the same text Android shows today (re-used, not copied).
+- R-4: The iOS notification has the same title and body as Android (the rich body, not the Windows plain body):
+  replace the `_isAndroid` choice (`scan_complete_notifier.dart:132-134`) with a capability.
+- R-5: Tapping the notification opens the same screen as on Android: `notification_tap_handler.dart:103-107`
+  returns true for iOS.
+- R-6: `_pluginShow` checks "notifications enabled" on iOS as on Android (`scan_complete_notifier.dart:381-395`).
+- R-7: Background notifications post from the iOS worker (Task 2) after a run with results, matching ADR-0048.
+
+**Affected components / files**: `lib/core/services/scan_complete_notifier.dart`,
+`lib/core/services/background_scan_enabler.dart`, `lib/core/services/notification_tap_handler.dart`,
+`lib/core/platform/platform_capabilities.dart`, `docs/adr/0050-ios-parity-exceptions.md` (notification text).
+
+**Existing abstraction checked**: `PlatformCapabilities.notificationDelivery`,
+`requestsNotificationPermissionAtRuntime` -- reused; a new getter only if R-4 needs one (`notificationBodyStyle`).
+
+**Existing code reused**: Android permission-denied text and flow in `background_scan_enabler.dart` -- called, not
+copied (grep: `requestNotificationPermissionIfNeeded`).
+
+**Existing behavior relied on**: the tap handler returns false for iOS -- verified at
+`notification_tap_handler.dart:103-107`.
+
+**Callers of any guard being changed**: `_isAndroid` (`scan_complete_notifier.dart:132-134`) -- callers listed at
+completion with what each now does on Windows, Android and iOS.
+- Sibling sites left unchanged: Windows plain-body path -- kept for Windows by the new capability answer.
+
+**User-reachable control**: Settings > Background > "Enable background scanning" (prompt on first turn-on); the
+notification itself in Notification Center; tap opens the results screen.
+
+**Scan-mode reach**: both; live-only paths tested by: `scan_complete_notifier_ios_test` (live-mode body case).
+
+**Observable behavior -- before / after**: BEFORE: iPhone never asks for notification permission and shows no scan
+notification. AFTER: turning on background scanning asks once; after a scan with results, a notification with the
+same text as Android appears; tapping it opens the same screen.
+
+**Parity (ADR-0042)**: same text, same trigger, same tap target on all three. Exceptions: Windows keeps its plain
+body (existing); iOS prompt timing equals Android's (no exception).
+
+**Dependencies / blockers**: Task 2 (background runs post R-7).
+
+**Acceptance criteria**:
+- AC-1: Given a fresh iPhone install, When the user turns on background scanning, Then the iOS permission prompt
+  appears once and not at app start.
+- AC-2: after a manual scan and after a background run with results, the iPhone shows a notification whose text
+  matches the Android text for the same counts (screenshot plus the test).
+- AC-3: tapping it opens the same screen as Android.
+
+**Tests to write**:
+- T-1 (AC-2, R-4, R-6) -- TEST-UNIT `test/unit/core/services/scan_complete_notifier_ios_test.dart`.
+- T-2 (AC-1, R-3) -- TEST-UNIT `test/unit/core/services/background_scan_enabler_test.dart` (iOS case).
+- T-3 (AC-3) -- TEST-UNIT `test/unit/core/services/notification_tap_handler_test.dart` (iOS case).
+- T-4 -- device check on the iPhone with TestFlight upload 1.
+
+**Definition of Done**: default task-level DoD PLUS: each new test mutation-checked.
+
+**Model**: Sonnet -- *why not the cheaper tier*: a permission flow and a capability change across four shared
+services with platform branches.
+**Delegation checklist included in the sub-agent prompt**: yes
+**Executed-by**: (filled at completion)
+**Step-types**: SVC-EDIT, TEST-UNIT
+**Est-Effort**: 120-240m
+
+---
+
+### Task 4 -- F384: file_picker without the camera and photo purpose strings (Priority 40)
+
+**Value**: This removes the camera and photo-library purpose strings that the app does not use, which an App Store
+reviewer can question.
+
+**Requirements**:
+- R-1: Facts (read 2026-12-13): `file_picker` 8.3.7 is used for YAML export (`saveFile`,
+  `yaml_import_export_screen.dart:72-79`), YAML import (`pickFiles(FileType.any)`, :749-751) and the CSV export
+  folder (`getDirectoryPath`, `settings_screen.dart:1564`); no media `FileType` is used. Its Swift Package Manager
+  manifest hard-codes `PICKER_MEDIA` and depends on DKImagePickerController. In 12.0.0 that dependency chain was
+  removed ("Removed DKImagePickerController / DKPhotoGallery dependency chain", pub.dev changelog); 13.6.3's
+  `file_picker_darwin/Package.swift` has no media defines, but the photo-library picker is still built in.
+- R-2: (q37 = a) Upgrade `file_picker` 8.3.7 -> 13.6.3 on all three platforms; adapt the three call sites to the
+  13.x API; keep behavior identical on Windows and Android.
+- R-3: Remove `NSCameraUsageDescription` and `NSPhotoLibraryUsageDescription` (Info.plist:54,56, added in
+  c62d6eac).
+- R-4: The test is Apple's: TestFlight upload 2 with the strings removed. If Apple raises ITMS-90683 again, restore
+  the two strings in the same task and surface the fallback (q37 option b) as a new decision; do not switch
+  packages without Harold.
+- R-5: Minimum iOS version: 13.x needs iOS 14.0; the project is at 15.0 (`project.pbxproj`) -- no change.
+
+**Affected components / files**: `mobile-app/pubspec.yaml`, `pubspec.lock`,
+`lib/ui/screens/yaml_import_export_screen.dart`, `lib/ui/screens/settings_screen.dart`,
+`mobile-app/ios/Runner/Info.plist`.
+
+**Existing behavior relied on**: no media picker is used -- verified by grep of `FileType.` in `lib/` (research
+2026-12-13: only `custom` and `any`).
+
+**Old name search**: N/A -- the package name stays `file_picker`; only its version changes.
+
+**Port of existing code**: N/A -- version upgrade, not a port.
+
+**Callers of any guard being changed**: N/A -- no guard changes.
+
+**User-reachable control**: Settings > Import/Export (YAML) "Export rules", "Export safe senders", "Import";
+Settings > CSV export folder "Choose folder" -- all unchanged in look.
+
+**Scan-mode reach**: N/A -- no scan code changes.
+
+**Observable behavior -- before / after**: BEFORE and AFTER the same on all three platforms (same dialogs, same
+files). The only change: the iPhone app no longer declares camera and photo access.
+
+**Parity (ADR-0042)**: one package, one code path on all three; no new exception.
+
+**Dependencies / blockers**: q37 answer (dependency change needs Harold's approval).
+
+**Acceptance criteria**:
+- AC-1: `flutter test` green; export, import and folder choice work on Windows (WinWright or manual) and Android
+  (emulator) as before.
+- AC-2: TestFlight upload 2 is accepted with no ITMS-90683 email (Harold confirms) and Info.plist has 0
+  `*UsageDescription` keys for camera and photos.
+- AC-3: export and import work on the iPhone (Files app shows the exported YAML; import reads it back).
+
+**Tests to write**:
+- T-1 (AC-1) -- existing `test/widget/yaml_import_export_screen_test.dart` and settings tests, updated to the 13.x
+  API; a test that fails if a media `FileType` is used (policy, `test/policy/file_picker_media_test.dart`).
+- T-2 (AC-2, AC-3) -- device check with TestFlight upload 2.
+
+**Definition of Done**: default task-level DoD PLUS: Empty-input case: `file_picker_media_test` on a file with no
+`FileType` use passes and reports how many files it read.
+
+**Model**: Sonnet -- *why not the cheaper tier*: a five-major-version upgrade of a plugin used on three platforms.
+**Delegation checklist included in the sub-agent prompt**: yes
+**Executed-by**: (filled at completion)
+**Step-types**: SVC-EDIT, UI-MOVE, TEST-WIDGET
+**Est-Effort**: 90-180m
+_**Risk & rollback**_: an API change breaks Windows or Android export -> AC-1 before upload; rollback: revert the
+version and Info.plist in one commit.
+
+---
+
+### Task 5 -- F67d: App Store readiness and submission (Priority 12)
+
+**Value**: This enables public App Store users, after Apple's review.
+
+**Requirements**:
+- R-1: Audit first: `PrivacyInfo.xcprivacy` already exists (F345, 1bdc8018): tracking false, no collected data,
+  `NSPrivacyAccessedAPICategoryFileTimestamp` with `C617.1`. 13 plugins ship their own manifest; battery_plus 5.0.3
+  and connectivity_plus 5.0.2 do not. Read the privacy report of a real archive (from the `ios.yml` archive step's
+  artifact, or Xcode's report if a Mac is available; record which) and add any missing required-reason entry.
+- R-2: In-app privacy policy link, the same on all three platforms: Settings > "Privacy & Logging" gets a row
+  "Privacy policy" that opens `https://myemailspamfilter.com/legal/PRIVACY_POLICY.html` in the browser (Apple
+  guideline 5.1.1(i): a link in the app and in App Store Connect; F295 Q5).
+- R-3: `docs/legal/PRIVACY_POLICY.md` and `docs/index.html:6` name iPhone and iPad beside Windows and Android; the
+  policy text covers the iOS facts (no data collected, on-device processing, keychain storage). US English check of
+  all customer-facing text changed.
+- R-4: App Privacy answers prepared for Harold to enter: "Data Not Collected", with the reasoning from ADR-0030 and
+  F295 Q5 (an inference, not an Apple ruling -- say so). ADR-0030 gains an iOS / App Privacy section.
+- R-5: App Store listing text in `docs/store-assets/ios/LISTING_COPY.md`: name, subtitle, description, keywords,
+  support URL, privacy URL, age-rating answers, review notes. Background scanning is described as running "when
+  iOS allows" without a platform caveat elsewhere (ADR-0042 caveat rule), using Task 2's measured result.
+- R-6: App Review sign-in path: review notes give an IMAP (AOL) demo account path and Demo Mode; Gmail consent is
+  in Testing (F301, ADR-0029). Read guideline 2.1 in the same turn and quote what it requires for demo access.
+- R-7: Release notes `docs/store-assets/RELEASE_NOTES_<version>_ios.md` (ADR-0043 shape).
+- R-8: (q40 = a) Harold submits upload 2 for App Review with "manual release"; Claude records the submission and
+  the result in `STORE_VERSION_STATUS.md`.
+
+**Affected components / files**: `lib/ui/screens/settings_screen.dart` (privacy row),
+`mobile-app/ios/Runner/PrivacyInfo.xcprivacy` (if R-1 finds a gap), `docs/legal/PRIVACY_POLICY.md`,
+`docs/index.html`, `docs/adr/0030-*.md`, new `docs/store-assets/ios/`, `docs/STORE_VERSION_STATUS.md`.
+
+**Existing code reused**: `url_launcher` (already a dependency) through the app's existing open-link helper (named
+at completion; grep `launchUrl(`).
+
+**Existing behavior relied on**: no privacy link exists in the app -- verified by grep of `lib/` for
+`PRIVACY_POLICY` and `myemailspamfilter.com` (0 hits, 2026-12-13); F295 Q5 said otherwise and is corrected.
+
+**User-reachable control**: Settings > Privacy & Logging > "Privacy policy" (all three platforms).
+
+**Observable behavior -- before / after**: BEFORE: no privacy link anywhere in the app. AFTER: Settings > Privacy &
+Logging shows "Privacy policy"; tapping it opens the policy page in the browser.
+
+**Parity (ADR-0042)**: the privacy row is identical on all three. iOS-only artifacts (privacy manifest, App Privacy
+answers) are store requirements, not app behavior differences.
+
+**Dependencies / blockers**: Task 2 result for the background-scan text; Task 4 (upload 2 carries it); Task 6 for
+the iPhone and iPad images; q39, q40; Harold's App Store Connect entries and submission.
+
+**Acceptance criteria**:
+- AC-1: the archive privacy report is read and every required-reason category it lists is in an app or plugin
+  manifest (list recorded).
+- AC-2: Given any platform, When the user taps Settings > Privacy & Logging > Privacy policy, Then the browser opens
+  the policy URL (widget test plus one manual tap per platform).
+- AC-3: policy and index name all four device kinds; no British spelling in changed customer-facing text.
+- AC-4: `docs/store-assets/ios/` holds the listing copy, App Privacy answers and review notes; Harold has entered
+  them and submitted (his confirmation recorded with the date).
+
+**Tests to write**:
+- T-1 (AC-2) -- TEST-WIDGET `test/widget/settings_privacy_link_test.dart`: the row exists and calls the launcher
+  with the policy URL.
+- T-2 -- extend `test/policy/` with an iOS listing test mirroring `play_listing_assets_test.dart` (copy present,
+  length limits read from Apple's page in the same turn, images named).
+
+**Definition of Done**: default task-level DoD PLUS: Empty-input case: the iOS listing test reports PENDING, not
+pass, when an image is missing.
+
+**Model**: Sonnet -- *why not the cheaper tier*: store-policy reading with quotes, customer-facing text, and one UI
+row on three platforms.
+**Delegation checklist included in the sub-agent prompt**: yes
+**Executed-by**: (filled at completion)
+**Step-types**: DOCS, UI-MOVE, TEST-WIDGET, RELEASE
+**Est-Effort**: 180-300m plus Apple's review time
+_**Risk & rollback**_: App Review rejects -> the rejection text decides a fix card; manual release means nothing goes
+public until Harold releases.
+
+---
+
+### Task 6 -- F386: Refresh store listing screenshots on all three stores (Priority 30)
+
+**Value**: This makes each store listing show the app that users install.
+
+**Requirements**:
+- R-1: Size rules, quoted 2026-12-13. Microsoft (learn.microsoft.com ".../msix/screenshots-and-images", updated
+  2026-08-24): "Desktop 1366 x 768 pixels or larger. Supports 4K images (3840 x 2160)"; ".png"; up to 10. Play
+  (ASSET_SPEC.md, accepted 2026-09-08): each side 320-3840 px; 1080 x 2340 accepted. Apple (screenshot
+  specifications page, from a fetch summary -- re-read in the same turn before capture): iPhone large display
+  1260x2736, 1290x2796 or 1320x2868; iPad 13-inch set required if the app runs on iPad.
+- R-2: Windows: 7 images, 1920 x 1080 or the existing 1920 x 1020 window size (both meet the rule), from a
+  prod-mode build in Demo Mode, light theme (Windows set to light for the capture and restored after; the app
+  follows the system theme, `main.dart:708`), no `[DEV]`, no real mail. Prod data folder backed up before and
+  restored after. New `docs/store-assets/windows/ASSET_SPEC.md` with the slot list (today inferred from file names).
+- R-3: Play: 5 images from a signed release build on the `pixel34_updated` AVD in Demo Mode, light theme. Slot 3
+  stays the results screen filtered to "No rule" (ASSET_SPEC.md:63-78) unless the current Demo Mode reaches the
+  Review No Rule Items screen with items; check first.
+- R-4: iPhone and iPad sets (q38, q39): captured as answered there, in Demo Mode, light theme, at an R-1 size.
+  New `docs/store-assets/ios/ASSET_SPEC.md`.
+- R-5: Windows gate: `test/policy/windows_listing_assets_test.dart` mirroring the Play gate (7 named files, PNG,
+  each side at least 1366 x 768, no alpha).
+- R-6: Review each image at full size for real addresses, subjects, `[DEV]` and personal data before commit.
+
+**Affected components / files**: `docs/store-assets/windows/*`, `docs/store-assets/android/phone_0*.png`,
+`docs/store-assets/android/ASSET_SPEC.md`, new `docs/store-assets/ios/`, new
+`mobile-app/test/policy/windows_listing_assets_test.dart`.
+
+**Existing code reused**: the Play gate's PNG header reader (`play_listing_assets_test.dart:59`) -- moved to a
+shared test helper and called by both gates, not copied.
+
+**User-reachable control**: N/A -- listing images only.
+
+**Observable behavior -- before / after**: BEFORE: listings show 0.5.7 (Windows) and 2026-09 (Play) screens; no iOS
+listing. AFTER: all three listings show the current app.
+
+**Parity (ADR-0042)**: the same slots and story on all three stores; sizes differ by store rule only.
+
+**Dependencies / blockers**: Tasks 2-5 (the images show the sprint's screens; capture after upload 2); q38, q39.
+
+**Acceptance criteria**:
+- AC-1: the Windows and Play gates are green with the new images; the iOS gate (Task 5 T-2) is green.
+- AC-2: the R-6 review is recorded per image (file, checked yes).
+- AC-3: Harold uploads the Windows and Play sets (listing-only) and enters the iOS sets in App Store Connect.
+
+**Tests to write**:
+- T-1 (AC-1) -- TEST-UNIT `test/policy/windows_listing_assets_test.dart`.
+
+**Definition of Done**: default task-level DoD PLUS: Empty-input case: `windows_listing_assets_test` with the folder
+empty reports PENDING for all 7, never pass; mutation-check the gate (a 1366 x 767 image is flagged).
+
+**Model**: Sonnet -- *why not the cheaper tier*: driving three capture paths with data-safety steps (prod backup and
+restore, theme restore).
+**Delegation checklist included in the sub-agent prompt**: N/A (session model; WinWright and the emulator are driven
+interactively)
+**Executed-by**: (filled at completion)
+**Step-types**: DOCS, TEST-UNIT, NATIVE-WIN
+**Est-Effort**: 120-210m
+_**Risk & rollback**_: prod data touched by the capture build -> backup verified before launch, restore verified after
+(file count and size); a theme left changed -> restore step checked.
+
+---
+
+### Task 7 -- F366: Android vitals memory check before 2027-02-01 (Priority 42)
+
+**Value**: This prevents a Play visibility penalty from a memory threshold that nobody checked before the deadline.
+
+**Requirements**:
+- R-1: Harold sends two Play Console screenshots: Android vitals > Memory, and App bundle explorer for versionCode
+  26 (the first bundle built with AGP 9.0.1).
+- R-2: Record the values, dated, in `docs/STORE_VERSION_STATUS.md` "Android vitals memory check (F366)". A value
+  within 20 percent of a threshold (Play answer 17492799, re-read in the same turn) opens a fix card.
+- R-3: If Memory still reads "Not enough data" (closed test only), record that and keep a dated remainder that
+  names the deadline; the card closes only with a reading or with Harold's decision recorded.
+- R-4: Equivalent checks on the other platforms: Partner Center Health report and App Store Connect / TestFlight
+  metrics -- read if they exist for this app, else recorded "none available" with the screen named.
+
+**Affected components / files**: `docs/STORE_VERSION_STATUS.md`, `docs/ALL_SPRINTS_MASTER_PLAN.md`.
+
+**Parity (ADR-0042)**: the check is per store; R-4 covers the other two.
+
+**Dependencies / blockers**: Harold's screenshots.
+
+**Acceptance criteria**:
+- AC-1: values (or "Not enough data") and the bundle explorer numbers recorded with the date; threshold comparison
+  written.
+
+**Tests to write**: N/A -- console reading, no code.
+
+**Definition of Done**: None -- default DoD only (no code).
+
+**Model**: Haiku -- reading two screenshots and recording numbers.
+**Delegation checklist included in the sub-agent prompt**: N/A (screenshots arrive in the session)
+**Executed-by**: (filled at completion)
+**Step-types**: DOCS
+**Est-Effort**: 20-30m
+
+---
+
+### Task 8 -- F380: Close-out check that every fix task added after 5.1.2 ran the own-diff check (Priority 44)
+
+**Value**: This prevents a late fix from skipping the own-diff check, which let two Sprint 87 7.7.1 findings through.
+
+**Requirements**:
+- R-1: One place for the line (the docs disagree today: `SPRINT_EXECUTION_WORKFLOW.md:993` and
+  `SPRINT_CHECKLIST.md:108` put it on each task's card; Sprint 87 used one plan line at `SPRINT_87_PLAN.md:1002`).
+  Chosen: on each card, `**Own-diff check (5.1.2 classes 6 and 3)**: <result>`, because the gate already reads card
+  lines (check 3d-4) and a card cannot be missed by a plan-level line. A fix with no card keeps the Manual
+  Validation section line. Both docs say the same afterwards.
+- R-2: Template field `**Added after 5.1.2**: yes` in `SPRINT_PLANNING.md`.
+- R-3: `verify-closeout-complete.py` new check: every card with `Added after 5.1.2: yes` has an
+  `Own-diff check (5.1.2 classes 6 and 3)` line with a result (not template text, not bare N/A), using the
+  existing `card_result_lines()` / `card_value_problem()` helpers (`:407,441`).
+- R-4: Hook cases: block (marked card, no line), allow (marked card, line with result), empty input (a plan with a
+  marked card and an unreadable or empty own-diff line BLOCKS), plus "the check did not run" when no card heading is
+  found. Fixtures under `.claude/hooks/test-cases/fixtures/`. `python .claude/hooks/run-test-cases.py` green.
+- R-5: Mutation-check the check with `scripts/mutation-test.py`.
+
+**Affected components / files**: `.claude/hooks/verify-closeout-complete.py`, `.claude/hooks/test-cases/closeout/`,
+`.claude/hooks/test-cases/fixtures/`, `docs/SPRINT_PLANNING.md`, `docs/SPRINT_EXECUTION_WORKFLOW.md:993`,
+`docs/SPRINT_CHECKLIST.md:108`.
+
+**Existing abstraction checked**: `card_result_lines`, `card_value_problem`, `TASK_CARD` (`:78,407,441`) -- reused.
+
+**Existing code reused**: the 3d-4 helpers above -- the new check calls them.
+
+**Parity (ADR-0042)**: N/A -- tooling only.
+
+**Dependencies / blockers**: None.
+
+**Acceptance criteria**:
+- AC-1: close-out blocks a plan where a marked card has no own-diff line; allows it with a result line; blocks on
+  empty input; the hook suite is green (case counts recorded).
+- AC-2: the mutation run reports KILLED for the new check.
+
+**Tests to write**:
+- T-1 (AC-1) -- HOOK cases `violation-25-own-diff-missing`, `allow-14-own-diff-recorded`,
+  `violation-26-own-diff-empty`.
+
+**Definition of Done**: default task-level DoD PLUS: Empty-input case: `violation-26-own-diff-empty`.
+
+**Model**: Sonnet -- *why not the cheaper tier*: a gate change whose failure path must be proven (empty input,
+mutation).
+**Delegation checklist included in the sub-agent prompt**: yes
+**Executed-by**: (filled at completion)
+**Step-types**: HOOK, DOCS
+**Est-Effort**: 60-90m
+
+---
+
+## Start of sprint (carried from the stub)
+
+- 0.26.1: Play live to testers; Windows in certification (Harold, 2026-12-13 22:35). iOS TestFlight not uploaded for
+  0.26.1 (TestFlight already held 0.26.1 (26)).
+- **3.7.0b version bump**: the scope contains `feat` cards, so MINOR: 0.26.1 -> 0.27.0 (pubspec `version` and
+  `msix_config.msix_version`), provisional release notes for Windows, Play and (new) iOS, and
+  `STORE_VERSION_STATUS.md` "Last uploaded to Play" -> versionCode 26. Build number `+27`.
+- **3.3.1 CodeQL first run (q31)**: the draft PR into develop is the first run of `codeql.yml`; four Analyze jobs pass
+  and the CodeQL ruleset check passes, else fix before Task 1.
+
+## Carry-ins (from the stub)
+
+- Sprint 87 retro: i9 (card lines `Scan-mode reach` and `Sibling sites left unchanged`), i10 (comment-analyzer at
+  7.7.1), i11 (task-clock 6-hour warning), i12 (`Reaches:` on every MV step) are live. i8 and i5 are tracked.
+- Manual Validation carried from Sprint 87: none.
+
+## Architecture Impact Check (3.6.1)
+
+- ADR-0050: amended (Task 2 R-11; Task 3 notification text).
+- ADR-0030: iOS / App Privacy section (Task 5 R-4).
+- ADR-0042: no change; every exception declared per its rules.
+- ARCHITECTURE.md: iOS background worker and scheduler (Task 2).
+- ARSD.md: checked at Task 2 completion for the background-scan requirement wording.
+
+## Phase 3 checklist status (2026-12-13)
+
+- 3.1 Sprint number: 88. DONE.
+- 3.2 Scope: Harold, Phase 8.4. DONE.
+- 3.2.1 `SPRINT_87_SUMMARY.md`: exists. DONE.
+- 3.2.2 this plan. DONE (draft).
+- 3.2.2.1 branch-state check: each card's audit-first R-1 records what is already true (research 2026-12-13).
+- 3.2.2.2 re-estimate: Task 2 120-240 -> 240-360m (stated on the card); Task 5 150-240 -> 180-300m (privacy link
+  and policy update found missing); Task 6 60-90 -> 120-210m (three stores, Windows gate).
+- 3.3.1 draft PR: created with this plan.
+- 3.4 cards: created for Tasks 1-8.
+- 3.6.1: above.
+- 3.7: waiting for Harold's approval and q35-q40.
+- Phase 2: `dart pub outdated` -- `js` 0.6.7 discontinued (transitive); no advisories. `file_picker` 8.3.7 vs
+  13.6.3 handled by Task 4.
+
+## Manual Validation (Phase 5.3) -- written at Phase 5
+
+- **Standing facts (Harold)**: none yet this sprint.
