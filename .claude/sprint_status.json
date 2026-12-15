@@ -1,16 +1,16 @@
 {
     "_description": "Sprint status file that persists across context compaction. Update after each phase/sub-phase completion.",
-    "_last_updated": "2026-12-13 23:27",
+    "_last_updated": "2026-12-15 08:39",
     "_usage": "Read this file after context compaction to restore sprint approval state and progress.",
     "_staleness_note": "This file had drifted 15 sprints (last updated at Sprint 35, 2026-04-19) before being refreshed at Sprint 50 close-out. It is a Phase 7.7 checklist item -- update it at every sprint close-out, not opportunistically.",
     "current_sprint": {
         "number": 88,
         "branch": "feature/20261212_Sprint_88",
-        "status": "Phase 3.7 Plan approval -- 2026-12-13 23:27; scope selected by Harold (F67c, F383, F384, F366, F380, F378, F386, F67d); plan drafted, cards #603-#610, draft PR created; waiting for Harold's approval and q35-q40",
+        "status": "Phase 4 Execution -- 2026-12-15 08:39; plan approved by Harold (2026-12-15, q35-q40 answered 2026-12-14); 3.7.0 cards #603-#610 open; 3.7.0b bumped to 0.27.0+27; Task 1 next",
         "status_detail": "Sprint 87 cycle Phase 8. Branch opened from the Sprint 87 branch 2026-12-12 (6.6). Harold asked: close-out, then q31 = a (CodeQL advanced setup, PRs to develop only) before refinement, then the next 20 in priority order with the recommendation first, then the Microsoft Store and Google Play 0.26.1 release prep, before scope selection (pass 2).",
-        "plan_approved": false,
+        "plan_approved": true,
         "pr_number": 611,
-        "version": "0.26.1+26 (bump for Sprint 88 at its 3.7.0b)"
+        "version": "0.27.0+27 (bumped 2026-12-15 at 3.7.0b; MINOR)"
     },
     "previous_sprint": {
         "number": 87,
@@ -66,9 +66,8 @@
     ],
     "blocking_issues": [],
     "next_actions": [
-        "Phase 3.3.1: check the first codeql.yml run on the draft PR (four Analyze jobs, ruleset check).",
-        "Phase 3.7: Harold approves the plan and answers q35-q40; correct any card a non-recommended answer changes.",
-        "After approval: 3.7.0 verify cards, 3.7.0b bump 0.26.1 -> 0.27.0+27 with provisional notes, 3.7.1 PR body, then Task 1."
+        "Phase 4: execute Tasks 1-8 in plan order (Task 1 #603 F378 first), each clocked with scripts/task-clock.py.",
+        "Harold's actions during the sprint: install TestFlight builds on the iPad; two Play Console screenshots for Task 7 (F366); App Store Connect entries for Task 5."
     ],
     "next_sprint_targeted": {
         "number": 88,

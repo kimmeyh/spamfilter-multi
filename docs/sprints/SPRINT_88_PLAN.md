@@ -1,6 +1,6 @@
 # Sprint 88 Plan -- iOS background scans, notifications and App Store readiness; listing refresh; release tooling
 
-**Status**: DRAFT for Phase 3.7 approval (written 2026-12-13 23:27). Not approved.
+**Status**: APPROVED by Harold 2026-12-15 (written 2026-12-13 23:27; Phase 4 execution started 2026-12-15 08:39).
 **Branch**: `feature/20261212_Sprint_88` (opened 2026-12-12 from the Sprint 87 branch, Phase 6.6).
 **Scope selected by**: Harold, Phase 8.4, 2026-12-13: F67c, F383, F384, F366, F380, F378, F386, F67d.
 **Planner model**: Opus 5.5 (top tier, SPRINT_PLANNING.md "Activities Requiring Fable/Opus").
@@ -157,9 +157,8 @@ says "this device cannot run background scans".
   (c) the interval is a floor, not a schedule. Each is a `PlatformCapabilities` getter with a test of each answer.
 - R-7: Settings > Background, on iOS, shows a warning when Background App Refresh is off for the app
   (`hasBackgroundRefreshSetting` capability proposed at ADR-0050:77-79). Text: "Background App Refresh is off for
-  this app. Turn it on in iPhone Settings > General > Background App Refresh, or background scans will not run."
-  (Device-neutral wording, since it shows on iPhone and iPad: "Turn it on in Settings > General > Background App
-  Refresh".) A button "Open Settings" opens the app's settings page. Windows and Android do not show it (the capability is
+  this app. Turn it on in Settings > General > Background App Refresh, or background scans will not run."
+  (Device-neutral wording, because it shows on iPhone and iPad, q38 = b.) A button "Open Settings" opens the app's settings page. Windows and Android do not show it (the capability is
   false).
 - R-8: Every iOS background launch writes one line to the diagnostic log (context `worker/ios`): launch time,
   account, result (completed, stopped at time limit, skipped with reason, failed with reason), elapsed ms. Same
@@ -685,7 +684,12 @@ mutation).
 - 3.3.1 draft PR: created with this plan.
 - 3.4 cards: created for Tasks 1-8.
 - 3.6.1: above.
-- 3.7: waiting for Harold's approval and q35-q40.
+- 3.7: APPROVED by Harold 2026-12-15 ("Sprint plan approved as amended (with any comments I provided), proceed with
+  execution. All Sprint tasks and sub-tasks are approved."); q35-q40 answered 2026-12-14.
+- 3.7.0: cards #603-#610 verified open (2026-12-15).
+- 3.7.0b: 0.26.1+26 -> 0.27.0+27 (msix 0.27.0.0); provisional notes for Windows, Play and iOS; STORE_VERSION_STATUS
+  "Last uploaded to Play" and "Live on Google Play" -> 0.26.1 (versionCode 26); version gates 14/14 pass.
+- 3.7.1: PR #611 body updated to the approved plan; stays DRAFT.
 - Phase 2: `dart pub outdated` -- `js` 0.6.7 discontinued (transitive); no advisories. `file_picker` 8.3.7 vs
   13.6.3 handled by Task 4.
 
