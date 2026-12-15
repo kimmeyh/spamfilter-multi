@@ -21,7 +21,8 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### Open
 
-- (none)
+- q41. Build numbers for mid-sprint TestFlight uploads: 27.1 and 27.2 block the release upload 27 (Sprint 88 Task 1;
+  ask before TestFlight upload 1)
 
 ### Tracked (answered "e": checked against each sprint's findings at Phase 7.5)
 
@@ -309,6 +310,40 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 - **Recommendation**: 1.
 - **Answer (Harold, 2026-11-28)**: "q16. a". Read as the first option, 1: backlog card F370 added to
   `docs/ALL_SPRINTS_MASTER_PLAN.md`.
+
+### q41. Build numbers for mid-sprint TestFlight uploads: 27.1 and 27.2 block the release upload 27
+- **Asked**: Sprint 88 Task 1, 2026-12-15 (written when found; asked when TestFlight upload 1 is the next action).
+  **Status**: OPEN. Class 2 (changes the numbers in Harold's q36 answer).
+- **What it decides**: which build numbers the two Sprint 88 TestFlight uploads use, so that the release upload at
+  Phase 8 step 4c (plain `27`, q33 = a) is still accepted by Apple.
+- **Facts**:
+  - q36 = a gives mid-sprint uploads `<N>.<k>` (27.1, 27.2) and the release upload plain `27`, all for version 0.27.0.
+  - Apple, Technical Note TN2420 (https://developer.apple.com/library/archive/technotes/tn2420/_index.html, last
+    revised 2017-06-15, marked "no longer being updated"): "as you create and submit new builds for any release, the
+    build numbers you assign to them must be in ascending sequential order"; "For every new build you submit, you will
+    need to invent a new build number whose value is greater than the last build number you used (for that same
+    version)"; "For iOS apps, build numbers must be unique within each release train, but they do not need to be
+    unique across different release trains." Its sample rejection: "The build version (CFBundleVersion) '1.6095' ...
+    must be higher than the build version (CFBundleVersion) '1.6096' of the latest build within train version".
+  - So after 27.1 and 27.2 for 0.27.0, `27` is not greater than 27.2 and is expected to be rejected (inference from
+    TN2420; not tested). Step 4c would fail every cycle, the failure q36 was chosen to prevent.
+  - Under q40 = a, upload 2 is the build submitted for App Review. The release-cycle upload (step 4c) comes later.
+  - The `build_number` input built in Task 1 accepts any of the options below; only the numbers differ.
+- **Options**:
+  - a. (Recommendation) Mid-sprint uploads use `<N-1>.<k>`: for 0.27.0+27, 26.1 and 26.2; the release upload uses
+    plain `27`. Pro: keeps every outcome of q36 = a (release on the same number on every store, Play versionCodes
+    untouched, step 4c always runs); 26.x is below 27 however the parts are compared; TN2420 allows 26 to be reused in
+    the new train 0.27.0. Con: 26.1 can be misread as a 0.26.1 build (the version 0.27.0 shows beside it in
+    TestFlight).
+  - b. Keep 27.1 and 27.2; the release upload uses the next free Play number (28) and pubspec moves to +28 at release.
+    Pro: mid-sprint numbers read naturally. Con: the release build number and the Play versionCode drift apart each
+    cycle; the bump has to happen at release, not at 3.7.0b.
+  - c. Keep 27.1 and 27.2 and skip step 4c when the App Review build is already in App Store Connect. Pro: no
+    change. Con: the build released to the public is a mid-sprint build, not the build from `main`; this is the
+    Sprint 87 skip that q33 = a removed.
+- **Recommendation**: a.
+- **To fix when answered**: `docs/STORE_VERSION_STATUS.md` dev row ("27.1, 27.2"), the plan's "Upload plan" line,
+  and the q36 Answer line.
 
 ### q40. F67d: how far the App Store step goes in Sprint 88
 - **Asked**: Sprint 88 Phase 3, 2026-12-13 (plan approval). **Status**: CLOSED.

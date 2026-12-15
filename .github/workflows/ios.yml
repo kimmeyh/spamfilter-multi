@@ -27,6 +27,17 @@ on:
         description: 'Also build a signed app and upload it to TestFlight'
         type: boolean
         default: false
+      # Sprint 88 Task 1 (F378, register q36): a TestFlight upload during a
+      # sprint needs a build number Apple has not seen for this version, without
+      # moving the pubspec +N (which is also the Play versionCode). Empty = the
+      # pubspec +N, as before. Checked in ios-build, which always runs, so a bad
+      # value fails before any signed build: one to three dot-separated
+      # integers (Apple's CFBundleVersion format).
+      build_number:
+        description: 'iOS build number override, e.g. 26.1 (empty = pubspec +N)'
+        type: string
+        required: false
+        default: ''
   push:
     branches: ['feature/**']
     paths:
@@ -41,7 +52,19 @@ jobs:
       run:
         working-directory: mobile-app
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+
+      # The input reaches the shell only through env, never inside the script
+      # text, so a crafted value cannot run as a command.
+      - name: Check the build_number input
+        env:
+          BUILD_NUMBER: ${{ inputs.build_number }}
+        run: |
+          if [ -n "$BUILD_NUMBER" ] && ! printf '%s' "$BUILD_NUMBER" | grep -Eq '^[0-9]+(\.[0-9]+){0,2}$'; then
+            echo "::error::input build_number '$BUILD_NUMBER' is not one to three dot-separated integers (for example 26.1)"
+            exit 1
+          fi
+          echo "build_number input: '${BUILD_NUMBER}' (empty = pubspec +N)"
 
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
         with:
@@ -53,7 +76,15 @@ jobs:
         run: flutter pub get
 
       - name: flutter build ios (release, no codesign)
-        run: flutter build ios --release --no-codesign
+        env:
+          BUILD_NUMBER: ${{ inputs.build_number }}
+        run: flutter build ios --release --no-codesign ${BUILD_NUMBER:+--build-number=$BUILD_NUMBER}
+
+      - name: Print the version and build number of the built app
+        run: |
+          plist=build/ios/iphoneos/Runner.app/Info.plist
+          echo "CFBundleShortVersionString: $(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$plist")"
+          echo "CFBundleVersion: $(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$plist")"
 
   ios-testflight:
     name: iOS signed build and TestFlight upload
@@ -66,7 +97,7 @@ jobs:
     # Secrets are set per step, never at job level, so the third-party
     # flutter-action step never sees them (Sprint 82 security review).
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
         with:
@@ -121,10 +152,13 @@ jobs:
         run: flutter pub get
 
       # Builds the Flutter part and the Xcode project settings (version and
-      # build number come from pubspec.yaml, ADR-0043). APP_ENV=prod matches
-      # the store builds on Windows and Android.
+      # build number come from pubspec.yaml, ADR-0043, unless the build_number
+      # input overrides the build number; checked in ios-build). APP_ENV=prod
+      # matches the store builds on Windows and Android.
       - name: flutter build ios (release, prepare for archive)
-        run: flutter build ios --release --no-codesign --dart-define=APP_ENV=prod
+        env:
+          BUILD_NUMBER: ${{ inputs.build_number }}
+        run: flutter build ios --release --no-codesign --dart-define=APP_ENV=prod ${BUILD_NUMBER:+--build-number=$BUILD_NUMBER}
 
       # Automatic signing with the API key: Apple creates the distribution
       # certificate and the App Store profile in the cloud; nothing is stored
@@ -174,12 +208,16 @@ jobs:
             -authenticationKeyID "$ASC_KEY_ID" \
             -authenticationKeyIssuerID "$ASC_ISSUER_ID"
 
+      # Read from the archived app, not pubspec: with the build_number input
+      # set, pubspec's +N is not the number that was uploaded.
       - name: Print the version and build number uploaded
         run: |
-          grep -E '^version:' pubspec.yaml
+          plist="$RUNNER_TEMP/Runner.xcarchive/Products/Applications/Runner.app/Info.plist"
+          echo "CFBundleShortVersionString: $(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$plist")"
+          echo "CFBundleVersion (uploaded build number): $(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$plist")"
 
       - name: Keep the archive for 7 days
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: ios-archive
           path: ${{ runner.temp }}/Runner.xcarchive
@@ -235,7 +273,7 @@ jobs:
       # verdict from run 8.
       EXCLUDED_TESTS: 'sprint62_surfaces_test.dart'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
         with:
@@ -356,7 +394,7 @@ jobs:
 
       - name: Upload the test logs
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: ios-simulator-test-logs
           path: ${{ runner.temp }}/it-logs
@@ -381,7 +419,7 @@ jobs:
       run:
         working-directory: mobile-app
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
         with:
@@ -461,7 +499,7 @@ jobs:
 
       - name: Upload the screens
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: ios-simulator-screens-and-logs
           path: ${{ runner.temp }}/screens

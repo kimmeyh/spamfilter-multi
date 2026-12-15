@@ -2013,9 +2013,13 @@ Every cycle releases on three platforms (register q32 = b and q33 = a, Harold 20
   has shipped every cycle since Sprint 66; the earlier text here, "NOT part of this cycle today", was stale.
 - **iOS**: step 4c, `gh workflow run ios.yml --ref main -f testflight=true` (job "iOS signed build and TestFlight
   upload", about 16 minutes in CI, no Mac needed). Then Harold installs the build from TestFlight on the iPad.
-  - Apple needs a new build number for each upload. The `+N` in `pubspec.yaml` is shared with the Play versionCode,
-    and `ios.yml` has no override, so step 4c uploads the same `+N` that step 4b built. If TestFlight already holds
-    that build number (for example a build uploaded during the sprint), skip 4c for this cycle and record why.
+  - Apple needs a new build number for each upload, and within one version each must be higher than the last
+    (TN2420). The `+N` in `pubspec.yaml` is shared with the Play versionCode, so step 4c uploads the same `+N` that
+    step 4b built, with no `build_number` input. Mid-sprint TestFlight uploads use the `ios.yml` input
+    `build_number` (Sprint 88 Task 1, register q36; numbering in q41) so they do not take the release number:
+    `gh workflow run ios.yml --ref <branch> -f testflight=true -f build_number=<number>`. The input takes one to
+    three dot-separated integers; the job fails before any signed build on anything else, and prints the
+    `CFBundleVersion` it built. If TestFlight already holds the release build number, skip 4c and record why.
   - Step 4c is TestFlight only. App Store submission joins this step when F67d (privacy manifest, App Privacy
     answers, listing with iPhone screenshots, App Review) is done.
   - First cycle with this step: the Sprint 88 cycle. The Sprint 87 cycle (0.26.1) skipped it, because TestFlight

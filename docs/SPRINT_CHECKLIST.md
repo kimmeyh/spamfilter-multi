@@ -207,7 +207,8 @@ refinement step at all. The cycle below is the real sequence. Authoritative defi
       `STORE_VERSION_STATUS.md`.
 - [ ] **8.3c iOS TestFlight upload from `main`** (register q33 = a) --
       `gh workflow run ios.yml --ref main -f testflight=true`, about 16 min in CI. Harold installs it on the iPad.
-      Skip, with the reason recorded, if TestFlight already holds this `+N` build number. App Store submission
+      No `build_number` input: the release uses the pubspec `+N` (mid-sprint uploads use the input, register q36
+      and q41). Skip, with the reason recorded, if TestFlight already holds this `+N` build number. App Store submission
       joins this step when F67d is done.
 - [ ] **8.4 Backlog Refinement pass 2 -- SCOPE SELECTION**, once the submissions are in process. Selection
       only: the slate was shown at the end of 8.2.
