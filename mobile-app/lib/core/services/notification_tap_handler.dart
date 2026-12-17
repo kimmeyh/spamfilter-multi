@@ -32,8 +32,9 @@
 /// build through its manifest (`msix_config.toast_activator`), the unpackaged
 /// DEV build through the `LocalServer32` that `main.cpp`
 /// `RegisterDevToastActivator` writes. The started UI registers here and then
-/// receives the click. Not covered: iOS (the notifier has no Darwin settings
-/// yet).
+/// receives the click. iOS (F383, Sprint 88): registers like Android; a tap
+/// while the app runs reaches [handleTap]; a tap while it is closed starts
+/// it on its first route, Review No Rule Items (F135), as on Android.
 library;
 
 import 'dart:async';
@@ -92,6 +93,20 @@ class NotificationTapHandler {
       'A screen is open, so the notification did not close it. Go back to '
       'Review No Rule Items when you are done.';
 
+  /// Whether the UI process registers for taps with [delivery]: Android,
+  /// Windows and (F383) iOS; not an undecided host.
+  @visibleForTesting
+  static bool registersTaps(NotificationDelivery delivery) {
+    switch (delivery) {
+      case NotificationDelivery.androidChannel:
+      case NotificationDelivery.windowsToast:
+      case NotificationDelivery.iosAlert:
+        return true;
+      case NotificationDelivery.undecided:
+        return false;
+    }
+  }
+
   /// Registers the UI process for notification taps. Call once, after
   /// `runApp`, in the foreground process only (never the background worker).
   ///
@@ -100,15 +115,13 @@ class NotificationTapHandler {
   static Future<bool> initialize({
     required GlobalKey<NavigatorState> navigatorKey,
   }) async {
-    final delivery = PlatformCapabilities.current.notificationDelivery;
-    if (delivery != NotificationDelivery.androidChannel &&
-        delivery != NotificationDelivery.windowsToast) {
+    if (!registersTaps(PlatformCapabilities.current.notificationDelivery)) {
       return false;
     }
     try {
-      final ok = await FlutterLocalNotificationsPlugin().initialize(
-        settings: ScanCompleteNotifier.initializationSettings,
-        onDidReceiveNotificationResponse: (_) => handleTap(
+      final ok = await ScanCompleteNotifier.ensureInitialized(
+        FlutterLocalNotificationsPlugin(),
+        onTap: (_) => handleTap(
           navigator: navigatorKey.currentState,
           hasDesktopWindow: PlatformCapabilities.current.hasDesktopWindow,
           bringToFront: WindowsSystemTrayService.bringWindowToFront,

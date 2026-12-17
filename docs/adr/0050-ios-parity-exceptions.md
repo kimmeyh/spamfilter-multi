@@ -125,6 +125,14 @@ These keep user-visible parity. They are listed so that the seam's iOS answers a
 - `socketsCloseWhenBackgrounded` = true: confirmed (Apple TN2277); the "(assumed)" can be removed.
 - `requestsNotificationPermissionAtRuntime` = true: confirmed (Apple, "you must obtain permission to use them");
   the "(assumed)" can be removed.
+- **Notifications, as built (Sprint 88, F383)**: same title, same words, same trigger and same tap target as Android.
+  No prompt at startup (Darwin settings ask for nothing); the prompt comes when the user turns on background
+  scanning, the Android moment. Declared exception (delivery): the iOS body is the PLAIN body, as on Windows,
+  because the plugin sets `content.body` as plain text (flutter_local_notifications 22.3.2
+  `FlutterLocalNotificationsPlugin.m:720`) and `<s>` would show as tags; the title word carries the mode, as on
+  Windows. Scan posts have no sound (Android scan channels are Importance.low); the sign-in-needed post has sound.
+  Notifications turned off in iOS Settings make a post a logged failure, as on Android. Device check: T-4 on the
+  iPad with TestFlight upload 1.
 - `exportLocation`: iOS uses the system export sheet through `file_picker` with bytes, which is the existing
   ADR-0042 "YAML export save" branch for Android and iOS. The default folder is the app's own Documents folder,
   shown in the Files app through `UIFileSharingEnabled` and `LSSupportsOpeningDocumentsInPlace`. Provisional value:

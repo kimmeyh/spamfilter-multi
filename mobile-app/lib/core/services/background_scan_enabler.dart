@@ -50,8 +50,11 @@ class BackgroundScanEnabler {
   static Future<void> Function()? permissionRequestOverride;
 
   /// F161 R-2: POST_NOTIFICATIONS is requested when the user turns on the
-  /// feature whose completion notification needs it. No-op where the platform
-  /// does not ask at runtime.
+  /// feature whose completion notification needs it; F383 (Sprint 88): the
+  /// iOS notification permission at the same moment. No-op where the platform
+  /// does not ask at runtime. A refusal shows no in-app text on either
+  /// platform; a later post that the OS will not show is logged
+  /// (`ScanCompleteNotifier.notificationsOffReason`).
   static Future<void> requestNotificationPermissionIfNeeded() async {
     final override = permissionRequestOverride;
     if (override != null) return override();
@@ -59,10 +62,18 @@ class BackgroundScanEnabler {
       return;
     }
     try {
-      await FlutterLocalNotificationsPlugin()
+      final plugin = FlutterLocalNotificationsPlugin();
+      await plugin
           .resolvePlatformSpecificImplementation<
               AndroidFlutterLocalNotificationsPlugin>()
           ?.requestNotificationsPermission();
+      // F383 R-3: the iOS prompt at the same moment. Alert and sound in one
+      // prompt (the sign-in-needed post has sound; scan posts do not). iOS
+      // shows the prompt only the first time; later calls return the answer.
+      await plugin
+          .resolvePlatformSpecificImplementation<
+              IOSFlutterLocalNotificationsPlugin>()
+          ?.requestPermissions(alert: true, sound: true);
     } catch (e) {
       _logger.w('Notification permission request failed: $e');
     }

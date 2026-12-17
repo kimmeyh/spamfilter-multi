@@ -404,9 +404,61 @@ body (existing); iOS prompt timing equals Android's (no exception).
 **Model**: Sonnet -- *why not the cheaper tier*: a permission flow and a capability change across four shared
 services with platform branches.
 **Delegation checklist included in the sub-agent prompt**: yes
-**Executed-by**: (filled at completion)
+**Executed-by**: (filled at completion) -- running in the Opus 5.5 main session, not Sonnet: R-7 depends on the
+iOS worker written in Task 2 in this session, and the plugin-source checks below needed that context.
 **Step-types**: SVC-EDIT, TEST-UNIT
 **Est-Effort**: 120-240m
+
+**Code-complete evidence (2026-12-16 21:39; the card stays OPEN for T-4 / AC-1 to AC-3 on the iPad with TestFlight
+upload 1)**:
+- R-1 audit result: `notificationDelivery` = `iosAlert` and `requestsNotificationPermissionAtRuntime` = true were
+  already in place; the gaps were the Darwin settings, the iOS permission request, the details, the off check and
+  the tap registration.
+- R-2: `ScanCompleteNotifier.initializationSettings` has `iOS: DarwinInitializationSettings` with the three
+  `request*Permission` flags false.
+- R-3: `BackgroundScanEnabler.requestNotificationPermissionIfNeeded` also calls
+  `IOSFlutterLocalNotificationsPlugin.requestPermissions(alert: true, sound: true)`. Android shows NO in-app text
+  on a refusal (only the OS prompt; the refusal is logged), so "the same text Android shows" is none on both.
+- R-4 DEVIATION (recorded, not a decision-class change): the card asked for the Android rich (HTML) body on iOS.
+  The plugin sets the iOS body as plain text (`content.body = arguments[BODY]`, flutter_local_notifications
+  22.3.2 `FlutterLocalNotificationsPlugin.m:720`), so `<s>` would show as literal tags. iOS shows the plain
+  body: the same words as Android, the mode word in the title, as on Windows. No new capability getter: the body
+  follows `notificationDelivery` (HTML only for `androidChannel`). ADR-0050 records the exception.
+- R-4 details: `scanDetailsFor` / `signInDetails` switch on `notificationDelivery`. iOS scan posts have no sound
+  (the Android scan channels are Importance.low; the plugin adds sound only when `presentSound` is true,
+  `.m:851-852`); the sign-in-needed post has sound (Android default importance).
+- R-5: `NotificationTapHandler.registersTaps(iosAlert)` = true. A tap while the app is closed starts it on its first
+  route (Review No Rule Items, F135), as on Android; neither platform reads `getNotificationAppLaunchDetails`.
+- R-6: `_pluginShow` reads `checkPermissions` on iOS; `notificationsOffReason` turns "off" (not authorized and not
+  provisional) into a logged failure, as Android's `areNotificationsEnabled` check does.
+- R-7: already met by Task 2: `background_scan_ios_worker.dart:393` posts through `ScanCompleteNotifier.post`.
+  Only background workers post on any platform, so AC-2 "after a manual scan" applies to no platform; the iPad
+  check uses a background run and the in-app Test Background Scan.
+- Found while building R-5: on iOS and Android, `initialize` replaces the plugin's tap callback
+  (`platform_flutter_local_notifications.dart:730` iOS, `:157` Android). The iOS Test Background Scan posts in the
+  UI process, so its `initialize` would have dropped the tap handler. New `ScanCompleteNotifier.ensureInitialized`
+  initializes once per isolate. Windows was never affected: its `initialize` returns early once ready
+  (flutter_local_notifications_windows 3.1.1 `ffi.dart:68-70`).
+- Callers of the changed guards: `_isAndroid` now only picks channels and the HTML body in `post` (Windows: plain
+  body, in-app choice, unchanged; Android: unchanged; iOS: plain body, in-app choice). `postSignInNeeded` uses
+  `signInDetails` (Windows and Android details unchanged). `ensureInitialized` callers: `NotificationTapHandler.
+  initialize` (with the tap callback; always initializes), `_pluginShow` and `ensureAndroidChannels` (no callback;
+  skip once this isolate registered). Android worker isolate: the first call initializes as before.
+- Catch walk for the new `StateError` (iOS off): thrown in `_pluginShow`, caught by `_deliver` (logged to the
+  diagnostic log, `scan/post`), returned as `ScanNotificationOutcome.failed`; the iOS worker's R-8 line records it.
+  Same path as Android.
+- Stale text fixed: `gmail_sign_in_notifier.dart` ("Wiring is F67c (Sprint 82)"), `platform_capabilities.dart`
+  ("until F383 ... wires it"), `notification_tap_handler.dart` ("Not covered: iOS").
+- Tests: `test/unit/core/services/scan_complete_notifier_ios_test.dart` (11; T-1, T-2 and T-3 in one file, because
+  all three drive the real iOS plugin through its mocked method channel). Notification and platform suites: 89
+  passed. Analyze: no issues.
+- Mutation (`scratchpad/f383_mutations.json`): 10 of 10 KILLED (startup prompt, HTML body on iOS, Windows details on
+  iOS, scan sound, off check, provisional, `_pluginShow` not asking iOS, enabler without alert, taps not registered,
+  re-initialize dropping the callback).
+- What these tests do NOT catch: what iOS does with the calls (the prompt, the banner, the tap reaching the
+  callback, a cold-start tap), and a tap on a notification posted by the background engine's separate plugin
+  instance being routed to the wrong engine (one notification-center delegate per process). T-4 on the iPad
+  settles these.
 
 ---
 

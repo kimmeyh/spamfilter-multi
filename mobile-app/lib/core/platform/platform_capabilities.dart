@@ -308,9 +308,8 @@ class PlatformCapabilities {
   /// [NotificationDelivery.windowsToast]. Android:
   /// [NotificationDelivery.androidChannel]. iOS: [NotificationDelivery.iosAlert]
   /// (ADR-0050 Exception 1: a completion notification as on the other
-  /// platforms). The iOS answer is DECLARED, not yet delivered:
-  /// `ScanCompleteNotifier` initializes no Darwin settings, so an iOS post
-  /// fails and is logged until F383 (Sprint 88 Task 3) wires it.
+  /// platforms), delivered since F383 (Sprint 88) with Darwin settings and
+  /// the plain body (iOS shows no markup).
   NotificationDelivery get notificationDelivery {
     switch (host) {
       case HostPlatform.windows:

@@ -26,6 +26,10 @@ Format: `- **type**: Description (Issue #N)` where type is feat|fix|chore|docs
 
 ## [Unreleased]
 
+### 2026-12-16 (Sprint 88)
+
+- **feat**: Scan notifications on iPhone and iPad, with the same title, words and tap target as Android. The app asks for notification permission when background scanning is turned on, not at startup (Issue #605)
+
 ### 2026-12-15 (Sprint 88)
 
 - **feat**: iPhone and iPad background scans. One iOS background task scans one account per run, the accounts taking turns, inside a 25-second time limit; a scan the limit stops is retried first on the next run, once. Settings > Background warns when Background App Refresh is off for the app and opens the Settings app (Issue #604)
