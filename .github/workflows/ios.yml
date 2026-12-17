@@ -411,13 +411,13 @@ jobs:
   # harness on the iPad and renders five screens there. The smoke test itself
   # runs on the iPhone in ios-simulator (AC-1). No explicit build step: each
   # `flutter test` builds its own app.
-  # Limit 100 minutes: run 5 took 69 minutes, and run 7 (42306527432) was
-  # cancelled at the old 75-minute limit while capturing the screens (each
-  # `flutter test` does its own Xcode build). Build sharing is an F350 lead.
+  # Limit 150 minutes (100 before F386 added two whole-app store runs, Sprint
+  # 88): run 5 took 69 minutes, and run 7 (42306527432) was cancelled at the
+  # old 75-minute limit while capturing the screens (each `flutter test` does
+  # its own Xcode build). Build sharing is an F350 lead.
   ios-simulator-screens:
     name: iOS Simulator screens
     runs-on: macos-26
-    # 100 before F386 added two whole-app store runs (Sprint 88).
     timeout-minutes: 150
     defaults:
       run:

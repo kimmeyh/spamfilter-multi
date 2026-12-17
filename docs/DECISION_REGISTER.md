@@ -317,7 +317,7 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
   `docs/ALL_SPRINTS_MASTER_PLAN.md`.
 
 ### q44. App Store App Privacy answer: "Data Not Collected", or declare what the sign-in SDKs list
-- **Asked**: Sprint 88 Task 5, 2026-12-16 (written when found; asked with q41, before TestFlight upload 1).
+- **Asked**: Sprint 88 Task 5, 2026-12-16 (written when found; asked with q41, before TestFlight upload 1; asked 2026-12-17 00:52).
   **Status**: OPEN. A customer-facing store declaration (Harold enters it) and possibly a Class 2 dependency change.
 - **What it decides**: what Harold enters in App Store Connect > App Privacy, and whether the iOS app keeps the
   Microsoft sign-in library (MSAL) that only the unimplemented Outlook adapter uses.
@@ -358,7 +358,7 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
   this is answered.
 
 ### q43. iPhone and iPad: sign-in data can stay in the iOS keychain after the app is deleted
-- **Asked**: Sprint 88 Task 5, 2026-12-16 (written when found; asked with q41 and q42, before TestFlight upload 1).
+- **Asked**: Sprint 88 Task 5, 2026-12-16 (written when found; asked with q41 and q42, before TestFlight upload 1; asked 2026-12-17 00:52).
   **Status**: OPEN. Class 3 (adds work to an approved task) and a customer-facing privacy statement.
 - **What it decides**: whether deleting the iPhone app should remove its saved sign-ins, as uninstall does on
   Windows (MSIX) and Android, or whether the privacy policy only tells the user to remove accounts first.
@@ -389,7 +389,7 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 - **Built now**: the policy text (true under a, b and c). No code yet.
 
 ### q42. file_picker 13.x on Windows: YAML export can no longer back up a file it replaces
-- **Asked**: Sprint 88 Task 4, 2026-12-16 (written when found; asked with q41, before TestFlight upload 1).
+- **Asked**: Sprint 88 Task 4, 2026-12-16 (written when found; asked with q41, before TestFlight upload 1; asked 2026-12-17 00:52).
   **Status**: OPEN. Class 2 (changes a prior development decision: the export backup) and a dependency choice.
 - **What it decides**: whether Windows YAML export keeps its "copy the old file to `Archive/` before replacing it"
   step after the q37 = a upgrade to `file_picker` 13.6.3.
@@ -421,7 +421,7 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 - **Built now**: a (the plugin writes on all three). Option b or c is a contained change to `saveYamlExport` if chosen.
 
 ### q41. Build numbers for mid-sprint TestFlight uploads: 27.1 and 27.2 block the release upload 27
-- **Asked**: Sprint 88 Task 1, 2026-12-15 (written when found; asked when TestFlight upload 1 is the next action).
+- **Asked**: Sprint 88 Task 1, 2026-12-15 (written when found; asked when TestFlight upload 1 is the next action; asked 2026-12-17 00:52).
   **Status**: OPEN. Class 2 (changes the numbers in Harold's q36 answer).
 - **What it decides**: which build numbers the two Sprint 88 TestFlight uploads use, so that the release upload at
   Phase 8 step 4c (plain `27`, q33 = a) is still accepted by Apple.
