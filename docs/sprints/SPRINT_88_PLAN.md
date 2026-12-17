@@ -860,8 +860,25 @@ _**Risk & rollback**_: prod data touched by the capture build -> backup verified
   The `ios-simulator` verdict job skips the file by name, as it does `ios_first_run_screens_test.dart`. Windows
   rehearsal (`-d windows`, label `windows`): 1 of 1 passed, all 5 PNGs written and decoded by PIL as RGB; the light
   theme confirmed by image. Not yet run on macOS.
-- **Remaining**: the macOS run of `ios.yml` and the 10 iPhone and iPad files (commit, R-6, gate); AC-3 (Harold
-  uploads the Windows and Play sets and enters all three copies).
+- **macOS runs (2026-12-17)**: 49986926745 failed in the first-run step (Xcode found no Simulator destination; cause
+  unknown) -> added the `flutter build ios --simulator` pre-build the tests job uses. 49993372421: the iPad (A16)
+  first-run test hung about 2 hours after its Xcode build (cause unknown) and the 150-minute job limit cancelled the
+  job, skipping the store steps -> step limits (first-run 40, store 50) and `!cancelled()` on the store steps.
+  50017474932: first-run passed; the 13-inch iPad boot hit its 10-minute limit at "Waiting on System App" (first-boot
+  data migration), the store capture still passed -> boot limit 20 minutes.
+- **R-4 files committed**: the 10 files from run 50017474932 in `docs/store-assets/ios/`: iPhone 17 1206 x 2622 and
+  "iPad Pro 13-inch (M5)" 2064 x 2752, all RGB (PIL decode). `ios_listing_assets_test.dart` passed, no PENDING line.
+- **R-6 review, per file** (real address / real subject / `[DEV]` / personal name: none in any file; all rows are
+  Demo Mode fixtures): iphone_01 and ipad_01 provider list with Try Demo Mode; iphone_02 and ipad_02 All: 59;
+  iphone_03 and ipad_03 No rule: 12, "Showing 12 of 59"; iphone_04 and ipad_04 Manage Rules, 1824 active; iphone_05
+  and ipad_05 Background tab, Scan every 15 minutes, Read-Only on. Light theme, no DEBUG ribbon, version 0.27.0.
+- **R-6 UI flaws seen (pre-existing, all platforms, not fixed; asked as q45)**: (1) the provider list draws a
+  "Coming Soon" header with nothing under it (`platform_selection_screen.dart:175`, header drawn even when no
+  provider has phase 2; visible in ipad_01); (2) on a phone the Settings tab label wraps as "Backgrou / nd" and the
+  title truncates to "Settin..." (iphone_05; fixed-width `TabBar` at `settings_screen.dart:698`); (3) the Manage
+  Rules title truncates to "Manage Rul..." (iphone_04). The iPhone images also have a blank band where the status bar
+  sits, because the test renders the app, not the system UI; Apple does not require a status bar.
+- **Remaining**: AC-3 (Harold uploads the Windows, Play and App Store sets and enters all three copies); q45.
 
 ---
 

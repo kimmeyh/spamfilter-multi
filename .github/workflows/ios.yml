@@ -537,9 +537,12 @@ jobs:
       # Simulator's own sandbox.
       # Runs even when the first-run step failed (the two captures do not
       # depend on each other).
+      # 20 minutes: a first boot runs Apple's data migration. In run 50017474932
+      # the boot took over 10 minutes and was still at "Waiting on System App"
+      # when a 10-minute limit failed the step; "Boot both Simulators" took 12.
       - name: Boot the 13-inch iPad Simulator
         if: ${{ !cancelled() }}
-        timeout-minutes: 10
+        timeout-minutes: 20
         run: |
           echo "iPad 13-inch: ${{ steps.sims.outputs.ipad13_name }}"
           xcrun simctl boot "${{ steps.sims.outputs.ipad13_id }}"

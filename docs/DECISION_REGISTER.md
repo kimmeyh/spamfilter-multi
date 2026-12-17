@@ -28,6 +28,8 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
   with q41)
 - q44. App Store App Privacy answer: "Data Not Collected", or declare what the sign-in SDKs list (Sprint 88 Task 5;
   ask with q41)
+- q45. Store screenshots show two old UI flaws: empty "Coming Soon" header, "Backgrou / nd" tab label (Sprint 88
+  Task 6)
 
 ### Tracked (answered "e": checked against each sprint's findings at Phase 7.5)
 
@@ -315,6 +317,37 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 - **Recommendation**: 1.
 - **Answer (Harold, 2026-11-28)**: "q16. a". Read as the first option, 1: backlog card F370 added to
   `docs/ALL_SPRINTS_MASTER_PLAN.md`.
+
+### q45. Store screenshots show two old UI flaws: fix and recapture now, or ship as is
+- **Asked**: Sprint 88 Task 6, 2026-12-17 (found in the R-6 review of the App Store images from run 50017474932).
+  **Status**: OPEN. A Class 3 scope question (adds UI work and a recapture to Task 6).
+- **What it decides**: whether two UI flaws that the new store screenshots show are fixed in Sprint 88 (with the
+  affected screenshots captured again), or the screenshots ship as they are and the flaws go to the backlog.
+- **Facts**:
+  - Flaw 1: the provider list always draws a "Coming Soon" header, even when no provider is in phase 2 (today none
+    is), so the header has nothing under it. Code: `platform_selection_screen.dart:175`. All three platforms. Seen in
+    `ipad_01_choose_provider.png` only; the Windows and Play provider images stop above it.
+  - Flaw 2: on a phone the Settings tab bar has fixed-width tabs, so "Background" wraps as "Backgrou / nd" and the
+    title truncates to "Settin...". Code: `settings_screen.dart:698`. Android and iPhone. Seen in
+    `iphone_05_background_scan.png` and the Play `phone_05_background_scan.png`. On the iPhone, "Manage Rul..." also
+    truncates in iphone_04 (title plus four actions).
+  - Both flaws are older than Sprint 88. Neither stops the screenshots from meeting R-4 (sizes, RGB, content).
+  - Recapture cost: iOS is one `ios.yml` push (about 95 minutes of CI, no Claude time); Play phone_05 is one emulator
+    capture; Windows needs nothing (neither flaw is in its images).
+- **Options**:
+  - a. (Recommendation) Fix both now: draw the "Coming Soon" header only when a phase 2 provider exists; make the
+    Settings tab labels fit on a phone (scrollable tab bar on narrow widths, the same on every platform). Then
+    capture again ipad_01, iphone_05 and Play phone_05 (the whole iOS set comes from one run). Pro: the first App
+    Store listing and the Play listing show no visible flaw; two files, small change, with widget tests. Con: adds
+    about 60 to 90 minutes to Task 6 plus one CI run; touches shared UI during the sprint.
+  - b. Fix flaw 1 only, capture the iOS set again. Pro: smallest change. Con: the wrapped tab label stays in two
+    store listings.
+  - c. Ship the screenshots as they are; add one backlog card for both flaws. Pro: no added sprint work. Con: the
+    first App Store listing shows an empty header and a broken tab label; the next recapture is a separate task.
+  - d. Fix both now, recapture in a later sprint. Pro: the app is right now. Con: the store images stay wrong until
+    then.
+- **Recommendation**: a.
+- **Built now**: the 10 App Store images are committed as captured; nothing changed in the UI.
 
 ### q44. App Store App Privacy answer: "Data Not Collected", or declare what the sign-in SDKs list
 - **Asked**: Sprint 88 Task 5, 2026-12-16 (written when found; asked with q41, before TestFlight upload 1; asked 2026-12-17 00:52).
