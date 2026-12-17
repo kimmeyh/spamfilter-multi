@@ -68,10 +68,10 @@ dependencies:
   # Sprint 10 - Windows Desktop UI
   system_tray: ^2.0.3  # System tray integration (Windows/macOS/Linux)
   window_manager: ^0.3.7  # Window management (minimize to tray, etc.)
-  file_picker: ^8.1.4  # File and folder picker (Sprint 13 - folder selection)
+  file_picker: ^13.6.3  # File and folder picker (Sprint 13; 13.x since Sprint 88 F384, no media picker deps on iOS)
   punycode: ^1.0.0
   syncfusion_flutter_xlsio: ^33.1.44
-  package_info_plus: ^9.0.1
+  package_info_plus: ^10.2.2  # 9 -> 10 (Sprint 88 F384): win32 6, needed by file_picker 13.x; API unchanged
   # Sprint 79 (Harold Upgrade = 1): 0.10.10 pulls workmanager_android 0.10.9,
   # whose onStopped posts the stop call to the main thread (0.10.6 sent it from
   # WorkManager's thread, so the app's onTaskStopped handler never ran) and

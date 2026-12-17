@@ -441,6 +441,9 @@ class EmailScanProvider extends ChangeNotifier {
   /// records WHY the scan stopped. Cleared when a scan starts.
   String? _pendingCancelReason;
 
+  /// True once [startScan] has reset this scan's stop state ([requestStop]).
+  bool _startResetDone = false;
+
   /// F67c (Sprint 88): ask the scan this provider is running, in THIS isolate,
   /// to stop at the scanner's next check point, and record [reason] on its row
   /// (the iOS background time limit). The same path as the F238 stop request
@@ -451,9 +454,16 @@ class EmailScanProvider extends ChangeNotifier {
   /// Returns false when this isolate's coordinator holds no lease for the
   /// account yet (the scan is still connecting) or no account is set; the
   /// caller asks again (`BackgroundScanCore` retries every second).
+  ///
+  /// Also false until [startScan] has finished its reset: `_startHeartbeat`
+  /// clears [_pendingCancelReason] for the new scan, so a reason set before
+  /// that reset was lost while the coordinator's cancel flag survived, and
+  /// the row read "Cancelled by the user" (Sprint 88 Task 4 full suite,
+  /// `f67c_time_limit_test`). Refusing until then lets the retry deliver the
+  /// stop with its reason.
   bool requestStop(String reason) {
     final accountId = _currentAccountId;
-    if (accountId == null) return false;
+    if (accountId == null || !_startResetDone) return false;
     _pendingCancelReason ??= reason;
     return ScanCoordinator.instance
         .requestCancel(accountId: accountId, reason: reason);
@@ -492,6 +502,7 @@ class EmailScanProvider extends ChangeNotifier {
     bool persist = true,  // [FIX] SPRINT 17: Allow UI-only startScan without creating db record
     String? platformId,  // PR #335 review: explicit platform for the ensured accounts row (no accountId parsing)
   }) async {
+    _startResetDone = false;
     _wasCancelled = false;
     _wasRefused = false;
     _status = ScanStatus.scanning;
@@ -569,6 +580,7 @@ class EmailScanProvider extends ChangeNotifier {
       _logger.i('Created scan result record: id=$_currentScanResultId, type=$scanType');
       _startHeartbeat();
     }
+    _startResetDone = true;
 
     _logger.i('Started scan of $totalEmails emails');
     notifyListeners();

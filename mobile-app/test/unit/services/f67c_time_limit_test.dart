@@ -21,6 +21,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:my_email_spam_filter/adapters/email_providers/mock_email_provider.dart';
 import 'package:my_email_spam_filter/adapters/email_providers/platform_registry.dart';
 import 'package:my_email_spam_filter/core/models/email_message.dart';
+import 'package:my_email_spam_filter/core/providers/email_scan_provider.dart';
 import 'package:my_email_spam_filter/core/providers/rule_set_provider.dart';
 import 'package:my_email_spam_filter/core/services/background_scan_core.dart';
 import 'package:my_email_spam_filter/core/storage/scan_result_store.dart';
@@ -116,5 +117,23 @@ void main() {
     expect(outcome.timeLimited, isFalse);
     expect(outcome.stopped, isFalse);
     expect(outcome.skipped, isFalse);
+  });
+
+  // Sprint 88 Task 4 full suite: under load the time-limit stop landed after
+  // the lease and before startScan's reset, which cleared the reason while the
+  // coordinator's cancel flag survived; the row read "Cancelled by the user".
+  // What this does NOT catch: the core's retry timing itself (the 1 s retry
+  // is what delivers the stop once the reset is done; the test above covers
+  // the end-to-end stop).
+  test('requestStop is refused until startScan has reset, then keeps its reason',
+      () async {
+    final provider = EmailScanProvider()
+      ..setCurrentAccountId(accountId);
+    expect(provider.requestStop(BackgroundScanCore.timeLimitReason), isFalse);
+    expect(provider.debugPendingCancelReason, isNull,
+        reason: 'a refused stop must not leave a reason the reset would drop');
+    await provider.startScan(totalEmails: 0, persist: false);
+    provider.requestStop(BackgroundScanCore.timeLimitReason);
+    expect(provider.debugPendingCancelReason, BackgroundScanCore.timeLimitReason);
   });
 }

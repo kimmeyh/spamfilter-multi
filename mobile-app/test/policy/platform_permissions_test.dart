@@ -9,9 +9,11 @@ import 'package:yaml/yaml.dart';
 ///
 /// (a) Windows: `msix_config.capabilities` in pubspec.yaml must equal the allowed set below.
 /// (b) iPhone: ios/Runner/Info.plist must hold no `NS*UsageDescription` key outside the allowed set below
-///     The app requests no iOS usage permission. The two allowed keys exist only because Apple's upload scan
-///     (ITMS-90683) requires them: file_picker 8.3.7 always compiles its camera and photo library code under
-///     Swift Package Manager, although the app opens only the document picker (Harold q22 = 1, 2026-12-10).
+///     The app requests no iOS usage permission. Sprint 87 allowed the camera and photo library keys only
+///     because Apple's upload scan (ITMS-90683) required them for file_picker 8.3.7's compiled media code (Harold
+///     q22 = 1, 2026-12-10). Sprint 88 F384 (q37 = a): file_picker 13.6.3 (file_picker_darwin 2.7.1) references
+///     only PHPickerViewController (`IOSFilePickerHandler.swift:11,161,333`), so both keys are removed and the set
+///     is empty. If Apple's TestFlight upload raises ITMS-90683 again, F384 R-4 restores them here.
 ///
 /// Adding a capability or key is a two-step change: update the allowed set here, and get Harold's approval
 /// first (this test is the approval record). Platform paths: the MSIX capabilities apply to the Windows build
@@ -29,10 +31,7 @@ const Set<String> allowedWindowsCapabilities = {
   'privateNetworkClientServer',
 };
 
-const Set<String> allowedIosUsageDescriptionKeys = <String>{
-  'NSCameraUsageDescription',
-  'NSPhotoLibraryUsageDescription',
-};
+const Set<String> allowedIosUsageDescriptionKeys = <String>{};
 
 void main() {
   group('Windows MSIX capabilities (pubspec.yaml msix_config)', () {

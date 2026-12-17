@@ -98,16 +98,17 @@ void main() {
     final src =
         File('lib/ui/screens/yaml_import_export_screen.dart').readAsStringSync();
     expect('await AppVersion.get()'.allMatches(src).length, 2);
+    // F384 (Sprint 88): file_picker 13.x writes the bytes on every platform,
+    // so the rendered text is the only export path (no desktop write call).
     for (final call in [
       'renderRules(ruleSet, appVersion: appVersion)',
       'renderSafeSenders(safeSenders, appVersion: appVersion)',
-      'exportRules(ruleSet, path, appVersion: appVersion)',
     ]) {
       expect(src, contains(call));
     }
-    expect(
-        RegExp(r'exportSafeSenders\(safeSenders, path,\s+appVersion: appVersion\)')
-            .hasMatch(src),
-        isTrue);
+    expect(src, isNot(contains('_yamlService.exportRules(')),
+        reason: 'the screen no longer writes the export file itself');
+    expect(src, isNot(contains('_yamlService.exportSafeSenders(')),
+        reason: 'the screen no longer writes the export file itself');
   });
 }

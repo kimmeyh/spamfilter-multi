@@ -1563,7 +1563,13 @@ class _SettingsScreenState extends State<SettingsScreen> with SingleTickerProvid
 
   Future<void> _selectCsvExportDirectory() async {
     try {
-      final selectedDirectory = await FilePicker.platform.getDirectoryPath(
+      // F384: getDirectoryPath, not pickDirectory, on purpose. With the
+      // default AndroidOptions it sends no SAF options, so Android returns a
+      // filesystem path (android_file_picker 2.4.1 `FileUtils.kt:110-122`),
+      // which the Directory check below and every export writer need;
+      // pickDirectory always returns a content:// URI on Android.
+      // ignore: deprecated_member_use
+      final selectedDirectory = await FilePicker.getDirectoryPath(
         dialogTitle: 'Select export folder',
         initialDirectory: _csvExportDirectory,
       );
