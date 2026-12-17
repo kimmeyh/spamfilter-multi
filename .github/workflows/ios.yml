@@ -494,6 +494,17 @@ jobs:
           done
           xcrun simctl list devices booted
 
+      # Sprint 88 (F386): the same pre-build the ios-simulator job runs before
+      # its first test. Without it, the first `flutter test` here failed while
+      # building in two runs in a row: 49958716910 ("No Xcode build settings
+      # have been found") and 49986926745 ("Unable to find a device", with no
+      # Simulator in Xcode's destination list). Run 49975547479 passed without it.
+      # Cause unknown; the ios-simulator job, which has this step, passed in both
+      # failed runs (it was cancelled in 49975547479). If the failure comes back with this step in place, the
+      # pre-build is not the cause.
+      - name: flutter build ios (simulator, debug, no signing)
+        run: flutter build ios --simulator --debug
+
       # R-3 / AC-3: five first-run screens on each device size. The test writes
       # PNG files to a folder on the Mac (a Simulator app runs as a Mac process;
       # run 2 proved the write reaches the runner disk) and fails when a file
