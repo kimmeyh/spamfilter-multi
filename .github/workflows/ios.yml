@@ -364,7 +364,10 @@ jobs:
           total=0; bad=0; ran=0
           for f in integration_test/*_test.dart; do
             name=$(basename "$f")
+            # The two screen files belong to ios-simulator-screens; here they
+            # would skip themselves and fail the zero-tests rule.
             [ "$name" = "ios_first_run_screens_test.dart" ] && continue
+            [ "$name" = "ios_store_screens_test.dart" ] && continue
             case " $EXCLUDED_TESTS " in
               *" $name "*) echo "EXCLUDED $name"; echo "| $name | excluded | - |" >> "$summary"; continue;;
             esac
@@ -414,7 +417,8 @@ jobs:
   ios-simulator-screens:
     name: iOS Simulator screens
     runs-on: macos-26
-    timeout-minutes: 100
+    # 100 before F386 added two whole-app store runs (Sprint 88).
+    timeout-minutes: 150
     defaults:
       run:
         working-directory: mobile-app
@@ -461,10 +465,21 @@ jobs:
               return cands[0]
           phone = pick("iPhone", ["iPhone 17", "iPhone 17 Pro"])
           pad = pick("iPad", ["iPad (A16)", "iPad Pro 11-inch (M5)"])
+          # F386 (Sprint 88): the App Store needs a 13-inch iPad set (2064 x 2752
+          # or 2048 x 2732). No fallback to another size: a wrong size would be
+          # rejected by Apple. Image 20261207.0551.1 lists both names on iOS 26.5.
+          pad13 = None
+          for want in ["iPad Pro 13-inch (M5)", "iPad Air 13-inch (M4)"]:
+              pad13 = pad13 or next((d for d in devs if d["name"] == want and d.get("isAvailable", True)), None)
+          pad13 = pad13 or next((d for d in devs if d["name"].startswith("iPad") and "13-inch" in d["name"]), None)
+          if pad13 is None:
+              sys.exit("no 13-inch iPad simulator on the newest runtime")
           print("iphone_id=" + phone["udid"])
           print("iphone_name=" + phone["name"])
           print("ipad_id=" + pad["udid"])
           print("ipad_name=" + pad["name"])
+          print("ipad13_id=" + pad13["udid"])
+          print("ipad13_name=" + pad13["name"])
           print("runtime=" + ".".join(str(x) for x in runtimes[-1][0]))
           PY
 
@@ -495,6 +510,32 @@ jobs:
           for label in iphone ipad; do
             c=$(ls "$shots" | grep -c "^$label-[1-5]-" || true)
             [ "$c" -eq 5 ] || { echo "::error::expected 5 $label screens, found $c"; exit 1; }
+          done
+
+      # F386 (Sprint 88) R-4: the App Store sets. The whole app in Demo Mode,
+      # light theme, at the device pixel ratio (iPhone 17: 1206 x 2622; 13-inch
+      # iPad: 2064 x 2752 or 2048 x 2732), written as RGB PNG. The test fails on a
+      # size Apple does not accept. APP_ENV=prod as in the shipped iOS build, so
+      # no "[DEV]" marker; the test's data folder is a temp folder in the
+      # Simulator's own sandbox.
+      - name: Boot the 13-inch iPad Simulator
+        run: |
+          echo "iPad 13-inch: ${{ steps.sims.outputs.ipad13_name }}"
+          xcrun simctl boot "${{ steps.sims.outputs.ipad13_id }}"
+          xcrun simctl bootstatus "${{ steps.sims.outputs.ipad13_id }}" -b
+
+      - name: Capture the App Store screens (iPhone and 13-inch iPad)
+        run: |
+          store="$RUNNER_TEMP/screens/store"
+          mkdir -p "$store"
+          flutter test integration_test/ios_store_screens_test.dart -d "${{ steps.sims.outputs.iphone_id }}" \
+            --dart-define=APP_ENV=prod --dart-define=SCREENSHOT_DIR="$store" --dart-define=SCREENSHOT_LABEL=iphone
+          flutter test integration_test/ios_store_screens_test.dart -d "${{ steps.sims.outputs.ipad13_id }}" \
+            --dart-define=APP_ENV=prod --dart-define=SCREENSHOT_DIR="$store" --dart-define=SCREENSHOT_LABEL=ipad
+          ls -l "$store"
+          for label in iphone ipad; do
+            c=$(ls "$store" | grep -c "^${label}_0[1-5]_" || true)
+            [ "$c" -eq 5 ] || { echo "::error::expected 5 $label store screens, found $c"; exit 1; }
           done
 
       - name: Upload the screens

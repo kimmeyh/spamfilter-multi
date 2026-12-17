@@ -32,9 +32,9 @@ Same name as the Microsoft Store and Google Play listings (`docs/store-assets/an
 > sent to any server: there is no backend, no analytics, and no advertising of any kind.
 >
 > Connect Your Account
-> Connect AOL, Yahoo, iCloud or any other IMAP mail account with an app password from your provider. Manage your
-> accounts in one place and scan them for spam. Gmail sign-in through Google is open to invited testers while
-> Google's review of the app is in progress.
+> Connect Gmail, AOL, Yahoo, iCloud or any other IMAP mail account with an app password from your provider. Manage
+> your accounts in one place and scan them for spam. Gmail can also sign in through Google; that option is open to
+> invited testers while Google's review of the app is in progress.
 >
 > Customizable Rules
 > The built-in default rules work for most spam out of the box. Build your own rules to match sender addresses,
@@ -76,10 +76,12 @@ Same name as the Microsoft Store and Google Play listings (`docs/store-assets/an
 Every paragraph is traced:
 - "Connect Your Account": `platform_selection_screen.dart:39` shows every provider with `phase <= 2` except demo;
   in `platform_registry.dart` `getSupportedPlatforms()` AOL, Gmail, Yahoo, iCloud and Custom IMAP are all
-  `phase: 1` (read 2026-12-16), so all five are selectable on every platform. Gmail is worded as "invited
-  testers": the Google consent screen is in Testing mode, limited to 100 listed users (ADR-0029, "Without
-  verification: App limited to 100 users"). The Play and Windows copy, which named only Gmail and AOL, now
-  use this wording (Task 6, F386, 2026-12-17).
+  `phase: 1` (read 2026-12-16), so all five are selectable on every platform. Gmail offers two methods on
+  every platform (`account_setup_screen.dart:854-880`, no platform check): "App Password (IMAP) (Recommended)",
+  open to any user, and "Google Sign-In", worded as "invited testers" because the Google consent screen is in
+  Testing mode, limited to 100 listed users (ADR-0029, "Without verification: App limited to 100 users"). The
+  first version of this paragraph (2026-12-16) said only invited testers could use Gmail; corrected 2026-12-17
+  (F386). The Play and Windows copy use the same wording.
 - "Customizable Rules": F186 Body Phrase rule type (Sprint 64), shared code.
 - "Background Scanning": F67c (Sprint 88 Task 2), `BGTaskScheduler` through workmanager; "when iOS allows" because
   iOS decides when a background task runs (ADR-0050 Exception 1). No interval is promised. Task 2's 7-day iPad
@@ -127,15 +129,16 @@ list was not read in this task (unverified); answer from the form itself.
 > MyEmailSpamFilter filters spam in the user's own mailbox. It has no server and no account of its own: the user
 > signs in to their mail provider directly.
 >
-> Fastest path, no sign-in needed: on the first screen tap "Demo Mode". It loads a sample inbox of about 59
-> messages. Tap Scan; the default rules match about 26 of them. Open the results, then Settings > Scan Mode to
-> switch to active mode and see matched spam deleted from the sample inbox.
+> Fastest path, no sign-in needed: on the first screen tap "Try Demo Mode instead". It loads a sample inbox of 59
+> messages. Tap "Start Demo Scan (Testing)"; the demo rules match 26 of them for deletion. Open the results, then
+> Settings > Scan Mode to switch to active mode and see matched spam deleted from the sample inbox.
 >
 > Real mailbox: choose "AOL Mail" and sign in with the demo account in the Sign-In Information fields. AOL uses an
 > app password, which is what the password field holds.
 >
-> Gmail: the Google consent screen is in Testing mode while Google's review is in progress, so only invited test
-> users can sign in. Please use Demo Mode or the AOL account.
+> Gmail: any Gmail user can connect with a Google app password. Sign-in through Google uses a consent screen in
+> Testing mode while Google's review is in progress, so only invited test users can use that option. Please use
+> Demo Mode or the AOL account.
 >
 > Background scanning: Settings > Background > turn on, then allow notifications. iOS decides when background
 > tasks run, so a result may take hours to appear.
@@ -183,7 +186,7 @@ scan settings.
 | Publisher | Kimmey Consulting LLC | Kimmey Consulting LLC | Kimmey Consulting LLC (Apple developer account) | Same. |
 | Category | Productivity / Utilities & Tools | Productivity | Productivity, then Utilities | Same substance. |
 | Privacy policy | stale `/privacy` URL (Play copy's follow-up) | `/legal/PRIVACY_POLICY.html` | `/legal/PRIVACY_POLICY.html` | Same as Play; the Windows follow-up stands. |
-| Providers | AOL, Yahoo, iCloud, IMAP; Gmail for invited testers | AOL, Yahoo, iCloud, IMAP; Gmail for invited testers | AOL, Yahoo, iCloud, IMAP; Gmail for invited testers | Same on all three. The Windows and Play copy named only AOL and Gmail until F386 (Sprint 88 Task 6, 2026-12-17) brought them in line with the provider screen. |
+| Providers | Gmail, AOL, Yahoo, iCloud, IMAP by app password; Google Sign-In for invited testers | the same | the same | Same on all three. The Windows and Play copy named only AOL and Gmail until F386 (Sprint 88 Task 6, 2026-12-17) brought them in line with the provider screen. |
 | Local processing | "All processing happens locally" | "rules that run entirely on your device" | "rules that run entirely on your device" | Same. |
 | Background scanning | every 5 minutes to daily | "Set the frequency that fits" | "when iOS allows" | Same capability; iOS decides when a task runs (ADR-0050 Exception 1), so no frequency is promised. |
 | Demo mode | 50+ sample emails | dozens of messages, deleting matched spam | dozens of messages, deleting matched spam | Same as Play. |

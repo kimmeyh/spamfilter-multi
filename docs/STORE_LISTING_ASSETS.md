@@ -72,7 +72,7 @@ MyEmailSpamFilter is a desktop email spam filter that scans your email inbox and
 ### Key Features
 
 **Multi-Provider Support**
-Connect AOL, Yahoo, iCloud or any other IMAP mail account with an app password from your provider. Manage all your accounts in one place and scan them all for spam. Gmail sign-in through Google is open to invited testers while Google's review of the app is in progress.
+Connect Gmail, AOL, Yahoo, iCloud or any other IMAP mail account with an app password from your provider. Manage all your accounts in one place and scan them all for spam. Gmail can also sign in through Google; that option is open to invited testers while Google's review of the app is in progress.
 
 **Customizable Rules Using Powerful Search Tools**
 Use the default rule that will work for 99% of spam and define your own spam filtering rules using powerful regular expression patterns for any others. Match against sender addresses, subject lines, and email content. Import and export rule sets in portable YAML format to share with others or back up your configuration.
@@ -104,7 +104,7 @@ Rules and configuration are stored locally. The app only connects to the interne
 4. Automatic background scanning
 5. Demo mode with 50+ sample emails
 6. 100% local processing - no data leaves your device
-7. Support for AOL, Yahoo, iCloud and any IMAP mail account (Gmail for invited testers)
+7. Support for Gmail, AOL, Yahoo, iCloud and any IMAP mail account
 8. Import and export rules in YAML format
 
 ---

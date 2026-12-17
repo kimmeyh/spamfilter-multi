@@ -27,11 +27,20 @@ screenshots per size, `.png` or `.jpeg`, no alpha channel. Re-read the page befo
 
 ## Capture
 
-- Source: the `ios-simulator-screens` job in `.github/workflows/ios.yml` (`workflow_dispatch`), on the
-  `iPhone 17` Simulator (1206 x 2622, the required medium size) and a 13-inch iPad Simulator (2064 x 2752). The
-  integration test renders each screen in Demo Mode with the light theme and writes a PNG at the device's pixel
-  ratio; the job uploads them as an artifact. No App Store Connect upload.
-- No alpha channel: the PNGs are flattened to RGB before they are committed (the gate checks the color type).
+- Source: the "Capture the App Store screens" step of the `ios-simulator-screens` job in
+  `.github/workflows/ios.yml` (`workflow_dispatch`, `testflight` left false), on the `iPhone 17` Simulator
+  (1206 x 2622, the required medium size) and a 13-inch iPad Simulator ("iPad Pro 13-inch (M5)", else "iPad Air
+  13-inch (M4)"; the step fails when neither exists, it never falls back to another size). The test,
+  `mobile-app/integration_test/ios_store_screens_test.dart`, boots the whole app on a temp database, walks Demo Mode
+  with the light theme forced and no DEBUG ribbon, and writes each screen at the device's pixel ratio. It fails on a
+  size Apple does not accept. `APP_ENV=prod` as in the shipped iOS build, so no `[DEV]` marker. The files land in
+  the `ios-simulator-screens-and-logs` artifact, folder `store/`, already under the slot names above. No App Store
+  Connect upload.
+- No alpha channel: the test writes 24-bit RGB PNGs itself (color type 2; the gate checks it).
+- Slot 05 shows the "Scan every" control: the test seeds the Demo account's background setting on, instead of
+  tapping the switch (a tap asks for notification permission and submits a background task on the Simulator).
+- Rehearsal: the same test runs on Windows desktop (`-d windows`, label `windows`, without `APP_ENV=prod`) to prove
+  the navigation before a macOS run is spent.
 - Data: Demo Mode only. No real account, address or subject.
 
 ## Review before commit (F386 R-6)

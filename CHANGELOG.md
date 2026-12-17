@@ -30,7 +30,8 @@ Format: `- **type**: Description (Issue #N)` where type is feat|fix|chore|docs
 
 - **fix**: Help > Scan History now states the real default retention, 90 days. It said 7 days, the default before Sprint 47 (Issue #608)
 - **docs**: New Microsoft Store screenshots from the 0.27.0 prod build in Demo Mode, light theme, 24-bit RGB, all one size (Issue #608)
-- **docs**: New Google Play screenshots from the 0.27.0 release build in Demo Mode. The Play and Microsoft Store descriptions now name AOL, Yahoo, iCloud and IMAP, with Gmail for invited testers, the same as the App Store copy (Issue #608)
+- **docs**: New Google Play screenshots from the 0.27.0 release build in Demo Mode. The Play, Microsoft Store and App Store descriptions now say Gmail, AOL, Yahoo, iCloud and IMAP connect with an app password, and Google Sign-In for Gmail is open to invited testers (Issue #608)
+- **chore**: The iOS Simulator screens job also captures the App Store screenshots on the iPhone 17 and a 13-inch iPad (Issue #608)
 
 ### 2026-12-16 (Sprint 88)
 

@@ -838,11 +838,30 @@ _**Risk & rollback**_: prod data touched by the capture build -> backup verified
   address shown). Status bars show only the emulator clock and system icons.
 - **Listing copy (finding from Task 5)**: Play short and full descriptions and the Windows long description and
   feature list named only Gmail and AOL; all five providers are phase 1. Both now use the App Store wording (AOL,
-  Yahoo, iCloud and IMAP; Gmail for invited testers, ADR-0029). Play short description 80 of 80 characters; full
-  description 2786. Prevention: the Play and iOS gates now also fail when a phase-1 provider is not named (the
+  Yahoo, iCloud and IMAP; Gmail for invited testers, ADR-0029) -- wording corrected again in the next bullet; the
+  final counts are 78 (short) and 2815 (full). Prevention: the Play and iOS gates now also fail when a phase-1 provider is not named (the
   existing checks caught only over-claiming); mutation 2 of 2 KILLED. The stale 0.5.x screenshot table in
   `docs/STORE_LISTING_ASSETS.md` now points to `docs/store-assets/windows/ASSET_SPEC.md`.
-- **Remaining**: R-4 iPhone and iPad sets, AC-3 (Harold uploads the Windows and Play sets and the copy).
+- **Gmail claim corrected (all three stores, 2026-12-17)**: the copy above said Gmail was open only to invited
+  testers. `account_setup_screen.dart:854-880` offers every user "App Password (IMAP) (Recommended)" and, second,
+  "Google Sign-In"; no platform check. All three copies now say Gmail, AOL, Yahoo, iCloud and IMAP connect by app
+  password, and Google Sign-In is open to invited testers (ADR-0029). The App Review notes in the iOS copy got the
+  same fix, and their Demo Mode steps now name the real controls ("Try Demo Mode instead", "Start Demo Scan
+  (Testing)"; read from the 2026-12-17 emulator capture). Play short description: "Filter spam in Gmail, AOL,
+  Yahoo, iCloud and IMAP mail with rules you control." (78 characters; "Offline" dropped to fit, the full
+  description keeps the claim). Root cause: the Task 5 trace read the registry and ADR-0029, not the Gmail setup
+  screen -- the Sprint 66 lesson in `LISTING_COPY.md` ("trace to the code path a user reaches") applied to the
+  provider list but not to the sign-in method.
+- **R-4 iPhone and iPad sets, capture path built**: new `integration_test/ios_store_screens_test.dart` (whole app,
+  temp DB, Demo Mode, light theme forced, no DEBUG ribbon, device pixel ratio, writes 24-bit RGB PNG under the slot
+  names, fails on a size Apple does not accept). `ios.yml` `ios-simulator-screens`: picks "iPad Pro 13-inch (M5)" or
+  "iPad Air 13-inch (M4)" with no fallback (runner image 20261207.0551.1, iOS 26.5, read 2026-12-17), boots it, runs
+  the test on the iPhone 17 and the 13-inch iPad with `APP_ENV=prod`, checks 5 files each; timeout 100 -> 150 min.
+  The `ios-simulator` verdict job skips the file by name, as it does `ios_first_run_screens_test.dart`. Windows
+  rehearsal (`-d windows`, label `windows`): 1 of 1 passed, all 5 PNGs written and decoded by PIL as RGB; the light
+  theme confirmed by image. Not yet run on macOS.
+- **Remaining**: the macOS run of `ios.yml` and the 10 iPhone and iPad files (commit, R-6, gate); AC-3 (Harold
+  uploads the Windows and Play sets and enters all three copies).
 
 ---
 
