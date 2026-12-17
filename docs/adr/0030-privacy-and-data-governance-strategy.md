@@ -148,6 +148,30 @@ Scan results retained on-device indefinitely until the user deletes them. No aut
 
 **Rationale**: the local-only / zero-telemetry model (above) protects data in transit and at rest, but logs are written to disk (`{appDataDir}/logs/`) and can be shared in support tickets. An un-redacted **user** account id or **the user's own** email in a log file is a privacy leak; a spammer's address is not -- it is operational security data. Codifying the narrowed rule + the enforcement gate prevents both over- and under-redaction. See ARCHITECTURE.md "Sprint 33 Security Layers" for the cross-reference.
 
+### 6. iOS and the App Store App Privacy answers (Sprint 88, F67d)
+
+The iPhone and iPad app follows decisions 1-5 unchanged: the same policy URL, zero telemetry, local storage, in-app
+account deletion and the same redaction rules. What iOS adds is store paperwork, not app behavior:
+
+- **App Privacy answer: "Data Not Collected".** Apple's definition (https://developer.apple.com/app-store/app-privacy-details/,
+  read 2026-12-16): *"'Collect' refers to transmitting data off the device in a way that allows you and/or your
+  third-party partners to access it for a period longer than what is necessary to service the transmitted request
+  in real time"* and *"Data that is processed only on device is not 'collected' and does not need to be disclosed."*
+  The app sends mail data only to the user's own mail provider, at the user's direction, and the developer has no
+  server, so nothing reaches the developer or a partner. **This is our reading of Apple's text, not an Apple
+  ruling**; App Review can disagree, and the answer is revisited if it does. The answers Harold enters are in
+  `docs/store-assets/ios/APP_PRIVACY.md`. **OPEN (register q44)**: the GoogleSignIn and MSAL SDK privacy manifests
+  in the archive declare collected data types, and Xcode's privacy report shows them; q44 decides whether the App
+  Privacy answer declares the GoogleSignIn types and whether the unused MSAL library is removed.
+- **Privacy manifest**: `mobile-app/ios/Runner/PrivacyInfo.xcprivacy` (F345) declares no tracking, no collected
+  data, and the required-reason APIs the app's own code uses; plugins ship their own manifests.
+- **In-app policy link** (Apple guideline 5.1.1(i): *"All apps must include a link to their privacy policy in the
+  App Store Connect metadata field and within the app in an easily accessible manner"*): Settings > Privacy &
+  Logging > "Privacy policy", the same row on all three platforms (ADR-0042 parity).
+- **Keychain after deletion**: iOS can keep keychain items after an app is deleted (undocumented; Apple DTS says
+  not to rely on either behavior). The policy tells iPhone users to remove accounts in the app first; register q43
+  decides whether the app also clears its keychain items on the first launch after an install.
+
 ### Legal Review: Template-Based Approach
 
 Use an open-source privacy policy generator as the starting template, then customize for:

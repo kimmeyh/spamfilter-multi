@@ -328,6 +328,16 @@ text (F67d); rollback: the capability getter returns `unsupported` again (one li
   `WorkmanagerPlugin.` call statements -> KILLED.
 - What the tests do NOT catch: whether iOS launches the task, how long a run really gets, and a stop landing inside
   one long IMAP fetch (T-5 on the iPad).
+- DEFECT FOUND LATER (2026-12-16, Task 4 full suite, log written at 22:09; fixed in the Task 4 commit): under suite load,
+  `f67c_time_limit_test` "a scan past the limit" read "Cancelled by the user" instead of the time-limit reason. The
+  stop landed after the scan took its lease and before `startScan` finished; `_startHeartbeat` cleared the pending
+  reason while the coordinator's cancel flag stayed set, so the row lost its reason. On a real iPad this is the
+  same race when a run's limit passes during scan start-up (a slow sign-in). Fix: `EmailScanProvider.requestStop`
+  returns false until `startScan` has reset its stop state; the 1 s retry then delivers the stop with its reason.
+  Callers (grep `.requestStop(`): only `background_scan_core.dart:639` (first try) and `:641` (the periodic retry),
+  so a refused call is always asked again.
+  New deterministic test in `f67c_time_limit_test.dart`; mutation 2 of 2 KILLED (`scratchpad/race_mutation.json`).
+  Passed in isolation before (3 runs), which is why the Task 2 suite did not show it.
 _**Decision-class interrupts**_: q35 (Class 1, before approval); Gmail renewal while locked fails -> Class 2, surface
 with the 7-day result.
 
@@ -455,6 +465,10 @@ upload 1)**:
 - Mutation (`scratchpad/f383_mutations.json`): 10 of 10 KILLED (startup prompt, HTML body on iOS, Windows details on
   iOS, scan sound, off check, provisional, `_pluginShow` not asking iOS, enabler without alert, taps not registered,
   re-initialize dropping the callback).
+- CORRECTION (2026-12-16, time not recorded): commit 2e495d02's message says "full suite green". It was NOT: the run had 1
+  failure (`test/unit/scan_complete_notifier_test.dart:140`, a source gate on the old `_pluginShow` text). The
+  background command printed only the shell's exit code (0, from `echo`) and I read that as a pass. Gate updated
+  in the Task 4 commit. Retro item: a background suite command must print the summary line, not an exit code.
 - What these tests do NOT catch: what iOS does with the calls (the prompt, the banner, the tap reaching the
   callback, a cold-start tap), and a tap on a notification posted by the background engine's separate plugin
   instance being routed to the wrong engine (one notification-center delegate per process). T-4 on the iPad
@@ -525,9 +539,87 @@ files). The only change: the iPhone app no longer declares camera and photo acce
 
 **Model**: Sonnet -- *why not the cheaper tier*: a five-major-version upgrade of a plugin used on three platforms.
 **Delegation checklist included in the sub-agent prompt**: yes
-**Executed-by**: (filled at completion)
+**Executed-by**: (filled at completion) -- running in the Opus 5.5 main session, not Sonnet: the upgrade hit a
+`win32` version conflict and two plugin-behavior questions (Windows save writes the file; Android folder path vs
+URI) that needed the plugin sources read here.
 **Step-types**: SVC-EDIT, UI-MOVE, TEST-WIDGET
 **Est-Effort**: 90-180m
+
+**Code-complete evidence (2026-12-16 22:07; the card stays OPEN for AC-2 / AC-3, TestFlight upload 2 and the iPad)**:
+- R-2 dependency facts: every `file_picker` 12.x and 13.x needs `win32` ^6.3.0 (through `windows_file_picker`);
+  `package_info_plus` 9.0.1 and `flutter_secure_storage_windows` 4.1.0 pin `win32` ^5 (pub solver output). The
+  smallest set that resolves: `file_picker` 13.6.3, `package_info_plus` 9.0.1 -> 10.2.2 (10.0.0's only break is
+  the `win32` 6 bump and platform minimums: Flutter 3.41.6, iOS 13; we have 3.47.4 and iOS 15), and
+  `flutter_secure_storage_windows` 4.1.0 -> 4.2.2 (4.2.0 "Fix DPAPI FFI calls for compatibility with `win32`
+  6.0.0"; 4.2.1 and 4.2.2 fix concurrent-access data loss and locking; no storage-format change).
+  `flutter_secure_storage` stays 10.3.1. 16 lock entries change.
+- R-2 call sites: (1) `saveYamlExport` takes a `SaveFileDialog` seam (`FilePicker` is a final class of static
+  methods since 11.0.0) and passes the bytes on every platform; the plugin writes the file and returns a `Uri`
+  (file path shown for `file:`, the URI text otherwise). The YAML filter moves to `saveExtensions` in the Windows,
+  Apple and Linux options (`allowedExtensions` on `saveFile` is deprecated in 13.6). (2) Import uses
+  `FilePicker.pickFile`; with the default `AndroidOptions` no SAF options are sent, so Android still copies to the
+  cache and returns a path (`file_picker_android.dart:119-122`). (3) The export folder keeps
+  `FilePicker.getDirectoryPath` (deprecated, ignore comment with the reason): it sends no SAF options and Android
+  returns a filesystem path (`FileUtils.kt:110-122`); `pickDirectory` always returns a `content://` URI on Android,
+  which the `Directory` check and every export writer cannot use.
+- R-2 behavior change on Windows, register q42 (OPEN, asked with q41): `windows_file_picker` 2.2.0 `saveFile` writes
+  the bytes itself (`file_picker_windows.dart:293-296`) and has no path-only option, so the `Archive/` backup of a
+  replaced export cannot be made. Built as q42 option a (the dialog's "replace?" question is the guard).
+- R-3: `NSCameraUsageDescription` and `NSPhotoLibraryUsageDescription` removed. `file_picker_darwin` 2.7.1
+  references only `PHPickerViewController` (`IOSFilePickerHandler.swift:11,161,333`); no `UIImagePickerController`,
+  camera or `PHPhotoLibrary` authorization call. The F367 gate (`platform_permissions_test.dart`) now allows no key.
+- R-5: iOS minimum 15.0 is above 13.x's 14.0; no change.
+- Tests: `yaml_export_save_test.dart` rewritten for the 13.x contract (10 pass); new
+  `test/policy/file_picker_media_test.dart` (2 pass; read 172 files under lib/; a probe proves it fails on a media
+  type and skips comments). Mutation (`scratchpad/f384_mutations.json`): 5 of 5 KILLED (camera key back, media
+  FileType, empty bytes, Windows filter lost, file URI shown as URI text).
+- Stale text fixed: `export_directories.dart` (8.3.7 -> 13.6.3 source line for `EXTRA_INITIAL_URI`).
+- What these tests do NOT catch: the real dialogs on each platform, Apple's ITMS scan (AC-2), and the Windows
+  credential store under the new plugin (AC-1 Windows run).
+- Full suite (2026-12-16): run 1 had 3 failures -- two stale source gates (`scan_complete_notifier_test.dart:140`
+  from Task 3, `yaml_service_version_header_test.dart:97` from this task), both updated, and the Task 2 race (see the
+  Task 2 card, fixed here). Run 2: 3819 passed, 15 skipped, 1 failed:
+  `test/ui/screens/f239_sign_in_again_test.dart` "a flagged Gmail account offers Sign In Again ..." -- "A Timer is
+  still pending even after the widget tree was disposed". PRE-EXISTING: the test and `account_selection_screen.dart`
+  were last changed in Sprint 86 (8f73ddd5); no Sprint 88 change touches them. Passes 3 of 3 alone; reproduced 2 of
+  10 completed runs with six copies in parallel (CPU load). **Cause unknown.** Hypothesis, not proven: the test's
+  fixed 300 ms REAL-clock waits after the tap are too short under load, so part of the sign-in work lands in the fake
+  zone after the 6 s drain. What would settle it: print the pending timer's creation stack in the failing run. Logged
+  for the retrospective (a test-reliability finding); not fixed in this task.
+  Run 3 (with Task 5's Settings row, log 2026-12-16 23:07): 3827 passed, 15 skipped, 2 failed -- f239 again, and
+  `f248_settings_log_location_test.dart:102` (the reset button still shown after one pump; same class: a fixed
+  200 ms real wait, the hook suite was running at the same time). f248 passed alone and now waits for the rebuild,
+  bounded to 2 s (fixed in the Task 5 commit). Run 4 (finished by 23:22): **3829 passed, 15 skipped, 0 failed**.
+- AC-1 Windows (2026-12-16, finished by 22:47, DEV build from `build-windows.ps1`, exe 22:40, WinWright through UI
+  Automation invoke; screenshots `scratchpad/t4_ac1_*.png`):
+  - Settings > General > Export folder > "Browse for folder": the native "Select export folder" dialog opened;
+    Cancel left the folder unchanged (`getDirectoryPath`).
+  - Settings > Import / Export YAML > Export Safe Senders: the save dialog opened IN the export folder
+    (`initialDirectory` honored), type filter "Files (*.yaml,*.yml)" (`saveExtensions`), default name
+    `rules_safe_senders.yaml`. Saved to a new scratchpad file: 17,604 bytes, header
+    `# Exported by MyEmailSpamFilter 0.27.0 on 2026-12-16`, 403 entries, no BOM; the green status panel showed.
+  - Import Safe Senders: the open dialog showed "All Files (*.*)" (`FileType.any`); picking the exported file
+    brought up the Merge dialog reading "403 safe senders in the file" (`pickFile` path read); Cancelled, no data
+    changed.
+  - Credentials under `flutter_secure_storage_windows` 4.2.2: Select Account listed all 5 saved accounts; the
+    new exe's background scans at 22:43 (Yahoo) and 22:45 (AOL) loaded "5 total accounts" from
+    `SecureCredentialsStore` and signed in (AOL: "Processed: 4 ... Errors: 0", `dev_background_scan_*_v0.27.0.log`).
+  - Automation note: coordinate mouse clicks did not land (1.25 DPI); invoking by accessible name worked. The
+    open dialog's Open button invoke did not submit; Enter in the file-name field did.
+- AC-1 Android (2026-12-16, finished by 23:04, debug build from `build-with-secrets.py --build-type debug
+  --start-emulator --install-to-emulator --skip-uninstall`, emulator-5554 API 34; driven through `adb input` on the
+  emulator only; screenshots `scratchpad/a_0*.png`; Demo Mode, because Settings needs an account):
+  - Settings > General > "Browse for folder": the system Documents picker opened; "USE THIS FOLDER" plus the
+    "Allow ... access files in Documents?" grant set the folder to `/storage/emulated/0/Documents`, a filesystem
+    path (`getDirectoryPath` contract unchanged).
+  - Export Safe Senders: the system save dialog opened IN Documents (the chosen folder; `initialDirectory` ->
+    `EXTRA_INITIAL_URI` confirmed on a device), name `rules_safe_senders.yaml`; SAVE wrote 18,912 bytes with header
+    `# Exported by MyEmailSpamFilter 0.27.0 on 2026-12-16`, 426 entries; the status panel read "Exported 426 safe
+    senders to .../primary:Documents/rules_safe_senders.yaml".
+  - Import Safe Senders: the picker listed the YAML files; picking the export opened Merge reading "Merge 426 safe
+    senders"; Cancelled, no data changed.
+  - Restored: export folder reset to "Documents/MyEmailSpamFilter (default)" and the exported file deleted.
+  - Not covered here: the privacy row (Task 5) is not in this build; T-2 iPad export waits for TestFlight upload 2.
 _**Risk & rollback**_: an API change breaks Windows or Android export -> AC-1 before upload; rollback: revert the
 version and Info.plist in one commit.
 
@@ -604,6 +696,40 @@ row on three platforms.
 **Executed-by**: (filled at completion)
 **Step-types**: DOCS, UI-MOVE, TEST-WIDGET, RELEASE
 **Est-Effort**: 180-300m plus Apple's review time
+
+**Progress evidence (2026-12-16, time not recorded; card OPEN)**:
+- R-1 / AC-1 (source recorded): no Mac, so the archive's manifests were read directly -- the same files Xcode's
+  privacy report aggregates. Archive: artifact `ios-archive` of run 48618976494 (2026-12-10, 0.26.x with
+  file_picker 8.3.7), downloaded to the scratchpad; `scratchpad/privacy_report.py` parsed all 28
+  `PrivacyInfo.xcprivacy` files. Required-reason categories: FileTimestamp (Flutter 0A2A.1 C617.1; app C617.1;
+  SDWebImage C617.1), SystemBootTime (Flutter 35F9.1), UserDefaults (flutter_local_notifications, MSAL,
+  GoogleSignIn, GoogleUtilities x2, GTMSessionFetcher, workmanager_apple). Every category has a reason in the
+  manifest of the code that uses it: **no required-reason gap; `PrivacyInfo.xcprivacy` unchanged.** battery_plus
+  and connectivity_plus have no manifest and the report shows no category from them. Re-read on the TestFlight
+  upload 1 archive (file_picker 13.x drops SDWebImage, SwiftyGif, TOCropViewController).
+- R-1 FINDING -> register q44: GoogleSignIn and MSAL declare collected data types (no tracking). MSAL comes from
+  `msal_auth`, used only by the unimplemented `outlook_adapter.dart`.
+- R-3: `docs/legal/PRIVACY_POLICY.md` (effective date December 16, 2026; iPhone and iPad named; storage per
+  platform; iOS keychain-after-deletion text) and `docs/index.html` (meta description, platform list) updated.
+  Finding -> register q43 (keychain items can survive app deletion; Apple DTS, forum threads 36442 and 730924).
+- R-4: `docs/store-assets/ios/APP_PRIVACY.md` and ADR-0030 decision 6 (both mark the answer PENDING q44).
+- R-5 / R-6: `docs/store-assets/ios/LISTING_COPY.md` (limits and guideline 2.1(a), 4.8 and 5.1.1(i) quoted from
+  Apple, read 2026-12-16). Providers traced to the screen: AOL, Gmail, Yahoo, iCloud and Custom IMAP are all
+  phase 1; Gmail worded "invited testers" (ADR-0029 Testing mode). Finding for Task 6: the Play and Windows listing
+  copy name only Gmail and AOL and are now stale.
+- R-7: `RELEASE_NOTES_0.27.0_ios.md` exists (provisional from Phase 3.7); re-derived at Phase 5.
+- T-2: `test/policy/ios_listing_assets_test.dart` passes; it prints PENDING for the 10 iPhone and iPad screenshots
+  (Task 6). Its PNG reader is a copy of the Play gate's; Task 6 moves both to one shared helper (Task 6 "Existing code
+  reused").
+- R-2 / AC-2: Settings > General > Privacy & Logging > "Privacy policy" row (`settings_screen.dart`, key
+  `privacy_policy_link`, subtitle "Opens myemailspamfilter.com in your browser"), the same on all platforms;
+  `launchUrl(..., LaunchMode.externalApplication)`; a false or thrown launch shows "Could not open the browser. The
+  privacy policy is at https://myemailspamfilter.com/legal/PRIVACY_POLICY.html" (SelectableText). T-1
+  `test/widget/settings_privacy_link_test.dart`: 4 pass (URL constant, tap opens the URL, false launch shows the
+  address, thrown launch shows it). Mutation (`scratchpad/f67d_mutations.json`): 7 of 7 KILLED (row tap removed,
+  wrong URL, silent failure, rethrow, subtitle over 30, keywords over 100 bytes, Outlook named). The tap on each
+  platform is a Manual Validation step (the Android emulator build at 22:54 predates the row).
+- Full suite with the row: see the Task 4 card, run 4 (3829 passed, 0 failed).
 _**Risk & rollback**_: App Review rejects -> the rejection text decides a fix card; manual release means nothing goes
 public until Harold releases.
 
@@ -756,7 +882,29 @@ _**Risk & rollback**_: prod data touched by the capture build -> backup verified
 **Model**: Sonnet -- *why not the cheaper tier*: a gate change whose failure path must be proven (empty input,
 mutation).
 **Delegation checklist included in the sub-agent prompt**: yes
-**Executed-by**: (filled at completion)
+**Executed-by**: Opus 5.5 (main session) -- 17 min (task clock 2026-12-16 23:07 to 2026-12-16 23:23, 1 segment(s)).
+Deviation from Sonnet: done in the main session while the Flutter suite ran for Task 4 (no build or test input
+shared), so no hand-off brief was needed; sub-agents do not commit.
+
+**Completion evidence (2026-12-16, finished 23:23)**:
+- R-1: one place, the card. `SPRINT_EXECUTION_WORKFLOW.md` 5.4 (the line at :993) and `SPRINT_CHECKLIST.md:108`
+  now both name `**Added after 5.1.2**: yes` and the bold `**Own-diff check (5.1.2 classes 6 and 3)**:` line, and
+  say check 3d-5 gates it (the workflow line said "Not gated").
+- R-2: `SPRINT_PLANNING.md` card template gains both lines (the own-diff line holds `<...>` placeholders, so a
+  copied, unfilled line is blocked as template text).
+- R-3: `verify-closeout-complete.py` `check_own_diff` (3d-5, Sprint 88+), called after 3d-4; reuses `TASK_CARD`,
+  `HTML_COMMENT`, `BOLD_LABEL_LINE` and `card_value_problem(need_evidence=False)`. A card runs from its heading to
+  the next level 1-3 heading. Each run prints "check 3d-5 read N task card(s), M marked".
+- R-4 / AC-1: cases `allow-14-own-diff-recorded`, `violation-25-own-diff-missing`, `violation-26-own-diff-empty`,
+  `violation-27-own-diff-no-cards` (the "did not run" message), and `violation-28-own-diff-borrowed-from-next-card`
+  (added after mutation 6 survived: a marked card must not pass on the next card's line). Fixtures
+  `own-diff-*-sprint88`. Each block's reason read and confirmed as 3d-5 (`scratchpad/owndiff_reasons.py`); case 27
+  is also blocked by 3d-3. `python .claude/hooks/run-test-cases.py`: **244 passed, 0 failed, 244 total**.
+- R-5 / AC-2: `scratchpad/f380_mutations.json`, checked by exit code AND 3d-5 reason text
+  (`scratchpad/owndiff_assert.py`): **6 of 6 KILLED** (marker never matches, missing line not reported, empty
+  accepted, no-cards silent, check not called, card runs to end of plan).
+- What this does NOT catch: a marked card whose own-diff line is filled with a plausible sentence for a check that
+  never ran; and a late fix whose card was never marked "Added after 5.1.2".
 **Step-types**: HOOK, DOCS
 **Est-Effort**: 60-90m
 

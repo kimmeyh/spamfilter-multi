@@ -23,6 +23,11 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 - q41. Build numbers for mid-sprint TestFlight uploads: 27.1 and 27.2 block the release upload 27 (Sprint 88 Task 1;
   ask before TestFlight upload 1)
+- q42. file_picker 13.x on Windows: export can no longer back up a file it replaces (Sprint 88 Task 4; ask with q41)
+- q43. iPhone and iPad: sign-in data can stay in the iOS keychain after the app is deleted (Sprint 88 Task 5; ask
+  with q41)
+- q44. App Store App Privacy answer: "Data Not Collected", or declare what the sign-in SDKs list (Sprint 88 Task 5;
+  ask with q41)
 
 ### Tracked (answered "e": checked against each sprint's findings at Phase 7.5)
 
@@ -310,6 +315,110 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 - **Recommendation**: 1.
 - **Answer (Harold, 2026-11-28)**: "q16. a". Read as the first option, 1: backlog card F370 added to
   `docs/ALL_SPRINTS_MASTER_PLAN.md`.
+
+### q44. App Store App Privacy answer: "Data Not Collected", or declare what the sign-in SDKs list
+- **Asked**: Sprint 88 Task 5, 2026-12-16 (written when found; asked with q41, before TestFlight upload 1).
+  **Status**: OPEN. A customer-facing store declaration (Harold enters it) and possibly a Class 2 dependency change.
+- **What it decides**: what Harold enters in App Store Connect > App Privacy, and whether the iOS app keeps the
+  Microsoft sign-in library (MSAL) that only the unimplemented Outlook adapter uses.
+- **Facts**:
+  - The app's own `PrivacyInfo.xcprivacy` declares no collected data and no tracking.
+  - The 2026-12-10 TestFlight archive (run 48618976494) holds 28 privacy manifests. Read with
+    `scratchpad/privacy_report.py`: no SDK sets tracking. Two declare collected data:
+    - GoogleSignIn: name, email address, phone number, other data types, coarse location, user ID, device ID, other
+      usage data; all "linked", none "tracking"; purposes App Functionality, and Analytics for user ID, device ID,
+      usage data and other data.
+    - MSAL (from the `msal_auth` ^3.3.0 dependency, used only by `outlook_adapter.dart`, which is unimplemented):
+      name, email, other contact info, customer support, user ID, device ID, other diagnostic data, phone number.
+  - Xcode's privacy report aggregates all of these manifests. Apple's App Privacy page
+    (https://developer.apple.com/app-store/app-privacy-details/) says the developer answers for "you and/or your
+    third-party partners", and "Data that is processed only on device is not 'collected'".
+  - Neither Google nor Microsoft publishes guidance on what an app must declare for these SDKs (searched
+    2026-12-16: Google Sign-In iOS docs, GoogleSignIn-iOS repo and PR #382, MSAL repo and PR #1984: no statement
+    of who receives the data or that the app must declare it).
+  - Required-reason APIs in the archive are all covered (FileTimestamp, SystemBootTime, UserDefaults, each with a
+    reason in the manifest of the code that uses it). That part of R-1 has no gap.
+- **Options**:
+  - a. (Recommendation) Declare what GoogleSignIn lists, as "Data Linked to You", purpose App Functionality (plus
+    Analytics where the SDK says so), and remove `msal_auth` from the app (Outlook is unimplemented; removing it
+    drops MSAL's eight types from every platform build). Pro: the App Privacy answer matches the privacy report
+    Apple sees; fewest declared types; no unused sign-in library shipped. Con: the product page no longer reads
+    "Data Not Collected"; removing `msal_auth` touches `pubspec.yaml` and `outlook_adapter.dart` (Outlook comes
+    back with a dependency when it is built).
+  - b. Declare both SDKs' lists and keep `msal_auth`. Pro: no code change. Con: the label lists data types for an
+    Outlook path that does not exist.
+  - c. Answer "Data Not Collected" (our reading: the data goes to Google, the identity provider the user signs in
+    to, never to the developer). Pro: matches the policy's "we collect nothing". Con: contradicts the SDK manifests
+    in the privacy report; App Review can reject, costing a review round.
+  - d. Remove `msal_auth` now and decide the Google answer after App Review's first response. Pro: smaller change
+    first. Con: the first submission still needs an answer.
+- **Recommendation**: a. The privacy policy stays true under every option (the developer receives nothing); under
+  a or b the policy gains one sentence naming Google's sign-in SDK.
+- **Built now**: nothing; `docs/store-assets/ios/APP_PRIVACY.md` holds option c's text and the risk note until
+  this is answered.
+
+### q43. iPhone and iPad: sign-in data can stay in the iOS keychain after the app is deleted
+- **Asked**: Sprint 88 Task 5, 2026-12-16 (written when found; asked with q41 and q42, before TestFlight upload 1).
+  **Status**: OPEN. Class 3 (adds work to an approved task) and a customer-facing privacy statement.
+- **What it decides**: whether deleting the iPhone app should remove its saved sign-ins, as uninstall does on
+  Windows (MSIX) and Android, or whether the privacy policy only tells the user to remove accounts first.
+- **Facts**:
+  - Credentials and the database key are in the iOS keychain (`secure_credentials_store.dart:82-84`,
+    `secure_token_store.dart:43-45`, `KeychainAccessibility.first_unlock_this_device`).
+  - Apple has never documented what happens to keychain items when an app is deleted. Apple DTS (Quinn, Apple
+    Developer Forums thread 36442, https://developer.apple.com/forums/thread/36442): it "was most definitely an
+    implementation detail ... Our keychain documentation has never specified what would happen in this case", and
+    "don't rely on that" (thread 730924). Developers report items surviving deletion as recently as iOS 17.5. Not
+    tested on Harold's iPad.
+  - Apple DTS's method that works either way: tie the keychain items to a marker stored in the app's own files,
+    which iOS deletes with the app. In this app: on first launch, when the app's settings file does not exist yet,
+    delete every keychain item the app owns before anything reads them.
+  - Removing an account in the app already deletes its credentials (`data_deletion_service.dart:214` ->
+    `deleteCredentials`, which deletes the password and token keys).
+  - The policy text written now (Task 5, `docs/legal/PRIVACY_POLICY.md`) is true under every option: "On iPhone and
+    iPad, iOS can keep keychain entries after an app is deleted, so remove your accounts in the app first".
+- **Options**:
+  - a. (Recommendation) Add the first-launch keychain clear now, in Task 5 (iOS only, a declared ADR-0050 platform
+    exception; about 30 lines plus a test). The policy then says uninstall removes everything on every platform.
+    Pro: matches Windows and Android, and a reinstall never starts with an old sign-in. Con: about 45 minutes; an
+    iOS-only code path that only the iPad can prove (delete, reinstall, see no accounts).
+  - b. Policy text only (as written now); add the first-launch clear as a backlog card. Pro: no new code this
+    sprint. Con: until it ships, a deleted app can leave the sign-in in the keychain, and a reinstall may find it.
+  - c. Policy text only, no card. Pro: no work. Con: the gap stays.
+- **Recommendation**: a.
+- **Built now**: the policy text (true under a, b and c). No code yet.
+
+### q42. file_picker 13.x on Windows: YAML export can no longer back up a file it replaces
+- **Asked**: Sprint 88 Task 4, 2026-12-16 (written when found; asked with q41, before TestFlight upload 1).
+  **Status**: OPEN. Class 2 (changes a prior development decision: the export backup) and a dependency choice.
+- **What it decides**: whether Windows YAML export keeps its "copy the old file to `Archive/` before replacing it"
+  step after the q37 = a upgrade to `file_picker` 13.6.3.
+- **Facts**:
+  - Today (8.3.7) the Windows save dialog returns a path and the app writes the file itself through
+    `YamlService.exportRules` / `exportSafeSenders` (`yaml_service.dart:246-266`), which first copies an existing file
+    to `Archive/` with a timestamp (`_createBackup`).
+  - In 13.x `saveFile` requires `bytes` on every platform and writes them itself. Windows: `windows_file_picker`
+    2.2.0 `file_picker_windows.dart:293-296` (`await file.writeAsBytes(bytes); return Uri.file(savedFilePath);`).
+    No Windows option returns the path without writing (`FilePickerWindowsOptions` fields read; no such flag). The
+    old file is replaced before the app could copy it.
+  - The Windows dialog still asks before replacing a file (`confirmOverwrite: true`, `:288`), so nothing is replaced
+    without the user's yes.
+  - Android and iPhone never had the backup (the plugin already wrote the bytes there in 8.3.7). So option a makes
+    Windows match the phones; option b keeps Windows as it is.
+  - `file_selector` (Flutter team, `flutter/packages`) has `getSaveLocation`, which returns the chosen path and
+    writes nothing (`file_selector_windows` 0.9.3+6 `file_selector_windows.dart:73-86`). It is a new dependency.
+- **Options**:
+  - a. (Recommendation) Accept: on Windows the plugin writes the file, as on Android and iPhone; the dialog's
+    "replace?" question is the guard; no `Archive/` copy on export. Pro: one package, one save path on all three
+    platforms (ADR-0042), no new dependency. Con: a user who confirms "replace" by mistake cannot get the old export
+    back from `Archive/`. The exported file is a copy of what is in the app's database, so the app's data is not at risk.
+  - b. Keep the backup: Windows uses `file_selector.getSaveLocation` for the save dialog and the app writes as today;
+    Android and iPhone use `file_picker`. Pro: Windows behavior unchanged. Con: a new dependency and a declared
+    platform exception for one backup step.
+  - c. Back up a same-named file in the dialog's start folder before the dialog opens. Pro: no new dependency. Con:
+    misses a file in any other folder, and makes a backup even when the user cancels.
+- **Recommendation**: a.
+- **Built now**: a (the plugin writes on all three). Option b or c is a contained change to `saveYamlExport` if chosen.
 
 ### q41. Build numbers for mid-sprint TestFlight uploads: 27.1 and 27.2 block the release upload 27
 - **Asked**: Sprint 88 Task 1, 2026-12-15 (written when found; asked when TestFlight upload 1 is the next action).

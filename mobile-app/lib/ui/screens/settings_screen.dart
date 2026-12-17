@@ -9,6 +9,7 @@ import '../../core/services/default_rule_set_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../core/providers/selected_account_provider.dart';
 import 'package:logger/logger.dart';
 import '../../core/services/scan_interval.dart';
@@ -126,6 +127,17 @@ class SettingsScreen extends StatefulWidget {
               'issued by Google Trust Services. Turn off only if Google '
               'sign-in fails with a certificate message on a network you '
               'trust.';
+
+  /// F67d (Sprint 88): the published privacy policy, opened from Settings >
+  /// General > Privacy & Logging on every platform (Apple guideline 5.1.1(i):
+  /// a link "within the app in an easily accessible manner"; ADR-0030).
+  static const String privacyPolicyUrl =
+      'https://myemailspamfilter.com/legal/PRIVACY_POLICY.html';
+
+  /// Test seam for the browser launch (settings_privacy_link_test). Null in
+  /// the app, which calls url_launcher.
+  @visibleForTesting
+  static Future<bool> Function(Uri uri)? debugLaunchUrl;
 
   const SettingsScreen({super.key, this.accountId});
 
@@ -888,6 +900,16 @@ class _SettingsScreenState extends State<SettingsScreen> with SingleTickerProvid
           style: TextStyle(color: Colors.grey.shade600, fontSize: 13),
         ),
         const SizedBox(height: 8),
+        // F67d (Sprint 88): the privacy policy link, the same on all platforms.
+        ListTile(
+          key: const Key('privacy_policy_link'),
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.policy_outlined),
+          title: const Text('Privacy policy'),
+          subtitle: const Text('Opens myemailspamfilter.com in your browser'),
+          trailing: const Icon(Icons.open_in_new, size: 18),
+          onTap: _openPrivacyPolicy,
+        ),
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
           title: const Text('Disable detailed auth logging'),
@@ -2537,6 +2559,28 @@ class _SettingsScreenState extends State<SettingsScreen> with SingleTickerProvid
           SnackBar(content: Text('Delete failed: $e')),
         );
       }
+    }
+  }
+
+  /// F67d (Sprint 88): open the privacy policy in the system browser. A
+  /// launch that fails or throws is SHOWN, with the address, so the user can
+  /// still reach the policy (the same degradation as Help's links).
+  Future<void> _openPrivacyPolicy() async {
+    final uri = Uri.parse(SettingsScreen.privacyPolicyUrl);
+    var launched = false;
+    try {
+      final launch = SettingsScreen.debugLaunchUrl;
+      launched = launch != null
+          ? await launch(uri)
+          : await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } catch (e) {
+      _logger.w('Privacy policy link did not open: $e');
+    }
+    if (!launched && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+        content: SelectableText('Could not open the browser. The privacy '
+            'policy is at ${SettingsScreen.privacyPolicyUrl}'),
+      ));
     }
   }
 

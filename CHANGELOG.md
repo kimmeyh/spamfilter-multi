@@ -28,7 +28,11 @@ Format: `- **type**: Description (Issue #N)` where type is feat|fix|chore|docs
 
 ### 2026-12-16 (Sprint 88)
 
+- **feat**: Settings > General > Privacy & Logging has a "Privacy policy" row that opens the policy in the browser, on Windows, Android, iPhone and iPad. If the browser cannot open, the app shows the policy's address. The privacy policy and website now name iPhone and iPad and say how each platform stores sign-in data (Issue #607)
+- **chore**: Close-out check 3d-5: a task card added after the 5.1.2 precheck must record its own-diff check result (Issue #610)
+
 - **feat**: Scan notifications on iPhone and iPad, with the same title, words and tap target as Android. The app asks for notification permission when background scanning is turned on, not at startup (Issue #605)
+- **chore**: File picker updated to 13.6.3 on all platforms (with package_info_plus 10.2.2 and the Windows secure-storage plugin 4.2.2 it requires). The iPhone app no longer declares camera or photo library access. On Windows, exporting over an existing YAML file no longer keeps a copy of the old file in the Archive folder; the save dialog still asks before replacing it (Issue #606)
 
 ### 2026-12-15 (Sprint 88)
 
