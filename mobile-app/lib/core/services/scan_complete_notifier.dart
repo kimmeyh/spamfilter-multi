@@ -16,9 +16,13 @@
 /// - DECLARED EXCEPTION (delivery): Android posts on a notification channel
 ///   with an HTML body, so a count the mode did not act on is struck through;
 ///   a Windows toast has no strikethrough markup, so Windows shows the plain
-///   body and the title word alone carries the mode. Each platform's own OS
-///   setting turns notifications off (Android POST_NOTIFICATIONS / app
-///   notification settings; Windows Settings > System > Notifications).
+///   body and the title word alone carries the mode. iOS (F383, Sprint 88)
+///   shows the plain body too: the plugin sets the body as plain text
+///   (`content.body = arguments[BODY]`, flutter_local_notifications 22.3.2
+///   `FlutterLocalNotificationsPlugin.m:720`), so `<s>` would show as
+///   literal tags. Each platform's own OS setting turns notifications off
+///   (Android POST_NOTIFICATIONS / app notification settings; Windows
+///   Settings > System > Notifications; iOS Settings > Notifications).
 ///
 /// F322 (Sprint 83): WHICH completed scans notify.
 /// - Windows, iPhone and Android 7.x (API 24-25, no channels): the in-app
@@ -127,11 +131,41 @@ class ScanCompleteNotifier {
   @visibleForTesting
   static ScanNotificationShow? showOverride;
 
-  /// Android channel and HTML body, or Windows toast and plain body. The test
-  /// seam is `PlatformCapabilities.debugOverride` (ADR-0049).
+  /// Android channel and HTML body; Windows toast or iOS alert with the plain
+  /// body. The test seam is `PlatformCapabilities.debugOverride` (ADR-0049).
   static bool get _isAndroid =>
       PlatformCapabilities.current.notificationDelivery ==
       NotificationDelivery.androidChannel;
+
+  /// F383: whether the plugin was initialized in THIS isolate. On iOS and
+  /// Android `initialize` replaces the tap callback the plugin holds
+  /// (flutter_local_notifications 22.3.2
+  /// `platform_flutter_local_notifications.dart:730` iOS, `:157` Android), so
+  /// a post made in the UI process (the iOS Test Background Scan) that
+  /// re-initialized without a callback would drop the tap handler. Windows
+  /// already returns early once ready (flutter_local_notifications_windows
+  /// 3.1.1 `ffi.dart:68-70`). Every caller uses [initializationSettings], so
+  /// one registration per isolate is enough. Static, so per isolate.
+  static bool _pluginInitialized = false;
+
+  /// Initializes the plugin once per isolate with [initializationSettings].
+  /// [NotificationTapHandler] passes its tap callback; everyone else passes
+  /// none and, once any registration has run, changes nothing.
+  static Future<bool?> ensureInitialized(
+    FlutterLocalNotificationsPlugin plugin, {
+    DidReceiveNotificationResponseCallback? onTap,
+  }) async {
+    if (_pluginInitialized && onTap == null) return true;
+    final ok = await plugin.initialize(
+      settings: initializationSettings,
+      onDidReceiveNotificationResponse: onTap,
+    );
+    if (ok == true) _pluginInitialized = true;
+    return ok;
+  }
+
+  @visibleForTesting
+  static void debugResetInitialized() => _pluginInitialized = false;
 
   /// The toast's app name on Windows.
   static const String windowsAppName = 'MyEmailSpamFilter';
@@ -156,6 +190,14 @@ class ScanCompleteNotifier {
   static InitializationSettings get initializationSettings =>
       InitializationSettings(
         android: const AndroidInitializationSettings('@mipmap/ic_launcher'),
+        // F383 R-2: no prompt at startup. The prompt comes when the user turns
+        // on background scanning, as on Android
+        // (BackgroundScanEnabler.requestNotificationPermissionIfNeeded).
+        iOS: const DarwinInitializationSettings(
+          requestAlertPermission: false,
+          requestBadgePermission: false,
+          requestSoundPermission: false,
+        ),
         windows: WindowsInitializationSettings(
           appName: windowsAppName,
           appUserModelId: windowsAppUserModelId,
@@ -205,7 +247,7 @@ class ScanCompleteNotifier {
     if (override != null) return override();
     try {
       final plugin = FlutterLocalNotificationsPlugin();
-      await plugin.initialize(settings: initializationSettings);
+      await ensureInitialized(plugin);
       final android = plugin.resolvePlatformSpecificImplementation<
           AndroidFlutterLocalNotificationsPlugin>();
       if (android == null) return false;
@@ -301,9 +343,7 @@ class ScanCompleteNotifier {
       safe: safe,
       errors: errors,
     );
-    final details = android
-        ? NotificationDetails(android: androidDetailsFor(noRule))
-        : const NotificationDetails(windows: WindowsNotificationDetails());
+    final details = scanDetailsFor(noRule);
     final body = android ? text.htmlBody : text.plainBody;
     final id = ScanNotificationText.notificationId(accountId);
     final posted = await _deliver(
@@ -325,9 +365,7 @@ class ScanCompleteNotifier {
     required String accountId,
     String providerName = 'Gmail',
   }) {
-    final details = _isAndroid
-        ? const NotificationDetails(android: _signInAndroidDetails)
-        : const NotificationDetails(windows: WindowsNotificationDetails());
+    final details = signInDetails;
     return _deliver(
       id: ScanNotificationText.signInNeededId(accountId),
       title: ScanNotificationText.signInNeededTitle(accountId,
@@ -348,6 +386,70 @@ class ScanCompleteNotifier {
     priority: Priority.defaultPriority,
     showWhen: true,
   );
+
+  /// F383: iOS scan post. No sound, as the Android scan channels are
+  /// Importance.low (no sound); the plugin adds a sound only when
+  /// presentSound is true (flutter_local_notifications 22.3.2
+  /// `FlutterLocalNotificationsPlugin.m:851-852`).
+  static const DarwinNotificationDetails _scanDarwinDetails =
+      DarwinNotificationDetails(presentSound: false);
+
+  /// F383: iOS sign-in-needed post. With sound, as the Android sign-in
+  /// channel is Importance.defaultImportance.
+  static const DarwinNotificationDetails _signInDarwinDetails =
+      DarwinNotificationDetails(presentSound: true);
+
+  /// The details for a completed scan on this platform.
+  @visibleForTesting
+  static NotificationDetails scanDetailsFor(int noRule) {
+    switch (PlatformCapabilities.current.notificationDelivery) {
+      case NotificationDelivery.androidChannel:
+        return NotificationDetails(android: androidDetailsFor(noRule));
+      case NotificationDelivery.iosAlert:
+        return const NotificationDetails(iOS: _scanDarwinDetails);
+      case NotificationDelivery.windowsToast:
+      case NotificationDelivery.undecided:
+        return const NotificationDetails(windows: WindowsNotificationDetails());
+    }
+  }
+
+  /// The details for the sign-in-needed notification on this platform.
+  @visibleForTesting
+  static NotificationDetails get signInDetails {
+    switch (PlatformCapabilities.current.notificationDelivery) {
+      case NotificationDelivery.androidChannel:
+        return const NotificationDetails(android: _signInAndroidDetails);
+      case NotificationDelivery.iosAlert:
+        return const NotificationDetails(iOS: _signInDarwinDetails);
+      case NotificationDelivery.windowsToast:
+      case NotificationDelivery.undecided:
+        return const NotificationDetails(windows: WindowsNotificationDetails());
+    }
+  }
+
+  /// F383 R-6: why the OS will not show a post, or null when it will (or
+  /// cannot be asked). [androidEnabled] is
+  /// `AndroidFlutterLocalNotificationsPlugin.areNotificationsEnabled`;
+  /// [iosOptions] is `IOSFlutterLocalNotificationsPlugin.checkPermissions`.
+  /// Both platforms' `show` returns normally and shows nothing when the app's
+  /// notifications are off, so this turns that into a logged failure.
+  @visibleForTesting
+  static String? notificationsOffReason({
+    bool? androidEnabled,
+    NotificationsEnabledOptions? iosOptions,
+  }) {
+    if (androidEnabled == false) {
+      return 'notifications are turned off for this app '
+          '(Android notification permission or app setting)';
+    }
+    if (iosOptions != null &&
+        !iosOptions.isEnabled &&
+        !iosOptions.isProvisionalEnabled) {
+      return 'notifications are turned off for this app '
+          '(iOS Settings > Notifications, or the permission was not given)';
+    }
+    return null;
+  }
 
   static Future<bool> _deliver({
     required int id,
@@ -379,21 +481,25 @@ class ScanCompleteNotifier {
     required NotificationDetails details,
   }) async {
     final plugin = FlutterLocalNotificationsPlugin();
-    await plugin.initialize(settings: initializationSettings);
+    await ensureInitialized(plugin);
     // Sprint 79 7.7.1 M-5: on Android `show` returns normally when the user
     // denied POST_NOTIFICATIONS (Android 13+) or turned the app's
     // notifications off, and nothing appears. Ask first, and report it as a
     // failure so the log does not read "posted" (flutter_local_notifications
-    // 22.3.2, `platform_flutter_local_notifications.dart:624`). Null on
-    // Windows, where `show` itself throws when it cannot post.
-    final enabled = await plugin
-        .resolvePlatformSpecificImplementation<
-            AndroidFlutterLocalNotificationsPlugin>()
-        ?.areNotificationsEnabled();
-    if (enabled == false) {
-      throw StateError('notifications are turned off for this app '
-          '(Android notification permission or app setting)');
-    }
+    // 22.3.2, `platform_flutter_local_notifications.dart:624`). F383 R-6: the
+    // same on iOS (`checkPermissions`, `.m:596-632`). Both null on Windows,
+    // where `show` itself throws when it cannot post.
+    final reason = notificationsOffReason(
+      androidEnabled: await plugin
+          .resolvePlatformSpecificImplementation<
+              AndroidFlutterLocalNotificationsPlugin>()
+          ?.areNotificationsEnabled(),
+      iosOptions: await plugin
+          .resolvePlatformSpecificImplementation<
+              IOSFlutterLocalNotificationsPlugin>()
+          ?.checkPermissions(),
+    );
+    if (reason != null) throw StateError(reason);
     await plugin.show(
       id: id,
       title: title,

@@ -17,11 +17,14 @@ Refinement runs TWICE per cycle, as Phase 8.2 and Phase 8.4. The steps below are
 
 - **Pass 1 -- COMPLETENESS SWEEP (Phase 8.2)**, immediately after the sprint PR merges to `develop`:
   confirm every sprint-close step was captured and completed (cards closed, docs triad present,
-  master plan rolled, status file current, shipped items pruned). **SKIP step 5 -- this pass does
-  NOT select scope.** Selecting here is premature: the Store release has not happened and close-out
-  gaps may still be open.
-- **Pass 2 -- SCOPE SELECTION (Phase 8.4)**, once the Store submission is in process: present the
-  slate and capture the selection. **Step 5 applies.**
+  master plan rolled, status file current, shipped items pruned). Then **present the slate (steps
+  1-4), with the recommendation for the next sprint FIRST** (`## Recommendation for Sprint <N>`), so
+  Harold reads it while the releases run (register q32 = b, 2026-12-13). **SKIP step 5 -- this pass
+  does NOT select scope.** Selecting here is premature: the Store release has not happened and
+  close-out gaps may still be open.
+- **Pass 2 -- SCOPE SELECTION (Phase 8.4)**, once the store submissions are in process: capture the
+  selection from the slate already shown; do not present it again unless asked, and name any item
+  added or changed since pass 1. **Step 5 applies.**
 
 If you cannot tell which pass you are in, read `.claude/sprint_status.json`
 `current_sprint.status`, and see `SPRINT_EXECUTION_WORKFLOW.md` "Phase 8: The Release Cycle".

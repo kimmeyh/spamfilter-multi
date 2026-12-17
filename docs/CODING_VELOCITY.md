@@ -388,6 +388,8 @@ Every Item that is implemented gets ONE row here the moment it is picked up -- s
 | Task 19: 7.7.1 answered findings: q25, q26, q29 (no card) | 87 | DONE | 30-60 | 30-60 | 14 | 14 | Task clock (F363): started 2026-12-12 20:45, finished 2026-12-12 20:58, 1 segment(s). Opus 5.5 main session. |
 | Task 20: Retrospective improvements i7-i12 and q30 (no card) | 87 | DONE | 45-75 | 45-75 | 7 | 7 | Task clock (F363): started 2026-12-12 21:07, finished 2026-12-12 21:13, 1 segment(s). Opus 5.5 main session. |
 | Task 21: Phase 7.7.1 improvement-review fixes (no card) | 87 | DONE | 30-60 | 30-60 | 13 | 13 | Task clock (F363): started 2026-12-12 21:16, finished 2026-12-12 21:29, 1 segment(s). Opus 5.5 main session. |
+| Task 1: F378: GitHub Actions off Node.js 20, plus an iOS build-number input | 88 | DONE | 30-60 | 30-60 | 15 | 15 | Task clock (F363): started 2026-12-15 08:43, finished 2026-12-16 21:17, 1 segment(s). Opus 5.5 main session. evidence recorded after CI runs reported; plan said Haiku, see Executed-by |
+| Task 8: F380: Close-out check that every fix task added after 5.1.2 ran the own-diff check (#610) | 88 | DONE | 60-90 | 60-90 | 17 | 17 | Task clock (F363): started 2026-12-16 23:07, finished 2026-12-16 23:23, 1 segment(s). Opus 5.5 (main session). |
 
 ## Can the missing sprints (48-69) be reconstructed from git? -- TESTED 2026-09-19, answer: NO
 

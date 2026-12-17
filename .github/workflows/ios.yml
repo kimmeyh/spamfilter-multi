@@ -27,6 +27,17 @@ on:
         description: 'Also build a signed app and upload it to TestFlight'
         type: boolean
         default: false
+      # Sprint 88 Task 1 (F378, register q36): a TestFlight upload during a
+      # sprint needs a build number Apple has not seen for this version, without
+      # moving the pubspec +N (which is also the Play versionCode). Empty = the
+      # pubspec +N, as before. Checked in ios-build, which always runs, so a bad
+      # value fails before any signed build: one to three dot-separated
+      # integers (Apple's CFBundleVersion format).
+      build_number:
+        description: 'iOS build number override, e.g. 26.1 (empty = pubspec +N)'
+        type: string
+        required: false
+        default: ''
   push:
     branches: ['feature/**']
     paths:
@@ -41,7 +52,19 @@ jobs:
       run:
         working-directory: mobile-app
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+
+      # The input reaches the shell only through env, never inside the script
+      # text, so a crafted value cannot run as a command.
+      - name: Check the build_number input
+        env:
+          BUILD_NUMBER: ${{ inputs.build_number }}
+        run: |
+          if [ -n "$BUILD_NUMBER" ] && ! printf '%s' "$BUILD_NUMBER" | grep -Eq '^[0-9]+(\.[0-9]+){0,2}$'; then
+            echo "::error::input build_number '$BUILD_NUMBER' is not one to three dot-separated integers (for example 26.1)"
+            exit 1
+          fi
+          echo "build_number input: '${BUILD_NUMBER}' (empty = pubspec +N)"
 
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
         with:
@@ -53,7 +76,15 @@ jobs:
         run: flutter pub get
 
       - name: flutter build ios (release, no codesign)
-        run: flutter build ios --release --no-codesign
+        env:
+          BUILD_NUMBER: ${{ inputs.build_number }}
+        run: flutter build ios --release --no-codesign ${BUILD_NUMBER:+--build-number=$BUILD_NUMBER}
+
+      - name: Print the version and build number of the built app
+        run: |
+          plist=build/ios/iphoneos/Runner.app/Info.plist
+          echo "CFBundleShortVersionString: $(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$plist")"
+          echo "CFBundleVersion: $(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$plist")"
 
   ios-testflight:
     name: iOS signed build and TestFlight upload
@@ -66,7 +97,7 @@ jobs:
     # Secrets are set per step, never at job level, so the third-party
     # flutter-action step never sees them (Sprint 82 security review).
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
         with:
@@ -121,10 +152,13 @@ jobs:
         run: flutter pub get
 
       # Builds the Flutter part and the Xcode project settings (version and
-      # build number come from pubspec.yaml, ADR-0043). APP_ENV=prod matches
-      # the store builds on Windows and Android.
+      # build number come from pubspec.yaml, ADR-0043, unless the build_number
+      # input overrides the build number; checked in ios-build). APP_ENV=prod
+      # matches the store builds on Windows and Android.
       - name: flutter build ios (release, prepare for archive)
-        run: flutter build ios --release --no-codesign --dart-define=APP_ENV=prod
+        env:
+          BUILD_NUMBER: ${{ inputs.build_number }}
+        run: flutter build ios --release --no-codesign --dart-define=APP_ENV=prod ${BUILD_NUMBER:+--build-number=$BUILD_NUMBER}
 
       # Automatic signing with the API key: Apple creates the distribution
       # certificate and the App Store profile in the cloud; nothing is stored
@@ -174,12 +208,16 @@ jobs:
             -authenticationKeyID "$ASC_KEY_ID" \
             -authenticationKeyIssuerID "$ASC_ISSUER_ID"
 
+      # Read from the archived app, not pubspec: with the build_number input
+      # set, pubspec's +N is not the number that was uploaded.
       - name: Print the version and build number uploaded
         run: |
-          grep -E '^version:' pubspec.yaml
+          plist="$RUNNER_TEMP/Runner.xcarchive/Products/Applications/Runner.app/Info.plist"
+          echo "CFBundleShortVersionString: $(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$plist")"
+          echo "CFBundleVersion (uploaded build number): $(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$plist")"
 
       - name: Keep the archive for 7 days
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: ios-archive
           path: ${{ runner.temp }}/Runner.xcarchive
@@ -235,7 +273,7 @@ jobs:
       # verdict from run 8.
       EXCLUDED_TESTS: 'sprint62_surfaces_test.dart'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
         with:
@@ -326,7 +364,10 @@ jobs:
           total=0; bad=0; ran=0
           for f in integration_test/*_test.dart; do
             name=$(basename "$f")
+            # The two screen files belong to ios-simulator-screens; here they
+            # would skip themselves and fail the zero-tests rule.
             [ "$name" = "ios_first_run_screens_test.dart" ] && continue
+            [ "$name" = "ios_store_screens_test.dart" ] && continue
             case " $EXCLUDED_TESTS " in
               *" $name "*) echo "EXCLUDED $name"; echo "| $name | excluded | - |" >> "$summary"; continue;;
             esac
@@ -356,7 +397,7 @@ jobs:
 
       - name: Upload the test logs
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: ios-simulator-test-logs
           path: ${{ runner.temp }}/it-logs
@@ -370,18 +411,19 @@ jobs:
   # harness on the iPad and renders five screens there. The smoke test itself
   # runs on the iPhone in ios-simulator (AC-1). No explicit build step: each
   # `flutter test` builds its own app.
-  # Limit 100 minutes: run 5 took 69 minutes, and run 7 (42306527432) was
-  # cancelled at the old 75-minute limit while capturing the screens (each
-  # `flutter test` does its own Xcode build). Build sharing is an F350 lead.
+  # Limit 150 minutes (100 before F386 added two whole-app store runs, Sprint
+  # 88): run 5 took 69 minutes, and run 7 (42306527432) was cancelled at the
+  # old 75-minute limit while capturing the screens (each `flutter test` does
+  # its own Xcode build). Build sharing is an F350 lead.
   ios-simulator-screens:
     name: iOS Simulator screens
     runs-on: macos-26
-    timeout-minutes: 100
+    timeout-minutes: 150
     defaults:
       run:
         working-directory: mobile-app
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
         with:
@@ -423,10 +465,21 @@ jobs:
               return cands[0]
           phone = pick("iPhone", ["iPhone 17", "iPhone 17 Pro"])
           pad = pick("iPad", ["iPad (A16)", "iPad Pro 11-inch (M5)"])
+          # F386 (Sprint 88): the App Store needs a 13-inch iPad set (2064 x 2752
+          # or 2048 x 2732). No fallback to another size: a wrong size would be
+          # rejected by Apple. Image 20261207.0551.1 lists both names on iOS 26.5.
+          pad13 = None
+          for want in ["iPad Pro 13-inch (M5)", "iPad Air 13-inch (M4)"]:
+              pad13 = pad13 or next((d for d in devs if d["name"] == want and d.get("isAvailable", True)), None)
+          pad13 = pad13 or next((d for d in devs if d["name"].startswith("iPad") and "13-inch" in d["name"]), None)
+          if pad13 is None:
+              sys.exit("no 13-inch iPad simulator on the newest runtime")
           print("iphone_id=" + phone["udid"])
           print("iphone_name=" + phone["name"])
           print("ipad_id=" + pad["udid"])
           print("ipad_name=" + pad["name"])
+          print("ipad13_id=" + pad13["udid"])
+          print("ipad13_name=" + pad13["name"])
           print("runtime=" + ".".join(str(x) for x in runtimes[-1][0]))
           PY
 
@@ -441,11 +494,28 @@ jobs:
           done
           xcrun simctl list devices booted
 
+      # Sprint 88 (F386): the same pre-build the ios-simulator job runs before
+      # its first test. Without it, the first `flutter test` here failed while
+      # building in two runs in a row: 49958716910 ("No Xcode build settings
+      # have been found") and 49986926745 ("Unable to find a device", with no
+      # Simulator in Xcode's destination list). Run 49975547479 passed without it.
+      # Cause unknown; the ios-simulator job, which has this step, passed in both
+      # failed runs (it was cancelled in 49975547479). If the failure comes back with this step in place, the
+      # pre-build is not the cause.
+      - name: flutter build ios (simulator, debug, no signing)
+        run: flutter build ios --simulator --debug
+
       # R-3 / AC-3: five first-run screens on each device size. The test writes
       # PNG files to a folder on the Mac (a Simulator app runs as a Mac process;
       # run 2 proved the write reaches the runner disk) and fails when a file
       # is not written.
+      # Step limit 40 minutes (Sprint 88): in run 49993372421 the iPad test
+      # hung after "Xcode build done" (07:12) until the 150-minute job limit
+      # cancelled the job at 09:06, with a simctl process still running; cause
+      # unknown. A step timeout fails only this step, so the App Store step and
+      # the upload below still run. The iPhone half took 10 minutes.
       - name: Capture the first-run screens (iPhone and iPad)
+        timeout-minutes: 40
         run: |
           shots="$RUNNER_TEMP/screens"
           mkdir -p "$shots"
@@ -459,9 +529,44 @@ jobs:
             [ "$c" -eq 5 ] || { echo "::error::expected 5 $label screens, found $c"; exit 1; }
           done
 
+      # F386 (Sprint 88) R-4: the App Store sets. The whole app in Demo Mode,
+      # light theme, at the device pixel ratio (iPhone 17: 1206 x 2622; 13-inch
+      # iPad: 2064 x 2752 or 2048 x 2732), written as RGB PNG. The test fails on a
+      # size Apple does not accept. APP_ENV=prod as in the shipped iOS build, so
+      # no "[DEV]" marker; the test's data folder is a temp folder in the
+      # Simulator's own sandbox.
+      # Runs even when the first-run step failed (the two captures do not
+      # depend on each other).
+      # 20 minutes: a first boot runs Apple's data migration. In run 50017474932
+      # the boot took over 10 minutes and was still at "Waiting on System App"
+      # when a 10-minute limit failed the step; "Boot both Simulators" took 12.
+      - name: Boot the 13-inch iPad Simulator
+        if: ${{ !cancelled() }}
+        timeout-minutes: 20
+        run: |
+          echo "iPad 13-inch: ${{ steps.sims.outputs.ipad13_name }}"
+          xcrun simctl boot "${{ steps.sims.outputs.ipad13_id }}"
+          xcrun simctl bootstatus "${{ steps.sims.outputs.ipad13_id }}" -b
+
+      - name: Capture the App Store screens (iPhone and 13-inch iPad)
+        if: ${{ !cancelled() }}
+        timeout-minutes: 50
+        run: |
+          store="$RUNNER_TEMP/screens/store"
+          mkdir -p "$store"
+          flutter test integration_test/ios_store_screens_test.dart -d "${{ steps.sims.outputs.iphone_id }}" \
+            --dart-define=APP_ENV=prod --dart-define=SCREENSHOT_DIR="$store" --dart-define=SCREENSHOT_LABEL=iphone
+          flutter test integration_test/ios_store_screens_test.dart -d "${{ steps.sims.outputs.ipad13_id }}" \
+            --dart-define=APP_ENV=prod --dart-define=SCREENSHOT_DIR="$store" --dart-define=SCREENSHOT_LABEL=ipad
+          ls -l "$store"
+          for label in iphone ipad; do
+            c=$(ls "$store" | grep -c "^${label}_0[1-5]_" || true)
+            [ "$c" -eq 5 ] || { echo "::error::expected 5 $label store screens, found $c"; exit 1; }
+          done
+
       - name: Upload the screens
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: ios-simulator-screens-and-logs
           path: ${{ runner.temp }}/screens

@@ -105,7 +105,7 @@ These documents MUST be created/updated during each sprint:
 - [ ] **Platform-specific UI verified** at native level (Win32 window title, system tray, notifications) -- Flutter UI layer may not control platform-level behavior (learned Sprint 21)
 - [ ] **Manual integration testing complete (Lead Developer)** -- this is a LOOP, not a single step. Each round of testing feedback can produce in-sprint fixes OR backlog additions; do not move to Code Review until the Lead Developer explicitly notes testing complete (see SPRINT_EXECUTION_WORKFLOW.md "Canonical Next Steps progression")
 - [ ] Issues from testing fixed (in-sprint) or filed (backlog)
-- [ ] **A code fix added after 5.1.2 runs classes 6 and 3 on its own diff before the rebuild** (Sprint 86 retro i3): every new catch and skip answers "where does the USER learn of this?", and every user-visible text it adds is traced to file:line. List the commits with `git log --oneline <precheck-head>..HEAD -- <code paths>` (5.1.2 records `precheck-head: <hash>`) and record `Own-diff check (5.1.2 classes 6 and 3): <commit>: ...` on each task's card, or in the plan's Manual Validation section for a fix with no card (SPRINT_EXECUTION_WORKFLOW.md 5.4). (Sprint 86 L9 came from Task 14, which 5.1.2 never saw.)
+- [ ] **A code fix added after 5.1.2 runs classes 6 and 3 on its own diff before the rebuild** (Sprint 86 retro i3): every new catch and skip answers "where does the USER learn of this?", and every user-visible text it adds is traced to file:line. List the commits with `git log --oneline <precheck-head>..HEAD -- <code paths>` (5.1.2 records `precheck-head: <hash>`) and record `**Own-diff check (5.1.2 classes 6 and 3)**: <commit>: ...` on each task's card (the card also carries `**Added after 5.1.2**: yes`), or in the plan's Manual Validation section for a fix with no card (SPRINT_EXECUTION_WORKFLOW.md 5.4). Close-out check 3d-5 blocks a marked card without a result (F380, Sprint 88). (Sprint 86 L9 came from Task 14, which 5.1.2 never saw.)
 - [ ] **PR lifecycle checkpoint #3**: UPDATE the existing draft sprint PR for anything that changed during development (create if missing). **[keep DRAFT -- do NOT run `gh pr ready`]** -- the draft->ready conversion is the single 7.7.5 step (IMP-2; Harold 2026-10-23, Q4 = 1).
 
 **[CHECKPOINT]** Review Phase 6 checklist before proceeding. **[CONTEXT CHECK]** Verify context < 85% before starting Phase 6.
@@ -190,7 +190,10 @@ refinement step at all. The cycle below is the real sequence. Authoritative defi
       a real prod build, not that it came from the right commit. See
       `STORE_RELEASE_PROCESS.md` Step 3.0.
 - [ ] **8.2 Backlog Refinement pass 1 -- COMPLETENESS SWEEP**: walk the close-out items and confirm
-      each was actually captured and completed. **This pass does NOT select scope.**
+      each was actually captured and completed. **This pass does NOT select scope.** It ENDS by
+      showing the full slate (`BACKLOG_REFINEMENT.md` "Backlog Presentation Format"), with Claude's
+      recommendation for the next sprint placed BEFORE the slate, so Harold reads it while the releases
+      run (register q32 = b).
 - [ ] **8.3 Microsoft Store release** -- follow `docs/STORE_RELEASE_PROCESS.md` in full (it is the
       authority; do NOT use an abbreviated build command from memory, and do not skip its mandatory
       prod-verification step).
@@ -198,7 +201,17 @@ refinement step at all. The cycle below is the real sequence. Authoritative defi
         built from the prod worktree on `main`. In Sprint 60 that worktree sat 33 commits behind
         `origin/main` and it was caught only by checking.
   - [ ] **Notify Harold** when the build is verified and ready for upload.
-- [ ] **8.4 Backlog Refinement pass 2 -- SCOPE SELECTION**, once the submission is in process.
+- [ ] **8.3b Google Play release** -- follow `docs/GOOGLE_PLAY_RELEASE_PROCESS.md`. Start the AAB build only
+      AFTER the MSIX build finishes (shared `mobile-app/build/`; never in parallel). Run
+      `verify-aab-play-requirements.py`, give Harold the full AAB path, and record it in
+      `STORE_VERSION_STATUS.md`.
+- [ ] **8.3c iOS TestFlight upload from `main`** (register q33 = a) --
+      `gh workflow run ios.yml --ref main -f testflight=true`, about 16 min in CI. Harold installs it on the iPad.
+      No `build_number` input: the release uses the pubspec `+N` (mid-sprint uploads use the input, register q36
+      and q41). Skip, with the reason recorded, if TestFlight already holds this `+N` build number. App Store submission
+      joins this step when F67d is done.
+- [ ] **8.4 Backlog Refinement pass 2 -- SCOPE SELECTION**, once the submissions are in process. Selection
+      only: the slate was shown at the end of 8.2.
 - [ ] **8.5** Then Phase 3 planning for the next sprint.
 
 ## Ready for Next Sprint

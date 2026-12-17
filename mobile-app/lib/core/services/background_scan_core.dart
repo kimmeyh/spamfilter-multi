@@ -70,6 +70,11 @@ class AccountScanOutcome {
   /// the user is scanning this account by hand right now.
   final bool stopped;
 
+  /// F67c (Sprint 88): the scan was stopped by the background run's time limit
+  /// (`PlatformCapabilities.backgroundRunTimeLimit`, iOS only). Always with
+  /// [stopped]. The iOS worker retries this account first on its next run.
+  final bool timeLimited;
+
   const AccountScanOutcome({
     required this.emailsProcessed,
     required this.deletedCount,
@@ -81,11 +86,12 @@ class AccountScanOutcome {
     this.skippedReason,
     this.needsSignIn = false,
     this.stopped = false,
+    this.timeLimited = false,
   });
 
   /// A deliberate skip -- see [skippedReason].
   AccountScanOutcome.skipped(String reason, EmailScanProvider provider,
-      {this.needsSignIn = false, this.stopped = false})
+      {this.needsSignIn = false, this.stopped = false, this.timeLimited = false})
       : emailsProcessed = 0,
         deletedCount = 0,
         movedCount = 0,
@@ -210,6 +216,14 @@ class BackgroundScanCore {
   /// (`recentScanShouldSkip`); Windows passes null -- it has one scheduler
   /// per account and no recent-scan rule, so its behavior is unchanged. A
   /// check that throws does not skip: making sure a scan happens wins.
+  ///
+  /// [timeLimit] (F67c, Sprint 88; iOS only, `PlatformCapabilities
+  /// .backgroundRunTimeLimit`): the time this scan may use. With it set, the
+  /// run cannot wait minutes, so (1) a spacing wait becomes a SKIP, (2) a busy
+  /// first attempt is NOT retried (its skip stands), and (3) when the limit
+  /// passes, the running scan is asked to stop and returns a `timeLimited`
+  /// skip whose row reads [timeLimitReason]. Null (Windows, Android): the
+  /// waits and the 30-minute timeout below are unchanged.
   static Future<AccountScanOutcome> scanAccount({
     required String accountId,
     required String platformId,
@@ -217,6 +231,7 @@ class BackgroundScanCore {
     required SettingsStore settingsStore,
     ScanResultStore? scanResultStore,
     Future<String?> Function()? skipAfterWait,
+    Duration? timeLimit,
   }) async {
     Future<AccountScanOutcome> attempt() => _scanAccountOnce(
           accountId: accountId,
@@ -224,6 +239,7 @@ class BackgroundScanCore {
           ruleSetProvider: ruleSetProvider,
           settingsStore: settingsStore,
           scanResultStore: scanResultStore,
+          timeLimit: timeLimit,
         );
 
     // Sprint 76 (Harold Q3, 2026-10-05): "when emails arrive is the best
@@ -231,6 +247,17 @@ class BackgroundScanCore {
     // starting the scan". Never skip: wait out the rest of the 5 minutes
     // since this account's last completed scan (any type), then scan.
     final spacing = await _spacingWait(accountId, scanResultStore);
+    if (spacing > Duration.zero && timeLimit != null) {
+      // F67c: a time-limited run cannot wait minutes; the next run scans it.
+      final reason = 'the last scan of this account finished less than '
+          '${kMinScanSpacing.inMinutes} minutes ago (time-limited run, no wait)';
+      unawaited(DiagnosticLogger.scanEvent(
+          scanType: 'background',
+          accountId: accountId,
+          stage: 'skip',
+          detail: reason));
+      return AccountScanOutcome.skipped(reason, EmailScanProvider());
+    }
     if (spacing > Duration.zero) {
       unawaited(DiagnosticLogger.scanEvent(
         scanType: 'background',
@@ -248,9 +275,11 @@ class BackgroundScanCore {
       // F239 / F238: a sign-in skip or a stopped scan is not "busy" --
       // waiting and scanning again cannot be what the user wants.
       if (!first.skipped || first.needsSignIn || first.stopped) return first;
+      // F67c: no busy retry inside a time-limited run; the skip stands.
+      if (timeLimit != null) return first;
       busyBecause = first.skippedReason!;
     } catch (e) {
-      if (!isDatabaseLocked(e)) rethrow;
+      if (!isDatabaseLocked(e) || timeLimit != null) rethrow;
       busyBecause = 'database is locked';
     }
     // Sprint 76: the spacing wait and the busy wait share one budget, so a
@@ -410,6 +439,18 @@ class BackgroundScanCore {
   static const String stoppedByAppReason =
       'Background scanning was turned off while this scan ran.';
 
+  /// F67c (Sprint 88): the reason written on the row of a scan stopped by the
+  /// background run's time limit (iOS). Shown in Scan History.
+  static const String timeLimitReason =
+      'The background time limit ended this scan before it finished. A later '
+      'background scan tries again.';
+
+  /// F67c: how often a time-limited scan is asked again to stop until it ends
+  /// (the scanner has no lease to cancel while it is still connecting). A
+  /// seam for tests.
+  @visibleForTesting
+  static Duration timeLimitStopRetry = const Duration(seconds: 1);
+
   /// F342 (Sprint 84): mark the `in_progress` row of every scan running in
   /// this isolate `interrupted`, so the row is closed within seconds and a
   /// busy retry no longer waits out the heartbeat window. A Doze-alarm run is
@@ -472,6 +513,7 @@ class BackgroundScanCore {
     required RuleSetProvider ruleSetProvider,
     required SettingsStore settingsStore,
     ScanResultStore? scanResultStore,
+    Duration? timeLimit,
   }) async {
     _logger.i(
         'Scanning account: ${Redact.accountId(accountId)} (platform: $platformId)');
@@ -577,6 +619,28 @@ class BackgroundScanCore {
     // (`scan_progress_screen.dart`) -- a top-level function, so the timeout
     // survives the screen being left. Both paths read
     // ScanCoordinator.scanTimeout, so they tighten together.
+    //
+    // F67c (Sprint 88): with [timeLimit] set (iOS), a timer asks the scan to
+    // stop when the limit passes, and asks again every [timeLimitStopRetry]
+    // until the scan ends: before the scan claims its lease there is nothing
+    // to cancel, and the claim resets the pending reason. The scanner stops at
+    // its next check point (worst case one fetch batch later) through the F238
+    // path, which records [timeLimitReason] on the row.
+    var timeLimitFired = false;
+    Timer? stopTimer;
+    if (timeLimit != null) {
+      stopTimer = Timer(timeLimit, () {
+        timeLimitFired = true;
+        unawaited(DiagnosticLogger.scanEvent(
+            scanType: 'background',
+            accountId: accountId,
+            stage: 'time-limit',
+            detail: 'stop requested after ${timeLimit.inSeconds}s'));
+        scanProvider.requestStop(timeLimitReason);
+        stopTimer = Timer.periodic(timeLimitStopRetry,
+            (_) => scanProvider.requestStop(timeLimitReason));
+      });
+    }
     try {
       // F342 (7.7.1 L3): registered INSIDE the try, so the `finally` below
       // unregisters it even when the EmailScanner constructor throws.
@@ -695,11 +759,22 @@ class BackgroundScanCore {
           .errorScan('Scan timed out after $minutes minutes (F175)');
       rethrow;
     } finally {
+      stopTimer?.cancel();
       // F342: identical-check, so a later scan of the same account that has
       // already registered itself is not unregistered by this one.
       if (identical(_inFlightScans[accountId], scanProvider)) {
         _inFlightScans.remove(accountId);
       }
+    }
+
+    // F67c: a scan the time limit stopped. Checked BEFORE the F238 branch
+    // below, whose reason (stopped for a manual scan) would be wrong here.
+    if (timeLimitFired && scanProvider.wasCancelled) {
+      _logger.i('Background scan STOPPED at the time limit for '
+          '${Redact.accountId(accountId)} after '
+          '${scanProvider.processedCount} emails');
+      return AccountScanOutcome.skipped(timeLimitReason, scanProvider,
+          stopped: true, timeLimited: true);
     }
 
     // F238 (Sprint 75): the scanner swallows a cancel (a normal outcome for

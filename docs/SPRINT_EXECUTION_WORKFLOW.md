@@ -990,7 +990,7 @@ After Phase 5.2 all tests pass, context can be compacted for efficiency:
   - Address any test failures
   - Fix any regressions discovered
   - **Sweep the old text (Sprint 83 retro IMP-2(b))**: when an MV answer renames something or changes a behavior, grep the repo (code comments, docs, ADRs and their index, CHANGELOG, release notes, the sprint plan's cards) for the OLD name or wording before committing, and fix every hit. The MV answer line in the sprint plan records `Swept: grep '<old text>' -> N hits fixed` (N may be 0). (Sprint 83: 8 of the 7.7.1 findings were text still describing behavior an MV answer had changed, among them ADR-0051 still "Proposed" in three files after Harold accepted it.)
-  - **A code fix added after 5.1.2 runs classes 6 and 3 on its own diff (Sprint 86 retro i3, Harold 2026-11-29)**: a task or fix written during Manual Validation is code that 5.1.2 never saw. List those commits, not from memory: `git log --oneline <precheck-head>..HEAD -- mobile-app/lib mobile-app/android mobile-app/windows scripts .claude` (`precheck-head` is recorded at 5.1.2, Dogfood rule). Every listed commit gets the check. Before the rebuild for Harold, run on each one's own diff (`git show <commit>`): the 5.1.2 class 6 question for every new catch and skip ("where does the USER learn of this?", with the listed search), and the class 3 claim trace for every user-visible text it adds or changes. Record the answers on the task's card as `Own-diff check (5.1.2 classes 6 and 3): <commit>: <catch or skip: screen and text / need not know, because ...>; <claim: file:line> / none`; a fix with no task card records its line in the plan's Manual Validation section. Not gated; the 7.7.1 review is the backstop. A finding is fixed under the 5.1.2 rule before the rebuild. (Sprint 86 7.7.1 SF L9: the unreadable-default-account catch in `account_selection_screen.dart` came from Task 14 (0a2c3235), written after 5.1.2 ran, so only the final review saw it.)
+  - **A code fix added after 5.1.2 runs classes 6 and 3 on its own diff (Sprint 86 retro i3, Harold 2026-11-29)**: a task or fix written during Manual Validation is code that 5.1.2 never saw. List those commits, not from memory: `git log --oneline <precheck-head>..HEAD -- mobile-app/lib mobile-app/android mobile-app/windows scripts .claude` (`precheck-head` is recorded at 5.1.2, Dogfood rule). Every listed commit gets the check. Before the rebuild for Harold, run on each one's own diff (`git show <commit>`): the 5.1.2 class 6 question for every new catch and skip ("where does the USER learn of this?", with the listed search), and the class 3 claim trace for every user-visible text it adds or changes. A task card written after 5.1.2 carries `**Added after 5.1.2**: yes`, and the answers go on that card as `**Own-diff check (5.1.2 classes 6 and 3)**: <commit>: <catch or skip: screen and text / need not know, because ...>; <claim: file:line> / none` (one place: the card, F380 Sprint 88); a fix with no task card records its line in the plan's Manual Validation section. Gated at close-out by `verify-closeout-complete.py` check 3d-5: a marked card with no line, an empty line, template text or a bare N/A blocks (F380; Sprint 87: two 7.7.1 findings came through a late fix that skipped the check). The 7.7.1 review stays the backstop for the no-card fixes. A finding is fixed under the 5.1.2 rule before the rebuild. (Sprint 86 7.7.1 SF L9: the unreadable-default-account catch in `account_selection_screen.dart` came from Task 14 (0a2c3235), written after 5.1.2 ran, so only the final review saw it.)
   - Update code if needed
   - Re-run complete test cycle
 
@@ -1930,10 +1930,15 @@ Runs after EVERY sprint PR merge to `develop`. Not conditional on what the sprin
 |---|------|-------|-----------|
 | 1 | Sprint PR merged to `develop` | Harold | Starts the cycle |
 | 2 | `develop` merged to `main` | Harold | **NO** -- runs in parallel; see the dependency note |
-| 3 | **Backlog Refinement pass 1 -- COMPLETENESS SWEEP** | Claude | Yes, before step 4 |
-| 4 | **Microsoft Store release** (`STORE_RELEASE_PROCESS.md`) | Claude builds, Harold uploads | Yes, before step 5 |
-| 5 | **Backlog Refinement pass 2 -- SCOPE SELECTION** | Claude presents, Harold selects | Yes, before step 6 |
+| 3 | **Backlog Refinement pass 1 -- COMPLETENESS SWEEP**, ending with the slate shown to Harold (recommendation first) | Claude | Yes, before step 4 |
+| 4 | **Microsoft Store release** (`STORE_RELEASE_PROCESS.md`) | Claude builds, Harold uploads | Yes, before step 4b |
+| 4b | **Google Play release** (`GOOGLE_PLAY_RELEASE_PROCESS.md`), after the MSIX build finishes, never in parallel | Claude builds, Harold uploads | Yes, before step 5 |
+| 4c | **iOS TestFlight upload from `main`** (see "Platform scope") | Claude starts the workflow, Harold installs on the iPad | No -- runs in CI beside 4b |
+| 5 | **Backlog Refinement pass 2 -- SCOPE SELECTION** (selection only; the slate was shown in step 3) | Harold selects | Yes, before step 6 |
 | 6 | Phase 3 planning for the next sprint | Claude | -- |
+
+**The post-merge prompt (register q32 = b, Harold 2026-12-13)**: "PR merged to develop and main. Run Phase 8."
+is a complete instruction. This section, and the documents it names, hold everything that prompt used to say by hand.
 
 ### The `main`-merge dependency (Harold, 2026-08-17)
 
@@ -1986,19 +1991,40 @@ They share a document (`BACKLOG_REFINEMENT.md`) and a format, but not a purpose:
 
 | | Pass 1 -- Completeness Sweep | Pass 2 -- Scope Selection |
 |---|---|---|
-| **When** | Immediately after the merge | After the Store submission is in process |
-| **Purpose** | Confirm every sprint-close step was captured and completed | Choose the next sprint's scope |
-| **Output** | Corrections and gap-fills; the backlog reflects reality | A Product-Owner-selected slate feeding Phase 3 |
-| **Selection?** | **NO** -- selecting scope here is premature | **YES** -- this is where it happens |
+| **When** | Immediately after the merge | After the Store submissions are in process |
+| **Purpose** | Confirm every sprint-close step was captured and completed, then show the slate | Choose the next sprint's scope |
+| **Output** | Corrections and gap-fills; then the slate (`BACKLOG_REFINEMENT.md` "Backlog Presentation Format", all items), with Claude's recommendation for the next sprint placed BEFORE the slate | A Product-Owner-selected scope feeding Phase 3 |
+| **Selection?** | **NO** -- Harold reads the slate while the releases run; selecting here is premature | **YES** -- selection only; the slate is not presented again unless Harold asks |
+
+**Why the slate moved to pass 1 (register q32 = b, Harold 2026-12-13)**: Harold reads it during the store releases,
+so showing it at pass 2 made him wait. Pass 1 still selects nothing.
 
 Running only one pass is the failure mode this distinction prevents: scope gets picked while
 close-out gaps are still open, and those gaps then surface mid-sprint.
 
 ### Platform scope
 
-The Store release covers the **Windows** app. The Android / Google Play track (F94, GP-*) is a
-SEPARATE future release path and is NOT part of this cycle today. When Play releases begin, this
-section gains an Android branch rather than being silently assumed to cover both.
+Every cycle releases on three platforms (register q32 = b and q33 = a, Harold 2026-12-13):
+
+- **Windows**: step 4, the MSIX from the prod worktree on `main` (`STORE_RELEASE_PROCESS.md`).
+- **Android**: step 4b, the AAB built with `python mobile-app\scripts\build-with-secrets.py --build-type release
+  --output aab` and checked with `verify-aab-play-requirements.py` (`GOOGLE_PLAY_RELEASE_PROCESS.md`). It starts
+  only after the MSIX build finishes: the two builds share `mobile-app/build/` and must never run together. Play
+  has shipped every cycle since Sprint 66; the earlier text here, "NOT part of this cycle today", was stale.
+- **iOS**: step 4c, `gh workflow run ios.yml --ref main -f testflight=true` (job "iOS signed build and TestFlight
+  upload", about 16 minutes in CI, no Mac needed). Then Harold installs the build from TestFlight on the iPad.
+  - Apple needs a new build number for each upload, and within one version each must be higher than the last
+    (TN2420). The `+N` in `pubspec.yaml` is shared with the Play versionCode, so step 4c uploads the same `+N` that
+    step 4b built, with no `build_number` input. Mid-sprint TestFlight uploads use the `ios.yml` input
+    `build_number` (Sprint 88 Task 1, register q36; numbering in q41) so they do not take the release number:
+    `gh workflow run ios.yml --ref <branch> -f testflight=true -f build_number=<number>`. The input takes one to
+    three dot-separated integers; the job fails before any signed build on anything else, and prints the
+    `CFBundleVersion` it built. If TestFlight already holds the release build number, skip 4c and record why.
+  - Step 4c is TestFlight only. App Store submission joins this step when F67d (privacy manifest, App Privacy
+    answers, listing with iPhone screenshots, App Review) is done.
+  - First cycle with this step: the Sprint 88 cycle. The Sprint 87 cycle (0.26.1) skipped it, because TestFlight
+    already held 0.26.1 (26).
+- Record every platform's result in `docs/STORE_VERSION_STATUS.md` and `.claude/sprint_status.json` `store_release`.
 
 ### Tooling that knows about this window
 

@@ -21,7 +21,15 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### Open
 
-- (none)
+- q41. Build numbers for mid-sprint TestFlight uploads: 27.1 and 27.2 block the release upload 27 (Sprint 88 Task 1;
+  ask before TestFlight upload 1)
+- q42. file_picker 13.x on Windows: export can no longer back up a file it replaces (Sprint 88 Task 4; ask with q41)
+- q43. iPhone and iPad: sign-in data can stay in the iOS keychain after the app is deleted (Sprint 88 Task 5; ask
+  with q41)
+- q44. App Store App Privacy answer: "Data Not Collected", or declare what the sign-in SDKs list (Sprint 88 Task 5;
+  ask with q41)
+- q45. Store screenshots show two old UI flaws: empty "Coming Soon" header, "Backgrou / nd" tab label (Sprint 88
+  Task 6)
 
 ### Tracked (answered "e": checked against each sprint's findings at Phase 7.5)
 
@@ -31,6 +39,16 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### Closed
 
+- q40. F67d -- answered a, submit with manual release (Harold, 2026-12-14)
+- q39. Keep the iPad in the App Store listing, or limit the app to iPhone -- answered a, keep iPad (Harold, 2026-12-14)
+- q38. Which Apple devices are available for Sprint 88 -- answered b, iPad only; iPhone screenshots from the Simulator (Harold, 2026-12-14)
+- q37. F384 -- answered a, upgrade to 13.6.3 (Harold, 2026-12-14)
+- q36. Build numbers for TestFlight uploads during a sprint -- answered a, build_number input (Harold, 2026-12-14)
+- q35. F67c -- answered a, measure then decide after a couple of sprints (Harold, 2026-12-14)
+- q34. Store listing screenshots -- answered a, card F386; Claude captures the Play set from the emulator (Harold, 2026-12-13)
+- q33. iOS in Phase 8 -- answered a, step 8.3c TestFlight upload from main, from the Sprint 88 cycle (Harold, 2026-12-13)
+- q32. Phase 8 docs and the post-merge prompt -- answered b, docs absorb the prompt, all-items slate kept (Harold, 2026-12-13)
+- q31. CodeQL on PRs to develop only -- answered a, advanced setup applied (Harold, 2026-12-12)
 - q30. Claude's Category 13 and 14 candidates -- answered a, F381-F385 added (Harold, 2026-12-12)
 - i7. Own-diff check at close-out -- answered b, backlog F380 (Harold, 2026-12-12)
 - i8. Script tests in local 5.2 -- answered e, tracked (Harold, 2026-12-12)
@@ -299,6 +317,402 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 - **Recommendation**: 1.
 - **Answer (Harold, 2026-11-28)**: "q16. a". Read as the first option, 1: backlog card F370 added to
   `docs/ALL_SPRINTS_MASTER_PLAN.md`.
+
+### q45. Store screenshots show two old UI flaws: fix and recapture now, or ship as is
+- **Asked**: Sprint 88 Task 6, 2026-12-17 (found in the R-6 review of the App Store images from run 50017474932).
+  **Status**: OPEN. A Class 3 scope question (adds UI work and a recapture to Task 6).
+- **What it decides**: whether two UI flaws that the new store screenshots show are fixed in Sprint 88 (with the
+  affected screenshots captured again), or the screenshots ship as they are and the flaws go to the backlog.
+- **Facts**:
+  - Flaw 1: the provider list always draws a "Coming Soon" header, even when no provider is in phase 2 (today none
+    is), so the header has nothing under it. Code: `platform_selection_screen.dart:175`. All three platforms. Seen in
+    `ipad_01_choose_provider.png` only; the Windows and Play provider images stop above it.
+  - Flaw 2: on a phone the Settings tab bar has fixed-width tabs, so "Background" wraps as "Backgrou / nd" and the
+    title truncates to "Settin...". Code: `settings_screen.dart:698`. Android and iPhone. Seen in
+    `iphone_05_background_scan.png` and the Play `phone_05_background_scan.png`. On the iPhone, "Manage Rul..." also
+    truncates in iphone_04 (title plus four actions).
+  - Both flaws are older than Sprint 88. Neither stops the screenshots from meeting R-4 (sizes, RGB, content).
+  - Recapture cost: iOS is one `ios.yml` push (about 95 minutes of CI, no Claude time); Play phone_05 is one emulator
+    capture; Windows needs nothing (neither flaw is in its images).
+- **Options**:
+  - a. (Recommendation) Fix both now: draw the "Coming Soon" header only when a phase 2 provider exists; make the
+    Settings tab labels fit on a phone (scrollable tab bar on narrow widths, the same on every platform). Then
+    capture again ipad_01, iphone_05 and Play phone_05 (the whole iOS set comes from one run). Pro: the first App
+    Store listing and the Play listing show no visible flaw; two files, small change, with widget tests. Con: adds
+    about 60 to 90 minutes to Task 6 plus one CI run; touches shared UI during the sprint.
+  - b. Fix flaw 1 only, capture the iOS set again. Pro: smallest change. Con: the wrapped tab label stays in two
+    store listings.
+  - c. Ship the screenshots as they are; add one backlog card for both flaws. Pro: no added sprint work. Con: the
+    first App Store listing shows an empty header and a broken tab label; the next recapture is a separate task.
+  - d. Fix both now, recapture in a later sprint. Pro: the app is right now. Con: the store images stay wrong until
+    then.
+- **Recommendation**: a.
+- **Built now**: the 10 App Store images are committed as captured; nothing changed in the UI.
+
+### q44. App Store App Privacy answer: "Data Not Collected", or declare what the sign-in SDKs list
+- **Asked**: Sprint 88 Task 5, 2026-12-16 (written when found; asked with q41, before TestFlight upload 1; asked 2026-12-17 00:52).
+  **Status**: OPEN. A customer-facing store declaration (Harold enters it) and possibly a Class 2 dependency change.
+- **What it decides**: what Harold enters in App Store Connect > App Privacy, and whether the iOS app keeps the
+  Microsoft sign-in library (MSAL) that only the unimplemented Outlook adapter uses.
+- **Facts**:
+  - The app's own `PrivacyInfo.xcprivacy` declares no collected data and no tracking.
+  - The 2026-12-10 TestFlight archive (run 48618976494) holds 28 privacy manifests. Read with
+    `scratchpad/privacy_report.py`: no SDK sets tracking. Two declare collected data:
+    - GoogleSignIn: name, email address, phone number, other data types, coarse location, user ID, device ID, other
+      usage data; all "linked", none "tracking"; purposes App Functionality, and Analytics for user ID, device ID,
+      usage data and other data.
+    - MSAL (from the `msal_auth` ^3.3.0 dependency, used only by `outlook_adapter.dart`, which is unimplemented):
+      name, email, other contact info, customer support, user ID, device ID, other diagnostic data, phone number.
+  - Xcode's privacy report aggregates all of these manifests. Apple's App Privacy page
+    (https://developer.apple.com/app-store/app-privacy-details/) says the developer answers for "you and/or your
+    third-party partners", and "Data that is processed only on device is not 'collected'".
+  - Neither Google nor Microsoft publishes guidance on what an app must declare for these SDKs (searched
+    2026-12-16: Google Sign-In iOS docs, GoogleSignIn-iOS repo and PR #382, MSAL repo and PR #1984: no statement
+    of who receives the data or that the app must declare it).
+  - Required-reason APIs in the archive are all covered (FileTimestamp, SystemBootTime, UserDefaults, each with a
+    reason in the manifest of the code that uses it). That part of R-1 has no gap.
+- **Options**:
+  - a. (Recommendation) Declare what GoogleSignIn lists, as "Data Linked to You", purpose App Functionality (plus
+    Analytics where the SDK says so), and remove `msal_auth` from the app (Outlook is unimplemented; removing it
+    drops MSAL's eight types from every platform build). Pro: the App Privacy answer matches the privacy report
+    Apple sees; fewest declared types; no unused sign-in library shipped. Con: the product page no longer reads
+    "Data Not Collected"; removing `msal_auth` touches `pubspec.yaml` and `outlook_adapter.dart` (Outlook comes
+    back with a dependency when it is built).
+  - b. Declare both SDKs' lists and keep `msal_auth`. Pro: no code change. Con: the label lists data types for an
+    Outlook path that does not exist.
+  - c. Answer "Data Not Collected" (our reading: the data goes to Google, the identity provider the user signs in
+    to, never to the developer). Pro: matches the policy's "we collect nothing". Con: contradicts the SDK manifests
+    in the privacy report; App Review can reject, costing a review round.
+  - d. Remove `msal_auth` now and decide the Google answer after App Review's first response. Pro: smaller change
+    first. Con: the first submission still needs an answer.
+- **Recommendation**: a. The privacy policy stays true under every option (the developer receives nothing); under
+  a or b the policy gains one sentence naming Google's sign-in SDK.
+- **Built now**: nothing; `docs/store-assets/ios/APP_PRIVACY.md` holds option c's text and the risk note until
+  this is answered.
+
+### q43. iPhone and iPad: sign-in data can stay in the iOS keychain after the app is deleted
+- **Asked**: Sprint 88 Task 5, 2026-12-16 (written when found; asked with q41 and q42, before TestFlight upload 1; asked 2026-12-17 00:52).
+  **Status**: OPEN. Class 3 (adds work to an approved task) and a customer-facing privacy statement.
+- **What it decides**: whether deleting the iPhone app should remove its saved sign-ins, as uninstall does on
+  Windows (MSIX) and Android, or whether the privacy policy only tells the user to remove accounts first.
+- **Facts**:
+  - Credentials and the database key are in the iOS keychain (`secure_credentials_store.dart:82-84`,
+    `secure_token_store.dart:43-45`, `KeychainAccessibility.first_unlock_this_device`).
+  - Apple has never documented what happens to keychain items when an app is deleted. Apple DTS (Quinn, Apple
+    Developer Forums thread 36442, https://developer.apple.com/forums/thread/36442): it "was most definitely an
+    implementation detail ... Our keychain documentation has never specified what would happen in this case", and
+    "don't rely on that" (thread 730924). Developers report items surviving deletion as recently as iOS 17.5. Not
+    tested on Harold's iPad.
+  - Apple DTS's method that works either way: tie the keychain items to a marker stored in the app's own files,
+    which iOS deletes with the app. In this app: on first launch, when the app's settings file does not exist yet,
+    delete every keychain item the app owns before anything reads them.
+  - Removing an account in the app already deletes its credentials (`data_deletion_service.dart:214` ->
+    `deleteCredentials`, which deletes the password and token keys).
+  - The policy text written now (Task 5, `docs/legal/PRIVACY_POLICY.md`) is true under every option: "On iPhone and
+    iPad, iOS can keep keychain entries after an app is deleted, so remove your accounts in the app first".
+- **Options**:
+  - a. (Recommendation) Add the first-launch keychain clear now, in Task 5 (iOS only, a declared ADR-0050 platform
+    exception; about 30 lines plus a test). The policy then says uninstall removes everything on every platform.
+    Pro: matches Windows and Android, and a reinstall never starts with an old sign-in. Con: about 45 minutes; an
+    iOS-only code path that only the iPad can prove (delete, reinstall, see no accounts).
+  - b. Policy text only (as written now); add the first-launch clear as a backlog card. Pro: no new code this
+    sprint. Con: until it ships, a deleted app can leave the sign-in in the keychain, and a reinstall may find it.
+  - c. Policy text only, no card. Pro: no work. Con: the gap stays.
+- **Recommendation**: a.
+- **Built now**: the policy text (true under a, b and c). No code yet.
+
+### q42. file_picker 13.x on Windows: YAML export can no longer back up a file it replaces
+- **Asked**: Sprint 88 Task 4, 2026-12-16 (written when found; asked with q41, before TestFlight upload 1; asked 2026-12-17 00:52).
+  **Status**: OPEN. Class 2 (changes a prior development decision: the export backup) and a dependency choice.
+- **What it decides**: whether Windows YAML export keeps its "copy the old file to `Archive/` before replacing it"
+  step after the q37 = a upgrade to `file_picker` 13.6.3.
+- **Facts**:
+  - Today (8.3.7) the Windows save dialog returns a path and the app writes the file itself through
+    `YamlService.exportRules` / `exportSafeSenders` (`yaml_service.dart:246-266`), which first copies an existing file
+    to `Archive/` with a timestamp (`_createBackup`).
+  - In 13.x `saveFile` requires `bytes` on every platform and writes them itself. Windows: `windows_file_picker`
+    2.2.0 `file_picker_windows.dart:293-296` (`await file.writeAsBytes(bytes); return Uri.file(savedFilePath);`).
+    No Windows option returns the path without writing (`FilePickerWindowsOptions` fields read; no such flag). The
+    old file is replaced before the app could copy it.
+  - The Windows dialog still asks before replacing a file (`confirmOverwrite: true`, `:288`), so nothing is replaced
+    without the user's yes.
+  - Android and iPhone never had the backup (the plugin already wrote the bytes there in 8.3.7). So option a makes
+    Windows match the phones; option b keeps Windows as it is.
+  - `file_selector` (Flutter team, `flutter/packages`) has `getSaveLocation`, which returns the chosen path and
+    writes nothing (`file_selector_windows` 0.9.3+6 `file_selector_windows.dart:73-86`). It is a new dependency.
+- **Options**:
+  - a. (Recommendation) Accept: on Windows the plugin writes the file, as on Android and iPhone; the dialog's
+    "replace?" question is the guard; no `Archive/` copy on export. Pro: one package, one save path on all three
+    platforms (ADR-0042), no new dependency. Con: a user who confirms "replace" by mistake cannot get the old export
+    back from `Archive/`. The exported file is a copy of what is in the app's database, so the app's data is not at risk.
+  - b. Keep the backup: Windows uses `file_selector.getSaveLocation` for the save dialog and the app writes as today;
+    Android and iPhone use `file_picker`. Pro: Windows behavior unchanged. Con: a new dependency and a declared
+    platform exception for one backup step.
+  - c. Back up a same-named file in the dialog's start folder before the dialog opens. Pro: no new dependency. Con:
+    misses a file in any other folder, and makes a backup even when the user cancels.
+- **Recommendation**: a.
+- **Built now**: a (the plugin writes on all three). Option b or c is a contained change to `saveYamlExport` if chosen.
+
+### q41. Build numbers for mid-sprint TestFlight uploads: 27.1 and 27.2 block the release upload 27
+- **Asked**: Sprint 88 Task 1, 2026-12-15 (written when found; asked when TestFlight upload 1 is the next action; asked 2026-12-17 00:52).
+  **Status**: OPEN. Class 2 (changes the numbers in Harold's q36 answer).
+- **What it decides**: which build numbers the two Sprint 88 TestFlight uploads use, so that the release upload at
+  Phase 8 step 4c (plain `27`, q33 = a) is still accepted by Apple.
+- **Facts**:
+  - q36 = a gives mid-sprint uploads `<N>.<k>` (27.1, 27.2) and the release upload plain `27`, all for version 0.27.0.
+  - Apple, Technical Note TN2420 (https://developer.apple.com/library/archive/technotes/tn2420/_index.html, last
+    revised 2017-06-15, marked "no longer being updated"): "as you create and submit new builds for any release, the
+    build numbers you assign to them must be in ascending sequential order"; "For every new build you submit, you will
+    need to invent a new build number whose value is greater than the last build number you used (for that same
+    version)"; "For iOS apps, build numbers must be unique within each release train, but they do not need to be
+    unique across different release trains." Its sample rejection: "The build version (CFBundleVersion) '1.6095' ...
+    must be higher than the build version (CFBundleVersion) '1.6096' of the latest build within train version".
+  - So after 27.1 and 27.2 for 0.27.0, `27` is not greater than 27.2 and is expected to be rejected (inference from
+    TN2420; not tested). Step 4c would fail every cycle, the failure q36 was chosen to prevent.
+  - Under q40 = a, upload 2 is the build submitted for App Review. The release-cycle upload (step 4c) comes later.
+  - The `build_number` input built in Task 1 accepts any of the options below; only the numbers differ.
+- **Options**:
+  - a. (Recommendation) Mid-sprint uploads use `<N-1>.<k>`: for 0.27.0+27, 26.1 and 26.2; the release upload uses
+    plain `27`. Pro: keeps every outcome of q36 = a (release on the same number on every store, Play versionCodes
+    untouched, step 4c always runs); 26.x is below 27 however the parts are compared; TN2420 allows 26 to be reused in
+    the new train 0.27.0. Con: 26.1 can be misread as a 0.26.1 build (the version 0.27.0 shows beside it in
+    TestFlight).
+  - b. Keep 27.1 and 27.2; the release upload uses the next free Play number (28) and pubspec moves to +28 at release.
+    Pro: mid-sprint numbers read naturally. Con: the release build number and the Play versionCode drift apart each
+    cycle; the bump has to happen at release, not at 3.7.0b.
+  - c. Keep 27.1 and 27.2 and skip step 4c when the App Review build is already in App Store Connect. Pro: no
+    change. Con: the build released to the public is a mid-sprint build, not the build from `main`; this is the
+    Sprint 87 skip that q33 = a removed.
+- **Recommendation**: a.
+- **To fix when answered**: `docs/STORE_VERSION_STATUS.md` dev row ("27.1, 27.2"), the plan's "Upload plan" line,
+  and the q36 Answer line.
+
+### q40. F67d: how far the App Store step goes in Sprint 88
+- **Asked**: Sprint 88 Phase 3, 2026-12-13 (plan approval). **Status**: CLOSED.
+- **Answer (Harold, 2026-12-14)**: "q40 ... a". Task 5 prepares; Harold submits upload 2 for App Review with manual release.
+- **What it decides**: whether Sprint 88 ends with an App Review submission, and who presses release.
+- **Facts**: the first build for external testers and every App Store build go through App Review (F295 Q6). Claude
+  cannot open App Store Connect; entering App Privacy answers, listing text, images and pressing Submit are Harold's.
+- **Options**:
+  - a. (Recommendation) Submit TestFlight upload 2 for App Review with "manually release this version". Claude
+    prepares every text, answer and image (Task 5, Task 6); Harold enters them and submits; nothing goes public until
+    Harold presses release. Pro: public iPhone users as soon as Apple approves, with Harold's hand on release. Con:
+    a rejection can arrive after the sprint ends (handled as a fix card).
+  - b. TestFlight external group only (also goes through App Review for the first build); public listing next sprint.
+    Pro: smaller step. Con: a second review cycle later.
+  - c. Prepare only, no submission. Pro: no review risk. Con: no iPhone users outside TestFlight.
+- **Recommendation**: a.
+
+### q39. Keep the iPad in the App Store listing, or limit the app to iPhone
+- **Asked**: Sprint 88 Phase 3, 2026-12-13. **Status**: CLOSED.
+- **Answer (Harold, 2026-12-14)**: "q39 ... a". iPad stays in the listing; Task 6 captures a 13-inch iPad set.
+- **What it decides**: whether the App Store listing needs a 13-inch iPad screenshot set.
+- **Facts**: the app targets iPhone and iPad today (`TARGETED_DEVICE_FAMILY = "1,2"`, project.pbxproj) and ran on
+  Harold's iPad in Sprint 87 (MV-4). Apple's screenshot page (fetch summary 2026-12-13, to be re-read): "iPad (if
+  your app supports iPadOS): At least one screenshot for iPad 13-inch display" -- "Required if app runs on iPad".
+- **Options**:
+  - a. (Recommendation) Keep iPad. Capture a 13-inch-size iPad set in Task 6 (from Harold's iPad if its screen size
+    matches an accepted size, else from the iOS Simulator in the `ios.yml` macOS runner). Pro: the iPad already works
+    and stays offered. Con: one more screenshot set.
+  - b. iPhone only: set `TARGETED_DEVICE_FAMILY = 1`. Pro: one screenshot set. Con: iPad users get the iPhone app
+    in compatibility mode or cannot find it; the iPad testing done in Sprint 87 is set aside.
+- **Recommendation**: a.
+
+### q38. Which Apple devices are available for Sprint 88
+- **Asked**: Sprint 88 Phase 3, 2026-12-13. **Status**: CLOSED.
+- **Answer (Harold, 2026-12-14)**: "q38 ... b". Only the iPad: the 7-day run and device checks are on the iPad (Tasks 2-4); the iPhone screenshots come from an iOS Simulator job in `ios.yml` (Task 6, +30-60m).
+- **What it decides**: where the F67c 7-day background run happens and how the iPhone and iPad screenshots are
+  captured (no Mac on this machine; iPhones do not connect over MTP).
+- **Options** (answer with the model names if you can):
+  - a. A real iPhone is available (model: ___) and the iPad (model: ___). The 7-day run is on the iPhone; Harold
+    captures the iPhone and iPad screenshots in Demo Mode and sends them (AirDrop to a computer, or the Photos
+    import in Windows); Claude checks sizes.
+  - b. Only the iPad. The 7-day run is on the iPad (iPadOS has the same Background App Refresh rules -- unverified
+    for scheduling frequency); iPhone screenshots come from the iOS Simulator in the `ios.yml` macOS runner (a CI
+    capture step, about +30-60 min in Task 6).
+  - c. Neither is available this sprint: F67c device steps and the 7-day window move to a later sprint (scope change).
+- **Recommendation**: a, if an iPhone is available.
+
+### q37. F384: upgrade file_picker to 13.x on all three platforms, or replace it
+- **Asked**: Sprint 88 Phase 3, 2026-12-13 (Harold: "This needs your approval of the dependency change").
+  **Status**: CLOSED.
+- **Answer (Harold, 2026-12-14)**: "q37 ... a". Task 4 upgrades file_picker 8.3.7 -> 13.6.3 on all three platforms and removes both strings; the TestFlight upload is the test.
+- **What it decides**: how the app drops the camera and photo-library purpose strings it does not need.
+- **Evidence** (2026-12-13): the app uses file_picker 8.3.7 for YAML export (`saveFile`), YAML import
+  (`pickFiles`) and the CSV export folder (`getDirectoryPath`); no media type is used. The iOS build uses Swift
+  Package Manager, and 8.3.7's Package.swift hard-codes `PICKER_MEDIA` and DKImagePickerController (no switch). The
+  pub.dev changelog for 12.0.0: "Removed DKImagePickerController / DKPhotoGallery dependency chain." 13.6.3's
+  `file_picker_darwin/Package.swift` has no media defines, but its README still has a photo-library picker, so
+  Apple may still ask for the strings (UNVERIFIED until an upload). `file_selector` 1.1.0 supports no save location
+  on Android or iOS and no directory on iOS. `share_plus` shares files on all three.
+- **Options**:
+  - a. (Recommendation) Upgrade file_picker 8.3.7 -> 13.6.3 on all three platforms, remove both strings, and let
+    TestFlight upload 2 be the test. If Apple raises ITMS-90683 again, restore the strings and come back with b.
+    Parity: one package, one code path. About 90-180 min. Pro: smallest change, no new package. Con: five major
+    versions; Apple's answer is known only after the upload.
+  - b. Replace file_picker with file_selector (import on all three; save location and folder on Windows) plus
+    share_plus (export on Android and iOS), and write the CSV export to the app's Documents folder on iOS (visible in
+    the Files app; `UIFileSharingEnabled` is already on). Parity: three declared exceptions. About 180-300 min. Pro:
+    no photo code at all. Con: two new packages and three platform forks against your parity rule.
+  - c. Keep 8.3.7 and the two strings (close F384 as "kept, with reason"). Pro: no work. Con: an App Store reviewer
+    can question purpose strings for features the app does not have.
+- **Recommendation**: a.
+
+### q36. Build numbers for TestFlight uploads during a sprint
+- **Asked**: Sprint 88 Phase 3, 2026-12-13. **Status**: CLOSED.
+- **Answer (Harold, 2026-12-14)**: "q36 ... a". Task 1 adds the `build_number` input to `ios.yml`; mid-sprint uploads use <N>.<k>.
+- **What it decides**: how mid-sprint TestFlight uploads get the new build number Apple requires, without spending
+  Play versionCodes or blocking the release-cycle iOS step (Phase 8 step 4c, q33 = a).
+- **Facts**: the `+N` in pubspec is shared by the iOS build number and the Play versionCode; `ios.yml` has no
+  override. Sprint 88 needs two TestFlight uploads before the release. If each takes a new `+N`, the release `+N` is
+  already in TestFlight at Phase 8, and step 4c is skipped every cycle (Sprint 87 hit this with 0.26.1 (26)).
+  Apple allows a build number of one to three period-separated integers (CFBundleVersion; UNVERIFIED that `flutter
+  build ios --build-number` passes a dotted value through -- Task 1 proves it).
+- **Options**:
+  - a. (Recommendation) Add a `build_number` input to `ios.yml` (Task 1). Mid-sprint uploads use `<N>.<k>` (for
+    0.27.0+27: 27.1, 27.2); the release upload at step 4c uses plain `27`. Play versionCodes are not touched. Pro:
+    release builds stay on the same number on every store; step 4c always runs. Con: a small workflow change.
+  - b. Bump `+N` for each mid-sprint upload. Pro: no workflow change. Con: spends Play versionCodes; step 4c finds the
+    release number taken and is skipped.
+- **Recommendation**: a.
+
+### q35. F67c: how a time-boxed iOS background run makes progress
+- **Asked**: Sprint 88 Phase 3, 2026-12-13. **Status**: CLOSED. Class 1 (changes an accepted ADR).
+- **Answer (Harold, 2026-12-14)**: "q35 ... a - to be measured and we may decide later after measure for a couple of sprints". Task 2 builds the one-account round-robin time box and measures it for 7 days on the iPad; ADR-0050 amended; a backlog card reviews the design after a couple of sprints of measurements.
+- **What it decides**: what one iOS background run scans, given that iOS gives a background refresh about 30 seconds.
+- **Evidence** (2026-12-13): ADR-0050 Exception 1 says each run "scans a time-boxed slice and resumes from the
+  existing cursor (ADR-0039)". The code has no such cursor: Gmail's `gmail_history_id` moves only after a whole scan
+  completes (`email_scanner.dart:1196-1215`); IMAP has no progress cursor, only the `oldest_no_rule_uid` anchor
+  (`email_scanner.dart:2218-2238`). The shared core waits up to 5 min between accounts with a 6-min budget
+  (`background_scan_core.dart:302,306`). So a run stopped at 30 s makes no progress today.
+- **Options**:
+  - a. (Recommendation) One account per run, round-robin, inside a time box (start at 25 s, set from the device
+    measurement). A run stopped by the time box records "stopped at time limit" and that account goes first next run.
+    Amend ADR-0050 to say this. About +30 min over the card. Pro: no new cursor; uses today's per-account scan
+    unchanged; the 7-day window measures whether one account fits. Con: with three accounts, each is scanned every
+    third run; a mailbox too big for one run never completes in the background (the 7-day result shows this).
+  - b. A new per-folder, per-message checkpoint so a stopped run resumes where it stopped. Pro: progress on any
+    mailbox size. Con: new architecture in the scanner shared by all platforms (about +240-480 min); risk to Windows
+    and Android scans.
+  - c. Measure only: schedule runs, log launches and elapsed time for 7 days, scan nothing; design next sprint. Pro:
+    lowest risk. Con: no iPhone background scans this sprint.
+- **Recommendation**: a.
+
+### q34. Refresh the Microsoft Store and Google Play listing screenshots
+- **Asked**: Sprint 88 Phase 8.3, 2026-12-13 (Harold: "Should we update any of the store listings to have updated
+  images?"). **Status**: CLOSED.
+- **Answer (Harold, 2026-12-13)**: "q34 a - can't you capture the images from the android emulator?". Done: card
+  F386 added to `docs/ALL_SPRINTS_MASTER_PLAN.md` for Sprint 88. On the emulator question: yes. The current Play set
+  was itself captured from the `pixel34_updated` AVD (1080 x 2340, Android 34 Google Play image), and those five
+  images were accepted by the Play Console on 2026-09-08 (`docs/store-assets/android/ASSET_SPEC.md`). "Harold
+  captures" was a Sprint 65 scope choice, not a technical limit. So F386 has Claude capture both sets: the Play set
+  from a signed release build on that AVD in Demo Mode; Harold's phone time is not needed.
+- **What it decides**: whether, when and by whom the 7 Partner Center and 5 Play phone screenshots are retaken.
+- **Evidence** (read 2026-12-13): the Windows set (`docs/store-assets/windows/`, 7 files) was captured from 0.5.7 on
+  2026-07-25 (Sprint 50, F-WINSTORE-ASSETS); the Play set (`docs/store-assets/android/phone_01`-`05`) on 2026-09-08
+  (Sprint 66). The 0.26.1 dev build (live capture 2026-12-13, between 14:10 and 14:17) opens on the cross-account "Review No Rule Items"
+  screen with Account, Folder and Sort chips, a version label and a different app bar icon set; none of the Windows
+  images show it. Since the Play set: suspicious-email signals on Review No Rule Items, the rule pop-up, and the
+  "Create rule" page removed (Issue #568), so `phone_03_review_no_rule.png` shows a screen that no longer looks like
+  that. The app follows the system theme (`main.dart:708`); the old sets are light theme. No open backlog card covers
+  this. Listing images change without a new package in both stores (Sprint 50 was a listing-only update).
+- **Options**:
+  - a. (Recommendation) New card F386 "Refresh store listing screenshots" in Sprint 88: Claude captures the 7 Windows
+    images from a prod-mode build in Demo Mode, light theme, 1920x1080 (no `[DEV]`, no real mail; prod data is backed
+    up and restored around it); Harold captures the Play phone images in Demo Mode on the S24+ and Claude pulls them
+    over MTP; Claude checks each against the store size rules and the iPhone set is left to F67d. About 60-90 min
+    for Claude plus about 15 min of Harold's phone time. Pro: listings match the app testers install. Con: one more
+    card in Sprint 88.
+  - b. Same as a, but the Windows set only, now in Phase 8 before scope selection; Play later. Pro: the most stale set
+    is fixed first. Con: Phase 8 work outside a sprint card and clock.
+  - c. Backlog only (F386 at a low priority). Pro: no Sprint 88 cost. Con: both listings keep showing an older app.
+- **Recommendation**: a.
+
+### q33. Add an iOS release to Phase 8, beside the Microsoft Store and Google Play releases
+- **Asked**: Sprint 88 Phase 8.3, 2026-12-13 (Harold: "Should we add an ios release to the google play and microsoft
+  store release in this and future sprints?"). **Status**: CLOSED.
+- **Answer (Harold, 2026-12-13)**: "q33 a". Done in the same commit as the q32 = b doc edits:
+  `SPRINT_EXECUTION_WORKFLOW.md` Phase 8 step 4c and "Platform scope", `SPRINT_CHECKLIST.md` 8.3c. First run: the
+  Sprint 88 cycle; 0.26.1 is skipped.
+- **What it decides**: whether every release cycle also ships the release version to iPhone/iPad testers, and when
+  App Store submission joins the cycle.
+- **Facts** (read 2026-12-13): `.github/workflows/ios.yml` job "iOS signed build and TestFlight upload" runs from
+  `gh workflow run ios.yml --ref <branch> -f testflight=true` (last success 16 min, 2026-12-09; no Mac needed).
+  TestFlight already holds 0.26.1 (26), built from before `main` 3d43d272: 5 later commits change app code. Apple
+  needs a new build number for each upload of the same version, and the `+N` build number is shared with the Play
+  versionCode; the workflow has no build-number override, so a 0.26.1 upload from `main` needs `+27` on `main`. A
+  public App Store release needs F67d first (privacy manifest, App Privacy answers, listing and iPhone screenshots,
+  App Review; ~150-240 min plus review time), which is not started.
+- **Options**:
+  - a. (Recommendation) Add Phase 8 step "iOS TestFlight upload from `main`" from the Sprint 88 cycle on: one command,
+    about 16 min of CI, then Harold installs it on the iPad. Skip 0.26.1 (TestFlight already has a 0.26.1 build).
+    App Store submission joins the step when F67d is done; select F67d into a sprint to get there. Pro: iOS testers
+    get the same version as the other stores every cycle, at almost no cost. Con: TestFlight only, no public users
+    until F67d.
+  - b. Same as a, and also upload 0.26.1 now: needs `+27` on `main` (a commit Harold merges to `main`), or a new
+    build-number input in `ios.yml` (a code change that reaches `develop` only with the Sprint 88 PR). Pro: iPad gets
+    the exact store code now. Con: an extra `main` merge for 5 commits of fixes.
+  - c. No change: TestFlight uploads stay inside sprints when a card needs one; Phase 8 adds iOS only when F67d is
+    done. Pro: no process change. Con: the iPad build drifts behind the store versions.
+- **Recommendation**: a. If chosen, the Phase 8 doc edits for q32 = b include this step in the same commit.
+
+### q32. Phase 8 docs: make "PR merged to develop and main. Run Phase 8." a complete prompt
+- **Asked**: Sprint 88 Phase 8.3, 2026-12-13 (Harold asked for the shortest effective post-merge prompt). **Status**: CLOSED.
+- **Answer (Harold, 2026-12-13)**: "q32. b". Doc edits to be made in one commit with the q33 answer (both change Phase 8).
+- **What it decides**: whether the Phase 8 docs absorb what the post-merge prompt has had to say by hand, and how many
+  items the pass-1 slate shows.
+- **Gaps found** (read 2026-12-12/13): `SPRINT_EXECUTION_WORKFLOW.md` Phase 8 "Platform scope" says the Google Play
+  track "is NOT part of this cycle today" (Play has shipped every cycle since Sprint 66); the slate is shown at pass 2
+  in the docs, but Harold reads it during the releases (end of pass 1); no doc places the recommendation; the
+  item count is all open items (`BACKLOG_REFINEMENT.md` 1.6), while the last two slates showed the next 20 on request.
+- **Options**:
+  - a. (Recommendation) Edit the docs (about 20-30 min, docs only, +0 test time): Phase 8 gains step 8.3b Google Play
+    release (`GOOGLE_PLAY_RELEASE_PROCESS.md`, after the MSIX build, never in parallel); pass 1 ends by presenting the
+    slate, recommendation first; pass 2 is selection only; the checklist and the backlog-refinement skill match; the
+    slate shows the next 20 active items plus every HOLD line (rest on request), replacing the all-items rule. The
+    prompt becomes "PR merged to develop and main. Run Phase 8." Pro: a 10-word prompt; the docs match what is done.
+    Con: the next-20 limit reverses the 2026-11-23 all-items rule.
+  - b. Same as a, but keep the all-items slate (several messages). Pro: nothing hidden. Con: a slate of about 78
+    cards to read while releasing.
+  - c. No doc change; use the 41-word prompt. Pro: no work. Con: the Play gap stays in the docs.
+- **Recommendation**: a.
+
+### q31. CodeQL: keep it on PRs to develop, turn it off on PRs to main
+- **Asked**: Sprint 87 Phase 8, 2026-12-12 (Harold's question after PR #590 merged). **Status**: CLOSED.
+- **Answer (Harold, 2026-12-12)**: "q31. a after sprint close is complete and before backlog refinement".
+- **Applied 2026-12-12 (Sprint 87 Phase 8)**: `.github/workflows/codeql.yml` (aa2379cb; PR and push to develop,
+  weekly, workflow_dispatch; actions, c-cpp, javascript-typescript, python; build mode none; codeql-action v4, as
+  default setup ran in 49057925939). Default setup set to `not-configured`. New ruleset 29394931 "Main Rules (no
+  code scanning)" on main (deletion, non-fast-forward, same bypass actors); ruleset 15061270 now targets the default
+  branch and develop only (backup of its earlier form in the session scratchpad). **Not yet proved**: a
+  workflow_dispatch run is refused until the file is on the default branch (HTTP 404), so the first run is the
+  Sprint 88 draft PR into develop (pull_request runs on drafts). Check at Sprint 88 Phase 3.3.1: four Analyze jobs
+  pass and upload, and the CodeQL ruleset check passes. Until Sprint 88 merges, develop has no scheduled scan.
+  **Proved 2026-12-13 (Sprint 88 Phase 3.3.1)**: the first `codeql.yml` run on draft PR #611, run 49213179250, completed
+  success: Analyze actions, c-cpp, javascript-typescript and python all success; the "CodeQL" PR check passed.
+- **What it decides**: how CodeQL is limited so it runs on PRs into develop but not on PRs into main.
+- **Facts (read 2026-12-12)**:
+  - CodeQL is GitHub "default setup" (repo setting, configured 2026-12-09; no workflow file). It ran on PR #590
+    (to develop) and PR #602 (develop to main): 4 language jobs plus the CodeQL check on each.
+  - GitHub docs (https://docs.github.com/en/code-security/concepts/code-scanning/setup-types): default setup scans
+    "On each push to the repository's default branch, or any protected branch" and on "a pull request based against
+    the repository's default branch, or any protected branch". main and develop are both protected. Its only
+    settings are languages, query suite and threat models; for anything else "you should instead configure
+    advanced setup".
+  - Ruleset "PR Rules (All Branches)" targets the default branch, main and develop, and has a `code_scanning` rule
+    (CodeQL, alerts errors, security high or higher). The docs do not say what that rule does to a PR on which
+    CodeQL never runs (UNVERIFIED; it may block or wait).
+- **Options**:
+  - a. (Recommendation) Switch to advanced setup: a `.github/workflows/codeql.yml` with `pull_request: branches:
+    [develop]`, `push: branches: [develop]` and the weekly schedule, same languages and query suite; turn default
+    setup off; move main out of the `code_scanning` rule (split the ruleset, so main keeps deletion and
+    non-fast-forward). About 30-45 min; Claude writes the workflow, the two settings changes are Harold's or done
+    by Claude on his yes. Pro: does exactly what was asked; main's PR only re-scanned code develop already scanned.
+    Con: one more workflow file to keep current (action versions, F378).
+  - b. Same as a, but keep the scan on push to main (only the PR scan is off). Pro: the release commit is still
+    scanned once. Con: a scan of code develop already scanned.
+  - c. Leave it as is. Pro: no work. Con: every develop-to-main PR waits about 1 minute for a duplicate scan.
+- **Recommendation**: a.
 
 ### q30. Sprint 87 retrospective: Claude's Category 13 and 14 candidates
 - **Asked**: Sprint 87 Phase 7.5, 2026-12-12. **Status**: CLOSED.

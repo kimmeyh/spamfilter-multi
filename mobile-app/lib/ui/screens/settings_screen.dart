@@ -9,6 +9,7 @@ import '../../core/services/default_rule_set_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../core/providers/selected_account_provider.dart';
 import 'package:logger/logger.dart';
 import '../../core/services/scan_interval.dart';
@@ -34,6 +35,8 @@ import '../../util/redact.dart';
 import '../../adapters/email_providers/email_provider.dart' show Credentials;
 import '../widgets/app_bar_with_exit.dart';
 import '../widgets/battery_optimization_row.dart'; // F252 (Sprint 76)
+import '../widgets/background_refresh_warning_row.dart'; // F67c (Sprint 88)
+import '../../core/services/background_scan_ios_worker.dart' show iosRunTestScan; // F67c (Sprint 88)
 import '../widgets/scan_notifications_row.dart'; // F322 (Sprint 83)
 import '../../core/services/background_scan_enabler.dart'; // Sprint 83 7.7.1
 import '../widgets/new_mail_trigger_row.dart'; // F253 (Sprint 76)
@@ -124,6 +127,17 @@ class SettingsScreen extends StatefulWidget {
               'issued by Google Trust Services. Turn off only if Google '
               'sign-in fails with a certificate message on a network you '
               'trust.';
+
+  /// F67d (Sprint 88): the published privacy policy, opened from Settings >
+  /// General > Privacy & Logging on every platform (Apple guideline 5.1.1(i):
+  /// a link "within the app in an easily accessible manner"; ADR-0030).
+  static const String privacyPolicyUrl =
+      'https://myemailspamfilter.com/legal/PRIVACY_POLICY.html';
+
+  /// Test seam for the browser launch (settings_privacy_link_test). Null in
+  /// the app, which calls url_launcher.
+  @visibleForTesting
+  static Future<bool> Function(Uri uri)? debugLaunchUrl;
 
   const SettingsScreen({super.key, this.accountId});
 
@@ -886,6 +900,16 @@ class _SettingsScreenState extends State<SettingsScreen> with SingleTickerProvid
           style: TextStyle(color: Colors.grey.shade600, fontSize: 13),
         ),
         const SizedBox(height: 8),
+        // F67d (Sprint 88): the privacy policy link, the same on all platforms.
+        ListTile(
+          key: const Key('privacy_policy_link'),
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.policy_outlined),
+          title: const Text('Privacy policy'),
+          subtitle: const Text('Opens myemailspamfilter.com in your browser'),
+          trailing: const Icon(Icons.open_in_new, size: 18),
+          onTap: _openPrivacyPolicy,
+        ),
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
           title: const Text('Disable detailed auth logging'),
@@ -1561,7 +1585,13 @@ class _SettingsScreenState extends State<SettingsScreen> with SingleTickerProvid
 
   Future<void> _selectCsvExportDirectory() async {
     try {
-      final selectedDirectory = await FilePicker.platform.getDirectoryPath(
+      // F384: getDirectoryPath, not pickDirectory, on purpose. With the
+      // default AndroidOptions it sends no SAF options, so Android returns a
+      // filesystem path (android_file_picker 2.4.1 `FileUtils.kt:110-122`),
+      // which the Directory check below and every export writer need;
+      // pickDirectory always returns a content:// URI on Android.
+      // ignore: deprecated_member_use
+      final selectedDirectory = await FilePicker.getDirectoryPath(
         dialogTitle: 'Select export folder',
         initialDirectory: _csvExportDirectory,
       );
@@ -1797,6 +1827,12 @@ class _SettingsScreenState extends State<SettingsScreen> with SingleTickerProvid
         if (PlatformCapabilities.current.hasBatteryOptimizationSetting &&
             _backgroundScanEnabled)
           _buildAndroidDozeStatusLine(),
+        // F67c R-7 (Sprint 88): iOS only (declared exception). Shown whether
+        // or not the switch is on: with Background App Refresh off, turning
+        // the switch on would schedule scans iOS never starts. The row draws
+        // nothing unless the status is off or not allowed.
+        if (PlatformCapabilities.current.hasBackgroundRefreshSetting)
+          const BackgroundRefreshWarningRow(),
         const Divider(),
         // [UPDATED] FB-4: Test section
         _buildSectionHeader('Test'),
@@ -1941,6 +1977,36 @@ class _SettingsScreenState extends State<SettingsScreen> with SingleTickerProvid
                       'completes; results land in View Scan History.'
                   : 'Failed to queue the test scan.'),
               backgroundColor: queued ? Colors.green : Colors.red,
+              duration: const Duration(seconds: 4),
+            ),
+          );
+        }
+      } else if (mechanism == BackgroundScanMechanism.bgAppRefresh) {
+        // F67c (Sprint 88): iOS cannot start its background task on demand,
+        // so, as on Windows, the test runs the worker's scan path inside the
+        // app, with the same time limit a background run has.
+        await _requestNotificationPermissionIfNeeded();
+        final outcome = await iosRunTestScan(_requireAccountId);
+        final String text;
+        final bool good;
+        if (outcome.timeLimited) {
+          text = 'Test scan stopped at the background time limit after '
+              '${outcome.scanProvider.processedCount} emails. Results are in '
+              'View Scan History.';
+          good = true;
+        } else if (outcome.skipped) {
+          text = 'Test scan did not run: ${outcome.skippedReason}';
+          good = false;
+        } else {
+          text = 'Test scan complete: ${outcome.emailsProcessed} emails. '
+              'Results are in View Scan History.';
+          good = true;
+        }
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(text),
+              backgroundColor: good ? Colors.green : Colors.red,
               duration: const Duration(seconds: 4),
             ),
           );
@@ -2493,6 +2559,28 @@ class _SettingsScreenState extends State<SettingsScreen> with SingleTickerProvid
           SnackBar(content: Text('Delete failed: $e')),
         );
       }
+    }
+  }
+
+  /// F67d (Sprint 88): open the privacy policy in the system browser. A
+  /// launch that fails or throws is SHOWN, with the address, so the user can
+  /// still reach the policy (the same degradation as Help's links).
+  Future<void> _openPrivacyPolicy() async {
+    final uri = Uri.parse(SettingsScreen.privacyPolicyUrl);
+    var launched = false;
+    try {
+      final launch = SettingsScreen.debugLaunchUrl;
+      launched = launch != null
+          ? await launch(uri)
+          : await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } catch (e) {
+      _logger.w('Privacy policy link did not open: $e');
+    }
+    if (!launched && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+        content: SelectableText('Could not open the browser. The privacy '
+            'policy is at ${SettingsScreen.privacyPolicyUrl}'),
+      ));
     }
   }
 

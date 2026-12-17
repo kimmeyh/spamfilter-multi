@@ -60,6 +60,12 @@ void main() {
         c.requestsNotificationPermissionAtRuntime,
     'notificationDelivery': (c) => c.notificationDelivery,
     'pathSeparator': (c) => c.pathSeparator,
+    'backgroundScanUsesOneTaskForAllAccounts': (c) =>
+        c.backgroundScanUsesOneTaskForAllAccounts,
+    'backgroundRunTimeLimit': (c) => c.backgroundRunTimeLimit,
+    'backgroundIntervalIsEarliestStart': (c) =>
+        c.backgroundIntervalIsEarliestStart,
+    'hasBackgroundRefreshSetting': (c) => c.hasBackgroundRefreshSetting,
   };
 
   /// The ADR-0050 answer for each iOS member.
@@ -88,6 +94,11 @@ void main() {
     'requestsNotificationPermissionAtRuntime': true,
     'notificationDelivery': NotificationDelivery.iosAlert,
     'pathSeparator': '/',
+    // F67c (Sprint 88): ADR-0050 Exception 1.
+    'backgroundScanUsesOneTaskForAllAccounts': true,
+    'backgroundRunTimeLimit': Duration(seconds: 25),
+    'backgroundIntervalIsEarliestStart': true,
+    'hasBackgroundRefreshSetting': true,
   };
 
   /// Enum values that mean "no answer for this host".

@@ -26,6 +26,27 @@ Format: `- **type**: Description (Issue #N)` where type is feat|fix|chore|docs
 
 ## [Unreleased]
 
+### 2026-12-17 (Sprint 88)
+
+- **fix**: Help > Scan History now states the real default retention, 90 days. It said 7 days, the default before Sprint 47 (Issue #608)
+- **docs**: New Microsoft Store screenshots from the 0.27.0 prod build in Demo Mode, light theme, 24-bit RGB, all one size (Issue #608)
+- **docs**: New Google Play screenshots from the 0.27.0 release build in Demo Mode. The Play, Microsoft Store and App Store descriptions now say Gmail, AOL, Yahoo, iCloud and IMAP connect with an app password, and Google Sign-In for Gmail is open to invited testers (Issue #608)
+- **chore**: The iOS Simulator screens job also captures the App Store screenshots on the iPhone 17 and a 13-inch iPad (Issue #608)
+- **docs**: New App Store screenshots, five for iPhone and five for 13-inch iPad, from Demo Mode (Issue #608)
+
+### 2026-12-16 (Sprint 88)
+
+- **feat**: Settings > General > Privacy & Logging has a "Privacy policy" row that opens the policy in the browser, on Windows, Android, iPhone and iPad. If the browser cannot open, the app shows the policy's address. The privacy policy and website now name iPhone and iPad and say how each platform stores sign-in data (Issue #607)
+- **chore**: Close-out check 3d-5: a task card added after the 5.1.2 precheck must record its own-diff check result (Issue #610)
+
+- **feat**: Scan notifications on iPhone and iPad, with the same title, words and tap target as Android. The app asks for notification permission when background scanning is turned on, not at startup (Issue #605)
+- **chore**: File picker updated to 13.6.3 on all platforms (with package_info_plus 10.2.2 and the Windows secure-storage plugin 4.2.2 it requires). The iPhone app no longer declares camera or photo library access. On Windows, exporting over an existing YAML file no longer keeps a copy of the old file in the Archive folder; the save dialog still asks before replacing it (Issue #606)
+
+### 2026-12-15 (Sprint 88)
+
+- **feat**: iPhone and iPad background scans. One iOS background task scans one account per run, the accounts taking turns, inside a 25-second time limit; a scan the limit stops is retried first on the next run, once. Settings > Background warns when Background App Refresh is off for the app and opens the Settings app (Issue #604)
+- **chore**: CI actions moved off Node.js 20 (checkout v5, setup-java v5, upload-artifact v6); the iOS workflow takes an optional `build_number` input (Issue #603)
+
 ### 2026-12-12 (Sprint 87)
 
 - **chore**: CI Windows build installs `unzip` when the runner lacks it (Windows runner image 20261207.335.1 removed it; actions/runner-images#15504)

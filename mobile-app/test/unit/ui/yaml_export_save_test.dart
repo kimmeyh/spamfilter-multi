@@ -1,19 +1,19 @@
 /// Sprint 74 Manual Validation (Harold Q5): every YAML export on Android
 /// failed with "Bytes are required on Android & iOS when saving a file" --
-/// file_picker 8.3.7's `saveFile` REQUIRES the bytes on Android and iOS and
-/// writes the file itself; the app passed none and planned to write the file
-/// afterwards, the desktop contract.
+/// file_picker 8.3.7's `saveFile` REQUIRED the bytes on Android and iOS.
 ///
-/// These tests drive [saveYamlExport] with a recording fake picker.
+/// Sprint 88 F384: since file_picker 12.0.0 `saveFile` requires the bytes on
+/// EVERY platform and writes the file itself, returning a Uri. These tests
+/// drive [saveYamlExport] with a recording fake of that dialog.
 ///
-/// Sprint 75 (Harold Q5 at Manual Validation): the dialog now OPENS in the
-/// export folder (Settings > General, else the platform default) -- on Android
-/// it opened in Downloads although the default folder is Documents.
+/// Sprint 75 (Harold Q5 at Manual Validation): the dialog OPENS in the export
+/// folder (Settings > General, else the platform default).
 ///
-/// What they do NOT catch: the real Android save dialog (the platform channel
-/// and SAF -- whether the OS honors the starting URI), and whether the plugin's
-/// returned value is shown sensibly in the status line -- both are Manual
-/// Validation on the device.
+/// What they do NOT catch: the real save dialogs (the platform channel, SAF,
+/// the Windows COM dialog and whether the OS honors the starting folder), and
+/// whether the plugin really writes the bytes -- read from its source
+/// (`windows_file_picker` 2.2.0 `file_picker_windows.dart:293-296`) and checked
+/// by hand on Windows and the device.
 library;
 
 import 'dart:convert';
@@ -33,106 +33,91 @@ class _BrokenSettings extends SettingsStore {
       throw StateError('no database');
 }
 
-class _RecordingPicker implements FilePicker {
-  _RecordingPicker(this.returns);
+/// Records one call of the save dialog and returns [returns].
+class _RecordingSave {
+  _RecordingSave(this.returns);
 
-  final String? returns;
+  final Uri? returns;
   Uint8List? bytes;
+  String? fileName;
   String? initialDirectory;
-  int saveCalls = 0;
+  List<String>? windowsExtensions;
+  List<String>? darwinExtensions;
+  int calls = 0;
 
-  @override
-  Future<String?> saveFile({
+  Future<Uri?> call({
+    required String fileName,
+    required Uint8List bytes,
     String? dialogTitle,
-    String? fileName,
     String? initialDirectory,
-    FileType type = FileType.any,
-    List<String>? allowedExtensions,
-    Uint8List? bytes,
-    bool lockParentWindow = false,
+    DarwinOptions darwinOptions = const DarwinOptions(),
+    WindowsOptions windowsOptions = const WindowsOptions(),
+    LinuxOptions linuxOptions = const LinuxOptions(),
   }) async {
-    saveCalls++;
+    calls++;
     this.bytes = bytes;
+    this.fileName = fileName;
     this.initialDirectory = initialDirectory;
+    windowsExtensions = windowsOptions.saveExtensions;
+    darwinExtensions = darwinOptions.saveExtensions;
     return returns;
   }
-
-  @override
-  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
 void main() {
   const yaml = "rules:\n  - name: 'x'\n";
 
-  test('Android/iOS: the bytes go TO the picker, and the app writes nothing',
-      () async {
-    final picker = _RecordingPicker('/storage/emulated/0/Download/rules.yaml');
-    var appWrites = 0;
-    final result = await saveYamlExport(
-      picker: picker,
-      isMobile: true,
-      dialogTitle: 't',
-      fileName: 'rules.yaml',
-      yaml: yaml,
-      writeDesktopFile: (_) async => appWrites++,
-    );
-    expect(picker.bytes, isNotNull,
-        reason: 'without bytes file_picker throws on Android -- the Fold8 bug');
-    expect(utf8.decode(picker.bytes!), yaml,
-        reason: 'the exported text must be byte-for-byte the rendered YAML');
-    expect(appWrites, 0,
-        reason: 'the plugin wrote the file; its return value is not a '
-            'writable path');
-    expect(result, isNotNull);
-  });
-
-  test('desktop: no bytes to the picker; the app writes the chosen path',
-      () async {
-    final picker = _RecordingPicker(r'C:\Users\x\Downloads\rules.yaml');
-    final written = <String>[];
-    await saveYamlExport(
-      picker: picker,
-      isMobile: false,
-      dialogTitle: 't',
-      fileName: 'rules.yaml',
-      yaml: yaml,
-      writeDesktopFile: (p) async => written.add(p),
-    );
-    expect(picker.bytes, isNull);
-    expect(written, [r'C:\Users\x\Downloads\rules.yaml']);
-  });
-
-  test('a cancelled dialog writes nothing on either platform', () async {
-    for (final mobile in [true, false]) {
-      var appWrites = 0;
-      final result = await saveYamlExport(
-        picker: _RecordingPicker(null),
-        isMobile: mobile,
+  Future<String?> run(_RecordingSave save, {String? start}) => saveYamlExport(
+        save: save.call,
         dialogTitle: 't',
         fileName: 'rules.yaml',
         yaml: yaml,
-        writeDesktopFile: (_) async => appWrites++,
+        initialDirectory: start,
       );
-      expect(result, isNull);
-      expect(appWrites, 0, reason: 'mobile=$mobile');
-    }
+
+  test('the rendered YAML goes TO the dialog as bytes, byte for byte',
+      () async {
+    final save = _RecordingSave(Uri.file(r'C:\Users\x\Downloads\rules.yaml',
+        windows: true));
+    await run(save);
+    expect(save.calls, 1);
+    expect(save.bytes, isNotNull,
+        reason: 'without bytes file_picker throws -- the Fold8 bug');
+    expect(utf8.decode(save.bytes!), yaml);
+    expect(save.fileName, 'rules.yaml');
+  });
+
+  test('Windows and Apple dialogs offer the YAML extensions', () async {
+    final save = _RecordingSave(null);
+    await run(save);
+    expect(save.windowsExtensions, ['yaml', 'yml']);
+    expect(save.darwinExtensions, ['yaml', 'yml']);
+  });
+
+  test('a file: URI is shown as a file path', () async {
+    final result = await run(_RecordingSave(
+        Uri.file(r'C:\Users\x\Downloads\rules.yaml', windows: true)));
+    expect(result, isNotNull);
+    expect(result!.toLowerCase(), contains('downloads'));
+    expect(result, isNot(startsWith('file:')));
+  });
+
+  test('a content: URI (Android) is shown as the URI text', () async {
+    const uri = 'content://com.android.externalstorage.documents/document/'
+        'primary%3ADocuments%2Frules.yaml';
+    final result = await run(_RecordingSave(Uri.parse(uri)));
+    expect(result, uri);
+  });
+
+  test('a cancelled dialog returns null', () async {
+    expect(await run(_RecordingSave(null)), isNull);
   });
 
   group('Sprint 75: the dialog opens in the export folder', () {
-    test('the starting folder reaches the picker on BOTH paths', () async {
-      for (final mobile in [true, false]) {
-        final picker = _RecordingPicker(null);
-        await saveYamlExport(
-          picker: picker,
-          isMobile: mobile,
-          dialogTitle: 't',
-          fileName: 'rules.yaml',
-          yaml: yaml,
-          writeDesktopFile: (_) async {},
-          initialDirectory: 'START',
-        );
-        expect(picker.initialDirectory, 'START', reason: 'mobile=$mobile');
-      }
+    test('the starting folder reaches the dialog', () async {
+      final save = _RecordingSave(null);
+      await run(save, start: 'START');
+      expect(save.initialDirectory, 'START');
     });
 
     test('Android: a shared-storage path becomes the document URI the save '

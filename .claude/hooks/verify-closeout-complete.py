@@ -4,8 +4,8 @@ Python port of verify-closeout-complete.ps1 (F327, Sprint 84; ADR-0051, F321 lay
 exit 0 allow, exit 2 block (stderr to Claude), bypass = a branch name containing `allow_stop_hook_bypass`,
 test overrides in the payload (`branch_override`, `repo_override`, `dirty_zero_files_override`,
 `skip_git_checks`). Every check keeps its number and message text (3a, 3a-1, 3a-2, 3d, 3e, 3d-2, 3d-3,
-3b, 3b-2, 3c); SPRINT_CHECKLIST.md and CLAUDE.md cite them. Check 3d-4 (card-line results, Sprint 85 retro i5) was
-added after the port.
+3b, 3b-2, 3c); SPRINT_CHECKLIST.md and CLAUDE.md cite them. Check 3d-4 (card-line results, Sprint 85 retro i5) and
+check 3d-5 (own-diff result on cards added after 5.1.2, F380 Sprint 88) were added after the port.
 
 Port rules (R-4): parsing is carried over exactly, not improved.
   - Markdown is read as BYTES and decoded utf-8-sig, so CR and CRLF survive (Python's text mode would turn
@@ -577,6 +577,69 @@ def check_card_results(status, cwd: str, sprint_num: int, violations: list):
             "recorded a result).")
 
 
+OWN_DIFF_FROM = 88
+ADDED_AFTER_512 = re.compile(r"^\s*(?:-\s*)?\*\*Added after 5\.1\.2\*\*\s*:\s*yes\b", I | M)
+OWN_DIFF_LABEL = re.compile(r"^\s*(?:-\s*)?\*\*Own-diff check \(5\.1\.2 classes 6 and 3\)\*\*\s*:?\s*(.*)$", I)
+CARD_END = re.compile(r"^#{1,3}\s", M)
+
+
+def check_own_diff(status, cwd: str, sprint_num: int, violations: list):
+    """3d-5 (Sprint 88+, F380): every task card marked `**Added after 5.1.2**: yes` records the result of its
+    own-diff check on `**Own-diff check (5.1.2 classes 6 and 3)**: <result>`. A late fix skipped that check in
+    Sprint 87 and two 7.7.1 findings came through it. The result is read with the 3d-4 rules (no template text, no
+    "will be", no bare N/A). A plan with no task card heading is reported, so the check never passes having read
+    nothing."""
+    if not (sprint_num >= OWN_DIFF_FROM and status is not None and _plan_approved(status)):
+        return
+    plan_text = load_plan(cwd, sprint_num, violations)
+    if plan_text is None:
+        return
+    stripped = HTML_COMMENT.sub(lambda m: "\n" * m.group(0).count("\n"), plan_text)
+    starts = [m.start() for m in TASK_CARD.finditer(stripped)]
+    if not starts:
+        violations.append(
+            f"3d-5 own-diff check did not run: no '### Task <N> -- <title>' card heading was found in "
+            f"SPRINT_{sprint_num}_PLAN.md, so no card could be read for '**Added after 5.1.2**: yes'.")
+        return
+    marked, problems = 0, []
+    for start in starts:
+        # The card runs from its heading to the next heading of level 1-3 (a '####' sub-heading stays inside).
+        body_start = stripped.find("\n", start)
+        body_start = len(stripped) if body_start < 0 else body_start + 1
+        end_match = CARD_END.search(stripped, body_start)
+        card = stripped[start:end_match.start() if end_match else len(stripped)]
+        if not ADDED_AFTER_512.search(card):
+            continue
+        marked += 1
+        title = card.splitlines()[0].strip("# ").strip()[:60]
+        values = []
+        lines = card.splitlines()
+        for index, line in enumerate(lines):
+            found = OWN_DIFF_LABEL.match(line)
+            if not found:
+                continue
+            parts = [found.group(1)]
+            for follow in lines[index + 1:]:
+                if not follow.strip() or BOLD_LABEL_LINE.match(follow):
+                    break
+                parts.append(follow.strip())
+            values.append(" ".join(p.strip() for p in parts if p.strip()))
+        if not values:
+            problems.append(f"{title}: no '**Own-diff check (5.1.2 classes 6 and 3)**:' line")
+            continue
+        problem = card_value_problem(values[0], need_evidence=False)
+        if problem:
+            problems.append(f"{title}: {problem}")
+    hooklib.notice(f"check 3d-5 read {len(starts)} task card(s), {marked} marked 'Added after 5.1.2', in "
+                   f"SPRINT_{sprint_num}_PLAN.md")
+    if problems:
+        violations.append(
+            f"SPRINT_{sprint_num}_PLAN.md has {len(problems)} card(s) added after 5.1.2 with no own-diff check result: "
+            + "; ".join(problems) + ". Run the 5.1.2 class 6 and class 3 checks on the task's own diff and record the "
+            "result on the card: '**Own-diff check (5.1.2 classes 6 and 3)**: <what ran, what it found>' (F380; Sprint "
+            "87: two 7.7.1 findings came through a late fix that skipped it).")
+
+
 def check_previous_summary(cwd: str, sprint_num: int, violations: list):
     """3b: the previous sprint's SUMMARY exists once its RETROSPECTIVE does (Phase 3.2.1)."""
     prev = sprint_num - 1
@@ -826,6 +889,7 @@ def decide(payload: dict) -> hooklib.Verdict:
     check_executed_by(status, cwd, sprint_num, violations)
     check_task_clock(status, cwd, sprint_num, violations)
     check_card_results(status, cwd, sprint_num, violations)
+    check_own_diff(status, cwd, sprint_num, violations)
     check_previous_summary(cwd, sprint_num, violations)
     check_velocity_rows(cwd, sprint_num, violations)
     notices: list = []

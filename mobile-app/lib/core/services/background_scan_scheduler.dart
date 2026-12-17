@@ -28,7 +28,9 @@ import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:logger/logger.dart';
 import 'package:workmanager/workmanager.dart';
 
+import '../../adapters/storage/secure_credentials_store.dart';
 import '../platform/platform_capabilities.dart';
+import '../storage/settings_store.dart';
 import '../utils/account_id_sanitizer.dart';
 import 'android_background_scan_worker.dart' show kAndroidScanTaskName, kAndroidScanTestTaskName;
 import 'app_environment.dart';
@@ -149,16 +151,14 @@ class BackgroundScanSchedulerFactory {
       case BackgroundScanMechanism.workManager:
         return const AndroidSchedulerAdapter();
       case BackgroundScanMechanism.bgAppRefresh:
-        // ADR-0050 Exception 1 declares the iOS mechanism, and the app registers
-        // the BGTaskScheduler identifier (Sprint 81 Task 3), but no iOS
-        // scheduler exists until F67c (Sprint 82). Until then it is the
-        // explicit unsupported scheduler below, never a false success.
+        // F67c (Sprint 88): ADR-0050 Exception 1, one BGTaskScheduler task.
+        return IosSchedulerAdapter();
       case BackgroundScanMechanism.none:
         break;
     }
 
-    // iOS (until F67c), macOS and Linux have no scheduling implementation. An
-    // explicit unsupported scheduler beats a crash or a silent success.
+    // macOS and Linux have no scheduling implementation. An explicit
+    // unsupported scheduler beats a crash or a silent success.
     return UnsupportedPlatformScheduler(Platform.operatingSystem);
   }
 }
@@ -567,6 +567,206 @@ class AndroidSchedulerAdapter implements BackgroundScanScheduler {
     } catch (e) {
       Logger().e('WorkManager test scan failed: $e');
       return false;
+    }
+  }
+}
+
+/// F67c (Sprint 88): the one BGTaskScheduler identifier. It must equal the
+/// entry in `ios/Runner/Info.plist` BGTaskSchedulerPermittedIdentifiers and
+/// the constant in `ios/Runner/AppDelegate.swift` (checked by
+/// `test/policy/ios_background_task_id_test.dart`). workmanager_apple uses the
+/// unique name AS the BGTask identifier, and passes it to Dart as the task
+/// name.
+const String kIosScanTaskIdentifier = 'com.myemailspamfilter.backgroundscan';
+
+/// One background-enabled account and its "Scan every" minutes.
+typedef IosEnabledAccount = ({String accountId, int minutes});
+
+/// iOS implementation -- ONE `BGAppRefreshTask` for every account (F67c,
+/// Sprint 88; ADR-0050 Exception 1).
+///
+/// Declared exceptions (ADR-0042), each a `PlatformCapabilities` getter:
+///   - **One task for all accounts** (`backgroundScanUsesOneTaskForAllAccounts`,
+///     R-6a): Info.plist permits one identifier. [schedule] and [cancel] keep
+///     the per-account contract by recomputing the one task from the accounts
+///     whose background scanning is on: its earliest begin is the SMALLEST
+///     "Scan every" among them, and it is cancelled only when none is left.
+///     Both callers save the account's setting BEFORE they call here
+///     (`settings_screen.dart` switch and interval; `BackgroundScanEnabler
+///     .turnOn`), so the saved settings are the truth.
+///   - **The interval is the earliest start** (`backgroundIntervalIsEarliestStart`,
+///     R-6c): iOS decides when the run happens.
+///   - **Time box and turns** (`backgroundRunTimeLimit`, R-6b): see
+///     `IosBackgroundScanWorker`.
+///
+/// The worker calls [ensureScheduled] as its FIRST action in every run, so
+/// each run asks for the next one with the user's interval even when the run
+/// is later stopped (R-3). workmanager_apple resubmits on its own before the
+/// run with the value captured when `AppDelegate` registered the handler; this
+/// submit replaces it (BGTaskScheduler keeps one request per identifier).
+class IosSchedulerAdapter implements BackgroundScanScheduler {
+  /// [enabledAccounts], [submit], [cancelTask] and [taskPending] are test
+  /// seams; production reads the saved settings and calls workmanager.
+  IosSchedulerAdapter({
+    Future<List<IosEnabledAccount>> Function()? enabledAccounts,
+    Future<void> Function(Duration earliestBegin)? submit,
+    Future<void> Function()? cancelTask,
+    Future<bool> Function()? taskPending,
+    DateTime Function()? now,
+  })  : _enabledAccounts = enabledAccounts ?? _readEnabledAccounts,
+        _submit = submit ?? _workmanagerSubmit,
+        _cancelTask = cancelTask ?? _workmanagerCancel,
+        _taskPending = taskPending ?? _workmanagerPending,
+        _now = now ?? DateTime.now;
+
+  final Future<List<IosEnabledAccount>> Function() _enabledAccounts;
+  final Future<void> Function(Duration earliestBegin) _submit;
+  final Future<void> Function() _cancelTask;
+  final Future<bool> Function() _taskPending;
+  final DateTime Function() _now;
+
+  @override
+  bool get isSupported => true;
+
+  @override
+  String get mechanismLabel => 'iOS BGTaskScheduler (one app refresh task)';
+
+  static Future<List<IosEnabledAccount>> _readEnabledAccounts() async {
+    final settings = SettingsStore();
+    final result = <IosEnabledAccount>[];
+    for (final id in await SecureCredentialsStore().getSavedAccounts()) {
+      if (!await settings.getEffectiveBackgroundEnabled(id)) continue;
+      result.add((
+        accountId: id,
+        minutes: await settings.getEffectiveBackgroundFrequency(id),
+      ));
+    }
+    return result;
+  }
+
+  static Future<void> _workmanagerSubmit(Duration earliestBegin) =>
+      Workmanager().registerPeriodicTask(
+        kIosScanTaskIdentifier,
+        kIosScanTaskIdentifier,
+        // iOS ignores the frequency; initialDelay becomes
+        // BGAppRefreshTaskRequest.earliestBeginDate
+        // (workmanager_apple 0.9.11, WorkmanagerPlugin.swift:147-158).
+        frequency: earliestBegin,
+        initialDelay: earliestBegin,
+      );
+
+  static Future<void> _workmanagerCancel() =>
+      Workmanager().cancelByUniqueName(kIosScanTaskIdentifier);
+
+  static Future<bool> _workmanagerPending() =>
+      Workmanager().isScheduledByUniqueName(kIosScanTaskIdentifier);
+
+  /// True when the one task is pending AND [accountId]'s background scanning
+  /// is on (the task scans only enabled accounts). A failed query reads false,
+  /// as on Android; [schedule] is idempotent.
+  @override
+  Future<bool> isScheduled(String accountId) async {
+    try {
+      final enabled = await _enabledAccounts();
+      if (!enabled.any((a) => a.accountId == accountId)) return false;
+      return await _taskPending();
+    } catch (e) {
+      Logger().w('iOS isScheduled query failed: $e');
+      return false;
+    }
+  }
+
+  @override
+  Future<bool> schedule({
+    required String accountId,
+    required int intervalMinutes,
+    required String caller,
+  }) async {
+    if (intervalMinutes <= 0) {
+      await _logSchedulerChange('ios',
+          action: 'schedule',
+          accountId: accountId,
+          intervalMinutes: intervalMinutes,
+          ok: false,
+          caller: caller,
+          note: 'invalid interval ${intervalMinutes}m');
+      return false;
+    }
+    final (:ok, :note) = await _apply(
+        include: (accountId: accountId, minutes: intervalMinutes));
+    await _logSchedulerChange('ios',
+        action: 'schedule',
+        accountId: accountId,
+        intervalMinutes: intervalMinutes,
+        ok: ok,
+        caller: caller,
+        note: note);
+    return ok;
+  }
+
+  /// Cancels the task only when no OTHER account still has background
+  /// scanning on; otherwise resubmits it for the accounts that remain (this
+  /// account may have set the smallest interval). Idempotent.
+  @override
+  Future<bool> cancel(String accountId, {required String caller}) async {
+    final (:ok, :note) = await _apply(excludeAccountId: accountId);
+    await _logSchedulerChange('ios',
+        action: 'cancel',
+        accountId: accountId,
+        ok: ok,
+        caller: caller,
+        note: note);
+    return ok;
+  }
+
+  /// Submit the one task for the accounts whose background scanning is on,
+  /// or cancel it when none is. Called by the worker first in every run
+  /// (R-3) and by the startup reconcile in `main.dart`. Writes one
+  /// `scheduler/ios` line naming the earliest begin as a clock time (AC-2).
+  Future<bool> ensureScheduled({required String caller}) async {
+    final (:ok, :note) = await _apply();
+    await DiagnosticLogger.log(
+      kind: DiagnosticLogger.kindScan,
+      context: 'scheduler/ios',
+      detail: 'ensure ${ok ? 'ok' : 'FAILED'} (${note ?? 'no change'}) '
+          '(from $caller)',
+    );
+    return ok;
+  }
+
+  /// The one computation behind [schedule], [cancel] and [ensureScheduled].
+  /// [include] is the account the caller is scheduling, with the interval it
+  /// passed; it replaces that account's saved entry (or adds it when the saved
+  /// settings do not show it yet). [excludeAccountId] leaves out the account
+  /// being cancelled.
+  Future<({bool ok, String? note})> _apply({
+    IosEnabledAccount? include,
+    String? excludeAccountId,
+  }) async {
+    try {
+      final minutes = [
+        for (final a in await _enabledAccounts())
+          if (a.accountId != excludeAccountId &&
+              a.accountId != include?.accountId &&
+              a.minutes > 0)
+            a.minutes,
+        if (include != null) include.minutes,
+      ];
+      if (minutes.isEmpty) {
+        await _cancelTask();
+        return (ok: true, note: 'no account has background scanning on; task cancelled');
+      }
+      final smallest = minutes.reduce((a, b) => a < b ? a : b);
+      await _submit(Duration(minutes: smallest));
+      final at = _now().add(Duration(minutes: smallest));
+      return (
+        ok: true,
+        note: 'one task for ${minutes.length} account(s); earliest begin '
+            '${smallest}m, at ${at.toIso8601String()}',
+      );
+    } catch (e) {
+      Logger().e('iOS background task submit failed: $e');
+      return (ok: false, note: DiagnosticLogger.describeError(e));
     }
   }
 }

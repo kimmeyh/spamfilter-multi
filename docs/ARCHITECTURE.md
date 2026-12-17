@@ -212,6 +212,7 @@ namespace).
 | **BackgroundScanCore** (`background_scan_core.dart`, F161 Sprint 61) | The per-account scan orchestration BOTH platforms run (settings resolution with `isBackground: true`, headless EmailScanProvider, shared EmailScanner, persistence) -- extracted verbatim from the Windows worker so background scans are the identical pipeline everywhere |
 | **BackgroundScanScheduler** (`background_scan_scheduler.dart`, F161 Sprint 61, ADR-0042 platform factory) | Shared scheduling contract (isSupported/isScheduled/schedule/cancel) with `WindowsSchedulerAdapter` (Task Scheduler), `AndroidSchedulerAdapter` (WorkManager per-account unique work, 15-min floor, network-required, UPDATE policy), and `UnsupportedPlatformScheduler` (explicit named no-op); resolved by `BackgroundScanSchedulerFactory` with a test override seam |
 | **AndroidDozeAlarm** (`android_doze_alarm.dart` + Kotlin `DozeAlarmScheduler` / `DozeScanTrigger` / `BootReceiver`, F235 Sprint 73) | Wakes the device in Doze, which WorkManager (JobScheduler) cannot: one inexact `setAndAllowWhileIdle` alarm per account over the `com.myemailspamfilter/doze_alarm` MethodChannel -- deliberately NOT an exact alarm, so no `SCHEDULE_EXACT_ALARM` / `USE_EXACT_ALARM` permission and no Play policy exposure; cost is a delivery window of about an hour. On firing, the alarm re-arms itself (alarms do not repeat) and enqueues a one-off WorkManager task built with the plugin's own `buildTaskInputData`, so the scan still runs in the existing worker with its ScanCoordinator lease, F177 memory handling and F175 backoff. `BootReceiver` (`RECEIVE_BOOT_COMPLETED`) restores the alarms after a reboot. The periodic WorkManager task stays registered as a safety net |
+| **IosSchedulerAdapter / IosBackgroundScanWorker** (`background_scan_scheduler.dart`, `background_scan_ios_worker.dart`, F67c Sprint 88, ADR-0050 Exception 1) | ONE BGAppRefreshTask for every account (earliest begin = smallest enabled interval); each run resubmits first, then scans one account by turns inside a 25 s limit via `BackgroundScanCore.scanAccount(timeLimit:)`; one `worker/ios` log line per run |
 | **AndroidBackgroundScanWorker** (`android_background_scan_worker.dart`, F161 Sprint 61) | WorkManager dispatcher (`@pragma('vm:entry-point')`) + worker mirroring the Windows preamble; completion notification via flutter_local_notifications |
 | **BackgroundScanWindowsWorker** | Headless worker for Windows Task Scheduler scans (delegates the per-account scan to BackgroundScanCore since F161) |
 | **ScanFrequency** (`scan_frequency.dart`, F144 Sprint 60) | Shared frequency enum for scheduling UI + both schedulers (extracted when the unwired Android WorkManager code -- BackgroundScanManager/Service/Worker/NotificationService -- was removed; the working Android scheduler landed as F161, Sprint 61) |
@@ -1056,9 +1057,17 @@ artifact (GP-8/GP-3 verifies, Sprint 64 chain validation).
 - **Gmail sign-in**: native `google_sign_in` with an iOS OAuth client. `GIDClientID` and the reversed-client-ID URL
   scheme in `Info.plist` come from the gitignored `ios/Flutter/Secrets.xcconfig` (`#include?`, template in
   `Secrets.xcconfig.example`), never from the tree.
-- **Background**: one BGAppRefresh identifier (`com.myemailspamfilter.backgroundscan`) is registered in `Info.plist`
-  and `AppDelegate.swift`; the scan task itself is F67c (Sprint 82). Best effort only (ADR-0050 exception 1); no
-  new-mail trigger (exception 2, as Windows).
+- **Background** (F67c, Sprint 88; ADR-0050 Exception 1 and its Sprint 88 amendment): ONE BGAppRefreshTask,
+  `com.myemailspamfilter.backgroundscan` (`Info.plist`, `AppDelegate.swift`, `kIosScanTaskIdentifier`), for every
+  account. `IosSchedulerAdapter` (`background_scan_scheduler.dart`) recomputes it from the saved settings: earliest
+  begin = the smallest enabled "Scan every"; cancelled only when no account is left. `IosBackgroundScanWorker`
+  (`background_scan_ios_worker.dart`, dispatcher `iosBackgroundScanDispatcher`) resubmits first, then scans ONE
+  account per run by turns through `BackgroundScanCore.scanAccount(timeLimit:)` (25 s from launch; no spacing wait,
+  no busy retry; a stop at the limit reuses the F238 cancel path), and writes one `worker/ios` diagnostic line per run.
+  `AppDelegate` sets the plugin registrant callback for the headless engine, registers the launch handler before
+  `didFinishLaunching` returns, and serves the `com.myemailspamfilter/ios_background` channel
+  (`backgroundRefreshStatus`, `openAppSettings`) used by `BackgroundRefreshWarningRow` in Settings > Background.
+  Best effort only; no new-mail trigger (exception 2, as Windows).
 - **Storage**: the database stays in Application Support (not visible in the Files app); exports go to the app
   Documents folder, shown in the Files app (`UIFileSharingEnabled`, ADR-0050 Q7b), folder `MyEmailSpamFilter`.
 - **Build path**: `.github/workflows/ios.yml` on a GitHub `macos-26` runner (no project Mac). First increment: unsigned
