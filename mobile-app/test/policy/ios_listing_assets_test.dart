@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 
+import '../helpers/png_header.dart';
 import 'section_scope.dart';
 
 /// F67d T-2 App Store listing gate (Sprint 88, Issue #607). The iOS twin of
@@ -50,16 +51,6 @@ void main() {
       .split(RegExp(r'\n\s*\n'))
       .map((p) => p.split('\n').map((l) => l.trim()).join(' '))
       .join('\n');
-
-  ({int width, int height, int colourType}) png(File f) {
-    final b = f.readAsBytesSync();
-    expect(b.length, greaterThan(26), reason: '${f.path} is not a PNG');
-    return (
-      width: b[16] << 24 | b[17] << 16 | b[18] << 8 | b[19],
-      height: b[20] << 24 | b[21] << 16 | b[22] << 8 | b[23],
-      colourType: b[25],
-    );
-  }
 
   test('the listing copy and App Privacy answers exist', () {
     expect(listingCopy.existsSync(), isTrue);
@@ -149,11 +140,11 @@ void main() {
           continue;
         }
         present++;
-        final h = png(f);
+        final h = readPngHeader(f);
         expect(sizes.contains((h.width, h.height)), isTrue,
             reason: '${f.path} is ${h.width}x${h.height}, not an Apple '
                 '$device size');
-        expect(h.colourType == 6 || h.colourType == 4, isFalse,
+        expect(pngHasAlpha(h), isFalse,
             reason: '${f.path} has an alpha channel; Apple rejects it');
       }
       if (present == 0) {

@@ -26,6 +26,11 @@ Format: `- **type**: Description (Issue #N)` where type is feat|fix|chore|docs
 
 ## [Unreleased]
 
+### 2026-12-17 (Sprint 88)
+
+- **fix**: Help > Scan History now states the real default retention, 90 days. It said 7 days, the default before Sprint 47 (Issue #608)
+- **docs**: New Microsoft Store screenshots from the 0.27.0 prod build in Demo Mode, light theme, 24-bit RGB, all one size (Issue #608)
+
 ### 2026-12-16 (Sprint 88)
 
 - **feat**: Settings > General > Privacy & Logging has a "Privacy policy" row that opens the policy in the browser, on Windows, Android, iPhone and iPad. If the browser cannot open, the app shows the policy's address. The privacy policy and website now name iPhone and iPad and say how each platform stores sign-in data (Issue #607)

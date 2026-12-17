@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
+import '../helpers/png_header.dart';
 import 'section_scope.dart';
 
 /// GP-6 Play listing policy gate (Sprint 65, Issue #383).
@@ -56,17 +57,8 @@ void main() {
     return quoted;
   }
 
-  /// Read a PNG's width, height and colour type straight from the IHDR chunk.
-  /// Colour type 6 (RGBA) and 4 (grey+alpha) carry an alpha channel, which
-  /// Play rejects on listing graphics.
-  ({int width, int height, int colourType}) readPngHeader(File file) {
-    final bytes = file.readAsBytesSync();
-    expect(bytes.length, greaterThan(26),
-        reason: '${file.path} is too small to be a valid PNG');
-    final width = bytes[16] << 24 | bytes[17] << 16 | bytes[18] << 8 | bytes[19];
-    final height = bytes[20] << 24 | bytes[21] << 16 | bytes[22] << 8 | bytes[23];
-    return (width: width, height: height, colourType: bytes[25]);
-  }
+  // PNG headers are read by the shared helper (test/helpers/png_header.dart,
+  // F386), which also checks the PNG signature.
 
   test('the listing copy and asset specification exist', () {
     expect(listingCopy.existsSync(), isTrue,
@@ -139,7 +131,7 @@ void main() {
           reason: 'Play requires the feature graphic to be exactly 1024x500');
       expect(h.height, 500,
           reason: 'Play requires the feature graphic to be exactly 1024x500');
-      expect(h.colourType == 6 || h.colourType == 4, isFalse,
+      expect(pngHasAlpha(h), isFalse,
           reason: 'the feature graphic must not carry an alpha channel -- '
               'Play rejects it at upload');
     } else {

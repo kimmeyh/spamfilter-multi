@@ -799,6 +799,35 @@ interactively)
 _**Risk & rollback**_: prod data touched by the capture build -> backup verified before launch, restore verified after
 (file count and size); a theme left changed -> restore step checked.
 
+**Progress (Windows set, 2026-12-16 to 2026-12-17)**:
+- **R-2 Windows capture**: prod build 0.27.0 (`build-windows.ps1 -Environment prod`), Demo Mode, maximized on the
+  1920 x 1080 display, driven by WinWright accessible names. 7 window captures (1938 x 1038) cropped to the client
+  area, 1920 x 991, saved as 24-bit RGB. Slot 03 is the unfiltered results list ("All: 59"), slot 04 the quick-action
+  pop-up for spammer.jones@aol.com, slot 07 Help opened from the account list (first section "Select Account").
+- **Data safety**: backup to the session scratchpad `prod_backup_f386` (971 files, 208,510,243 bytes) before the first
+  launch. The prod folder was moved aside and an empty folder with only `.migration_complete` used for each capture
+  run (two runs). Restored after each run and verified: 971 files, 208,510,243 bytes, aside folder gone (last check
+  2026-12-16 23:58).
+- **Theme**: `HKCU\...\Themes\Personalize` before: AppsUseLightTheme 0, SystemUsesLightTheme 0. Set
+  AppsUseLightTheme 1 for the capture; after: AppsUseLightTheme 0 (read back 23:58). SystemUsesLightTheme not changed.
+- **Finding during capture (fixed)**: Help > Scan History said "default 7 days"; the default is 90
+  (`settings_store.dart:255`, F114 Sprint 47), and the text was in the 07 screenshot. Prevention: the connected Help
+  content gate `test/policy/help_platform_claims_test.dart` now reads the default from `SettingsStore` and fails on
+  any other stated default; mutation 2 of 2 KILLED (7-day text; a second stated default). Instance fix in
+  `assets/content/help/scan_history.md`; prod rebuilt and slot 07 recaptured (shows "default 90 days").
+- **R-5 / AC-1 (Windows)**: `windows_listing_assets_test.dart` 7 of 7 pass on the new set; the old set failed it
+  (alpha on all 7, mixed sizes). With the Play, iOS and Help gates: 23 of 23 pass. DoD mutation check: 4 of 4 KILLED
+  (767-high accepted, alpha check removed, mixed-size check removed, missing file not reported). Empty folder: 7
+  MISSING, never a pass (failure-path test).
+- **R-6 / AC-2 (Windows)**, each file opened at full size: 01_choose_provider yes; 02_demo_ready_to_scan yes
+  (demo@example.com only); 03_scan_results yes (bundled demo senders); 04_email_quick_actions yes (demo sender);
+  05_manage_rules yes (bundled default rules, no personal data); 06_settings_general yes (default export folder, no
+  user path); 07_help yes. No real address, real subject, `[DEV]`, personal name or user path in any of them.
+- **Dev app**: the running dev instance (PID 61228) was found closed after the second capture run; cause unknown (not
+  closed by PID in this task; the Windows Application event log at 23:49-23:58 would settle it). Relaunched as PID
+  68564.
+- **Remaining**: R-3 Play set, R-4 iPhone and iPad sets, listing copy provider names, AC-3 (Harold).
+
 ---
 
 ### Task 7 -- F366: Android vitals memory check before 2027-02-01 (Priority 42)

@@ -63,6 +63,17 @@
         }
       ]
     },
+    "6": {
+      "finished": null,
+      "segments": [
+        {
+          "agent_id": null,
+          "by": "main",
+          "end": null,
+          "start": "2026-12-16T23:25:31"
+        }
+      ]
+    },
     "8": {
       "finished": "2026-12-16T23:23:26",
       "segments": [
