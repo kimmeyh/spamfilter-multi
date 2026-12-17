@@ -509,7 +509,13 @@ jobs:
       # PNG files to a folder on the Mac (a Simulator app runs as a Mac process;
       # run 2 proved the write reaches the runner disk) and fails when a file
       # is not written.
+      # Step limit 40 minutes (Sprint 88): in run 49993372421 the iPad test
+      # hung after "Xcode build done" (07:12) until the 150-minute job limit
+      # cancelled the job at 09:06, with a simctl process still running; cause
+      # unknown. A step timeout fails only this step, so the App Store step and
+      # the upload below still run. The iPhone half took 10 minutes.
       - name: Capture the first-run screens (iPhone and iPad)
+        timeout-minutes: 40
         run: |
           shots="$RUNNER_TEMP/screens"
           mkdir -p "$shots"
@@ -529,13 +535,19 @@ jobs:
       # size Apple does not accept. APP_ENV=prod as in the shipped iOS build, so
       # no "[DEV]" marker; the test's data folder is a temp folder in the
       # Simulator's own sandbox.
+      # Runs even when the first-run step failed (the two captures do not
+      # depend on each other).
       - name: Boot the 13-inch iPad Simulator
+        if: ${{ !cancelled() }}
+        timeout-minutes: 10
         run: |
           echo "iPad 13-inch: ${{ steps.sims.outputs.ipad13_name }}"
           xcrun simctl boot "${{ steps.sims.outputs.ipad13_id }}"
           xcrun simctl bootstatus "${{ steps.sims.outputs.ipad13_id }}" -b
 
       - name: Capture the App Store screens (iPhone and 13-inch iPad)
+        if: ${{ !cancelled() }}
+        timeout-minutes: 50
         run: |
           store="$RUNNER_TEMP/screens/store"
           mkdir -p "$store"
