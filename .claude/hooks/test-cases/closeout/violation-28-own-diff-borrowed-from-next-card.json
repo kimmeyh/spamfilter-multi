@@ -1,0 +1,9 @@
+{
+  "cwd": "{{FIXTURES}}/own-diff-borrowed-sprint88",
+  "branch_override": "feature/20261212_Sprint_88",
+  "hook_event_name": "Stop",
+  "dirty_zero_files_override": "",
+  "skip_git_checks": true,
+  "session_id": "closeout-violation-28-own-diff-borrowed-from-next-card",
+  "last_assistant_message": "Sprint 88 is fully closed out. Ready for the next sprint."
+}

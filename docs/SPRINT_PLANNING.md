@@ -485,6 +485,9 @@ Bold = mandatory. _Italic_ = optional (include only when the trigger applies). T
 _**Risk & rollback**_: <one-line risk + mitigation; rollback plan>   <!-- MANDATORY for DATA/migration/release/NATIVE-WIN tasks; optional otherwise -->
 
 _**Decision-class interrupts**_: <Class-1/2/3 items to surface + wait>   <!-- OPTIONAL; include only if the task carries one -->
+
+**Added after 5.1.2**: yes   <!-- ONLY on a card written after the 5.1.2 precheck ran (a Manual Validation fix task); omit otherwise (F380, Sprint 88) -->
+**Own-diff check (5.1.2 classes 6 and 3)**: <commit>: <catch or skip: screen and text / need not know, because ...>; <claim: file:line> / none   <!-- MANDATORY on a card marked "Added after 5.1.2"; recorded before the rebuild for Harold (SPRINT_EXECUTION_WORKFLOW.md 5.4); close-out check 3d-5 blocks a marked card without a result -->
 ```
 
 **Right-sizing note**: mandatory-vs-optional keeps mechanical tasks terse (a constant change lists Value / one Requirement / one AC / one test / "None -- default DoD only") while behavioral-UI and DATA/release tasks carry the full rigor (NFRs, Gherkin AC, risk + rollback).

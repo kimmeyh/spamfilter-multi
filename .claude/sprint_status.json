@@ -12,7 +12,8 @@
         "pr_number": 611,
         "version": "0.27.0+27 (bumped 2026-12-15 at 3.7.0b; MINOR)",
         "task_status": {
-            "1": "DONE"
+            "1": "DONE",
+            "8": "DONE"
         }
     },
     "previous_sprint": {
