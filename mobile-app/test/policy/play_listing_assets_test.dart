@@ -317,4 +317,43 @@ void main() {
             'the provider genuinely shipped, move it to phase 1 first. '
             'Connectable today: ${connectable.toList()..sort()}');
   });
+
+  test('the listing names every provider a user can connect', () {
+    // F386 (Sprint 88): the reverse of the test above. Yahoo, iCloud and
+    // Custom IMAP moved to phase 1, and the copy kept saying "Gmail and AOL"
+    // for months with every gate green, because only OVER-claiming was
+    // checked. The new phone_01 screenshot shows five providers beside copy
+    // that named two. What this does NOT catch: a provider named in a
+    // misleading sentence; it checks that each brand word is present.
+    final registry = File(
+            'lib/adapters/email_providers/platform_registry.dart')
+        .readAsStringSync();
+    final connectable = [
+      for (final m in RegExp(
+        r"id:\s*'([^']+)',\s*displayName:\s*'([^']+)',\s*phase:\s*(\d+)",
+      ).allMatches(registry))
+        if (int.parse(m.group(3)!) == 1) m.group(2)!,
+    ];
+    expect(connectable, isNotEmpty);
+
+    final copy = listingCopy.readAsStringSync();
+    final shortDesc =
+        extractQuotedBlock(copy, '## Short description', '**Character count');
+    final fullDesc =
+        extractQuotedBlock(copy, '## Full description', '**Character count');
+
+    final missing = <String>[];
+    for (final name in connectable) {
+      final word = name.split(RegExp(r'[\s(]')).first;
+      final probe = word == 'Custom' ? 'IMAP' : word;
+      final named = RegExp(r'\b' + RegExp.escape(probe) + r'\b',
+              caseSensitive: false)
+          .hasMatch(fullDesc);
+      if (!named) missing.add(name);
+    }
+    expect(missing, isEmpty,
+        reason: 'the full description does not name $missing, which the '
+            'provider screen offers (phase 1 in platform_registry.dart)');
+    expect(shortDesc.isNotEmpty, isTrue);
+  });
 }

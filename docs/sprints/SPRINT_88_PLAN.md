@@ -826,7 +826,23 @@ _**Risk & rollback**_: prod data touched by the capture build -> backup verified
 - **Dev app**: the running dev instance (PID 61228) was found closed after the second capture run; cause unknown (not
   closed by PID in this task; the Windows Application event log at 23:49-23:58 would settle it). Relaunched as PID
   68564.
-- **Remaining**: R-3 Play set, R-4 iPhone and iPad sets, listing copy provider names, AC-3 (Harold).
+- **R-3 Play set (2026-12-17)**: signed release build (`build-with-secrets.py --build-type release
+  --install-to-emulator`, prod package, clean install) on `pixel34_updated` (emulator-5554), 1080 x 2340, saved as
+  24-bit RGB. Emulator night mode was "yes"; set "no" for the capture, read back "yes" after. Slot 3: Demo Mode still
+  cannot reach the Review No Rule Items screen (ASSET_SPEC.md:66-81), so it stays the results list filtered to
+  "No rule: 12" -- the filter the results screen opens with. Slot 5: background scanning turned on to show "Scan
+  every 15 minutes" (notification permission allowed on the emulator), then turned off again (checked by screenshot).
+  Play gate 6 of 6 pass.
+- **R-6 / AC-2 (Play)**: phone_01 yes; phone_02 yes (demo senders); phone_03 yes (demo senders); phone_04 yes
+  (default rules; the app bar shows "Manage ..." truncated, the current phone layout); phone_05 yes (no account
+  address shown). Status bars show only the emulator clock and system icons.
+- **Listing copy (finding from Task 5)**: Play short and full descriptions and the Windows long description and
+  feature list named only Gmail and AOL; all five providers are phase 1. Both now use the App Store wording (AOL,
+  Yahoo, iCloud and IMAP; Gmail for invited testers, ADR-0029). Play short description 80 of 80 characters; full
+  description 2786. Prevention: the Play and iOS gates now also fail when a phase-1 provider is not named (the
+  existing checks caught only over-claiming); mutation 2 of 2 KILLED. The stale 0.5.x screenshot table in
+  `docs/STORE_LISTING_ASSETS.md` now points to `docs/store-assets/windows/ASSET_SPEC.md`.
+- **Remaining**: R-4 iPhone and iPad sets, AC-3 (Harold uploads the Windows and Play sets and the copy).
 
 ---
 

@@ -72,7 +72,7 @@ MyEmailSpamFilter is a desktop email spam filter that scans your email inbox and
 ### Key Features
 
 **Multi-Provider Support**
-Connect multiple email accounts from different providers including AOL Mail and Gmail. Manage all your accounts in one place and scan them all for spam.
+Connect AOL, Yahoo, iCloud or any other IMAP mail account with an app password from your provider. Manage all your accounts in one place and scan them all for spam. Gmail sign-in through Google is open to invited testers while Google's review of the app is in progress.
 
 **Customizable Rules Using Powerful Search Tools**
 Use the default rule that will work for 99% of spam and define your own spam filtering rules using powerful regular expression patterns for any others. Match against sender addresses, subject lines, and email content. Import and export rule sets in portable YAML format to share with others or back up your configuration.
@@ -104,7 +104,7 @@ Rules and configuration are stored locally. The app only connects to the interne
 4. Automatic background scanning
 5. Demo mode with 50+ sample emails
 6. 100% local processing - no data leaves your device
-7. Support for AOL Mail and Gmail
+7. Support for AOL, Yahoo, iCloud and any IMAP mail account (Gmail for invited testers)
 8. Import and export rules in YAML format
 
 ---
@@ -141,19 +141,10 @@ spam filter, email filter, regex, IMAP, AOL, Gmail, inbox, junk mail, bulk mail,
 
 ## Screenshots
 
-Five screenshots captured from the Windows Desktop application:
-
-| # | Filename | Screen | Description |
-|---|----------|--------|-------------|
-| 1 | Screen Select Email Provider.png | Select Email Provider | First-run experience showing available providers (AOL, Gmail) and Demo Mode option |
-| 2 | Screen Select Email Account.png | Select Account | Saved accounts list with multiple providers configured |
-| 3 | Screen Manaul Scan.png | Manual Scan | Scan ready screen with Live Scan, Demo Scan, and Scan History options |
-| 4 | Screen Scan Filter Results.png | Scan Results | Color-coded results showing matched spam with sender, subject, and rule details |
-| 5 | Screen Settings.png | Settings (Background) | Background scan configuration with frequency and scan range controls |
-
-**Screenshot Location**: `D:\Data\Harold\spamfilter-multi\Windows Store\`
-
-**Note**: For future Store updates, screenshot #4 (Scan Results) should be recaptured using Demo Mode scan to avoid displaying personal information. All screenshots should be taken from a production build (without [DEV] title bar tag).
+**Current set (F386, Sprint 88, 2026-12-17)**: the 7 files in `docs/store-assets/windows/`, captured from the 0.27.0
+prod build in Demo Mode. The slot list, size and capture rules are in `docs/store-assets/windows/ASSET_SPEC.md`, and
+`mobile-app/test/policy/windows_listing_assets_test.dart` checks them. The five-file table that stood here described
+the 0.5.x set and was removed.
 
 ---
 

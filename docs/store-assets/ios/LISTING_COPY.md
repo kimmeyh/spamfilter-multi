@@ -78,8 +78,8 @@ Every paragraph is traced:
   in `platform_registry.dart` `getSupportedPlatforms()` AOL, Gmail, Yahoo, iCloud and Custom IMAP are all
   `phase: 1` (read 2026-12-16), so all five are selectable on every platform. Gmail is worded as "invited
   testers": the Google consent screen is in Testing mode, limited to 100 listed users (ADR-0029, "Without
-  verification: App limited to 100 users"). The Play listing still names only Gmail and AOL; that copy is
-  older than the Yahoo, iCloud and IMAP rows and is now the stale one (Task 6 finding, recorded in the plan).
+  verification: App limited to 100 users"). The Play and Windows copy, which named only Gmail and AOL, now
+  use this wording (Task 6, F386, 2026-12-17).
 - "Customizable Rules": F186 Body Phrase rule type (Sprint 64), shared code.
 - "Background Scanning": F67c (Sprint 88 Task 2), `BGTaskScheduler` through workmanager; "when iOS allows" because
   iOS decides when a background task runs (ADR-0050 Exception 1). No interval is promised. Task 2's 7-day iPad
@@ -183,7 +183,7 @@ scan settings.
 | Publisher | Kimmey Consulting LLC | Kimmey Consulting LLC | Kimmey Consulting LLC (Apple developer account) | Same. |
 | Category | Productivity / Utilities & Tools | Productivity | Productivity, then Utilities | Same substance. |
 | Privacy policy | stale `/privacy` URL (Play copy's follow-up) | `/legal/PRIVACY_POLICY.html` | `/legal/PRIVACY_POLICY.html` | Same as Play; the Windows follow-up stands. |
-| Providers | AOL and Gmail | Gmail and AOL | AOL, Yahoo, iCloud, IMAP; Gmail for invited testers | Deliberate difference: the provider screen now offers five providers on every platform, so the App Store copy is current and the other two are stale (Task 6 finding). |
+| Providers | AOL, Yahoo, iCloud, IMAP; Gmail for invited testers | AOL, Yahoo, iCloud, IMAP; Gmail for invited testers | AOL, Yahoo, iCloud, IMAP; Gmail for invited testers | Same on all three. The Windows and Play copy named only AOL and Gmail until F386 (Sprint 88 Task 6, 2026-12-17) brought them in line with the provider screen. |
 | Local processing | "All processing happens locally" | "rules that run entirely on your device" | "rules that run entirely on your device" | Same. |
 | Background scanning | every 5 minutes to daily | "Set the frequency that fits" | "when iOS allows" | Same capability; iOS decides when a task runs (ADR-0050 Exception 1), so no frequency is promised. |
 | Demo mode | 50+ sample emails | dozens of messages, deleting matched spam | dozens of messages, deleting matched spam | Same as Play. |

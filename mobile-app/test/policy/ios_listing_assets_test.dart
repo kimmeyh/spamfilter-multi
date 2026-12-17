@@ -109,6 +109,22 @@ void main() {
     }
     expect(copy.contains('Outlook'), isFalse,
         reason: 'Outlook is unimplemented (outlook_adapter.dart)');
+    // F386 (Sprint 88): and the reverse -- every provider the screen offers
+    // is named ("Custom IMAP Server" is checked as "IMAP"). The Play and
+    // Windows copy named two of five providers with every gate green.
+    // What this does NOT catch: a misleading sentence around the name.
+    final description = quoted('## Description');
+    final missing = <String>[];
+    for (final m in entries) {
+      if (int.parse(m.group(3)!) != 1) continue;
+      final word = m.group(2)!.split(' ').first;
+      if (!description.contains(word == 'Custom' ? 'IMAP' : word)) {
+        missing.add(m.group(2)!);
+      }
+    }
+    expect(missing, isEmpty,
+        reason: 'the description does not name $missing, which the provider '
+            'screen offers');
   });
 
   test('screenshots are correct when present, and named when not', () {
