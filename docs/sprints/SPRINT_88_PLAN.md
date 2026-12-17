@@ -4,6 +4,8 @@
 **Branch**: `feature/20261212_Sprint_88` (opened 2026-12-12 from the Sprint 87 branch, Phase 6.6).
 **Scope selected by**: Harold, Phase 8.4, 2026-12-13: F67c, F383, F384, F366, F380, F378, F386, F67d.
 **Planner model**: Opus 5.5 (top tier, SPRINT_PLANNING.md "Activities Requiring Fable/Opus").
+**GitHub cards**: Task 1 #603, Task 2 #604, Task 3 #605, Task 4 #606, Task 5 #607, Task 6 #608, Task 7 #609,
+Task 8 #610. (Kept here in the header: the task-clock gate reads card pairs only above the first `##` heading.)
 
 ## Objective
 
@@ -51,8 +53,7 @@ of measurements (Task 2 R-9, R-11).
 
 ## Tasks (in execution order)
 
-GitHub cards: Task 1 #603, Task 2 #604, Task 3 #605, Task 4 #606, Task 5 #607, Task 6 #608, Task 7 #609,
-Task 8 #610.
+GitHub cards: see the header.
 
 Sprint total: 890-1530 min of Claude work (about 15-26 h; +30-60m for the q38 = b Simulator capture step), plus the 7-day F67c observation window and Apple's
 review time, both of which run in parallel with later tasks.
@@ -113,9 +114,30 @@ verified at `ios.yml:122-123,177` (research 2026-12-13).
 
 **Model**: Haiku -- mechanical version bumps after R-1 is read; the input is a small, specified YAML change.
 **Delegation checklist included in the sub-agent prompt**: yes
-**Executed-by**: (filled at completion)
+**Executed-by**: Opus 5.5 main session -- 15 min (task clock 2026-12-15 08:43 to 2026-12-16 21:17, 1 segment(s)); evidence recorded after CI runs reported; plan said Haiku, see Executed-by
+the target ref (a release note alone did not settle upload-artifact v5, which still defaulted to node20), and
+the q41 build-number conflict surfaced during the change; both were faster to handle in the main thread.
 **Step-types**: CI, DOCS
 **Est-Effort**: 30-60m
+
+**Completion evidence (2026-12-16 21:15)**:
+- AC-1, R-1 table (each `runs.using` read from the action's `action.yml` at the ref; quotes from the release):
+  - `actions/checkout`: v4 (node20) -> v5 (node24). Quote: "Update actions checkout to use node 24".
+    URL: https://github.com/actions/checkout/releases/tag/v5.0.0
+  - `actions/setup-java`: v4 (node20) -> v5 (node24). Quote (Breaking Changes): "Upgrade to node 24".
+    URL: https://github.com/actions/setup-java/releases/tag/v5.0.0
+  - `actions/upload-artifact`: v4 (node20) -> v6 (node24); v5 still defaulted to node20. Quote: "now runs on
+    Node.js 24 (`runs.using: node24`)". URL: https://github.com/actions/upload-artifact/releases/tag/v6.0.0
+  - `github/codeql-action` init and analyze v4: already `using: node24` (read at ref v4); no change.
+  - `subosito/flutter-action` 1a449444 (v2.23.0): `using: composite` (`action.yaml:91`); its
+    `actions/cache@v5` (`:123,130`) is `using: 'node24'`; pin kept.
+- AC-2: CI dispatch run 49556890288 = success; CodeQL run 49556820005 = success; "Node.js 20" annotations = 0 on
+  all 7 jobs of both runs. iOS dispatch runs 49556903135 (empty) and 49556940089 (26.1) = success on all jobs
+  (TestFlight job skipped, `testflight=false`).
+- AC-3: run 49556923715 (`build_number=abc`) failed at validation: "input build_number 'abc' is not one to three
+  dot-separated integers (for example 26.1)". Empty input: "CFBundleShortVersionString: 0.27.0" and
+  "CFBundleVersion: 27" (pubspec `+27`). `26.1`: "CFBundleVersion: 26.1".
+- Commit d3915754. Open item q41 (mid-sprint TestFlight build numbers) is in the decision register.
 _**Risk & rollback**_: a new major changes inputs -> read each release note's breaking changes in R-1; revert the
 single commit if a dispatched run fails for a reason not fixable in this task.
 
@@ -266,6 +288,46 @@ Swift and Dart, a time-boxed design that amends an accepted ADR, and a 7-day dev
 interval defects, no iOS scheduler, and no slice cursor) plus the 7-day window
 _**Risk & rollback**_: iOS may launch rarely or never in 7 days -> the result is still recorded and decides the help
 text (F67d); rollback: the capability getter returns `unsupported` again (one line), restoring today's behavior.
+
+**Code-complete evidence (2026-12-15 09:38; the card stays OPEN for T-5 / AC-1 / AC-3, the iPad run and the 7-day table)**:
+- Built: `IosSchedulerAdapter` (one task, earliest begin = smallest enabled interval, cancel only when none left);
+  `background_scan_ios_worker.dart` (dispatcher, resubmit first, one account per run by turns, `worker/ios` line per
+  run, awaited); `BackgroundScanCore.scanAccount(timeLimit:)` (spacing wait -> skip, no busy retry, stop timer ->
+  `timeLimited` with `timeLimitReason`); `EmailScanProvider.requestStop`; `AppDelegate.swift` (registrant callback,
+  `registerLaunchHandlers()` before `registerPeriodicTask`, channel `com.myemailspamfilter/ios_background`);
+  `main.dart` iOS initialize + start-up `ensureScheduled`; `BackgroundRefreshWarningRow` in Settings > Background;
+  Test Background Scan on iOS runs `iosRunTestScan` in the app (parity with Windows; it said "not supported").
+- Anti-starvation bound (inside q35 = a, to name to Harold at MV): a second time-limit stop in a row passes the turn on.
+- R-10: `BGContinuedProcessingTask` NOT used; Apple's request page (iOS 26.0): "The app submits this request from the
+  foreground. Submission needs to occur as a result of a person's action". Recorded in ADR-0050; no backlog card.
+- R-11: ADR-0050 amended ("Amendment (Sprint 88, F67c R-11)"); master plan F387 added; ARCHITECTURE.md updated.
+  AC-5 grep "Sprint 82" in ADR-0050, `background_scan_scheduler.dart`, `platform_capabilities.dart`,
+  `AppDelegate.swift` = 0. (`gmail_sign_in_notifier.dart:35` "Wiring is F67c (Sprint 82)" is notification wiring:
+  fixed by Task 3, F383.)
+- Catch walk for the new stop (Sprint 75 IMP-3): the stop is a `ScanCancelledException` from the scanner's
+  `_cancelCheckpoint` (`email_scanner.dart:302, 524, 737`). Catches on the way: `email_scanner.dart:665` per-folder
+  (rethrows); `generic_imap_adapter.dart:744` per-folder (rethrows); `email_scanner.dart:2160` No Rule presence
+  (rethrows); `email_scanner.dart:1297` scanInbox (records `interrupted` with the pending reason, returns normally).
+  `background_scan_core.dart:663` (`ScanAccountBusyException` only) and `:737` (`TimeoutException` only) do not
+  match it. The core then returns `timeLimited` (checked before the F238 branch, proven by mutation 2).
+- Callers: `BackgroundScanSchedulerFactory.instance` bgAppRefresh -> `IosSchedulerAdapter` (was unsupported):
+  `BackgroundScanEnabler.schedule` now returns `scheduled` on iOS; `settings_screen.dart` cancel path calls
+  `IosSchedulerAdapter.cancel` (keeps the task while another account is on); `main.dart:601` F264 migration is
+  unchanged (its `canSchedule` excludes bgAppRefresh). Windows and Android branches unchanged (no `timeLimit`).
+- Tests: T-1 `test/unit/core/services/background_scan_scheduler_ios_test.dart` (10); T-2
+  `test/unit/core/services/background_scan_ios_worker_test.dart` (16) and `test/unit/services/f67c_time_limit_test.dart`
+  (4, real core with a probe platform); T-3 in `test/unit/platform/platform_capabilities_test.dart` (6 hosts) plus
+  the iOS member map in `test/core/platform/platform_capabilities_ios_test.dart`; T-4
+  `test/widget/settings_background_refresh_warning_test.dart` (8); policy
+  `test/policy/ios_background_task_id_test.dart` (2). Gate counts updated with reasons
+  (`background_scan_scheduler_test.dart` 4 -> 7 labelled adapter calls, main.dart labels 1 -> 2).
+- Mutation (`scripts/mutation-test.py`): 14 KILLED. Two first-pass results were spec faults, rewritten: removing the
+  first `requestStop` SURVIVED because the 1 s retry stops the scan anyway (rewritten: the timer never fires ->
+  KILLED); dropping the `couldNotCheck` case was INVALID (non-exhaustive switch; rewritten -> KILLED). The policy
+  order check SURVIVED once: it matched `registerLaunchHandlers()` inside the AppDelegate COMMENT; fixed to match the
+  `WorkmanagerPlugin.` call statements -> KILLED.
+- What the tests do NOT catch: whether iOS launches the task, how long a run really gets, and a stop landing inside
+  one long IMAP fetch (T-5 on the iPad).
 _**Decision-class interrupts**_: q35 (Class 1, before approval); Gmail renewal while locked fails -> Class 2, surface
 with the 7-day result.
 

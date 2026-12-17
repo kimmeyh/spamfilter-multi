@@ -3,13 +3,24 @@
   "sprint": 88,
   "tasks": {
     "1": {
+      "finished": "2026-12-16T21:17:05",
+      "segments": [
+        {
+          "agent_id": null,
+          "by": "main",
+          "end": "2026-12-15T08:58:32",
+          "start": "2026-12-15T08:43:55"
+        }
+      ]
+    },
+    "2": {
       "finished": null,
       "segments": [
         {
           "agent_id": null,
           "by": "main",
-          "end": null,
-          "start": "2026-12-15T08:43:55"
+          "end": "2026-12-16T21:17:21",
+          "start": "2026-12-15T08:58:36"
         }
       ]
     }

@@ -10,7 +10,10 @@
         "status_detail": "Sprint 87 cycle Phase 8. Branch opened from the Sprint 87 branch 2026-12-12 (6.6). Harold asked: close-out, then q31 = a (CodeQL advanced setup, PRs to develop only) before refinement, then the next 20 in priority order with the recommendation first, then the Microsoft Store and Google Play 0.26.1 release prep, before scope selection (pass 2).",
         "plan_approved": true,
         "pr_number": 611,
-        "version": "0.27.0+27 (bumped 2026-12-15 at 3.7.0b; MINOR)"
+        "version": "0.27.0+27 (bumped 2026-12-15 at 3.7.0b; MINOR)",
+        "task_status": {
+            "1": "DONE"
+        }
     },
     "previous_sprint": {
         "number": 87,
