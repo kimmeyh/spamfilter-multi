@@ -420,16 +420,19 @@ void main() {
           RegExp(r"_logSchedulerChange\('\w+',[^;]*caller: caller,")
               .allMatches(src)
               .length,
-          4,
-          reason: 'all four adapter calls pass their own label through');
+          7,
+          reason: 'every adapter call passes its own label through: '
+              'Windows and Android schedule + cancel (4), iOS schedule '
+              '(invalid interval and submit) + cancel (3, F67c Sprint 88)');
     });
 
     test('the production call sites carry job labels', () {
       // `required` makes a missing label a compile error; this pins the
       // "<where>: <job>" form so the log stays readable.
       final label = RegExp(r"caller: '[a-z]+: [^']+'");
+      // 2: the F264 migration and the F67c iOS startup reconcile.
       expect(label.allMatches(File('lib/main.dart').readAsStringSync()).length,
-          1);
+          2);
       expect(
           label
               .allMatches(

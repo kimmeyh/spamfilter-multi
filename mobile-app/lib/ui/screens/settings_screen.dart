@@ -34,6 +34,8 @@ import '../../util/redact.dart';
 import '../../adapters/email_providers/email_provider.dart' show Credentials;
 import '../widgets/app_bar_with_exit.dart';
 import '../widgets/battery_optimization_row.dart'; // F252 (Sprint 76)
+import '../widgets/background_refresh_warning_row.dart'; // F67c (Sprint 88)
+import '../../core/services/background_scan_ios_worker.dart' show iosRunTestScan; // F67c (Sprint 88)
 import '../widgets/scan_notifications_row.dart'; // F322 (Sprint 83)
 import '../../core/services/background_scan_enabler.dart'; // Sprint 83 7.7.1
 import '../widgets/new_mail_trigger_row.dart'; // F253 (Sprint 76)
@@ -1797,6 +1799,12 @@ class _SettingsScreenState extends State<SettingsScreen> with SingleTickerProvid
         if (PlatformCapabilities.current.hasBatteryOptimizationSetting &&
             _backgroundScanEnabled)
           _buildAndroidDozeStatusLine(),
+        // F67c R-7 (Sprint 88): iOS only (declared exception). Shown whether
+        // or not the switch is on: with Background App Refresh off, turning
+        // the switch on would schedule scans iOS never starts. The row draws
+        // nothing unless the status is off or not allowed.
+        if (PlatformCapabilities.current.hasBackgroundRefreshSetting)
+          const BackgroundRefreshWarningRow(),
         const Divider(),
         // [UPDATED] FB-4: Test section
         _buildSectionHeader('Test'),
@@ -1941,6 +1949,36 @@ class _SettingsScreenState extends State<SettingsScreen> with SingleTickerProvid
                       'completes; results land in View Scan History.'
                   : 'Failed to queue the test scan.'),
               backgroundColor: queued ? Colors.green : Colors.red,
+              duration: const Duration(seconds: 4),
+            ),
+          );
+        }
+      } else if (mechanism == BackgroundScanMechanism.bgAppRefresh) {
+        // F67c (Sprint 88): iOS cannot start its background task on demand,
+        // so, as on Windows, the test runs the worker's scan path inside the
+        // app, with the same time limit a background run has.
+        await _requestNotificationPermissionIfNeeded();
+        final outcome = await iosRunTestScan(_requireAccountId);
+        final String text;
+        final bool good;
+        if (outcome.timeLimited) {
+          text = 'Test scan stopped at the background time limit after '
+              '${outcome.scanProvider.processedCount} emails. Results are in '
+              'View Scan History.';
+          good = true;
+        } else if (outcome.skipped) {
+          text = 'Test scan did not run: ${outcome.skippedReason}';
+          good = false;
+        } else {
+          text = 'Test scan complete: ${outcome.emailsProcessed} emails. '
+              'Results are in View Scan History.';
+          good = true;
+        }
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(text),
+              backgroundColor: good ? Colors.green : Colors.red,
               duration: const Duration(seconds: 4),
             ),
           );

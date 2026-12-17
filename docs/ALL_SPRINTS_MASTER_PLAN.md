@@ -523,6 +523,19 @@ Source: `docs/research/R76-3_HEURISTICS_ML_GENAI_SPAM_IDENTIFICATION.md` (Issue 
 - AC: every image passes `play_listing_assets_test.dart` and the Windows size rules; no real address, subject or
   `[DEV]` appears in any image; Harold uploads both sets (listing-only change, no new package).
 
+**F387. Review the iOS background slice design with N sprints of measurements (~60-90m, estimate unverified) Priority 50 -- NEW 2026-12-15 (F67c R-11; register q35 = a, Harold 2026-12-14)**
+- Phase: iOS background scanning
+- Platform: iPhone and iPad only (ADR-0050 Exception 1). Windows and Android are not affected.
+- Why: q35 = a, *"to be measured and we may decide later after measure for a couple of sprints"*. F67c (Sprint 88)
+  ships one BGAppRefreshTask, one account per run by turns, a 25-second time limit, and a second time-limit stop
+  in a row passing the turn on. Those values are starting points, not measured ones.
+- Do: after at least two sprints of iPad (and, once available, iPhone) diagnostic logs, tabulate the `worker/ios`
+  lines: launches per day, completed scans, time-limit stops per account, failures, emails per completed scan, and
+  the real gap between runs against "Scan every". Then decide, with Harold: keep the design, change the time limit,
+  scan more than one account per run, or change the turn rule. Record the decision in ADR-0050.
+- Depends on: F67c (Sprint 88) shipped to TestFlight; the F67c AC-3 7-day table as the first data set.
+- AC: the table is in the card with its log dates; the decision is in ADR-0050 with Harold's answer quoted.
+
 **F376. Prod start-up task clean-up can match the DEV background tasks (~45-75m, estimate unverified) Priority 40 -- NEW 2026-11-30 (found while reading Harold's Windows Prod 0.26.0 screenshot)**
 - Phase: Bug fix (Windows background scanning)
 - Platform: Windows Desktop only (Task Scheduler). Android and iPhone do not use it. Customer impact: none known,

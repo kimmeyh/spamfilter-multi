@@ -26,6 +26,11 @@ Format: `- **type**: Description (Issue #N)` where type is feat|fix|chore|docs
 
 ## [Unreleased]
 
+### 2026-12-15 (Sprint 88)
+
+- **feat**: iPhone and iPad background scans. One iOS background task scans one account per run, the accounts taking turns, inside a 25-second time limit; a scan the limit stops is retried first on the next run, once. Settings > Background warns when Background App Refresh is off for the app and opens the Settings app (Issue #604)
+- **chore**: CI actions moved off Node.js 20 (checkout v5, setup-java v5, upload-artifact v6); the iOS workflow takes an optional `build_number` input (Issue #603)
+
 ### 2026-12-12 (Sprint 87)
 
 - **chore**: CI Windows build installs `unzip` when the runner lacks it (Windows runner image 20261207.335.1 removed it; actions/runner-images#15504)

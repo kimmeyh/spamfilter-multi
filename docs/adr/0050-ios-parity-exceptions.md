@@ -5,8 +5,10 @@
 Accepted (Harold, Sprint 80 Manual Validation, 2026-10-22, Q2 = 1). Proposed in Sprint 80, F295, GitHub #494.
 
 **Implemented by**: Sprint 81 Task 3 (F67b code, GitHub #511): every iOS answer in `PlatformCapabilities` now cites
-this ADR, and `platform_capabilities_ios_test.dart` refuses an undecided one. The background task (F67c) and iOS
-notification set-up are Sprint 82.
+this ADR, and `platform_capabilities_ios_test.dart` refuses an undecided one. The background task is F67c (Sprint 88
+Task 2, GitHub #604) and the iOS notification set-up is F383 (Sprint 88 Task 3, GitHub #605).
+
+**Amended**: Sprint 88 (F67c R-11), Exception 1 "Amendment (Sprint 88)" below.
 
 ## Date
 
@@ -43,8 +45,61 @@ no others. Each names the ADR-0042 "cannot be" category, the capability that car
 - **Known plugin behavior**: `workmanager_apple` 0.9.11 ignores the Dart `frequency:` on iOS and uses
   `initialDelay` as the earliest start (`WorkmanagerPlugin.swift:140-157`). The iOS implementation must pass the
   interval accordingly.
-- **Not decided here**: whether `BGContinuedProcessingTask` (iOS 26) keeps a user-started manual scan alive when the
+- **Not decided here** (decided in the Sprint 88 amendment below): whether `BGContinuedProcessingTask` (iOS 26) keeps a user-started manual scan alive when the
   user leaves the app. That is an improvement, not part of the exception.
+
+#### Amendment (Sprint 88, F67c R-11)
+
+**One task, one account per run, measured before any redesign.** Register q35 = a (Harold, 2026-12-14): *"to be
+measured and we may decide later after measure for a couple of sprints"*. As built:
+
+- **One task for every account** (`backgroundScanUsesOneTaskForAllAccounts`): Info.plist permits one identifier,
+  `com.myemailspamfilter.backgroundscan`. `IosSchedulerAdapter` keeps the per-account scheduler contract by
+  recomputing that one task from the saved settings: its earliest begin is the SMALLEST "Scan every" among the
+  accounts whose background scanning is on, and it is cancelled only when none is left.
+- **One account per run, by turns** (`IosBackgroundScanWorker`): a run scans the account whose turn it is inside
+  `backgroundRunTimeLimit` (25 seconds to start, counted from launch, of Apple's "up to 30 seconds"). A completed scan
+  passes the turn on. A scan the time limit stopped keeps the turn, so that account is retried first on the next run
+  (q35 = a), but only once: a SECOND time-limit stop in a row passes the turn on, so one mailbox too big for a run
+  cannot keep every other account from being scanned. That bound is an implementation choice inside q35 = a, named
+  to Harold at Manual Validation. An account skipped before scanning (busy, scanned less than 5 minutes ago, needs
+  sign-in) is passed over inside the same run while time is left.
+- **No waits in a time-limited run**: the shared core's 5-minute spacing wait becomes a skip and the busy retry is
+  not made (`BackgroundScanCore.scanAccount(timeLimit:)`). Windows and Android pass no limit and are unchanged.
+- **The stop** reuses the F238 cancel path: at the limit the core asks the running scan to stop, every second until
+  it ends, and the row reads `BackgroundScanCore.timeLimitReason`. The scanner stops at its next check point, so
+  the real overrun is up to one fetch.
+- **Visibility**: Settings > Background shows a warning when Background App Refresh is off for the app
+  (`hasBackgroundRefreshSetting`, `BackgroundRefreshWarningRow`): "Background App Refresh is off for this app. Turn
+  it on in Settings > General > Background App Refresh, or background scans will not run." Every run writes one
+  `worker/ios` line to the diagnostic log (launch time, account, result, elapsed ms).
+
+**Two `workmanager_apple` 0.9.11 defects the design works around** (source in the pub cache,
+`ios/workmanager_apple/Sources/workmanager_apple/WorkmanagerPlugin.swift`):
+
+1. The BGTask launch handler is registered once per launch (`registerLaunchHandlerOnce`, :880-888) and resubmits the
+   next request with the earliest begin CAPTURED when it was registered (:514), not the interval the app last set;
+   `registerPeriodicTask(withIdentifier:)` from `AppDelegate` persists no earliest begin at all (:710-716). So the Dart
+   side submits the task again with the user's interval at every app start (`main.dart`) and as the worker's FIRST
+   action in every run; BGTaskScheduler keeps one request per identifier, so the last submit wins.
+2. The task's expiration handler only logs; it does not stop the Dart work. The worker's own time limit is what ends
+   a scan before iOS ends the process.
+
+Also required, not a defect: a background run starts a headless Flutter engine, which has no plugins unless
+`AppDelegate` sets `WorkmanagerPlugin.setPluginRegistrantCallback` (`BackgroundWorker.swift:159-173`).
+
+**To measure (F67c AC-3, the 7-day iPad table)**: launches per day, completed scans, time-limit stops, failures,
+emails per completed scan, and the real gap between runs against "Scan every". The backlog card "Review the iOS
+background slice design with N sprints of measurements" holds the decision this amendment defers.
+
+**`BGContinuedProcessingTask` (R-10): not used.** Apple, `BGContinuedProcessingTaskRequest` (iOS and iPadOS 26.0,
+read 2026-12-15 from https://developer.apple.com/documentation/backgroundtasks/bgcontinuedprocessingtaskrequest):
+*"The app submits this request from the foreground. Submission needs to occur as a result of a person's action, such
+as tapping a button."* It cannot start a scheduled scan while the app is closed, so it does not replace
+`BGAppRefreshTask`. It could keep a MANUAL scan running after the user leaves the app; Apple: *"The system displays
+the progress of this task in a Live Activity and a person can cancel it through the interface if they wish."* That
+is an improvement, not part of this exception, and needs iOS 26; it stays out of scope until the measurements show
+manual scans being cut short.
 
 ### Exception 2: No "Scan when new mail arrives"
 

@@ -441,6 +441,24 @@ class EmailScanProvider extends ChangeNotifier {
   /// records WHY the scan stopped. Cleared when a scan starts.
   String? _pendingCancelReason;
 
+  /// F67c (Sprint 88): ask the scan this provider is running, in THIS isolate,
+  /// to stop at the scanner's next check point, and record [reason] on its row
+  /// (the iOS background time limit). The same path as the F238 stop request
+  /// (the scanner throws at its check point and calls [cancelScan], which
+  /// writes the pending reason). A reason already pending (a stop for a manual
+  /// scan) is kept.
+  ///
+  /// Returns false when this isolate's coordinator holds no lease for the
+  /// account yet (the scan is still connecting) or no account is set; the
+  /// caller asks again (`BackgroundScanCore` retries every second).
+  bool requestStop(String reason) {
+    final accountId = _currentAccountId;
+    if (accountId == null) return false;
+    _pendingCancelReason ??= reason;
+    return ScanCoordinator.instance
+        .requestCancel(accountId: accountId, reason: reason);
+  }
+
   /// F248: the last "accepted" value logged for this scan's stop request
   /// (null = not logged yet). Reset when a scan's heartbeat starts.
   bool? _stopRequestLogged;

@@ -41,6 +41,7 @@ import 'ui/widgets/rules_ready_gate.dart'; // Sprint 78 MV-3
 import 'ui/theme/app_theme.dart';
 import 'package:workmanager/workmanager.dart';
 import 'core/services/android_background_scan_worker.dart';
+import 'core/services/background_scan_ios_worker.dart';
 import 'core/services/new_mail_trigger.dart';
 import 'core/services/notification_tap_handler.dart';
 import 'core/platform/platform_capabilities.dart';
@@ -367,6 +368,28 @@ void main(List<String> args) async {
     // F264 (Sprint 77): after WorkManager is initialized (it re-registers the
     // schedules), convert stored intervals and the old app-wide new-mail switch.
     await _runF264UpgradeConversions();
+  }
+
+  // F67c (Sprint 88, R-4): iOS registers its own dispatcher with the same
+  // plugin (ADR-0050 Exception 1), then submits the one BGAppRefreshTask for
+  // the accounts whose background scanning is on (or cancels it when none
+  // is). The submit at every start also rewrites the earliest begin that
+  // workmanager_apple keeps for the next launch: AppDelegate's registration
+  // stores none (`WorkmanagerPlugin.swift:710-716`). Best-effort, as on
+  // Android: a failure must not block foreground startup.
+  if (PlatformCapabilities.current.backgroundScanMechanism ==
+      BackgroundScanMechanism.bgAppRefresh) {
+    try {
+      await Workmanager().initialize(iosBackgroundScanDispatcher);
+      await IosSchedulerAdapter().ensureScheduled(caller: 'startup: ios');
+    } catch (e) {
+      Logger().e('iOS background task setup failed: $e');
+      await DiagnosticLogger.log(
+        kind: DiagnosticLogger.kindScan,
+        context: 'scheduler/ios',
+        detail: 'start-up setup FAILED: ${DiagnosticLogger.describeError(e)}',
+      );
+    }
   }
 
   // Sprint 80 (Harold Q4 = 2): set below, acted on after runApp.

@@ -130,6 +130,24 @@ void main() {
     });
   });
 
+  // F67c T-3 (Sprint 88): the four iOS background exceptions, each host's
+  // answer. What this does NOT catch: a caller that ignores a getter and
+  // branches on the host itself (the worker and scheduler tests cover the
+  // callers this sprint adds).
+  group('F67c: iOS background exceptions on every host', () {
+    for (final host in HostPlatform.values) {
+      test(host.name, () {
+        final c = PlatformCapabilities(host);
+        final ios = host == HostPlatform.ios;
+        expect(c.backgroundScanUsesOneTaskForAllAccounts, ios);
+        expect(c.backgroundIntervalIsEarliestStart, ios);
+        expect(c.hasBackgroundRefreshSetting, ios);
+        expect(c.backgroundRunTimeLimit,
+            ios ? const Duration(seconds: 25) : isNull);
+      });
+    }
+  });
+
   group('PlatformPolicy', () {
     test('Windows prefers flat surfaces and shows the Exit button', () {
       const p = PlatformPolicy(HostPlatform.windows);

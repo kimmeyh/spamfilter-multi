@@ -22,8 +22,7 @@ enum BackgroundScanMechanism {
 
   /// iOS: BGTaskScheduler `BGAppRefreshTask`, best effort. The user's interval
   /// is the EARLIEST start; the system picks the real time (ADR-0050
-  /// Exception 1). The scheduler itself is F67c; until then the factory
-  /// returns the unsupported scheduler for this value.
+  /// Exception 1). Scheduled by `IosSchedulerAdapter` (F67c, Sprint 88).
   bgAppRefresh,
 
   /// No mechanism on this host (macOS, Linux; not shipped).
@@ -157,6 +156,45 @@ class PlatformCapabilities {
     }
   }
 
+  /// One OS task runs the background scans of EVERY account, instead of one
+  /// task per account (F67c, Sprint 88; ADR-0050 Exception 1, declared
+  /// exception R-6a). Windows: false (one Task Scheduler task per account,
+  /// ADR-0039). Android: false (per-account unique WorkManager work and Doze
+  /// alarm). iOS: true (Info.plist permits one BGTaskScheduler identifier,
+  /// `com.myemailspamfilter.backgroundscan`, and the run covers the accounts
+  /// in turn).
+  bool get backgroundScanUsesOneTaskForAllAccounts => host == HostPlatform.ios;
+
+  /// The most time one background run may use, or null when the OS gives no
+  /// short fixed limit (F67c, Sprint 88; ADR-0050 Exception 1, declared
+  /// exception R-6b). Windows: null (the 30-minute scan timeout applies).
+  /// Android: null (WorkManager allows about 10 minutes; the shared 6-minute
+  /// wait budget applies). iOS: 25 seconds, below the about 30 seconds iOS
+  /// gives a `BGAppRefreshTask`; a run scans one account and stops at this
+  /// limit (register q35 = a: measured on the iPad, reviewed after a couple of
+  /// sprints). The value is [iosBackgroundRunTimeLimit].
+  Duration? get backgroundRunTimeLimit =>
+      host == HostPlatform.ios ? iosBackgroundRunTimeLimit : null;
+
+  /// F67c (Sprint 88): the iOS time box. Starts at 25 s (q35 = a); the 7-day
+  /// iPad measurement (Task 2 R-9) decides whether it moves.
+  static const Duration iosBackgroundRunTimeLimit = Duration(seconds: 25);
+
+  /// The user's "Scan every" value is only the EARLIEST next start: the OS
+  /// decides when the run actually happens and may skip it for hours (F67c,
+  /// Sprint 88; ADR-0050 Exception 1, declared exception R-6c). Windows:
+  /// false (Task Scheduler starts on time). Android: false (the Doze alarm and
+  /// WorkManager are scheduled at the interval; their measured lateness is the
+  /// separate F217 declaration). iOS: true (`BGAppRefreshTaskRequest
+  /// .earliestBeginDate`).
+  bool get backgroundIntervalIsEarliestStart => host == HostPlatform.ios;
+
+  /// The OS has a per-app Background App Refresh switch that, when off, stops
+  /// every background scan, so Settings > Background warns when it is off
+  /// (F67c R-7, Sprint 88; ADR-0050:77-79). Windows: false. Android: false
+  /// (Android's per-app limit is [hasBatteryOptimizationSetting]). iOS: true.
+  bool get hasBackgroundRefreshSetting => host == HostPlatform.ios;
+
   /// A mail app's new-mail notification can start a scan (notification
   /// listener, F253 / ADR-0044). Android: true. Windows: false (declared
   /// exception). iOS: false (declared exception, ADR-0050 Exception 2: no
@@ -272,7 +310,7 @@ class PlatformCapabilities {
   /// (ADR-0050 Exception 1: a completion notification as on the other
   /// platforms). The iOS answer is DECLARED, not yet delivered:
   /// `ScanCompleteNotifier` initializes no Darwin settings, so an iOS post
-  /// fails and is logged until F67c (Sprint 82) wires it.
+  /// fails and is logged until F383 (Sprint 88 Task 3) wires it.
   NotificationDelivery get notificationDelivery {
     switch (host) {
       case HostPlatform.windows:
