@@ -81,6 +81,12 @@ Google Play."
   **"Not enough data for the selected configuration."** No value exists to compare, so no fix card. Re-read when the
   app has production installs (closed test only today, install base 100 or fewer). A value within 20
   percent of its threshold opens a backlog fix card (shared Dart, all platforms).
+- **Other platforms (Sprint 88 Task 7 R-4, 2026-12-26)**:
+  - Microsoft Store: Partner Center > Apps and games > MyEmailSpamFilter > Application overview (screenshot from
+    Harold, 2026-12-26) has no Health report entry; its only performance link is Analytics > "View analytics", which
+    was not opened. Recorded as **none available on the overview page**.
+  - App Store: **none available** -- Harold, 2026-12-26: "I am the only user, there won't be any" (TestFlight and
+    App Analytics metrics need more than one user's data).
 - **DEX optimization (same page, also February 2027)**: 25 percent optimization, obfuscation and shrinking,
   but only for apps with more than 10 MB of DEX code. The 0.26.1+25 prod bundle has 5.2 MB of DEX (`classes.dex`
   5,044,088 bytes plus `classes2.dex` 203,072, read from the AAB 2026-12-01), so the rule does not apply today;
