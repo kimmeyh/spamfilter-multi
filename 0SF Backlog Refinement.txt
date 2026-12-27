@@ -9,6 +9,23 @@ If questions must be asked, ask as late as possible - do everything that can be 
 Sprint 8n Scope should include the below items. Please complete sprint planning (/docs/sprint_planning.md) for the below items and present for approval.  Note that everything needs to take into account the Windows App, Android app and the iPhone app with the ADR stating that everything should be functionally and UI the same unless it cannot be - and where it cannot be it should be implemented as a platform exception for what is needed -- this applies to all backend code, frontend code, data, architecture, development, security, testing, deployment.
 
 ---------------------------------------------------------------------------------------------------------
+Sprint 88 take 3
+TBD
+  Your Task 7 questions
+  - "Does this still apply to closed testing only?" Partly.
+    - Android vitals > Memory will almost certainly still say "Not enough data", as it did on 2026-12-02, because only closed testers use the app. If you can confirm
+      that with one screenshot, I will record it with a dated reminder before 2027-02-01.
+    - The App bundle explorer screenshot for versionCode 26 still matters, because it does not depend on users. It shows whether the move to AGP 9.0.1 cleared
+      Google's "Upgrade to AGP version 9.0" note and its two "no" lines.
+  - "What health report": your screenshot settles it. The Partner Center Application overview has no Health report, so I recorded "none available on the overview
+    page". The only other place it could be is Analytics > View analytics, which I did not ask you to open. With one user, there would be no data there anyway.
+  - App Store: recorded "none available", using your words: you are the only user.
+
+  Screenshots still needed for Task 7
+  1. Play Console > your app > Android vitals > Memory. Capture the whole page, including any "Not enough data" note.
+  2. Play Console > your app > App bundle explorer > versionCode 26.
+
+---
 Sprint 88 Execution questions
 q41. Can we match major upload numbers between Apple and Google and windows? q42. a q43. c q44. a q45. a.
 
