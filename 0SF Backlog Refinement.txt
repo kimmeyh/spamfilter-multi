@@ -9,6 +9,62 @@ If questions must be asked, ask as late as possible - do everything that can be 
 Sprint 8n Scope should include the below items. Please complete sprint planning (/docs/sprint_planning.md) for the below items and present for approval.  Note that everything needs to take into account the Windows App, Android app and the iPhone app with the ADR stating that everything should be functionally and UI the same unless it cannot be - and where it cannot be it should be implemented as a platform exception for what is needed -- this applies to all backend code, frontend code, data, architecture, development, security, testing, deployment.
 
 ---------------------------------------------------------------------------------------------------------
+Sprint 88 Execution questions
+q41. Can we match major upload numbers between Apple and Google and windows? q42. a q43. c q44. a q45. a.
+
+  q45. The store screenshots show two old UI flaws: fix them and capture again now, or ship as they are?
+  - Flaw 1: the provider list always shows a "Coming Soon" heading, even when no provider is listed under it (platform_selection_screen.dart:175, all platforms).
+    Only the iPad image ipad_01_choose_provider.png shows it.
+  - Flaw 2: on a phone the Settings tabs have a fixed width. "Background" breaks as "Backgrou / nd" and the title is cut to "Settin..." (settings_screen.dart:698).
+    It shows in iphone_05_background_scan.png and in the Play image phone_05_background_scan.png. On the iPhone, "Manage Rul..." is also cut off.
+  - Both flaws are older than this sprint. Neither stops the images from meeting the size and content requirements.
+  - a. (Recommendation) Fix both now. The heading shows only when a provider is listed under it, and the tabs fit on a phone, the same on every platform. Then
+    capture the iOS set and the Play phone_05 image again. Pro: no visible flaw in the first App Store listing or in Play. Con: about 60 to 90 minutes plus one CI
+    run.
+  - b. Fix flaw 1 only and capture the iOS set again. Pro: the smallest change. Con: the broken tab label stays in two stores.
+  - c. Ship them as they are and add a backlog card. Pro: no added work. Con: the first App Store listing shows both flaws.
+  - d. Fix both now and capture again in a later sprint. Pro: the app is correct now. Con: the store images stay wrong until then.
+
+  q44. App Store App Privacy: answer "Data Not Collected", or declare what the sign-in libraries list?
+  - This decides what you enter in App Store Connect > App Privacy. It also decides whether the iOS app keeps MSAL, which only the unfinished Outlook code uses.
+  - The app's own privacy file declares no data collected. GoogleSignIn's privacy file lists name, email, phone, user ID, device ID, coarse location, usage data and
+    other data, all linked to the user and none used for tracking. MSAL's file lists eight data types. Apple's rule makes you answer for "you and/or your third-party
+    partners".
+  - a. (Recommendation) Declare what GoogleSignIn lists and remove msal_auth. Pro: your answer matches the privacy report Apple sees. Con: the listing no longer says
+    "Data Not Collected", and pubspec.yaml and outlook_adapter.dart change.
+  - b. Declare both lists and keep msal_auth. Pro: no code change. Con: the label lists data for an Outlook sign-in that does not exist.
+  - c. Answer "Data Not Collected". Pro: matches our privacy policy. Con: contradicts the libraries' own files, and App Review can reject it.
+  - d. Remove msal_auth now and decide the Google answer after App Review's first response. Con: the first submission still needs an answer.
+
+  q43. On iPhone and iPad, saved sign-ins can stay in the iOS keychain after the app is deleted.
+  - Apple does not document this, and its engineers say not to rely on either behavior. Removing an account inside the app already deletes its sign-in.
+  - a. (Recommendation) Add an iOS-only clear of the keychain on first launch, in Task 5 (about 30 lines plus a test). Pro: matches Windows and Android, which remove
+    sign-ins on uninstall. Con: about 45 minutes, and only your iPad can prove it.
+  - b. Change the privacy policy text only, and add a backlog card. Pro: no new code. Con: the gap stays.
+  - c. Change the policy text only, with no card.
+
+  q42. With file_picker 13.x on Windows, exporting rules can no longer back up the file it replaces.
+  - The Windows save dialog still asks before it replaces a file. Android and iPhone never had this backup.
+  - a. (Recommendation) Accept it: one save path on all three platforms, and the replace question is the guard. Con: a mistaken replace cannot be undone from
+    Archive/. The rules themselves stay safe in the app's database.
+  - b. On Windows only, use the file_selector package to keep the backup. Con: a new dependency, and a difference that only Windows has.
+  - c. Back up a file with the same name only in the folder the dialog starts in. Con: it misses other folders, and it makes a backup even when you cancel.
+
+  q41. Build numbers for the two TestFlight uploads this sprint.
+  - Apple requires each build number for a version to be higher than the last. If this sprint uses 27.1 and 27.2, a release build numbered plain 27 will probably be
+    rejected. That is my reading of Apple's TN2420; I have not tested it.
+  - a. (Recommendation) Use 26.1 and 26.2 for the uploads this sprint, and 27 for the release. Pro: keeps what your q36 answer was meant to give. Con: "26.1" can be
+    misread as version 0.26.1.
+  - b. Keep 27.1 and 27.2, and number the release 28. Con: the iOS and Play build numbers drift apart every cycle.
+  - c. Keep 27.1 and 27.2, and skip the release upload. Con: the public build would be a mid-sprint build.
+
+  Screenshots I need for Task 7 (Android memory check, due before 2027-02-01)
+  1. Play Console > your app > Android vitals > Memory. Capture the whole page, including any "Not enough data" note.
+  2. Play Console > your app > App bundle explorer > versionCode 26.
+  3. Partner Center > your app > Health report, or the page that says there is none.
+  4. App Store Connect > your app > TestFlight, or App Analytics metrics, or the page that says there is none.
+
+---
 Sprint 88 plan and questions
 
   q35. F67c: how a time-boxed iOS background run makes progress
