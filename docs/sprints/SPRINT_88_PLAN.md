@@ -562,7 +562,7 @@ URI) that needed the plugin sources read here.
   `FilePicker.getDirectoryPath` (deprecated, ignore comment with the reason): it sends no SAF options and Android
   returns a filesystem path (`FileUtils.kt:110-122`); `pickDirectory` always returns a `content://` URI on Android,
   which the `Directory` check and every export writer cannot use.
-- R-2 behavior change on Windows, register q42 (OPEN, asked with q41): `windows_file_picker` 2.2.0 `saveFile` writes
+- R-2 behavior change on Windows, register q42 (answered a, Harold 2026-12-26: accept): `windows_file_picker` 2.2.0 `saveFile` writes
   the bytes itself (`file_picker_windows.dart:293-296`) and has no path-only option, so the `Archive/` backup of a
   replaced export cannot be made. Built as q42 option a (the dialog's "replace?" question is the guard).
 - R-3: `NSCameraUsageDescription` and `NSPhotoLibraryUsageDescription` removed. `file_picker_darwin` 2.7.1
@@ -708,11 +708,16 @@ row on three platforms.
   and connectivity_plus have no manifest and the report shows no category from them. Re-read on the TestFlight
   upload 1 archive (file_picker 13.x drops SDWebImage, SwiftyGif, TOCropViewController).
 - R-1 FINDING -> register q44: GoogleSignIn and MSAL declare collected data types (no tracking). MSAL comes from
-  `msal_auth`, used only by the unimplemented `outlook_adapter.dart`.
+  `msal_auth`, used only by the unimplemented `outlook_adapter.dart`. **q44 = a (Harold, 2026-12-26)**: `msal_auth`
+  removed from `pubspec.yaml` (no import anywhere; `flutter pub get` dropped msal_auth 3.3.0; AndroidManifest and
+  outlook_adapter comments updated); `APP_PRIVACY.md` now lists GoogleSignIn's types; the policy names Google's
+  sign-in software (effective date December 26, 2026); ADR-0030 decision 6 updated. Re-read the privacy report on
+  the next TestFlight archive before Harold enters the answers.
 - R-3: `docs/legal/PRIVACY_POLICY.md` (effective date December 16, 2026; iPhone and iPad named; storage per
   platform; iOS keychain-after-deletion text) and `docs/index.html` (meta description, platform list) updated.
   Finding -> register q43 (keychain items can survive app deletion; Apple DTS, forum threads 36442 and 730924).
-- R-4: `docs/store-assets/ios/APP_PRIVACY.md` and ADR-0030 decision 6 (both mark the answer PENDING q44).
+  **q43 = c (Harold, 2026-12-26)**: policy text only, no code, no card.
+- R-4: `docs/store-assets/ios/APP_PRIVACY.md` and ADR-0030 decision 6 (answer per q44 = a, 2026-12-26).
 - R-5 / R-6: `docs/store-assets/ios/LISTING_COPY.md` (limits and guideline 2.1(a), 4.8 and 5.1.1(i) quoted from
   Apple, read 2026-12-16). Providers traced to the screen: AOL, Gmail, Yahoo, iCloud and Custom IMAP are all
   phase 1; Gmail worded "invited testers" (ADR-0029 Testing mode). Finding for Task 6: the Play and Windows listing
@@ -878,7 +883,15 @@ _**Risk & rollback**_: prod data touched by the capture build -> backup verified
   title truncates to "Settin..." (iphone_05; fixed-width `TabBar` at `settings_screen.dart:698`); (3) the Manage
   Rules title truncates to "Manage Rul..." (iphone_04). The iPhone images also have a blank band where the status bar
   sits, because the test renders the app, not the system UI; Apple does not require a status bar.
-- **Remaining**: AC-3 (Harold uploads the Windows, Play and App Store sets and enters all three copies); q45.
+- **q45 = a (Harold, 2026-12-26), fixed**: the "Coming Soon" header is drawn only when a phase 2 provider exists;
+  below 600 logical pixels the Settings tab bar scrolls with label-width tabs (wide windows unchanged, same rule on
+  every platform); `AppBarWithExit.fitTitle` scales a short fixed title down instead of an ellipsis (Settings,
+  Manage Rules, Manage Safe Senders); a provider name is `Flexible` (the test font overflowed the row at phone
+  width). Test: `test/ui/screens/s88_store_screenshot_layout_test.dart` (4 tests, real screens at 402 x 874);
+  `scripts/mutation-test.py`: 4 of 4 mutations KILLED. Existing abstraction checked: `AppBarWithExit` (13 callers;
+  opt-in flag, so the 10 others, including the two search-field titles, are unchanged).
+- **Remaining**: capture again the iOS set (one `ios.yml` push) and Play `phone_05` (emulator); AC-3 (Harold uploads
+  the Windows, Play and App Store sets and enters all three copies).
 
 ---
 

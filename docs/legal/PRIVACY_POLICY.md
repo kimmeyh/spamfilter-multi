@@ -1,6 +1,6 @@
 # MyEmailSpamFilter Privacy Policy
 
-**Effective date**: December 16, 2026
+**Effective date**: December 26, 2026
 **Canonical URL**: https://myemailspamfilter.com/legal/PRIVACY_POLICY.html
 **Applies to**: the MyEmailSpamFilter application on all platforms (Windows, Android, iPhone
 and iPad).
@@ -25,7 +25,11 @@ messages against spam-filtering rules that live on your device:
 
 - **Gmail accounts** connect through Google sign-in (OAuth). The app requests Gmail
   permissions solely to read message headers and content for rule evaluation and to move or
-  delete messages according to your rules.
+  delete messages according to your rules. Sign-in uses Google's sign-in software, which is
+  built into the app and exchanges sign-in information with Google under the
+  [Google Privacy Policy](https://policies.google.com/privacy). The App Store privacy label
+  lists the data types that Google's sign-in software declares. The developer receives none
+  of this information.
 - **Other providers (for example AOL)** connect over IMAP using an app password you supply.
 
 Message evaluation is header-first: most messages are evaluated from their headers (sender,

@@ -657,6 +657,7 @@ class _SettingsScreenState extends State<SettingsScreen> with SingleTickerProvid
       child: Scaffold(
         appBar: AppBarWithExit(
           title: const Text('Settings'),
+          fitTitle: true,
           // F55 (Sprint 33, v3): icon order --
           // History, Accounts, Help, [X auto]. Help deep-links to the section
           // matching the currently visible tab.
@@ -697,6 +698,14 @@ class _SettingsScreenState extends State<SettingsScreen> with SingleTickerProvid
           ),
           bottom: TabBar(
             controller: _tabController,
+            // Sprint 88 q45: fixed-width tabs wrapped "Background" as
+            // "Backgrou / nd" on a phone. Below 600 logical pixels the tabs
+            // take their label width and scroll; wider windows keep the
+            // equal-width tabs. The same rule on every platform.
+            isScrollable: MediaQuery.sizeOf(context).width < 600,
+            tabAlignment: MediaQuery.sizeOf(context).width < 600
+                ? TabAlignment.start
+                : TabAlignment.fill,
             // F284 R-1 (Sprint 78): each tab label also carries a BUTTON node
             // with a tap action (the Sort chip pattern), so UI Automation can
             // invoke it without the mouse -- Flutter tabs otherwise project

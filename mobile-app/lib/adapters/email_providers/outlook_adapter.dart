@@ -23,7 +23,8 @@ import 'email_provider.dart';
 /// Outlook.com/Office365 implementation using Microsoft Graph API
 /// 
 /// NOTE: Phase 2 - Not yet implemented
-/// Requires: msal_flutter, http packages
+/// Requires: an MSAL package (msal_auth was removed in Sprint 88, register
+/// q44; add a sign-in package back when this adapter is built) and http.
 class OutlookAdapter with BatchOperationsMixin implements SpamFilterPlatform {
   final Logger _logger = Logger();
 

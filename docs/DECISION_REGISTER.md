@@ -22,14 +22,7 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 ### Open
 
 - q41. Build numbers for mid-sprint TestFlight uploads: 27.1 and 27.2 block the release upload 27 (Sprint 88 Task 1;
-  ask before TestFlight upload 1)
-- q42. file_picker 13.x on Windows: export can no longer back up a file it replaces (Sprint 88 Task 4; ask with q41)
-- q43. iPhone and iPad: sign-in data can stay in the iOS keychain after the app is deleted (Sprint 88 Task 5; ask
-  with q41)
-- q44. App Store App Privacy answer: "Data Not Collected", or declare what the sign-in SDKs list (Sprint 88 Task 5;
-  ask with q41)
-- q45. Store screenshots show two old UI flaws: empty "Coming Soon" header, "Backgrou / nd" tab label (Sprint 88
-  Task 6)
+  ask before TestFlight upload 1; option d added 2026-12-26 for Harold's follow-up)
 
 ### Tracked (answered "e": checked against each sprint's findings at Phase 7.5)
 
@@ -39,6 +32,10 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### Closed
 
+- q45. Store screenshot UI flaws -- answered a, fix both and capture again (Harold, 2026-12-26)
+- q44. App Privacy answer -- answered a, declare GoogleSignIn's list, remove msal_auth (Harold, 2026-12-26)
+- q43. iOS keychain after app deletion -- answered c, policy text only, no card (Harold, 2026-12-26)
+- q42. Windows export backup with file_picker 13.x -- answered a, accept, no Archive copy (Harold, 2026-12-26)
 - q40. F67d -- answered a, submit with manual release (Harold, 2026-12-14)
 - q39. Keep the iPad in the App Store listing, or limit the app to iPhone -- answered a, keep iPad (Harold, 2026-12-14)
 - q38. Which Apple devices are available for Sprint 88 -- answered b, iPad only; iPhone screenshots from the Simulator (Harold, 2026-12-14)
@@ -320,7 +317,8 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### q45. Store screenshots show two old UI flaws: fix and recapture now, or ship as is
 - **Asked**: Sprint 88 Task 6, 2026-12-17 (found in the R-6 review of the App Store images from run 50017474932).
-  **Status**: OPEN. A Class 3 scope question (adds UI work and a recapture to Task 6).
+  **Status**: CLOSED. A Class 3 scope question (adds UI work and a recapture to Task 6).
+- **Answer (Harold, 2026-12-26 23:10)**: "q41. Can we match major upload numbers between Apple and Google and windows? q42. a q43. c q44. a q45. a." Read as a. Fix both flaws now (header only when a phase 2 provider exists; Settings tabs fit on a phone, same on every platform), then capture the iOS set and Play phone_05 again (Task 6).
 - **What it decides**: whether two UI flaws that the new store screenshots show are fixed in Sprint 88 (with the
   affected screenshots captured again), or the screenshots ship as they are and the flaws go to the backlog.
 - **Facts**:
@@ -351,7 +349,8 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### q44. App Store App Privacy answer: "Data Not Collected", or declare what the sign-in SDKs list
 - **Asked**: Sprint 88 Task 5, 2026-12-16 (written when found; asked with q41, before TestFlight upload 1; asked 2026-12-17 00:52).
-  **Status**: OPEN. A customer-facing store declaration (Harold enters it) and possibly a Class 2 dependency change.
+  **Status**: CLOSED. A customer-facing store declaration (Harold enters it) and possibly a Class 2 dependency change.
+- **Answer (Harold, 2026-12-26 23:10)**: "q41. Can we match major upload numbers between Apple and Google and windows? q42. a q43. c q44. a q45. a." Read as a. Declare what GoogleSignIn lists in App Privacy; remove `msal_auth` from the app; the policy gains one sentence naming Google's sign-in SDK (Task 5).
 - **What it decides**: what Harold enters in App Store Connect > App Privacy, and whether the iOS app keeps the
   Microsoft sign-in library (MSAL) that only the unimplemented Outlook adapter uses.
 - **Facts**:
@@ -392,7 +391,8 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### q43. iPhone and iPad: sign-in data can stay in the iOS keychain after the app is deleted
 - **Asked**: Sprint 88 Task 5, 2026-12-16 (written when found; asked with q41 and q42, before TestFlight upload 1; asked 2026-12-17 00:52).
-  **Status**: OPEN. Class 3 (adds work to an approved task) and a customer-facing privacy statement.
+  **Status**: CLOSED. Class 3 (adds work to an approved task) and a customer-facing privacy statement.
+- **Answer (Harold, 2026-12-26 23:10)**: "q41. Can we match major upload numbers between Apple and Google and windows? q42. a q43. c q44. a q45. a." Read as c. Policy text only, as written in Task 5; no first-launch keychain clear, no backlog card.
 - **What it decides**: whether deleting the iPhone app should remove its saved sign-ins, as uninstall does on
   Windows (MSIX) and Android, or whether the privacy policy only tells the user to remove accounts first.
 - **Facts**:
@@ -423,7 +423,8 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### q42. file_picker 13.x on Windows: YAML export can no longer back up a file it replaces
 - **Asked**: Sprint 88 Task 4, 2026-12-16 (written when found; asked with q41, before TestFlight upload 1; asked 2026-12-17 00:52).
-  **Status**: OPEN. Class 2 (changes a prior development decision: the export backup) and a dependency choice.
+  **Status**: CLOSED. Class 2 (changes a prior development decision: the export backup) and a dependency choice.
+- **Answer (Harold, 2026-12-26 23:10)**: "q41. Can we match major upload numbers between Apple and Google and windows? q42. a q43. c q44. a q45. a." Read as a. Accept: the plugin writes the export on all three platforms; the dialog's replace question is the guard; no Archive copy on export. Already built.
 - **What it decides**: whether Windows YAML export keeps its "copy the old file to `Archive/` before replacing it"
   step after the q37 = a upgrade to `file_picker` 13.6.3.
 - **Facts**:
@@ -483,7 +484,18 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
   - c. Keep 27.1 and 27.2 and skip step 4c when the App Review build is already in App Store Connect. Pro: no
     change. Con: the build released to the public is a mid-sprint build, not the build from `main`; this is the
     Sprint 87 skip that q33 = a removed.
-- **Recommendation**: a.
+  - d. (added 2026-12-26 for Harold's question) Every upload on every store starts with the same major number N.
+    Mid-sprint TestFlight uploads use `<N>.0.<k>` (27.0.1, 27.0.2); the iOS release upload uses `<N>.1` (27.1).
+    Play keeps versionCode N (27) and Windows keeps 0.N.0.0 (0.27.0.0). Pro: 27 on every upload of the 0.27.0
+    cycle, on all three stores; 27.0.1 < 27.0.2 < 27.1 under TN2420's ascending rule (inference, not tested). Con:
+    the iOS release build reads 27.1, not plain 27; the release step passes `<N>.1` (one `ios.yml` default change,
+    about 15 minutes).
+- **Follow-up (Harold, 2026-12-26 23:10)**: "Can we match major upload numbers between Apple and Google and
+  windows?" Facts added: the release numbers already match (pubspec 0.27.0+27 gives Play versionCode 27, iOS 27,
+  Windows MSIX 0.27.0.0, where 27 is the second part; Windows has no separate build number). Only the mid-sprint
+  TestFlight numbers differ: option a gives 26.x. Option d keeps 27 on those too.
+- **Recommendation**: d (changed from a on 2026-12-26: it gives the match Harold asked for at the cost of one
+  default change).
 - **To fix when answered**: `docs/STORE_VERSION_STATUS.md` dev row ("27.1, 27.2"), the plan's "Upload plan" line,
   and the q36 Answer line.
 

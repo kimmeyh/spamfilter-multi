@@ -26,6 +26,11 @@ Format: `- **type**: Description (Issue #N)` where type is feat|fix|chore|docs
 
 ## [Unreleased]
 
+### 2026-12-26 (Sprint 88)
+
+- **fix**: Choose Your Email Provider no longer shows an empty "Coming Soon" heading. On a phone, the Settings tabs no longer wrap ("Backgrou / nd") and scroll sideways instead, and the Settings, Manage Rules and Manage Safe Senders titles shrink to fit instead of being cut off. The same on every platform (Issue #608)
+- **chore**: Removed the unused Microsoft sign-in library (msal_auth); Outlook is not built yet. The App Store privacy answers now list the data types that Google's sign-in software declares, and the privacy policy names it (Issue #607)
+
 ### 2026-12-17 (Sprint 88)
 
 - **fix**: Help > Scan History now states the real default retention, 90 days. It said 7 days, the default before Sprint 47 (Issue #608)

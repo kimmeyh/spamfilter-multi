@@ -623,6 +623,7 @@ class _RulesManagementScreenState extends State<RulesManagementScreen>
       child: Scaffold(
         appBar: AppBarWithExit(
           title: const Text('Manage Rules'),
+          fitTitle: true,
           // F134 (Sprint 52): canonical order via the ONE shared builder. Help
           // was FIRST here, ahead of three screen-specific actions -- the exact
           // inverse of the rule (screen-specific first, Help last). The three

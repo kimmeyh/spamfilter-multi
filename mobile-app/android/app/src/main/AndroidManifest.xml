@@ -16,7 +16,10 @@
          variants carry a Google Play justification burden. See the R-1
          determination in SPRINT_73_PLAN.md. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
-    <!-- GP-3 (Sprint 64, Issue #376): these three permissions are injected by
+    <!-- Sprint 88 (register q44 = a): msal_auth was removed from pubspec.yaml,
+         so nothing injects these three today. The removals stay as a guard in
+         case a future dependency brings them back.
+         GP-3 (Sprint 64, Issue #376): these three permissions were injected by
          TRANSITIVE libraries of msal_auth (androidx.biometric brings the
          biometric pair; com.yubico.yubikit brings NFC), and the MSAL/Outlook
          code path is entirely dead code today (outlook_adapter is fully

@@ -33,8 +33,9 @@ dependencies:
   # Already resolved transitively at 3.1.0.
   google_sign_in_platform_interface: ^3.1.0
   
-  # Phase 2 - Outlook/Office365 Support (Native API) - activated
-  msal_auth: ^3.3.0
+  # msal_auth (Outlook sign-in) was REMOVED in Sprint 88 (q44 = a): Outlook is
+  # not implemented, and the MSAL SDK's privacy manifest added eight data types
+  # to the iOS App Privacy report. Add it back in the sprint that builds Outlook.
   http: ^1.1.0
   
   # Phase 2 Sprint 5 - Windows Gmail OAuth Support
