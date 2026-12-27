@@ -890,8 +890,17 @@ _**Risk & rollback**_: prod data touched by the capture build -> backup verified
   width). Test: `test/ui/screens/s88_store_screenshot_layout_test.dart` (4 tests, real screens at 402 x 874);
   `scripts/mutation-test.py`: 4 of 4 mutations KILLED. Existing abstraction checked: `AppBarWithExit` (13 callers;
   opt-in flag, so the 10 others, including the two search-field titles, are unchanged).
-- **Remaining**: capture again the iOS set (one `ios.yml` push) and Play `phone_05` (emulator); AC-3 (Harold uploads
-  the Windows, Play and App Store sets and enters all three copies).
+- **Play recapture after q45 (2026-12-27)**: `phone_04_manage_rules.png` (title "Manage Rules" in full, was
+  "Manage ...") and `phone_05_background_scan.png` (title "Settings", tab "Background" on one line, label-width
+  tabs). Signed release build of d880a83f (`build-with-secrets.py --build-type release --install-to-emulator`; its
+  install step found no device because adb was not answering, so the built `app-prod-release.apk` was installed with
+  `adb install` on the emulator). The emulator from 2026-12-16 had lost its system services ("Can't find service:
+  window") and was restarted. Night mode set "no" (it read "yes"); background scanning turned on for slot 5 and off
+  again (the "Scan every" row gone, read from the UI dump). 1080 x 2340, 24-bit RGB. Play gate 7 of 7 pass. R-6: no
+  real address, subject or personal name; Demo Mode and default rules only.
+- **iOS recapture after q45**: `ios.yml` run 52059534094 (workflow_dispatch on d880a83f, TestFlight off).
+- **Remaining**: commit the iOS set from run 52059534094; AC-3 (Harold uploads the Windows, Play and App Store sets
+  and enters all three copies).
 
 ---
 
