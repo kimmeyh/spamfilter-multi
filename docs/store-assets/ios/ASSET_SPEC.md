@@ -42,8 +42,9 @@ screenshots per size, `.png` or `.jpeg`, no alpha channel. Re-read the page befo
 - Rehearsal: the same test runs on Windows desktop (`-d windows`, label `windows`, without `APP_ENV=prod`) to prove
   the navigation before a macOS run is spent.
 - Data: Demo Mode only. No real account, address or subject.
-- Last capture: run 50017474932 (2026-12-17), iPhone 17 (1206 x 2622) and "iPad Pro 13-inch (M5)" (2064 x 2752),
-  iOS 26.5, app version 0.27.0. The 10 files in this folder come from that run.
+- Last capture: run 52059534094 (2026-12-27, commit d880a83f, after the register q45 layout fix), iPhone 17
+  (1206 x 2622) and "iPad Pro 13-inch (M5)" (2064 x 2752), iOS 26.5, app version 0.27.0. The 10 files in this
+  folder come from that run. (First capture: run 50017474932, 2026-12-17.)
 
 ## Review before commit (F386 R-6)
 

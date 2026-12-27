@@ -898,9 +898,11 @@ _**Risk & rollback**_: prod data touched by the capture build -> backup verified
   window") and was restarted. Night mode set "no" (it read "yes"); background scanning turned on for slot 5 and off
   again (the "Scan every" row gone, read from the UI dump). 1080 x 2340, 24-bit RGB. Play gate 7 of 7 pass. R-6: no
   real address, subject or personal name; Demo Mode and default rules only.
-- **iOS recapture after q45**: `ios.yml` run 52059534094 (workflow_dispatch on d880a83f, TestFlight off).
-- **Remaining**: commit the iOS set from run 52059534094; AC-3 (Harold uploads the Windows, Play and App Store sets
-  and enters all three copies).
+- **iOS recapture after q45 (2026-12-27)**: `ios.yml` run 52059534094 (workflow_dispatch on d880a83f, TestFlight
+  off): all jobs passed. The 10 store PNGs are RGB, iPhone 1206 x 2622, iPad 2064 x 2752, all committed. R-6:
+  ipad_01 has no "Coming Soon" header; iphone_04 shows "Manage Rules" in full; iphone_05 shows "Settings" and the
+  "Background" tab on one line. Same Demo Mode content as the first capture; no real address, subject or name.
+- **Remaining**: AC-3 (Harold uploads the Windows, Play and App Store sets and enters all three copies).
 
 ---
 
