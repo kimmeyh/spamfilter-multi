@@ -29,12 +29,13 @@ on:
         default: false
       # Sprint 88 Task 1 (F378, register q36): a TestFlight upload during a
       # sprint needs a build number Apple has not seen for this version, without
-      # moving the pubspec +N (which is also the Play versionCode). Empty = the
-      # pubspec +N, as before. Checked in ios-build, which always runs, so a bad
+      # moving the pubspec +N (which is also the Play versionCode). Empty: the
+      # unsigned build uses the pubspec +N, and the TestFlight upload uses
+      # <N>.1 (register q41 = d, see ios-testflight). Checked in ios-build, which always runs, so a bad
       # value fails before any signed build: one to three dot-separated
       # integers (Apple's CFBundleVersion format).
       build_number:
-        description: 'iOS build number override, e.g. 26.1 (empty = pubspec +N)'
+        description: 'iOS build number, mid-sprint <N>.0.<k> e.g. 27.0.1 (empty = release upload <N>.1)'
         type: string
         required: false
         default: ''
@@ -151,14 +152,39 @@ jobs:
       - name: flutter pub get
         run: flutter pub get
 
-      # Builds the Flutter part and the Xcode project settings (version and
-      # build number come from pubspec.yaml, ADR-0043, unless the build_number
-      # input overrides the build number; checked in ios-build). APP_ENV=prod
+      # Register q41 = d (Harold, 2026-12-29): every upload of a cycle starts
+      # with the pubspec +N. Mid-sprint uploads pass build_number <N>.0.<k>
+      # (27.0.1, 27.0.2); an upload with no input is the release upload (Phase 8
+      # step 4c) and gets <N>.1 (27.1), which is higher than every <N>.0.<k>, so
+      # Apple's ascending rule (TN2420) accepts it after the mid-sprint uploads.
+      # Plain <N> would be lower than <N>.0.1 and be rejected. The unsigned
+      # ios-build job above still prints the pubspec +N; the step below prints
+      # the number actually uploaded.
+      - name: Resolve the build number to upload
+        id: buildnum
+        env:
+          BUILD_NUMBER: ${{ inputs.build_number }}
+        run: |
+          if [ -z "$BUILD_NUMBER" ]; then
+            n=$(grep -E '^version:' pubspec.yaml | sed -E 's/^version:[[:space:]]*[^+]+\+([0-9]+).*$/\1/')
+            if ! printf '%s' "$n" | grep -Eq '^[0-9]+$'; then
+              echo "::error::could not read the +N build number from pubspec.yaml (got '$n')"
+              exit 1
+            fi
+            BUILD_NUMBER="${n}.1"
+            echo "No build_number input: release upload, build number ${BUILD_NUMBER} (register q41 = d)"
+          else
+            echo "build_number input: ${BUILD_NUMBER}"
+          fi
+          echo "value=${BUILD_NUMBER}" >> "$GITHUB_OUTPUT"
+
+      # Builds the Flutter part and the Xcode project settings (version from
+      # pubspec.yaml, ADR-0043; build number from the step above). APP_ENV=prod
       # matches the store builds on Windows and Android.
       - name: flutter build ios (release, prepare for archive)
         env:
-          BUILD_NUMBER: ${{ inputs.build_number }}
-        run: flutter build ios --release --no-codesign --dart-define=APP_ENV=prod ${BUILD_NUMBER:+--build-number=$BUILD_NUMBER}
+          BUILD_NUMBER: ${{ steps.buildnum.outputs.value }}
+        run: flutter build ios --release --no-codesign --dart-define=APP_ENV=prod --build-number="$BUILD_NUMBER"
 
       # Automatic signing with the API key: Apple creates the distribution
       # certificate and the App Store profile in the cloud; nothing is stored

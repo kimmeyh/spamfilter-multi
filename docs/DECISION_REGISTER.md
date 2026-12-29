@@ -21,8 +21,7 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### Open
 
-- q41. Build numbers for mid-sprint TestFlight uploads: 27.1 and 27.2 block the release upload 27 (Sprint 88 Task 1;
-  ask before TestFlight upload 1; option d added 2026-12-26 for Harold's follow-up)
+None.
 
 ### Tracked (answered "e": checked against each sprint's findings at Phase 7.5)
 
@@ -32,6 +31,7 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### Closed
 
+- q41. Mid-sprint TestFlight build numbers -- answered d, 27.0.k mid-sprint, 27.1 release upload (Harold, 2026-12-29)
 - q45. Store screenshot UI flaws -- answered a, fix both and capture again (Harold, 2026-12-26)
 - q44. App Privacy answer -- answered a, declare GoogleSignIn's list, remove msal_auth (Harold, 2026-12-26)
 - q43. iOS keychain after app deletion -- answered c, policy text only, no card (Harold, 2026-12-26)
@@ -456,7 +456,12 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### q41. Build numbers for mid-sprint TestFlight uploads: 27.1 and 27.2 block the release upload 27
 - **Asked**: Sprint 88 Task 1, 2026-12-15 (written when found; asked when TestFlight upload 1 is the next action; asked 2026-12-17 00:52).
-  **Status**: OPEN. Class 2 (changes the numbers in Harold's q36 answer).
+  **Status**: CLOSED. Class 2 (changes the numbers in Harold's q36 answer).
+- **Answer (Harold, 2026-12-29)**: "q41. d". Mid-sprint TestFlight uploads use `<N>.0.<k>` (27.0.1, 27.0.2); the
+  release upload (step 4c, no `build_number` input) gets `<N>.1` (27.1) from `ios.yml`; Play stays versionCode 27
+  and Windows 0.27.0.0. Applied 2026-12-29: `ios.yml` step "Resolve the build number to upload", the q36 Answer
+  line, `STORE_VERSION_STATUS.md`, the plan's Upload plan, `SPRINT_EXECUTION_WORKFLOW.md` step 4c and
+  `SPRINT_CHECKLIST.md` 8.3c.
 - **What it decides**: which build numbers the two Sprint 88 TestFlight uploads use, so that the release upload at
   Phase 8 step 4c (plain `27`, q33 = a) is still accepted by Apple.
 - **Facts**:
@@ -572,7 +577,7 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### q36. Build numbers for TestFlight uploads during a sprint
 - **Asked**: Sprint 88 Phase 3, 2026-12-13. **Status**: CLOSED.
-- **Answer (Harold, 2026-12-14)**: "q36 ... a". Task 1 adds the `build_number` input to `ios.yml`; mid-sprint uploads use <N>.<k>.
+- **Answer (Harold, 2026-12-14)**: "q36 ... a". Task 1 adds the `build_number` input to `ios.yml`; mid-sprint uploads use <N>.<k>. Numbers changed by q41 = d (2026-12-29): mid-sprint `<N>.0.<k>`, release upload `<N>.1`.
 - **What it decides**: how mid-sprint TestFlight uploads get the new build number Apple requires, without spending
   Play versionCodes or blocking the release-cycle iOS step (Phase 8 step 4c, q33 = a).
 - **Facts**: the `+N` in pubspec is shared by the iOS build number and the Play versionCode; `ios.yml` has no

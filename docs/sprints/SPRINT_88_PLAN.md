@@ -64,7 +64,8 @@ assignments reflect task shape; Tasks 1 and 7 are batched to be delegable. `Exec
 session model runs a task.
 
 Upload plan: TestFlight upload 1 after Tasks 2-3 (starts the 7-day window as early as possible); upload 2 after
-Tasks 4-5 (the App Review candidate). Each uses a dotted build number under q36 = a.
+Tasks 4-5 (the App Review candidate). Each uses a dotted build number under q36 = a: 27.0.1 and 27.0.2 (q41 = d,
+Harold 2026-12-29); the Phase 8 release upload is 27.1.
 
 ---
 
