@@ -66,6 +66,8 @@ session model runs a task.
 Upload plan: TestFlight upload 1 after Tasks 2-3 (starts the 7-day window as early as possible); upload 2 after
 Tasks 4-5 (the App Review candidate). Each uses a dotted build number under q36 = a: 27.0.1 and 27.0.2 (q41 = d,
 Harold 2026-12-29); the Phase 8 release upload is 27.1.
+Upload 1 done 2026-12-29: run 52635760022 (commit 235afb88), "EXPORT SUCCEEDED", uploaded CFBundleShortVersionString
+0.27.0, CFBundleVersion 27.0.1. The push run 52635732680 on the same commit was cancelled (same jobs, no upload).
 
 ---
 
@@ -714,6 +716,13 @@ row on three platforms.
   outlook_adapter comments updated); `APP_PRIVACY.md` now lists GoogleSignIn's types; the policy names Google's
   sign-in software (effective date December 26, 2026); ADR-0030 decision 6 updated. Re-read the privacy report on
   the next TestFlight archive before Harold enters the answers.
+- R-1 re-check (2026-12-29, TestFlight upload 1, build 27.0.1, run 52635760022, artifact `ios-archive`): 24
+  manifests (28 before; MSAL, SDWebImage, SwiftyGif and TOCropViewController gone). Required-reason categories:
+  FileTimestamp (Flutter 0A2A.1 C617.1; app C617.1), SystemBootTime (Flutter 35F9.1), UserDefaults
+  (GoogleUtilities x2, GTMSessionFetcher, GoogleSignIn, flutter_local_notifications, workmanager_apple), each with
+  a reason in its own manifest: no gap, `PrivacyInfo.xcprivacy` unchanged. Collected data: GoogleSignIn only, 8
+  types, all linked, none tracking; no manifest sets tracking. `APP_PRIVACY.md` corrected to match: Device ID and
+  Other Usage Data are Analytics only (the list had App Functionality too). Check again on the upload 2 archive.
 - R-3: `docs/legal/PRIVACY_POLICY.md` (effective date December 16, 2026; iPhone and iPad named; storage per
   platform; iOS keychain-after-deletion text) and `docs/index.html` (meta description, platform list) updated.
   Finding -> register q43 (keychain items can survive app deletion; Apple DTS, forum threads 36442 and 730924).

@@ -7,22 +7,25 @@ lists, and remove `msal_auth` from the app (done in Sprint 88, so MSAL's eight t
 ## Answers
 
 1. "Do you or your third-party partners collect data from this app?" -> **Yes, we collect data from this app.**
-2. Data types to select, from GoogleSignIn's `PrivacyInfo.xcprivacy` in the 2026-12-10 TestFlight archive (run
-   48618976494). For each type: **Linked to the user: Yes. Used for tracking: No.**
+2. Data types to select, from GoogleSignIn's `PrivacyInfo.xcprivacy` in the TestFlight archive of build 27.0.1
+   (run 52635760022, 2026-12-29, the first archive without `msal_auth`). For each type: **Linked to the user: Yes.
+   Used for tracking: No.**
    - Contact Info > **Name**: App Functionality
    - Contact Info > **Email Address**: App Functionality
    - Contact Info > **Phone Number**: App Functionality
    - Location > **Coarse Location**: App Functionality
    - Identifiers > **User ID**: App Functionality, Analytics
-   - Identifiers > **Device ID**: App Functionality, Analytics
-   - Usage Data > **Other Usage Data**: App Functionality, Analytics
+   - Identifiers > **Device ID**: Analytics
+   - Usage Data > **Other Usage Data**: Analytics
    - Other Data > **Other Data Types**: App Functionality, Analytics
 3. Privacy Policy URL -> **https://myemailspamfilter.com/legal/PRIVACY_POLICY.html**
 4. Tracking -> none. `PrivacyInfo.xcprivacy` has `NSPrivacyTracking` false and no tracking domains; no SDK in the
    archive sets tracking.
 
-Before entering: the next TestFlight archive (the first one without `msal_auth`) is checked again with
-`scratchpad/privacy_report.py`, so the list above matches the build that is submitted. If GoogleSignIn's list has
+Checked 2026-12-29 on the 27.0.1 archive: 24 privacy manifests; GoogleSignIn is the only one that lists collected
+data types; no manifest sets tracking or tracking domains; no MSAL file is in the app. Two purposes were corrected
+from the earlier list, which had App Functionality on Device ID and Other Usage Data: this archive lists Analytics
+only for both. Check again on the archive that is submitted for App Review (upload 2); if GoogleSignIn's list has
 changed, this file is updated first.
 
 ## Why these answers
