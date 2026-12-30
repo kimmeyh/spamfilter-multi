@@ -241,7 +241,24 @@ class IosBackgroundScanWorker {
           passedOver.add('${Redact.accountId(id)}: no time left');
           break;
         }
-        final outcome = await (scanOne ?? env!.scanOne)(id, left);
+        final AccountScanOutcome outcome;
+        try {
+          outcome = await (scanOne ?? env!.scanOne)(id, left);
+        } catch (e) {
+          // 5.1.2 F1 (Sprint 88): one account's failure must not stop the
+          // turns. Without this catch a throw left the run, the turn state
+          // was never stored, and every later run started at the same
+          // account, so the others were never scanned. Same as the Android
+          // worker's per-account catch (android_background_scan_worker.dart
+          // "Background scan failed for"): log it, mark the run failed, and
+          // try the next account. The failing account is named in the line.
+          _logger.e('iOS background scan failed for ${Redact.accountId(id)}',
+              error: e);
+          passedOver.add('${Redact.accountId(id)}: failed: '
+              '${DiagnosticLogger.describeError(e)}');
+          ok = false;
+          continue;
+        }
         if (outcome.timeLimited) {
           scannedId = id;
           timeLimited = true;
@@ -260,7 +277,9 @@ class IosBackgroundScanWorker {
         break;
       }
       if (scannedId == null && order.isNotEmpty) {
-        result = 'skipped: no account scanned';
+        result = ok
+            ? 'skipped: no account scanned'
+            : 'failed: no account scanned';
       }
 
       final next = nextIosTurnState(
@@ -351,7 +370,9 @@ class _Env {
   }
 
   Future<List<String>> enabledAccountIds() async => [
-        for (final id in await credentials.getSavedAccounts())
+        // OrThrow: an unreadable keychain fails the run with its reason in
+        // the R-8 line, not "no account has background scanning on" (F3).
+        for (final id in await credentials.getSavedAccountsOrThrow())
           if (await settings.getEffectiveBackgroundEnabled(id)) id,
       ];
 

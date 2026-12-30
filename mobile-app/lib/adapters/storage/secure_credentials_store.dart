@@ -523,6 +523,17 @@ class SecureCredentialsStore {
     }
   }
 
+  /// Like [getSavedAccounts], but a failed read THROWS instead of returning
+  /// an empty list. For callers that would do something destructive with
+  /// "no accounts": the iOS scheduler cancels its one task when no account
+  /// is enabled, so an unreadable keychain must not read as "none"
+  /// (Sprint 88 5.1.2 F3). An absent or empty list is still `[]`.
+  Future<List<String>> getSavedAccountsOrThrow() async {
+    final accountsJson = await _storage.read(key: _accountsKey);
+    if (accountsJson == null || accountsJson.isEmpty) return [];
+    return accountsJson.split(',').where((a) => a.isNotEmpty).toList();
+  }
+
   /// Get list of all saved account IDs
   Future<List<String>> getSavedAccounts() async {
     try {

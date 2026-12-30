@@ -708,7 +708,7 @@ these stack traces above it.
 ending in `Could not close incremental caches in
 mobile-app\build\<plugin>\kotlin\...: class-fq-name-to-source.tab,
 source-to-classes.tab, internal-name-to-source.tab`. It repeats for every
-third-party plugin written in Kotlin (`battery_plus`, `msal_auth`,
+third-party plugin written in Kotlin (`battery_plus`, `msal_auth` (removed Sprint 88),
 `google_sign_in_android`, `package_info_plus`, `workmanager_android`,
 `webview_flutter_android`), and never for the app module.
 

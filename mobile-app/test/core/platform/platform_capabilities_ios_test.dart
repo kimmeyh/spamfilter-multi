@@ -53,7 +53,6 @@ void main() {
     'reusesStoredGmailAccessToken': (c) => c.reusesStoredGmailAccessToken,
     'canUpgradeGmailScopesInteractively': (c) =>
         c.canUpgradeGmailScopesInteractively,
-    'usesSystemFileSheet': (c) => c.usesSystemFileSheet,
     'exportLocation': (c) => c.exportLocation,
     'hasBatteryOptimizationSetting': (c) => c.hasBatteryOptimizationSetting,
     'requestsNotificationPermissionAtRuntime': (c) =>
@@ -88,7 +87,6 @@ void main() {
     'renewsGmailWithStoredRefreshToken': false,
     'reusesStoredGmailAccessToken': false,
     'canUpgradeGmailScopesInteractively': false,
-    'usesSystemFileSheet': true,
     'exportLocation': ExportLocation.appDocumentsInFilesApp,
     'hasBatteryOptimizationSetting': false,
     'requestsNotificationPermissionAtRuntime': true,

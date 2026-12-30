@@ -176,8 +176,8 @@ class PlatformCapabilities {
   Duration? get backgroundRunTimeLimit =>
       host == HostPlatform.ios ? iosBackgroundRunTimeLimit : null;
 
-  /// F67c (Sprint 88): the iOS time box. Starts at 25 s (q35 = a); the 7-day
-  /// iPad measurement (Task 2 R-9) decides whether it moves.
+  /// F67c (Sprint 88): the iOS time box. Starts at 25 s (q35 = a); the 2-day
+  /// iPad measurement (Task 2 R-9, q47 = b) and F387 decide whether it moves.
   static const Duration iosBackgroundRunTimeLimit = Duration(seconds: 25);
 
   /// The user's "Scan every" value is only the EARLIEST next start: the OS
@@ -268,11 +268,6 @@ class PlatformCapabilities {
   /// A Gmail "insufficient scopes" error can be fixed by an interactive
   /// re-sign-in during the call. Windows: true. Android: false. iOS: false.
   bool get canUpgradeGmailScopesInteractively => host == HostPlatform.windows;
-
-  /// Files are saved and picked through the system share / document sheet
-  /// rather than a path the user types. Android: true. iOS: true.
-  /// Windows: false.
-  bool get usesSystemFileSheet => _isMobile;
 
   /// Where exports are written. Windows: Documents. Android: shared storage
   /// through a document URI. iOS: [ExportLocation.appDocumentsInFilesApp]

@@ -249,13 +249,18 @@ class BackgroundScanCore {
     final spacing = await _spacingWait(accountId, scanResultStore);
     if (spacing > Duration.zero && timeLimit != null) {
       // F67c: a time-limited run cannot wait minutes; the next run scans it.
+      // 5.1.2 F11 (Sprint 88): the reason is shown to the user by the iOS
+      // Test Background Scan snackbar, so it says when to try again; the
+      // log keeps the internal "(time-limited run, no wait)" note.
+      final waitMinutes = (spacing.inSeconds / 60).ceil();
       final reason = 'the last scan of this account finished less than '
-          '${kMinScanSpacing.inMinutes} minutes ago (time-limited run, no wait)';
+          '${kMinScanSpacing.inMinutes} minutes ago. Try again in '
+          '$waitMinutes minute${waitMinutes == 1 ? '' : 's'}.';
       unawaited(DiagnosticLogger.scanEvent(
           scanType: 'background',
           accountId: accountId,
           stage: 'skip',
-          detail: reason));
+          detail: '$reason (time-limited run, no wait)'));
       return AccountScanOutcome.skipped(reason, EmailScanProvider());
     }
     if (spacing > Duration.zero) {

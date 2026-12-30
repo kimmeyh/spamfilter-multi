@@ -35,8 +35,8 @@ class BackgroundRefreshWarningRow extends StatefulWidget {
 
   /// The text for [IosBackgroundRefreshStatus.restricted].
   static const String restrictedText =
-      'Background App Refresh is not allowed on this device right now (Low '
-      'Power Mode or a device restriction), so background scans will not run.';
+      'Background App Refresh is not allowed for this app on this device right '
+      'now, so background scans will not run.';
 
   @override
   State<BackgroundRefreshWarningRow> createState() =>

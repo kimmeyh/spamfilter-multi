@@ -101,8 +101,8 @@ Behavior is unchanged on Windows and Android for every site. "C" = capability, "
 - `gmail_windows_oauth_handler.dart:80,92` which client ID to log -- C `gmailOAuthClient` (`desktop` / `android` /
   `ios`); `:110` redirect type -- C `usesCustomSchemeOAuthRedirect` (Android, iOS).
 - `gmail_oauth_screen.dart:90,167,497,536` -- `googleSignInFlow`.
-- `yaml_import_export_screen.dart:429,479` save / pick through the system sheet -- C `usesSystemFileSheet`
-  (Android, iOS); `:846`, `results_display_screen.dart:705`, `rules_management_screen.dart:1125`,
+- (Removed Sprint 88, F384 / 5.1.2 F7: the save / pick fork and its `usesSystemFileSheet` getter; file_picker
+  13.x has one contract on every platform.) `yaml_import_export_screen.dart:846`, `results_display_screen.dart:705`, `rules_management_screen.dart:1125`,
   `safe_senders_management_screen.dart:783` path separator for display -- C `pathSeparator`.
 - `settings_screen.dart:1708` Battery > Unrestricted row beside the background switch -- C
   `hasBatteryOptimizationSetting` (Android).

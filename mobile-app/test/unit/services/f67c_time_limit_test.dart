@@ -106,7 +106,10 @@ void main() {
     final outcome = await scan(timeLimit: const Duration(seconds: 20));
     expect(outcome.skipped, isTrue);
     expect(outcome.timeLimited, isFalse);
-    expect(outcome.skippedReason, contains('no wait'));
+    // 5.1.2 F11: the reason reaches the Test Background Scan snackbar, so it
+    // tells the user when to try again and carries no internal wording.
+    expect(outcome.skippedReason, contains('Try again in 5 minutes.'));
+    expect(outcome.skippedReason, isNot(contains('no wait')));
     expect(sw.elapsed, lessThan(const Duration(seconds: 5)));
   });
 

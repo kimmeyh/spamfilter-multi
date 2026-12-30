@@ -20,8 +20,10 @@ enum IosBackgroundRefreshStatus {
   /// Refresh). The user can turn it on.
   denied,
 
-  /// Not allowed: Low Power Mode or a device restriction. The user cannot turn
-  /// it on from the app's settings page.
+  /// Not allowed on this device (UIBackgroundRefreshStatus.restricted, for
+  /// example a device restriction). Whether Low Power Mode reports this value
+  /// is not stated in Apple's pages read 2026-12-30 (5.1.2 F12), so the user
+  /// text does not name it.
   restricted,
 
   /// iOS returned a value this build does not know.

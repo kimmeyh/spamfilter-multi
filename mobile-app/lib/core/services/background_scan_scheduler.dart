@@ -634,7 +634,9 @@ class IosSchedulerAdapter implements BackgroundScanScheduler {
   static Future<List<IosEnabledAccount>> _readEnabledAccounts() async {
     final settings = SettingsStore();
     final result = <IosEnabledAccount>[];
-    for (final id in await SecureCredentialsStore().getSavedAccounts()) {
+    // OrThrow: a failed keychain read must reach _apply's catch (ok: false,
+    // task kept), not read as "no account" and cancel the task (5.1.2 F3).
+    for (final id in await SecureCredentialsStore().getSavedAccountsOrThrow()) {
       if (!await settings.getEffectiveBackgroundEnabled(id)) continue;
       result.add((
         accountId: id,

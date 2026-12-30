@@ -37,7 +37,7 @@ void main() {
     expect(find.text('Open Settings'), findsOneWidget);
   });
 
-  testWidgets('not allowed (Low Power Mode): its own text', (tester) async {
+  testWidgets('not allowed (restricted): its own text', (tester) async {
     await _pump(tester, IosBackgroundRefreshStatus.restricted);
     expect(
         find.text(BackgroundRefreshWarningRow.restrictedText), findsOneWidget);

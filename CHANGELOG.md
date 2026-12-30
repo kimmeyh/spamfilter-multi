@@ -28,6 +28,7 @@ Format: `- **type**: Description (Issue #N)` where type is feat|fix|chore|docs
 
 ### 2026-12-30 (Sprint 88)
 
+- **fix**: iPhone and iPad background scans: an account whose scan fails no longer stops the other accounts from taking their turns, and a keychain that cannot be read no longer turns background scanning off. Test Background Scan says when to try again after a recent scan. Help > Background Scanning now describes how the operating system schedules scans on every platform (Issue #604)
 - **fix**: On iPhone and iPad, tapping a scan notification now opens Review No Rule Items after the in-app Test Background Scan has posted one; before, the app read the notification plugin's normal answer as a failure and dropped the tap handler (Issue #605)
 
 ### 2026-12-26 (Sprint 88)
@@ -53,7 +54,7 @@ Format: `- **type**: Description (Issue #N)` where type is feat|fix|chore|docs
 
 ### 2026-12-15 (Sprint 88)
 
-- **feat**: iPhone and iPad background scans. One iOS background task scans one account per run, the accounts taking turns, inside a 25-second time limit; a scan the limit stops is retried first on the next run, once. Settings > Background warns when Background App Refresh is off for the app and opens the Settings app (Issue #604)
+- **feat**: iPhone and iPad background scans. One iOS background task scans one account per run, the accounts taking turns, each asked to stop after 25 seconds; a scan the limit stops is retried first on the next run, once. Settings > Background warns when Background App Refresh is off for the app and opens the Settings app (Issue #604)
 - **chore**: CI actions moved off Node.js 20 (checkout v5, setup-java v5, upload-artifact v6); the iOS workflow takes an optional `build_number` input (Issue #603)
 
 ### 2026-12-12 (Sprint 87)

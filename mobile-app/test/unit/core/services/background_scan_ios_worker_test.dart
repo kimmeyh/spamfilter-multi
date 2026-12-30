@@ -43,6 +43,7 @@ class _Run {
   final scanned = <String>[];
   final completed = <String>[];
   final lines = <String>[];
+  final events = <String>[];
   var scheduled = 0;
   AccountScanOutcome Function(String id) outcome = (_) => _done(3);
   Object? failWith;
@@ -55,6 +56,7 @@ class _Run {
         setUp: () async {},
         scheduleNext: () async {
           scheduled++;
+          events.add('schedule');
           return true;
         },
         enabledAccountIds: () async {
@@ -68,6 +70,7 @@ class _Run {
         writeSetting: (k, v) async => settings[k] = v,
         scanOne: (id, left) async {
           scanned.add(id);
+          events.add('scan');
           return outcome(id);
         },
         complete: (id, _) async => completed.add(id),
@@ -137,6 +140,8 @@ void main() {
       final r = _Run(['a', 'b', 'c']);
       expect(await r.go(), isTrue);
       expect(r.scheduled, 1);
+      expect(r.events, ['schedule', 'scan'],
+          reason: 'the next run is asked for before the scan (R-3)');
       expect(r.scanned, ['a']);
       expect(r.completed, ['a']);
       expect(r.settings[kIosNextAccountKey], 'b');
@@ -189,9 +194,10 @@ void main() {
       expect(r.lines.single, contains('completed, 2 emails'));
     });
 
-    test('every account goes to the core, whatever its scan mode', () async {
-      // The worker has no mode branch: a live account and a read-only one are
-      // both handed to scanOne (the core applies the mode).
+    test('every enabled account id is handed to the core in turn', () async {
+      // The worker has no mode branch and reads no mode: it hands each id to
+      // scanOne and the core applies that account's mode. The ids are only
+      // labels; no mode is set here (5.1.2 F14: the old name claimed more).
       final settings = <String, String>{};
       final seen = <String>[];
       for (var i = 0; i < 2; i++) {
@@ -215,6 +221,32 @@ void main() {
       expect(r.scanned, isEmpty);
       expect(r.lines.single,
           contains('no account has background scanning on'));
+    });
+
+    // 5.1.2 F1 (Sprint 88): before the per-account catch, a throw from one
+    // account's scan left the run and every later run started at it again.
+    // What this does NOT catch: a scan that hangs instead of throwing (the
+    // core's time limit covers that).
+    test('one account that throws does not stop the turns: the next account '
+        'is scanned, the line names the failure, the run returns false',
+        () async {
+      final settings = <String, String>{};
+      final r = _Run(['a', 'b'], settings: settings)
+        ..outcome = (id) => id == 'a' ? throw StateError('server down') : _done(2);
+      expect(await r.go(), isFalse);
+      expect(r.scanned, ['a', 'b']);
+      expect(r.completed, ['b']);
+      expect(r.lines.single, contains('server down'));
+      expect(r.lines.single, contains('completed, 2 emails'));
+      expect(settings[kIosNextAccountKey], 'a',
+          reason: 'the turn moved on past b');
+    });
+
+    test('every account throws: "failed: no account scanned"', () async {
+      final r = _Run(['a', 'b'])..outcome = (_) => throw StateError('boom');
+      expect(await r.go(), isFalse);
+      expect(r.scanned, ['a', 'b']);
+      expect(r.lines.single, contains('failed: no account scanned'));
     });
 
     test('a failure still writes the R-8 line and returns false', () async {

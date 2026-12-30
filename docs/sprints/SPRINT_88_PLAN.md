@@ -1178,6 +1178,49 @@ shared), so no hand-off brief was needed; sub-agents do not commit.
 - Phase 2: `dart pub outdated` -- `js` 0.6.7 discontinued (transitive); no advisories. `file_picker` 8.3.7 vs
   13.6.3 handled by Task 4.
 
+## Phase 5 evidence
+
+- **Android JVM unit tests** (AndroidManifest.xml changed): `gradlew.bat :app:testDevDebugUnitTest` 2026-12-30
+  (ended 09:11): BUILD SUCCESSFUL; 3 result files, 26 tests, 0 failures, 0 errors.
+- **5.1.2 F-PRECHECK**: run 2026-12-30 by a read-only agent over `git diff origin/develop...HEAD` (56 commits, 133
+  files), precheck-head: bca86bf3; `flutter analyze` no issues. Seven classes run with their searches; CHANGELOG
+  claims and changed-screen Help re-read as `<claim>: <file:line>`; old name/behavior search for msal, file_picker 8,
+  `FilePicker.platform`, `usesSystemFileSheet`, Archive backup, "Coming Soon", camera/photo keys, "until F67c". 15
+  findings; fixed in the commit after this line (Task 2 clock), each re-verified by Claude in the source first:
+  - F1 HIGH fixed: `background_scan_ios_worker.dart` had no per-account catch; a throwing account ended the run,
+    the turn state was never stored, so other accounts were never scanned. Now caught per account (mirrors
+    `android_background_scan_worker.dart` "Background scan failed for"), named in the R-8 line, next account tried,
+    run returns false. Tests: 2 new in `background_scan_ios_worker_test.dart`; mutation 2 of 2 KILLED.
+  - F3 MEDIUM fixed: `getSavedAccounts` returns [] on a keychain read error and the iOS scheduler then cancelled
+    its task ("ensure ok ... task cancelled"). New `SecureCredentialsStore.getSavedAccountsOrThrow`, used by the
+    scheduler and the iOS worker, so the error reaches `_apply`'s catch (ok false, task kept) / the worker's
+    "failed: <reason>". Test `test/unit/storage/saved_accounts_or_throw_test.dart` (3); mutation 2 of 2 KILLED.
+  - F4 MEDIUM fixed: Help > Background Scanning said each account has its own scheduled entry, Off removes that
+    account's task, 15 minutes or less runs exactly on time, Test verifies the scheduler: false on iOS. Reworded
+    to OS-scheduler-neutral text (ADR-0050:43); the Background App Refresh warning row named in the tab order.
+  - F9 LOW fixed: Help > Privacy & Logging names the "Privacy policy" row.
+  - F11 LOW fixed: the iOS Test Background Scan skip text read "(time-limited run, no wait)"; it now says "Try
+    again in N minutes." and the log keeps the internal note. `f67c_time_limit_test` updated; mutation KILLED.
+  - F12 LOW fixed (text only): "restricted" text named Low Power Mode, which Apple's pages do not state (fetch
+    2026-12-30: the UIBackgroundRefreshStatus pages returned no text; the Low Power Mode guide does not mention the
+    status). Text now names no cause. The "Open Settings" button is kept: the Settings app is where a restriction
+    is changed.
+  - F7 LOW fixed in part: `usesSystemFileSheet` (no caller since F384) removed with its 3 test lines; ADR-0049:104
+    corrected. `backgroundScanUsesOneTaskForAllAccounts` and `backgroundIntervalIsEarliestStart` have no runtime
+    reader: kept as the declared-exception record (ADR-0050); their use in Settings text is part of F2 (question).
+  - F8 LOW fixed: ADR-0042:100 (YAML exception retired), RULE_FORMAT.md:145 (export makes no backup),
+    ARCHITECTURE.md:995 and TROUBLESHOOTING.md:711 (msal_auth removed), ARCHITECTURE.md:1056 (F387), the
+    ARCHITECTURE.md NotificationTapHandler row (iOS), `platform_capabilities.dart:179` (2-day, F387).
+  - F14 LOW fixed: worker test "asks for the next run FIRST" now asserts the order (mutation "scan before schedule"
+    KILLED); "whatever its scan mode" renamed (no mode is set; the worker has no mode branch).
+  - F15 LOW fixed: CHANGELOG 2026-12-15 "inside a 25-second time limit" -> "each asked to stop after 25 seconds".
+  - F5 / F6 MEDIUM, not a code fix: no notification from an iOS-LAUNCHED run, and no tap on one, has been seen;
+    the CHANGELOG, iOS release notes and listing promise both. Handled as Manual Validation steps on 27.0.2; if
+    they fail, the copy is narrowed before the App Store submission.
+  - F2 (per-account interval not honored on iOS; may be decision-class), F10 (three iOS failures reach only the
+    log while the switch stays on; adds a Settings status line), F13 (open-link code copied in 3 files; a shared
+    helper is 4 code files): questions at the Manual Validation handover (register q52-q54).
+
 ## Manual Validation (Phase 5.3) -- written at Phase 5
 
 - **Standing facts (Harold)**: none yet this sprint.
