@@ -189,7 +189,7 @@ Historical sprint information lives in individual documents in `docs/sprints/` a
 
 ## Next Sprint Candidates
 
-**Sprint 89 -- assigned so far (Harold, 2026-12-29, "add any issues found to the backlog and assign to next sprint")**: F388 (decided q48 = a), F389, F390. Found on the Fold 0.26.1 logs and screenshots pulled 2026-12-29. The scope is still selected at Phase 8.4.
+**Sprint 89 -- assigned so far (Harold, 2026-12-29, "add any issues found to the backlog and assign to next sprint")**: F388 (decided q48 = a), F389, F390 (found on the Fold 0.26.1 logs and screenshots pulled 2026-12-29), F391 and F392 (process updates from Harold's v2 prompts; exceptions asked as q49 and q50). The scope is still selected at Phase 8.4.
 
 **Sprint 87 scope -- COMPLETE 2026-12-12 (PR #590)**: version (#591), F365 (#592), F366 (#593), F373 (#594), F367 (#595), F371 (#596), F349 (#597), F372 (#598), F370 (#599), F369 (#600), F374 (#601), F67a (#509), F304 (#510), F67b (#523), plus Tasks 14-21 (no card: 5.1.2 fix, Manual Validation fixes, 7.7.1 fixes and answers q25-q29, retrospective improvements i7-i12, improvement-review fixes). Open: F366 re-read (deadline 2027-02-01), F370 q28 remainder. New from the sprint: F373 follow-ups F377-F379, F380-F385 (F375 and F376 were found at planning, 2026-11-30). Plan: `docs/sprints/SPRINT_87_PLAN.md`.
 
@@ -602,6 +602,54 @@ Source: `docs/research/R76-3_HEURISTICS_ML_GENAI_SPAM_IDENTIFICATION.md` (Issue 
   (`account_selection_screen.dart:667`), which repeats the address.
 - AC: a widget test renders every screen with an app bar at 402 x 874 and asserts no title is ellipsized; checked on
   the Fold screenshots after the build.
+
+**F391. Adopt the Decisions, Improvements and Requests method v2 (~240-420m, estimate unverified) Priority 30 -- NEW 2026-12-29 (Harold, "Minor function updates that need to be added to the backlog and target for next sprint"; assigned to Sprint 89)**
+- Phase: Process (sprint workflow)
+- Platform: N/A (process and tooling; applies to work on every platform)
+- Source: `D:\Data\Temp\Downloads\IMPLEMENT_DECISIONS_AND_IMPROVEMENTS.v2.md` (352 lines, read 2026-12-29). Copied
+  to `docs/process-kit/IMPLEMENT_DECISIONS_AND_IMPROVEMENTS.v2.md` on 2026-12-29.
+- Summary: today questions, decisions and improvements live in `docs/DECISION_REGISTER.md` (F362) with lettered
+  options for retrospective items (2026-11-07). The v2 method adds: Requests (`r<n>`, actions only Harold can take,
+  no options, Requested / Done / Verified), Assumptions shown as Y/N, fixed option-letter meanings (a-l), a
+  cause-and-prevention walk through 9 stages for every defect, value over 20 sprints, prepare-then-ask (30 min cap,
+  uncommitted), "Read as" echoes of replies, a resume display ("Blocks now" / "Blocks later"), end markers, a
+  status index and executable checks.
+- Do: one authoritative method document, pointed to from CLAUDE.md, `SPRINT_EXECUTION_WORKFLOW.md`,
+  `SPRINT_CHECKLIST.md`, the retrospective guide and the startup-check / sprint resume guide; templates and the
+  prompt's worked examples kept outside the live register; the section 10 checks as a script with tests.
+- Proposed exceptions: register q49 (E1-E9), in short: keep the one cross-sprint register and ids (F362), add
+  `r<n>`; prompt letter meanings for new items only; value includes the F361 suite / CI time; "natural break" is
+  the auto-advance window; hook-suite cases for the fenced display; end markers and status index from q49 forward,
+  no migration; checks in `scripts/` + `scripts/tests`; owner via decision-class tag; section 9 to the retro.
+- Depends on: q49 answered.
+- AC: the method document exists and every entry point links to it; a new item, a Request and an Assumption are
+  stored and displayed per the templates; the check script catches a missing index line, a duplicate key, a missing
+  end marker and each accepted reply form (fixtures); the hook suite passes with fenced-display cases; the section
+  10 demonstration list is run on a disposable example and its results recorded in the sprint plan.
+
+**F392. Adopt the Backlog Refinement process v2 (~180-360m, estimate unverified) Priority 32 -- NEW 2026-12-29 (same instruction as F391; assigned to Sprint 89)**
+- Phase: Process (Phase 8 refinement)
+- Platform: N/A (process and tooling)
+- Source: `D:\Data\Temp\Downloads\IMPLEMENT_BACKLOG_REFINEMENT.v2.md` (247 lines, read 2026-12-29); copied to
+  `docs/process-kit/IMPLEMENT_BACKLOG_REFINEMENT.v2.md` on 2026-12-29.
+- Summary: today refinement follows `docs/BACKLOG_REFINEMENT.md` "Backlog Presentation Format" and the
+  backlog-refinement skill (Candidates at a glance, ON HOLD list, Details, ON HOLD details). The v2 process adds: a
+  Reconciliation section with counts before any candidates, a Recommendation in numbered execution groups with an
+  estimate against last sprint, placement rules named on each moved item, an always-included group, carriers for
+  partly delivered cards, readiness states, premise checks for old evidence, nine fixed detail fields, a saved file
+  equal to the chat display, scope-reply parsing ("approve 1-4", pasted lines, Assumptions for missing items, delta
+  lines for late additions) and an executable display check.
+- Do: update the authoritative format section, the skill and the Phase 8.2 / 8.4 steps; add the check script and
+  tests; run the first refinement with it at the Sprint 88 Phase 8.4 pass.
+- Proposed exceptions: register q50 (E1-E10), in short: pass 1 shows Reconciliation only; always-included group is
+  security findings and dated deadlines (no dependency bot); nine fields replace the current card template, storage
+  stays grouped by phase, no bulk rewrite of old cards; platform values Windows / Android / iPhone / iPad / All;
+  estimate anchors in `CODING_VELOCITY.md` from the task clock; saved file `SPRINT_<N>_REFINEMENT.md`; most items
+  "Issue: none"; check in `scripts/`; uses F391 for Decisions; additional recommendations to the retro.
+- Depends on: F391 (its Decisions and Requests format); q50 answered.
+- AC: a pass 2 display produced from the master plan passes the check script; the script catches each case in the
+  prompt's "prove the checks catch" list (fixtures); the saved file equals the chat display; the skill and
+  `BACKLOG_REFINEMENT.md` describe the same format with no copy of it elsewhere.
 
 **F376. Prod start-up task clean-up can match the DEV background tasks (~45-75m, estimate unverified) Priority 40 -- NEW 2026-11-30 (found while reading Harold's Windows Prod 0.26.0 screenshot)**
 - Phase: Bug fix (Windows background scanning)

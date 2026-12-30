@@ -21,6 +21,8 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### Open
 
+- q50. F392 Backlog Refinement v2: accept the proposed exceptions E1-E10 (Sprint 89 planning)
+- q49. F391 Decisions and Improvements v2: accept the proposed exceptions E1-E9 (Sprint 89 planning)
 - q47. Length of the iPad background observation: 7 days, or shorter (Sprint 88 Task 2)
 
 ### Tracked (answered "e": checked against each sprint's findings at Phase 7.5)
@@ -316,6 +318,76 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 - **Recommendation**: 1.
 - **Answer (Harold, 2026-11-28)**: "q16. a". Read as the first option, 1: backlog card F370 added to
   `docs/ALL_SPRINTS_MASTER_PLAN.md`.
+
+### q50. F392: exceptions to the Backlog Refinement v2 prompt for this repository
+- **Asked**: 2026-12-29 23:40, with backlog card F392 (Harold: "with minor exceptions you propose for differences
+  in this repository/solution/application"). **Status**: OPEN, answer by Sprint 89 planning. Class 3 (process).
+- **What it decides**: which parts of `D:\Data\Temp\Downloads\IMPLEMENT_BACKLOG_REFINEMENT.v2.md` F392 adopts as
+  written and which it adapts. Everything not listed is adopted as written.
+- **Proposed exceptions**:
+  - E1. Two passes stay (F170). Phase 8.2 pass 1 shows only the Reconciliation section; Phase 8.4 pass 2 shows the
+    full display (Reconciliation, Recommendation, All backlog items, Details, Decisions and Requests, Scope reply).
+  - E2. Always-included group: this repository has no dependency bot (`.github/dependabot.yml` absent, checked
+    2026-12-29). The group holds open security findings (SEC-*) at or above a severity Harold names, and dated
+    external deadlines (for example the F366 re-read, Apple SDK upload deadlines). When empty: "zero, verified".
+  - E3. The nine display fields (Priority, Estimate, Phase, Platform, Issue, Summary, Scope / Acceptance, Depends
+    on, Readiness) replace the current card template in `docs/BACKLOG_REFINEMENT.md` "Backlog Presentation Format"
+    and the backlog-refinement skill. The master plan keeps its storage grouped by phase (Sprint 79 Q5 = 1). Old
+    cards are not rewritten in bulk: a card gains Summary and Readiness when it is next refined, and until then
+    shows "Readiness: Needs Refinement".
+  - E4. Platform values: Windows, Android, iPhone, iPad, or All, with the ADR-0042 / ADR-0050 exception named.
+  - E5. Estimate anchors: one per-task-kind table added to `docs/CODING_VELOCITY.md`, fed from the task-clock
+    ledgers; a kind with no measurement keeps the "estimate unverified" label.
+  - E6. The saved display is `docs/sprints/SPRINT_<N>_REFINEMENT.md`, linked by full path in the status line.
+  - E7. GitHub cards are created only at Phase 3.3.1, so most backlog items show "Issue: none"; every open issue
+    (8 on 2026-12-29) is still reconciled.
+  - E8. The executable check is a Python script in `scripts/` with cases in `scripts/tests`, comparing the saved
+    display's ids with the master plan both ways and covering the prompt's "prove the checks catch" list.
+  - E9. Decisions and Requests at the end use the F391 method, so F392 runs after F391 in the same sprint.
+  - E10. The prompt's "Additional recommendations" are not adopted as policy now; they go to the Sprint 89
+    retrospective as proposals.
+- **Options**:
+  - a. (Recommendation) Accept E1-E10 as proposed. Pro: fits the existing phases, files and decisions. Con: the
+    display differs from the kit in the places listed.
+  - c. Adopt the prompt as written, with no exceptions. Pro: identical to the kit. Con: conflicts with F170 passes,
+    the phase-grouped storage and the missing dependency bot; old cards need a bulk rewrite.
+  - e. Change named exceptions: reply with the E numbers and the change.
+  - k. Decide at Sprint 89 planning.
+
+### q49. F391: exceptions to the Decisions and Improvements v2 prompt for this repository
+- **Asked**: 2026-12-29 23:40, with backlog card F391 (same instruction as q50). **Status**: OPEN, answer by Sprint 89
+  planning. Class 3 (process).
+- **What it decides**: which parts of `D:\Data\Temp\Downloads\IMPLEMENT_DECISIONS_AND_IMPROVEMENTS.v2.md` F391
+  adopts as written and which it adapts. Everything not listed is adopted as written.
+- **Proposed exceptions**:
+  - E1. Ids: keep this one cross-sprint register and its never-reused counters (F362, Harold 2026-11-22), not d1/i1/r1
+    restarted each sprint. Questions keep `q<n>` (the prompt accepts it as a legacy prefix), plus `d<n>`, `i<n>`,
+    and a new `r<n>` for Requests. The index line names the sprint, which gives the prompt's "S89-" qualifier.
+  - E2. Option letters: new items use the prompt's fixed meanings (a now / b backlog, c / d, e-i other, j measure,
+    k skip and track, l close). Items already answered keep their old meanings, including "e = skip, track" in the
+    Tracked list (read as k).
+  - E3. "Value over 20 sprints" includes the existing F361 field (time added to the local full suite and to CI) and
+    takes minutes from `docs/CODING_VELOCITY.md`.
+  - E4. "Natural break" is the CLAUDE.md Phase Auto-Advance window: no questions between plan approval (3.7) and
+    Manual Validation (5.3) except stopping criteria. Prepare-then-ask work is clocked under the open task and
+    stays uncommitted, as the prompt says.
+  - E5. Display: the fenced `text` block with `- ` lines is adopted. Because the auto-advance hook matches message
+    shapes (CLAUDE.md IMP-3, Sprint 70), the hook suite gets cases with a fenced block and is run.
+  - E6. End markers (`<!-- END q49 -->`) and the Status / Owner / Next action index apply from q49 forward; the 64
+    older entries are not migrated (the prompt allows this).
+  - E7. The section 10 checks are a Python script in `scripts/` with cases in `scripts/tests` (index resolves both
+    ways, duplicate keys, missing end markers, reply-form parser, Request states), run in the local 5.2 suite and
+    by close-out, which already lists open items.
+  - E8. Owner: Harold holds Product Owner, Scrum Master and Lead Developer; each item keeps its decision-class tag
+    (CLAUDE.md taxonomy) to name the role.
+  - E9. Section 9 "recommended refinements" are not adopted as gates now; they go to the Sprint 89 retrospective.
+- **Options**:
+  - a. (Recommendation) Accept E1-E9 as proposed. Pro: keeps the register's history and the existing gates. Con:
+    ids and the register file differ from the kit.
+  - c. Adopt the prompt as written, with no exceptions. Pro: identical to the kit. Con: restarts ids each sprint,
+    which reverses F362, and splits the register by sprint.
+  - e. Change named exceptions: reply with the E numbers and the change.
+  - k. Decide at Sprint 89 planning.
 
 ### q48. F388: what a rule added from Review No Rule Items does to that email
 - **Asked**: Sprint 88, 2026-12-29 23:27, in chat with the F388 card (written to this register late, at the answer).
