@@ -51,7 +51,13 @@ void main() {
         .setMockMethodCallHandler(_channel, (call) async {
       calls.add(call);
       switch (call.method) {
+        // The real plugin answers NO to `initialize` when no permission is
+        // requested (flutter_local_notifications 22.3.2
+        // `FlutterLocalNotificationsPlugin.m:554-556`), which R-2 makes the
+        // case. This mock returned true until the iPad log of 2026-12-29
+        // showed the difference; keep it matching the plugin.
         case 'initialize':
+          return false;
         case 'requestPermissions':
           return true;
         case 'checkPermissions':
@@ -224,6 +230,8 @@ void main() {
       // initialize again: that would replace the tap callback with none.
       expect(await post(), ScanNotificationOutcome.posted);
       expect(methods().where((m) => m == 'initialize'), hasLength(1));
+      // What this does NOT catch: whether iOS delivers the tap to this
+      // callback, and a cold-start tap (T-4 on the iPad).
     });
   });
 }

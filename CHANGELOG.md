@@ -26,6 +26,10 @@ Format: `- **type**: Description (Issue #N)` where type is feat|fix|chore|docs
 
 ## [Unreleased]
 
+### 2026-12-30 (Sprint 88)
+
+- **fix**: On iPhone and iPad, tapping a scan notification now opens Review No Rule Items after the in-app Test Background Scan has posted one; before, the app read the notification plugin's normal answer as a failure and dropped the tap handler (Issue #605)
+
 ### 2026-12-26 (Sprint 88)
 
 - **fix**: Choose Your Email Provider no longer shows an empty "Coming Soon" heading. On a phone, the Settings tabs no longer wrap ("Backgrou / nd") and scroll sideways instead, and the Settings, Manage Rules and Manage Safe Senders titles shrink to fit instead of being cut off. The same on every platform (Issue #608)

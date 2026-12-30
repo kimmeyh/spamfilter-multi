@@ -151,6 +151,15 @@ class ScanCompleteNotifier {
   /// Initializes the plugin once per isolate with [initializationSettings].
   /// [NotificationTapHandler] passes its tap callback; everyone else passes
   /// none and, once any registration has run, changes nothing.
+  ///
+  /// Returns whether the plugin is registered. On iOS the plugin's own answer
+  /// is the result of the permission request, not of the registration: with
+  /// the three `request*Permission` flags false (R-2) it answers NO without
+  /// asking (flutter_local_notifications 22.3.2 `FlutterLocalNotificationsPlugin.m:554-556`),
+  /// while the tap callback is already set on the Dart side before the call
+  /// (`platform_flutter_local_notifications.dart:730-731`). So on iOS a call
+  /// that returns at all has registered. (iPad 0.27.0 log, 2026-12-29: NO was
+  /// read as a failure, the next post re-initialized with no callback.)
   static Future<bool?> ensureInitialized(
     FlutterLocalNotificationsPlugin plugin, {
     DidReceiveNotificationResponseCallback? onTap,
@@ -160,8 +169,11 @@ class ScanCompleteNotifier {
       settings: initializationSettings,
       onDidReceiveNotificationResponse: onTap,
     );
-    if (ok == true) _pluginInitialized = true;
-    return ok;
+    final registered = ok == true ||
+        PlatformCapabilities.current.notificationDelivery ==
+            NotificationDelivery.iosAlert;
+    if (registered) _pluginInitialized = true;
+    return registered;
   }
 
   @visibleForTesting

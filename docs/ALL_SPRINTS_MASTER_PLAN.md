@@ -189,7 +189,7 @@ Historical sprint information lives in individual documents in `docs/sprints/` a
 
 ## Next Sprint Candidates
 
-**Sprint 89 -- assigned so far (Harold, 2026-12-29, "add any issues found to the backlog and assign to next sprint")**: F388 (decided q48 = a), F389, F390 (found on the Fold 0.26.1 logs and screenshots pulled 2026-12-29), F391 and F392 (process updates from Harold's v2 prompts; exceptions decided as q49 and q50), F385 (Xcode 27 SDK, confirmed by Apple's ITMS-90725 warning on 27.0.1). Moved from Sprint 88 by Harold 2026-12-30: F386 AC-3 (Harold uploads the three store screenshot sets and listing text; Claude re-presents them at the Sprint 89 upload) and F366 (#609, the two Play Console screenshots; deadline 2027-02-01). The scope is still selected at Phase 8.4.
+**Sprint 89 -- assigned so far (Harold, 2026-12-29, "add any issues found to the backlog and assign to next sprint")**: F388 (decided q48 = a), F389, F390 (found on the Fold 0.26.1 logs and screenshots pulled 2026-12-29), F391 and F392 (process updates from Harold's v2 prompts; exceptions decided as q49 and q50), F385 (Xcode 27 SDK, confirmed by Apple's ITMS-90725 warning on 27.0.1), F393 (iOS "Scan all emails" background runs never finish; iPad log 2026-12-30). Moved from Sprint 88 by Harold 2026-12-30: F386 AC-3 (Harold uploads the three store screenshot sets and listing text; Claude re-presents them at the Sprint 89 upload) and F366 (#609, the two Play Console screenshots; deadline 2027-02-01). The scope is still selected at Phase 8.4.
 
 **Sprint 87 scope -- COMPLETE 2026-12-12 (PR #590)**: version (#591), F365 (#592), F366 (#593), F373 (#594), F367 (#595), F371 (#596), F349 (#597), F372 (#598), F370 (#599), F369 (#600), F374 (#601), F67a (#509), F304 (#510), F67b (#523), plus Tasks 14-21 (no card: 5.1.2 fix, Manual Validation fixes, 7.7.1 fixes and answers q25-q29, retrospective improvements i7-i12, improvement-review fixes). Open: F366 re-read (deadline 2027-02-01), F370 q28 remainder. New from the sprint: F373 follow-ups F377-F379, F380-F385 (F375 and F376 were found at planning, 2026-11-30). Plan: `docs/sprints/SPRINT_87_PLAN.md`.
 
@@ -665,6 +665,23 @@ Source: `docs/research/R76-3_HEURISTICS_ML_GENAI_SPAM_IDENTIFICATION.md` (Issue 
 - AC: a pass 2 display produced from the master plan passes the check script; the script catches each case in the
   prompt's "prove the checks catch" list (fixtures); the saved file equals the chat display; the skill and
   `BACKLOG_REFINEMENT.md` describe the same format with no copy of it elsewhere.
+
+**F393. iOS background scan with "Scan all emails" never finishes on a normal-size Inbox (~90-180m, estimate unverified) Priority 26 -- NEW 2026-12-30 (iPad 0.27.0 log; assigned to Sprint 89)**
+- Phase: iOS background scanning (F67c follow-on)
+- Platform: iPhone / iPad (platform exception under ADR-0042 / ADR-0050; Windows and Android have no 25 s limit)
+- Evidence: `validation-screenshots/sprint-88/ipad/MyEmailSpamFilter/diagnostics/diag_v0.27.0_2026-12-29.log` and
+  `_2026-12-30.log`: with Background Scan Range = "Scan all emails" (daysBack=0), 20 of 20 background launches
+  (2026-12-29 20:27 to 2026-12-30 01:12) stopped at the time limit. Each re-read the whole Inbox (213-229 emails,
+  21-33 s for the fetch alone; budget 25 s, `platform_capabilities.dart:181`), so no run carried progress to the
+  next. With 1 day (daysBack=1, backlog re-scan from a UID cursor) the 07:59 test run completed in 16.2 s.
+- User impact: background scanning on iOS does nothing, indefinitely, and the only sign is a "Not finished" row
+  per run in Scan History. Nothing tells the user that the range setting is the cause.
+- Options to decide (Class 1/2, at Sprint 89 planning): a) cap or default the iOS background range (e.g. 1 day)
+  with Settings text naming why; b) carry a resume cursor across time-limited runs so a full scan finishes over
+  several launches; c) Settings > Background warning when "Scan all emails" is on for an iOS account; d) a + c.
+- Signal fires on (for option c): an iOS account with background on and Background daysBack = 0; DEV data count
+  to be taken at planning.
+- Depends on: F387 (slice design review) may absorb option b.
 
 **F376. Prod start-up task clean-up can match the DEV background tasks (~45-75m, estimate unverified) Priority 40 -- NEW 2026-11-30 (found while reading Harold's Windows Prod 0.26.0 screenshot)**
 - Phase: Bug fix (Windows background scanning)

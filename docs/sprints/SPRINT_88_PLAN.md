@@ -302,8 +302,19 @@ text (F67d); rollback: the capability getter returns `unsupported` again (one li
   scanning every 5 minutes." R-9 asks for two Gmail and one IMAP account -> register q46 = b (AOL only; Gmail
   renewal "not measured"; Harold 2026-12-29). Length of the run -> register q47 = b (Harold, 2026-12-30): AC-3's
   table covers 2 days, not 7 (Class 3 change to AC-3, approved); Claude reads the log after day 1 and day 2; the
-  longer pattern is F387's measurement. Background "Scan every" is now 10 minutes (Harold, 2026-12-30: "every 10
-  minutes", given in answer to the Scan Range request; the Scan Range value itself is still to be read).
+  longer pattern is F387's measurement. "Scan every": Harold wrote "every 10 minutes" (2026-12-30, in answer to the
+  Scan Range request), but the log's last schedule change is "every 5m" (2026-12-29 20:19:28) and every later
+  "ensure" line reads 5m, so 10 minutes is NOT verified (re-asked 2026-12-30 08:16). Scan Range: Harold set it to 1
+  day on 2026-12-30 ("set to one day scan range"); before that it was "Scan all emails" (log daysBack=0).
+- DAY 1 READ (log pulled 2026-12-30 08:05, `ipad/MyEmailSpamFilter/diagnostics/diag_v0.27.0_2026-12-29.log` and
+  `_2026-12-30.log`), 2026-12-29 20:27 to 2026-12-30 08:01: background launches by iOS 20 (20:27 to 01:12, about
+  every 8-10 min, then none from 01:12 to 07:59, cause unknown); completed 0; time-limit stops 20 (each re-read the
+  whole Inbox, 213-229 emails, 21-33 s for the fetch alone, against the 25 s budget); failures 0; the
+  anti-starvation line "second time-limit stop in a row, turn passed on" appears from the 2nd run (one account, so
+  the turn returns to it). Test Background Scan with 1 day at 07:59:34: COMPLETED in 16.2 s (Found 57, Processed
+  2, Deleted 1, No Rule 1; backlog re-scan from UID 234855), "scan/post notification posted"; IMG_0065 shows the row
+  with a green check. AC-1 still needs a completed run LAUNCHED BY iOS (the 07:59 run was the in-app test). The
+  "Scan all emails" result is backlog F393 (Sprint 89).
 - FIRST iOS BACKGROUND LAUNCH (screenshots IMG_0060, IMG_0061, `validation-screenshots/sprint-88/ipad/`): Scan
   History row "Background, Dec 29 08:27 PM", "In progress" at 8:27, then "Not finished", Found 0, Processed 0,
   "The background time limit ended this scan before it finished. A later background scan tries again." iOS
@@ -454,6 +465,22 @@ iOS worker written in Task 2 in this session, and the plugin-source checks below
   report (20:35) shows the Test Background Scan was skipped ("a live scan had run within 5 minutes") and the one
   background run hit the time limit; neither path posts a notification, so no notification was shown. Corrected
   2026-12-29 20:35. Needs a run that completes (see Task 2 first launch).
+- 2026-12-30: the 07:59 Test Background Scan completed and the log reads "notification posted"; no screenshot of
+  the notification or of a tap yet (asked 2026-12-30 08:16).
+- DEFECT FOUND (iPad log, recorded 2026-12-30 08:16; fixed in the commit after this line): at app start the log
+  reads "[notify/tap] did NOT register (plugin returned false)". The real iOS plugin answers NO to `initialize`
+  when no permission is requested (flutter_local_notifications 22.3.2 `FlutterLocalNotificationsPlugin.m:554-556`),
+  which R-2 makes the case, while the tap callback is set on the Dart side before the call
+  (`platform_flutter_local_notifications.dart:730-731`). `ensureInitialized` read NO as failure, left
+  `_pluginInitialized` false, and the next post in the UI process (the in-app Test Background Scan) initialized
+  again with no callback, dropping the tap handler. The T-3 test passed because its mocked channel answered true.
+  Fix: on iOS a returned call counts as registered; the mock now answers false like the plugin. Callers of
+  `ensureInitialized`: `NotificationTapHandler.initialize` (now true on iOS, no false log line), `_pluginShow` and
+  `ensureAndroidChannels` (ignore the value; on iOS they now skip re-initializing). Android and Windows unchanged
+  (`ok == true` path). Tests: `scan_complete_notifier_ios_test.dart` + `scan_complete_notifier_test.dart` 20 passed;
+  analyze clean; mutation 2 of 2 KILLED (`scratchpad/mut_tap.json`). What it does NOT catch: whether iOS delivers
+  the tap to the callback, and a cold-start tap (T-4 on 27.0.2). Retro item: a mocked plugin channel must return
+  what the plugin source returns for our settings ("correct abstraction, wrong mock").
 
 **Code-complete evidence (2026-12-16 21:39; the card stays OPEN for T-4 / AC-1 to AC-3 on the iPad with TestFlight
 upload 1)**:
