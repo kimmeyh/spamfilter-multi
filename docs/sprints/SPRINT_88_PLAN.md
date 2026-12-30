@@ -615,7 +615,7 @@ files). The only change: the iPhone app no longer declares camera and photo acce
 
 **Model**: Sonnet -- *why not the cheaper tier*: a five-major-version upgrade of a plugin used on three platforms.
 **Delegation checklist included in the sub-agent prompt**: yes
-**Executed-by**: (filled at completion) -- running in the Opus 5.5 main session, not Sonnet: the upgrade hit a
+**Executed-by**: Opus 5.5 -- 68 min (task clock 2026-12-16 21:46 to 2026-12-30 11:21, 2 segment(s))
 `win32` version conflict and two plugin-behavior questions (Windows save writes the file; Android folder path vs
 URI) that needed the plugin sources read here.
 **Step-types**: SVC-EDIT, UI-MOVE, TEST-WIDGET

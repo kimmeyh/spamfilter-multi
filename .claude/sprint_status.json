@@ -1,85 +1,85 @@
 {
-  "_description": "Sprint status file that persists across context compaction. Update after each phase/sub-phase completion.",
-  "_last_updated": "2026-12-30 11:19",
-  "_usage": "Read this file after context compaction to restore sprint approval state and progress.",
-  "_staleness_note": "This file had drifted 15 sprints (last updated at Sprint 35, 2026-04-19) before being refreshed at Sprint 50 close-out. It is a Phase 7.7 checklist item -- update it at every sprint close-out, not opportunistically.",
-  "current_sprint": {
-    "number": 88,
-    "branch": "feature/20261212_Sprint_88",
-    "status": "Phase 5.3 Manual Validation -- 2026-12-30 11:19; handed over MV-1 to MV-7 (plan Manual Validation section); 5.1.2/5.1.5/5.1.6/5.1.9/5.2 recorded; q52-q54 open",
-    "status_detail": "Sprint 87 cycle Phase 8. Branch opened from the Sprint 87 branch 2026-12-12 (6.6). Harold asked: close-out, then q31 = a (CodeQL advanced setup, PRs to develop only) before refinement, then the next 20 in priority order with the recommendation first, then the Microsoft Store and Google Play 0.26.1 release prep, before scope selection (pass 2).",
-    "plan_approved": true,
-    "pr_number": 611,
-    "version": "0.27.0+27 (bumped 2026-12-15 at 3.7.0b; MINOR)",
-    "task_status": {
-      "1": "DONE",
-      "8": "DONE",
-      "3": "IN MV: MV-6 tap on 27.0.3",
-      "4": "DONE (AC-1 to AC-3 PASS)",
-      "5": "IN MV: MV-4 privacy link on 27.0.3; App Store submission after MV",
-      "6": "AC-3 moved to Sprint 89 (Harold 2026-12-30)",
-      "7": "moved to Sprint 89 (Harold 2026-12-30)"
+    "_description": "Sprint status file that persists across context compaction. Update after each phase/sub-phase completion.",
+    "_last_updated": "2026-12-30 11:19",
+    "_usage": "Read this file after context compaction to restore sprint approval state and progress.",
+    "_staleness_note": "This file had drifted 15 sprints (last updated at Sprint 35, 2026-04-19) before being refreshed at Sprint 50 close-out. It is a Phase 7.7 checklist item -- update it at every sprint close-out, not opportunistically.",
+    "current_sprint": {
+        "number": 88,
+        "branch": "feature/20261212_Sprint_88",
+        "status": "Phase 5.3 Manual Validation -- 2026-12-30 11:19; handed over MV-1 to MV-7 (plan Manual Validation section); 5.1.2/5.1.5/5.1.6/5.1.9/5.2 recorded; q52-q54 open",
+        "status_detail": "Sprint 87 cycle Phase 8. Branch opened from the Sprint 87 branch 2026-12-12 (6.6). Harold asked: close-out, then q31 = a (CodeQL advanced setup, PRs to develop only) before refinement, then the next 20 in priority order with the recommendation first, then the Microsoft Store and Google Play 0.26.1 release prep, before scope selection (pass 2).",
+        "plan_approved": true,
+        "pr_number": 611,
+        "version": "0.27.0+27 (bumped 2026-12-15 at 3.7.0b; MINOR)",
+        "task_status": {
+            "1": "DONE",
+            "8": "DONE",
+            "3": "IN MV: MV-6 tap on 27.0.3",
+            "4": "DONE",
+            "5": "IN MV: MV-4 privacy link on 27.0.3; App Store submission after MV",
+            "6": "AC-3 moved to Sprint 89 (Harold 2026-12-30)",
+            "7": "moved to Sprint 89 (Harold 2026-12-30)"
+        }
+    },
+    "previous_sprint": {
+        "number": 87,
+        "branch": "feature/20261129_Sprint_87",
+        "pr_number": 590,
+        "result": "Merged to develop fa134875 (PR #590, 2026-12-13 03:06 UTC) and main 3d43d272 (PR #602) by Harold. CI run 1 retry 49056628931 green; CI run 2 49057935856 green on 4c23edb7. Closed by the merge: #591-#601, #509, #510, #523 (verified 2026-12-12).",
+        "docs": "docs/sprints/SPRINT_87_PLAN.md, SPRINT_87_RETROSPECTIVE.md, SPRINT_87_SUMMARY.md"
+    },
+    "github_issues": {
+        "sprint_73": "#428 (open, MV74-1), #422 (open, MV74-3), #430 closed, #434 (open, MV74-2), #431 closed, #432 closed, #433 (open, MV74-3). Also closed in pass 1: #426 (superseded by #428), #427 (leftover captured as F236).",
+        "note": "Since 2026-10-14 (Sprint 79, F288) develop is the default branch, so Closes #N in a sprint PR body closes the card when the PR merges into develop. Close-out VERIFIES the cards closed and closes any that did not by hand. Sprints 73-78 below closed cards by hand.",
+        "sprint_74": "Closed by hand 2026-10-02: #422 #434 #437 #438 #439. Open, carried: #428 (MV74-1 phone), #433 (F205 phone), #441 (F238), #442 (F239).",
+        "sprint_75": "Closed by hand 2026-10-04: #441 #442 #444 #445 #446 #447 #449 #450. Open, carried to Sprint 76 phone checks: #428 (MV74-1), #433 (F205).",
+        "sprint_76": "Closed by hand 2026-10-06: #452 #453 #454 #456 #457 #458. Open, inside MV76-1: #428 (MV74-1 reboot half), #433 (F205).",
+        "sprint_77": "Closed by hand 2026-10-09: #461 (Fold steps 7-11 carried to the Sprint 78 start) #462 #463 #464 #465 #466 #467 #468. Open, inside MV76-1: #428 (MV74-1 reboot half), #433 (F205).",
+        "sprint_78": "Closed by hand 2026-10-13: #473 #474 #475 #476 #478 (#477 closed earlier). Open, moved to Sprint 79: #471 (MV76-1, with #428 and #433), #472 (F277).",
+        "sprint_79_closed": "Closed by the PR #480 merge (Closes keywords, develop default branch) 2026-10-18: #481 #482 #483 #484 #485 #486 #487 #488. Open for Sprint 80: #471 (with #433, #428), #472.",
+        "sprint_79": "Task 0 #481 (version), Task 1 #471 (MV76-1; inside it #433 F205, #428 MV74-1), Task 2 #472 (F277), Task 3 #482 (F286), Task 4 #483 (F287), Task 5 #484 (F288), Task 6 #485 (F291), Task 7 #486 (F292), Task 8 #487 (F293)",
+        "sprint_81": "Task 0 #508, Task 1 #509 (F67a, stays open -> Sprint 82), Task 2 #510 (F304, stays open -> Sprint 82), Task 3 #511 (F67b), Task 4 #512 (F302), Task 5 #513 (F303), Task 6 #514 (F259), Task 7 #515 (F301), Task 8 #516 (F271), Task 9 #517 (F278), Task 10 #518 (F300), Task 11 #519 (IMP-2b). Before merge (2026-10-27): #508 #511 #512 #514 #515 #517 #518 #519 CLOSED; #513 #516 OPEN (closed by the merge).",
+        "sprint_80": "Task 0 #491, Task 1 #471 (with #433 F205, #428 MV74-1), Task 2 #472 (F277), Task 3 #492 (F292), Task 4 #493 (F294), Task 5 #494 (F295), Task 6 #495 (F296), Task 7 #496 (F298), Task 8 #497 (F267), Task 9 #498 (F268), Task 10 #499 (F269), Task 12 #500 (F299), Task 13 #501 (F276), Task 14 #502 (F204), Task 15 #503, Task 16 #504, Task 17 #505. F289 removed (Q4b = 2).",
+        "sprint_82": "Task 0 #522, Task 1 #509, Task 2 #510, Task 3 #523, Task 4 #524, Task 5 #525, Task 6 #526, Task 7 #527, Task 8 #528, Task 9 #529, Task 10 #530, Task 11 #531, Task 12 #532",
+        "sprint_82_close": "PR #521 body: Closes #522 #525 #526 #528 #529 #530 #531 #532; Part of #509 #510 #523 #524 #527 (stay open for Sprint 83). Verify after the merge.",
+        "sprint_83": "Task 0 #535, Task 1 #524 + #527 (reused), Task 2 #536, Task 3 #537, Task 4 #538, Task 5 #539, Task 6 #540, Task 7 #541, Task 8 #542, Task 9 #543, Task 10 #544, Task 11 #545, Task 12 #546",
+        "sprint_84": "Task 0 #549, Task 1 #550, Task 2 #551, Task 3 #552, Task 4 #553, Task 5 #554, Task 6 #555, Task 7 #556, Task 8 #557",
+        "sprint_84_close": "PR #548 body: Closes #549-#557. #550 (MV-3c carried to the Sprint 85 stub) and #553 (remainder on F341) close with the merge; their open work is tracked in the stub and the master plan. Open as intended: #509 #510 #523 (Apple).",
+        "sprint_86_close": "All 12 closed by the PR #577 merge (verified 2026-11-29 23:06): #568, #578-#588.",
+        "sprint_86": "PR #577. Task 0 #578 (version), Task 1 #579 (F362), Task 2 #568 (F307, reused), Task 3 #580 (F336), Task 4 #581 (F361), Task 5 #582 (F346), Task 6 #583 (F347), Task 7 #584 (F359), Task 8 #585 (F340), Task 9 #586 (F344), Task 10 #587 (F363), Task 11 #588 (F364).",
+        "sprint_85": "Task 0 #560, Task 1 #561, Task 2 #562 (F350), Task 3 #563 (F352), Task 4 #564 (F354), Task 5 #565 (F355), Task 6 #566 (F357), Task 7 #567 (F341), Task 8 #568 (F307), Task 9 #569 (F329), Task 10 #570 (F330), Task 11 #571 (F331), Task 12 #572 (F332), Task 13 #573 (F333), Task 14 #574 (F334), Task 15 #575 (F335)",
+        "sprint_87": "#591-#601, #509, #510, #523 closed by the PR #590 merge (verified 2026-12-12); none open.",
+        "sprint_88": "Task 1 #603 (F378), Task 2 #604 (F67c), Task 3 #605 (F383), Task 4 #606 (F384), Task 5 #607 (F67d), Task 6 #608 (F386), Task 7 #609 (F366), Task 8 #610 (F380). Created 2026-12-13 at Phase 3.4."
+    },
+    "_github_issues_note": "Sprint 66 cards created at Phase 3.3.1 (2026-09-07): #387 GP-19, #388 GP-4. Close by hand at Post-Merge Cleanup.",
+    "test_metrics": {
+        "suite": "3,757 passed / 15 skipped / 0 failed (Sprint 87 Task 19 full run, 2026-12-12); Task 21: test/policy 210 passed, greeting tests 10 passed; CI run 1 retry: 3,749 passed / 23 skipped on ubuntu",
+        "policy_suite": "hook cases 239/239, hook unit tests 218 OK (task clock 61), script tests 479 OK (2026-12-12, Tasks 19-21)",
+        "winwright": "2026-11-29 19:43-19:56 sweep-head bef5f1fd: 3/3 PASS (f124, f320, s75 27/27); tray icon PASS; DB drift none; unlocked, 0 mouse steps skipped",
+        "analyzer": "clean (2026-12-12, Sprint 87 Task 21)",
+        "mutations": "Sprint 87: Task 19 5/5, Task 20 2/2, Task 21 3/3 KILLED",
+        "as_of": "2026-12-12, Sprint 87 Phase 7.7",
+        "ci": "CI run 1 49055263983 (on 10292c33) FAILED: policy anchor + Windows runner unzip (actions/runner-images#15504); fixed in 564ea791; retry 49056628931 all three jobs success; CI run 2 pending (7.7.5)"
+    },
+    "store_release": {
+        "version": "0.26.1 (MSIX 0.26.1.0, AAB versionCode 26)",
+        "state": "Play LIVE to testers (installed on Harold's phone); Windows IN CERTIFICATION (Harold, 2026-12-13 22:35 read). iOS TestFlight skipped this cycle (0.26.1 (26) already in TestFlight; register q33 = a starts with the Sprint 88 cycle). Earlier: UPLOADED (Harold, 2026-12-13 14:09 read: both packages uploaded; review results not observed). Built + verified 2026-12-12 23:00: MSIX self-test PASS 6/6, AAB Play checks OK. Sprint 88 bump commit moves 'Last uploaded to Play' to versionCode 26. Previous: 0.26.0 SUBMITTED (register q18 = 1, 2026-11-30).",
+        "msix": "D:\\Data\\Harold\\github\\spamfilter-multi-prod\\mobile-app\\build\\windows\\x64\\runner\\Release\\my_email_spam_filter.msix",
+        "aab": "D:\\Data\\Harold\\github\\spamfilter-multi\\mobile-app\\dist\\android-0.26.1+26\\app-prod-release.aab",
+        "notes": "docs/store-assets/RELEASE_NOTES_0.26.1_windows.md and _play.md; record in docs/STORE_VERSION_STATUS.md"
+    },
+    "environment_notes": [
+        "RESOLVED 2026-07-29 (verified 07-30): the Store fault was an Acronis file-system filter blocking AppXSvc cleanup, fixed by an Acronis Protection exclusion. 23h uptime with ZERO Id-493 events vs a 176-file/6-min baseline; Store client self-updated 22606.1401.6.0 -> .10.0 (requires a working deployment pipeline). Filter drivers remain loaded -- backup protection was NOT disabled. See ALL_SPRINTS_MASTER_PLAN ENV-1 for the picker gotcha if it recurs.",
+        "Microsoft Store CLIENT bug (observed 2026-07-28, NOT ours, NOT blocking): app DETAIL pages render as skeleton placeholders that never populate, then blank. Search results render fine (12 apps with icons/ratings/screenshots, ours correctly marked Installed), and app icon + title + rating load on the detail page -- only the live-fetched content fails. Reproduces on THIRD-PARTY listings (Spike Email), so it is not our listing or our package. Survived Store restart, full reboot, and wsreset.exe. No action available beyond awaiting a Store client update. Do NOT re-diagnose this as an app or submission defect: the third-party reproduction is the decisive evidence.",
+        "RECURRED 2026-08-03 (0.5.9.0 certification day): the same Store-detail-page skeleton symptom reproduced immediately, PLUS winget's msstore catalog independently lagged (winget show reported Version: Unknown, winget upgrade/install reported 'No available upgrade found' even after `winget source update`). Partner Center's Store-presence section was the only surface confirming the release was actually live. This is now a recurring pattern on certification day specifically -- client-side propagation (Store app cache, winget's msstore catalog mirror) lags Partner Center's own confirmation by some hours. Treat Partner Center as authoritative every time; do not wait for winget/Store client agreement before considering a release live."
+    ],
+    "blocking_issues": [],
+    "next_actions": [
+        "Phase 4: execute Tasks 1-8 in plan order (Task 1 #603 F378 first), each clocked with scripts/task-clock.py.",
+        "Harold's actions during the sprint: install TestFlight builds on the iPad; two Play Console screenshots for Task 7 (F366); App Store Connect entries for Task 5."
+    ],
+    "next_sprint_targeted": {
+        "number": 88,
+        "stub": "docs/sprints/SPRINT_88_PLAN.md (written 2026-12-12 at Sprint 87 Phase 8.2)"
     }
-  },
-  "previous_sprint": {
-    "number": 87,
-    "branch": "feature/20261129_Sprint_87",
-    "pr_number": 590,
-    "result": "Merged to develop fa134875 (PR #590, 2026-12-13 03:06 UTC) and main 3d43d272 (PR #602) by Harold. CI run 1 retry 49056628931 green; CI run 2 49057935856 green on 4c23edb7. Closed by the merge: #591-#601, #509, #510, #523 (verified 2026-12-12).",
-    "docs": "docs/sprints/SPRINT_87_PLAN.md, SPRINT_87_RETROSPECTIVE.md, SPRINT_87_SUMMARY.md"
-  },
-  "github_issues": {
-    "sprint_73": "#428 (open, MV74-1), #422 (open, MV74-3), #430 closed, #434 (open, MV74-2), #431 closed, #432 closed, #433 (open, MV74-3). Also closed in pass 1: #426 (superseded by #428), #427 (leftover captured as F236).",
-    "note": "Since 2026-10-14 (Sprint 79, F288) develop is the default branch, so Closes #N in a sprint PR body closes the card when the PR merges into develop. Close-out VERIFIES the cards closed and closes any that did not by hand. Sprints 73-78 below closed cards by hand.",
-    "sprint_74": "Closed by hand 2026-10-02: #422 #434 #437 #438 #439. Open, carried: #428 (MV74-1 phone), #433 (F205 phone), #441 (F238), #442 (F239).",
-    "sprint_75": "Closed by hand 2026-10-04: #441 #442 #444 #445 #446 #447 #449 #450. Open, carried to Sprint 76 phone checks: #428 (MV74-1), #433 (F205).",
-    "sprint_76": "Closed by hand 2026-10-06: #452 #453 #454 #456 #457 #458. Open, inside MV76-1: #428 (MV74-1 reboot half), #433 (F205).",
-    "sprint_77": "Closed by hand 2026-10-09: #461 (Fold steps 7-11 carried to the Sprint 78 start) #462 #463 #464 #465 #466 #467 #468. Open, inside MV76-1: #428 (MV74-1 reboot half), #433 (F205).",
-    "sprint_78": "Closed by hand 2026-10-13: #473 #474 #475 #476 #478 (#477 closed earlier). Open, moved to Sprint 79: #471 (MV76-1, with #428 and #433), #472 (F277).",
-    "sprint_79_closed": "Closed by the PR #480 merge (Closes keywords, develop default branch) 2026-10-18: #481 #482 #483 #484 #485 #486 #487 #488. Open for Sprint 80: #471 (with #433, #428), #472.",
-    "sprint_79": "Task 0 #481 (version), Task 1 #471 (MV76-1; inside it #433 F205, #428 MV74-1), Task 2 #472 (F277), Task 3 #482 (F286), Task 4 #483 (F287), Task 5 #484 (F288), Task 6 #485 (F291), Task 7 #486 (F292), Task 8 #487 (F293)",
-    "sprint_81": "Task 0 #508, Task 1 #509 (F67a, stays open -> Sprint 82), Task 2 #510 (F304, stays open -> Sprint 82), Task 3 #511 (F67b), Task 4 #512 (F302), Task 5 #513 (F303), Task 6 #514 (F259), Task 7 #515 (F301), Task 8 #516 (F271), Task 9 #517 (F278), Task 10 #518 (F300), Task 11 #519 (IMP-2b). Before merge (2026-10-27): #508 #511 #512 #514 #515 #517 #518 #519 CLOSED; #513 #516 OPEN (closed by the merge).",
-    "sprint_80": "Task 0 #491, Task 1 #471 (with #433 F205, #428 MV74-1), Task 2 #472 (F277), Task 3 #492 (F292), Task 4 #493 (F294), Task 5 #494 (F295), Task 6 #495 (F296), Task 7 #496 (F298), Task 8 #497 (F267), Task 9 #498 (F268), Task 10 #499 (F269), Task 12 #500 (F299), Task 13 #501 (F276), Task 14 #502 (F204), Task 15 #503, Task 16 #504, Task 17 #505. F289 removed (Q4b = 2).",
-    "sprint_82": "Task 0 #522, Task 1 #509, Task 2 #510, Task 3 #523, Task 4 #524, Task 5 #525, Task 6 #526, Task 7 #527, Task 8 #528, Task 9 #529, Task 10 #530, Task 11 #531, Task 12 #532",
-    "sprint_82_close": "PR #521 body: Closes #522 #525 #526 #528 #529 #530 #531 #532; Part of #509 #510 #523 #524 #527 (stay open for Sprint 83). Verify after the merge.",
-    "sprint_83": "Task 0 #535, Task 1 #524 + #527 (reused), Task 2 #536, Task 3 #537, Task 4 #538, Task 5 #539, Task 6 #540, Task 7 #541, Task 8 #542, Task 9 #543, Task 10 #544, Task 11 #545, Task 12 #546",
-    "sprint_84": "Task 0 #549, Task 1 #550, Task 2 #551, Task 3 #552, Task 4 #553, Task 5 #554, Task 6 #555, Task 7 #556, Task 8 #557",
-    "sprint_84_close": "PR #548 body: Closes #549-#557. #550 (MV-3c carried to the Sprint 85 stub) and #553 (remainder on F341) close with the merge; their open work is tracked in the stub and the master plan. Open as intended: #509 #510 #523 (Apple).",
-    "sprint_86_close": "All 12 closed by the PR #577 merge (verified 2026-11-29 23:06): #568, #578-#588.",
-    "sprint_86": "PR #577. Task 0 #578 (version), Task 1 #579 (F362), Task 2 #568 (F307, reused), Task 3 #580 (F336), Task 4 #581 (F361), Task 5 #582 (F346), Task 6 #583 (F347), Task 7 #584 (F359), Task 8 #585 (F340), Task 9 #586 (F344), Task 10 #587 (F363), Task 11 #588 (F364).",
-    "sprint_85": "Task 0 #560, Task 1 #561, Task 2 #562 (F350), Task 3 #563 (F352), Task 4 #564 (F354), Task 5 #565 (F355), Task 6 #566 (F357), Task 7 #567 (F341), Task 8 #568 (F307), Task 9 #569 (F329), Task 10 #570 (F330), Task 11 #571 (F331), Task 12 #572 (F332), Task 13 #573 (F333), Task 14 #574 (F334), Task 15 #575 (F335)",
-    "sprint_87": "#591-#601, #509, #510, #523 closed by the PR #590 merge (verified 2026-12-12); none open.",
-    "sprint_88": "Task 1 #603 (F378), Task 2 #604 (F67c), Task 3 #605 (F383), Task 4 #606 (F384), Task 5 #607 (F67d), Task 6 #608 (F386), Task 7 #609 (F366), Task 8 #610 (F380). Created 2026-12-13 at Phase 3.4."
-  },
-  "_github_issues_note": "Sprint 66 cards created at Phase 3.3.1 (2026-09-07): #387 GP-19, #388 GP-4. Close by hand at Post-Merge Cleanup.",
-  "test_metrics": {
-    "suite": "3,757 passed / 15 skipped / 0 failed (Sprint 87 Task 19 full run, 2026-12-12); Task 21: test/policy 210 passed, greeting tests 10 passed; CI run 1 retry: 3,749 passed / 23 skipped on ubuntu",
-    "policy_suite": "hook cases 239/239, hook unit tests 218 OK (task clock 61), script tests 479 OK (2026-12-12, Tasks 19-21)",
-    "winwright": "2026-11-29 19:43-19:56 sweep-head bef5f1fd: 3/3 PASS (f124, f320, s75 27/27); tray icon PASS; DB drift none; unlocked, 0 mouse steps skipped",
-    "analyzer": "clean (2026-12-12, Sprint 87 Task 21)",
-    "mutations": "Sprint 87: Task 19 5/5, Task 20 2/2, Task 21 3/3 KILLED",
-    "as_of": "2026-12-12, Sprint 87 Phase 7.7",
-    "ci": "CI run 1 49055263983 (on 10292c33) FAILED: policy anchor + Windows runner unzip (actions/runner-images#15504); fixed in 564ea791; retry 49056628931 all three jobs success; CI run 2 pending (7.7.5)"
-  },
-  "store_release": {
-    "version": "0.26.1 (MSIX 0.26.1.0, AAB versionCode 26)",
-    "state": "Play LIVE to testers (installed on Harold's phone); Windows IN CERTIFICATION (Harold, 2026-12-13 22:35 read). iOS TestFlight skipped this cycle (0.26.1 (26) already in TestFlight; register q33 = a starts with the Sprint 88 cycle). Earlier: UPLOADED (Harold, 2026-12-13 14:09 read: both packages uploaded; review results not observed). Built + verified 2026-12-12 23:00: MSIX self-test PASS 6/6, AAB Play checks OK. Sprint 88 bump commit moves 'Last uploaded to Play' to versionCode 26. Previous: 0.26.0 SUBMITTED (register q18 = 1, 2026-11-30).",
-    "msix": "D:\\Data\\Harold\\github\\spamfilter-multi-prod\\mobile-app\\build\\windows\\x64\\runner\\Release\\my_email_spam_filter.msix",
-    "aab": "D:\\Data\\Harold\\github\\spamfilter-multi\\mobile-app\\dist\\android-0.26.1+26\\app-prod-release.aab",
-    "notes": "docs/store-assets/RELEASE_NOTES_0.26.1_windows.md and _play.md; record in docs/STORE_VERSION_STATUS.md"
-  },
-  "environment_notes": [
-    "RESOLVED 2026-07-29 (verified 07-30): the Store fault was an Acronis file-system filter blocking AppXSvc cleanup, fixed by an Acronis Protection exclusion. 23h uptime with ZERO Id-493 events vs a 176-file/6-min baseline; Store client self-updated 22606.1401.6.0 -> .10.0 (requires a working deployment pipeline). Filter drivers remain loaded -- backup protection was NOT disabled. See ALL_SPRINTS_MASTER_PLAN ENV-1 for the picker gotcha if it recurs.",
-    "Microsoft Store CLIENT bug (observed 2026-07-28, NOT ours, NOT blocking): app DETAIL pages render as skeleton placeholders that never populate, then blank. Search results render fine (12 apps with icons/ratings/screenshots, ours correctly marked Installed), and app icon + title + rating load on the detail page -- only the live-fetched content fails. Reproduces on THIRD-PARTY listings (Spike Email), so it is not our listing or our package. Survived Store restart, full reboot, and wsreset.exe. No action available beyond awaiting a Store client update. Do NOT re-diagnose this as an app or submission defect: the third-party reproduction is the decisive evidence.",
-    "RECURRED 2026-08-03 (0.5.9.0 certification day): the same Store-detail-page skeleton symptom reproduced immediately, PLUS winget's msstore catalog independently lagged (winget show reported Version: Unknown, winget upgrade/install reported 'No available upgrade found' even after `winget source update`). Partner Center's Store-presence section was the only surface confirming the release was actually live. This is now a recurring pattern on certification day specifically -- client-side propagation (Store app cache, winget's msstore catalog mirror) lags Partner Center's own confirmation by some hours. Treat Partner Center as authoritative every time; do not wait for winget/Store client agreement before considering a release live."
-  ],
-  "blocking_issues": [],
-  "next_actions": [
-    "Phase 4: execute Tasks 1-8 in plan order (Task 1 #603 F378 first), each clocked with scripts/task-clock.py.",
-    "Harold's actions during the sprint: install TestFlight builds on the iPad; two Play Console screenshots for Task 7 (F366); App Store Connect entries for Task 5."
-  ],
-  "next_sprint_targeted": {
-    "number": 88,
-    "stub": "docs/sprints/SPRINT_88_PLAN.md (written 2026-12-12 at Sprint 87 Phase 8.2)"
-  }
 }
