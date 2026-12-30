@@ -8,6 +8,8 @@ If questions must be asked, ask as late as possible - do everything that can be 
 ---------------------------------------------------------------------------------------------------------
 Sprint 8n Scope should include the below items. Please complete sprint planning (/docs/sprint_planning.md) for the below items and present for approval.  Note that everything needs to take into account the Windows App, Android app and the iPhone app with the ADR stating that everything should be functionally and UI the same unless it cannot be - and where it cannot be it should be implemented as a platform exception for what is needed -- this applies to all backend code, frontend code, data, architecture, development, security, testing, deployment.
 
+-- background task is running every 5 or so minutes, adding rules (delete and safe-senders), but is not deleting emails related to delete rules until the next background task runs.
+
 ---------------------------------------------------------------------------------------------------------
 Sprint 88 take 3
 TBD

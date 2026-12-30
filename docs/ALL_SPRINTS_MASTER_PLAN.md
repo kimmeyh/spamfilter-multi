@@ -189,6 +189,8 @@ Historical sprint information lives in individual documents in `docs/sprints/` a
 
 ## Next Sprint Candidates
 
+**Sprint 89 -- assigned so far (Harold, 2026-12-29, "add any issues found to the backlog and assign to next sprint")**: F388, F389. Found on the Fold 0.26.1 logs pulled 2026-12-29. The scope is still selected at Phase 8.4.
+
 **Sprint 87 scope -- COMPLETE 2026-12-12 (PR #590)**: version (#591), F365 (#592), F366 (#593), F373 (#594), F367 (#595), F371 (#596), F349 (#597), F372 (#598), F370 (#599), F369 (#600), F374 (#601), F67a (#509), F304 (#510), F67b (#523), plus Tasks 14-21 (no card: 5.1.2 fix, Manual Validation fixes, 7.7.1 fixes and answers q25-q29, retrospective improvements i7-i12, improvement-review fixes). Open: F366 re-read (deadline 2027-02-01), F370 q28 remainder. New from the sprint: F373 follow-ups F377-F379, F380-F385 (F375 and F376 were found at planning, 2026-11-30). Plan: `docs/sprints/SPRINT_87_PLAN.md`.
 
 **Sprint 86 scope -- COMPLETE 2026-11-29 (PR #577)**: version (#578), F362 (#579), F307 (#568), F336 (#580), F361 (#581), F346 (#582), F347 (#583), F359 (#584), F340 (#585), F344 (#586), F363 (#587), F364 (#588), plus Tasks 12-17 (5.1.2 fixes, MV decisions, q14 default account, MV-2 on the emulator, improvement-review fixes). Open: F349 (q15), the Apple cards #509, #510, #523. New from the sprint: F365-F372. Plan: `docs/sprints/SPRINT_86_PLAN.md`.
@@ -535,6 +537,54 @@ Source: `docs/research/R76-3_HEURISTICS_ML_GENAI_SPAM_IDENTIFICATION.md` (Issue 
   scan more than one account per run, or change the turn rule. Record the decision in ADR-0050.
 - Depends on: F67c (Sprint 88) shipped to TestFlight; the F67c AC-3 7-day table as the first data set.
 - AC: the table is in the card with its log dates; the decision is in ADR-0050 with Harold's answer quoted.
+
+**F388. A rule added from Review No Rule Items does not act on that email until the next scan (~120-240m, estimate unverified) Priority 20 -- NEW 2026-12-29 (Harold's Fold report; assigned to Sprint 89 by Harold)**
+- Phase: Bug fix (rule quick actions)
+- Platform: All. The screen is shared Dart code (ADR-0042). Android acts on mail; Windows DEV and Prod are configured
+  read-only, so there the fix shows the read-only preview; iPhone and iPad follow the account's saved scan mode.
+- Harold, 2026-12-29: *"background task is running every 5 or so minutes, adding rules (delete and safe-senders) as
+  expected, but is not deleting emails related to new delete rules when the rules are added. It appears to be delaying
+  deletion until the next background task runs."*
+- Evidence (Fold, 0.26.1, `validation-screenshots/sprint-88/diag_v0.26.1_2026-12-29.log`): at 07:53 five block rules
+  were added from Review No Rule Items (`F245/no-rule ... marked addressed: popupAction (blockRule entireDomain)`)
+  and two more rows were covered by them. No `F38/re-process` line follows. The next background scan, 07:56, logged
+  `deleted=7`. The same pattern repeats at 12:17, 14:03, 16:19 and 16:59 on 12-29 and at 14:08 and 18:48 on 12-28.
+  By contrast, a rule added from a scan's results screen on 12-28 07:43 was followed at 07:44 by
+  `F38/re-process acted on 1 of 1 (failed 0): delete=1`.
+- Defect (code, verified): `NoRuleReviewScreen` quick action (`lib/ui/screens/no_rule_review_screen.dart:659-736`)
+  saves the rule (`RuleQuickActionService.createBlockRule` / `addSafeSender`), marks the row addressed and reloads.
+  It never deletes, moves or files the email, and neither do the rows its sweep marks "covered". The results screen
+  does (`_reProcessAffectedEmails`, `results_display_screen.dart:2853`). What the user sees: the message
+  'Created rule to block entire domain "*.<domain>"' and the row leaves the list, which reads as "dealt with", while
+  the email stays in the mailbox for up to one background interval (10 minutes on the Fold; never, if background
+  scanning is off).
+- Decision for Harold at planning (Class 2, it adds mailbox actions to a screen that has none):
+  a. act at once on the email and the swept rows, per the account's saved scan mode, using the results screen's
+     re-process rules (read-only accounts get the preview text);
+  b. start one immediate background scan for that account after the rule is saved;
+  c. keep the behavior and change the message to say the email is handled at the next scan.
+- Existing abstraction to check first: `_reProcessAffectedEmails` / `classifyForReProcess` and
+  `SettingsStore.getEffectiveScanMode` (CLAUDE.md IMP-5); the stored row has a provider id
+  (`item.email.providerIdentifierValue`) but no live scan result.
+- AC: on the Fold (configured to act), adding a block rule from Review No Rule Items deletes that email and the rows
+  it covers, and the screen message says what happened (counts); on Windows DEV it shows the read-only preview; the
+  diagnostic log records an `F38/re-process`-style outcome line; a widget test drives the screen's quick action, not a
+  test seam (CLAUDE.md IMP-2).
+
+**F389. phone-log-health.py flags a scan Android stopped for lost network as "never reached an outcome" (~20-40m, estimate unverified) Priority 46 -- NEW 2026-12-29 (Fold log pull; assigned to Sprint 89 by Harold)**
+- Phase: Tooling (Manual Validation evidence)
+- Platform: Android only (WorkManager stop reasons). The script is Windows-side tooling.
+- Evidence: the 2026-12-29 pull printed `FLAG: k***@aol.com has 1 scan(s) that started and never reached an outcome
+  (first: 12-27 16:55:14)`. The log shows the app handled it correctly: at 16:56:08
+  `worker/android stopped by WorkManager before it finished: reason=constraintConnectivity` and
+  `closed 1 in-progress scan row(s) as interrupted`.
+- Defect (code, verified): `scripts/phone-log-health.py:142-160` pairs each `start` only with an `outcome` line; a
+  WorkManager stop line does not close the open start, so it is counted as unfinished. A false FLAG on every pull that
+  spans a network drop trains the reader to ignore the FLAG lines.
+- Do: count `stopped by WorkManager ... reason=<r>` (followed by `closed N in-progress scan row(s) as interrupted`)
+  as an `interrupted` outcome, shown per reason in the summary line, and keep FLAG for a start with neither.
+- AC: the 12-27 log reports `interrupted=1 (constraintConnectivity)` and no "never reached" FLAG; a self-test case
+  with a start and no outcome or stop still FLAGs.
 
 **F376. Prod start-up task clean-up can match the DEV background tasks (~45-75m, estimate unverified) Priority 40 -- NEW 2026-11-30 (found while reading Harold's Windows Prod 0.26.0 screenshot)**
 - Phase: Bug fix (Windows background scanning)
