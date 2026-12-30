@@ -137,7 +137,15 @@ void main() {
         .readAsStringSync();
     expect(src, contains('AndroidFlutterLocalNotificationsPlugin>()'));
     expect(src, contains('?.areNotificationsEnabled()'));
-    expect(RegExp(r'if \(enabled == false\) \{\s*throw').hasMatch(src), isTrue);
+    // F383 (Sprint 88): the answer goes through notificationsOffReason (its
+    // Android and iOS cases are tested in scan_complete_notifier_ios_test),
+    // and a reason is thrown so _deliver logs a failure.
+    expect(
+        RegExp(r'androidEnabled: await plugin\s*\.resolvePlatformSpecificImplementation<\s*'
+                r'AndroidFlutterLocalNotificationsPlugin>\(\)\s*\?\.areNotificationsEnabled\(\)')
+            .hasMatch(src),
+        isTrue);
+    expect(src, contains('if (reason != null) throw StateError(reason);'));
   });
 
   test('source gate: both workers log the real outcome, not "done"', () {

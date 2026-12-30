@@ -4,7 +4,7 @@
 
 **Audience**: Claude Code models planning sprints; User prioritizing future work
 
-**Last Updated**: 2026-12-12 (Sprint 87 Phase 7.7: Past Sprint Summary row, Last Completed Sprint, Sprint 87 scope line; F365, F367, F369, F371, F372, F373, F374, F349, F67a, F304, F67b removed (shipped); F366 and F370 trimmed to their remainders; F67c and F67d targets updated (Apple prerequisite met); F375-F385 added this sprint (F375, F376 at planning 2026-11-30; F377-F379 from F373 and 5.1.5; F380-F385 from the retrospective). Previous: 2026-11-29 (Sprint 86 Phase 7.7).)
+**Last Updated**: 2026-12-13 (Sprint 88 Phase 8.3: F386 added, register q34 = a). Previous: 2026-12-12 (Sprint 87 Phase 7.7: Past Sprint Summary row, Last Completed Sprint, Sprint 87 scope line; F365, F367, F369, F371, F372, F373, F374, F349, F67a, F304, F67b removed (shipped); F366 and F370 trimmed to their remainders; F67c and F67d targets updated (Apple prerequisite met); F375-F385 added this sprint (F375, F376 at planning 2026-11-30; F377-F379 from F373 and 5.1.5; F380-F385 from the retrospective). Previous: 2026-11-29 (Sprint 86 Phase 7.7).)
 
 ## How to Maintain This Document
 
@@ -189,6 +189,8 @@ Historical sprint information lives in individual documents in `docs/sprints/` a
 
 ## Next Sprint Candidates
 
+**Sprint 89 -- assigned so far (Harold, 2026-12-29, "add any issues found to the backlog and assign to next sprint")**: F388 (decided q48 = a), F389, F390 (found on the Fold 0.26.1 logs and screenshots pulled 2026-12-29), F391 and F392 (process updates from Harold's v2 prompts; exceptions decided as q49 and q50), F385 (Xcode 27 SDK, confirmed by Apple's ITMS-90725 warning on 27.0.1), F393 (iOS "Scan all emails" background runs never finish; iPad log 2026-12-30), F394 (Settings icon does nothing with no saved account; 5.1.9 rehearsal 2026-12-30). Carry-in from the Sprint 88 5.1.5 sweep: add WinWright coverage for Settings > General privacy link, platform selection, YAML export, and the Rules / Safe Senders titles (no script covers them). Moved from Sprint 88 by Harold 2026-12-30: F386 AC-3 (Harold uploads the three store screenshot sets and listing text; Claude re-presents them at the Sprint 89 upload) and F366 (#609, the two Play Console screenshots; deadline 2027-02-01). The scope is still selected at Phase 8.4.
+
 **Sprint 87 scope -- COMPLETE 2026-12-12 (PR #590)**: version (#591), F365 (#592), F366 (#593), F373 (#594), F367 (#595), F371 (#596), F349 (#597), F372 (#598), F370 (#599), F369 (#600), F374 (#601), F67a (#509), F304 (#510), F67b (#523), plus Tasks 14-21 (no card: 5.1.2 fix, Manual Validation fixes, 7.7.1 fixes and answers q25-q29, retrospective improvements i7-i12, improvement-review fixes). Open: F366 re-read (deadline 2027-02-01), F370 q28 remainder. New from the sprint: F373 follow-ups F377-F379, F380-F385 (F375 and F376 were found at planning, 2026-11-30). Plan: `docs/sprints/SPRINT_87_PLAN.md`.
 
 **Sprint 86 scope -- COMPLETE 2026-11-29 (PR #577)**: version (#578), F362 (#579), F307 (#568), F336 (#580), F361 (#581), F346 (#582), F347 (#583), F359 (#584), F340 (#585), F344 (#586), F363 (#587), F364 (#588), plus Tasks 12-17 (5.1.2 fixes, MV decisions, q14 default account, MV-2 on the emulator, improvement-review fixes). Open: F349 (q15), the Apple cards #509, #510, #523. New from the sprint: F365-F372. Plan: `docs/sprints/SPRINT_86_PLAN.md`.
@@ -217,7 +219,7 @@ Historical sprint information lives in individual documents in `docs/sprints/` a
 
 **Sprint 74 scope -- COMPLETE 2026-09-29 (PR #440)** (Phase 8.4 pass 2, selected by Harold 2026-09-24): MV74-1 (#428), MV74-2 (#434), MV74-3 (#422, #433), F202 (#438), F222 (#437), F232 (#422), F206 (#439), F205 (#433). Plan: `docs/sprints/SPRINT_74_PLAN.md`.
 
-**Last Reviewed**: November 29, 2026 (Sprint 86 cycle, Phase 8.2 pass-1 COMPLETENESS SWEEP -- no scope selected: PR #577 merged to develop (3a6870a7) and main (#589, c5786cab); Sprint 87 branch opened from the Sprint 86 branch; #568 and #578-#588 closed by the merge and #509, #510, #523 (Apple) stayed open as intended; Sprint 86 plan, retrospective and summary present; Sprint 87 stub present; the merges recorded in the plan and summary; shipped cards were pruned at close-out (F307, F336, F340, F344, F346, F347, F359, F361, F362, F363, F364).) Previous: November 22, 2026 (Sprint 85 cycle, Phase 8.2 pass-1 COMPLETENESS SWEEP -- no scope selected: PR #559 merged to develop (328f6e29) and main (#576, 8f2e6f5c); Sprint 86 branch opened from the Sprint 85 branch; #560-#567 and #569-#575 closed by the merge and #568 (F307, Sprint 86 by Harold q1), #509, #510, #523 (Apple) stayed open as intended; Sprint 85 plan, retrospective and summary present; Sprint 86 stub present; CI run 2 green (44887869324) and the merges recorded in the plan and summary; shipped cards were pruned at close-out (F329-F335, F341, F350, F352, F354, F355, F357); F362 added (Harold, 2026-11-22).) Previous: November 8, 2026 (Sprint 84 cycle, Phase 8.2 pass-1 COMPLETENESS SWEEP -- no scope selected: PR #548 merged to develop (cc251012) and main (#558, 962a1b25), tagged v0.24.1; Sprint 85 branch opened from the Sprint 84 branch; #549-#557 closed by the merge and #509, #510, #523 stayed open as intended (Apple); Sprint 84 plan, retrospective and summary present; Sprint 85 stub present; shipped cards were pruned at close-out (F280, F326, F327, F328, F342, F345).) Previous: November 5, 2026 (Sprint 83 cycle, Phase 8.2 pass-1 COMPLETENESS SWEEP -- no scope selected: PR #534 merged to develop (8bee2ce0) and main (#547, 0a65fd22), tagged v0.24.0; Sprint 84 branch opened from the Sprint 83 branch; #535-#546 closed by the merge and #509, #510, #523 stayed open as intended (Apple); Sprint 83 plan, retrospective and summary present; Sprint 84 stub present; shipped cards were pruned at close-out (F237, F270, F303, F305, F308-F310, F315, F321-F325).) Previous: October 31, 2026 (Sprint 82 cycle, Phase 8.2 pass-1 COMPLETENESS SWEEP -- no scope selected: PR #521 merged to develop (f34be0d7) and main (#533, 8f588043), tagged v0.23.0; Sprint 83 branch opened from the Sprint 82 branch; #522, #525, #526, #528-#532 closed by the merge and #509, #510, #523, #524, #527 stayed open as intended (PR body "Part of"); Sprint 82 plan, retrospective and summary present; Sprint 83 stub present; shipped cards were pruned at close-out (F306, F312, F314, F317-F320); F67c and F67d targets corrected to "after Apple approval", because both need the F67b device check, which waits on enrollment `R6QG2A9SHS`.) Previous: October 27, 2026 (Sprint 81 cycle, Phase 8.2 pass-1 COMPLETENESS SWEEP -- no scope selected: PR #507 merged to develop (b79fa361) and main (#520, 763753be); Sprint 82 branch opened from the Sprint 81 branch; #508 and #511-#519 closed by the merge and #509/#510 stayed open as intended (PR body "Part of"); Sprint 81 plan, retrospective and summary present; Sprint 82 stub present; shipped cards pruned: F302, F259, F278, F271, F300, F301; F303, F67a, F67b trimmed to their remainders.) Previous: October 23, 2026 (Sprint 80 cycle, Phase 8.2 pass-1 COMPLETENESS SWEEP -- no scope selected: PR #490 merged to develop (f301cdee) and main (#506, 2d81264a), tagged v0.21.0; Sprint 81 branch opened from the Sprint 80 branch; only #491 closed on merge -- the PR body used 'Closes #491, #492, ...', and GitHub applies the keyword to the first issue only, so the template now uses one keyword per card and the other 18 are closed by hand; Sprint 80 plan, retrospective and summary present; Sprint 81 stub present; F205 pruned (classified in Sprint 80 Task 1 R-7); F300's acceptance criterion moved back from F301; F246 and F259 given effort, Phase and Platform.)
+**Last Reviewed**: December 12, 2026 (Sprint 87 cycle, Phase 8.2 pass-1 COMPLETENESS SWEEP -- no scope selected: PR #590 merged to develop (fa134875) and main (#602, 3d43d272), tagged v0.26.1; Sprint 88 branch opened from the Sprint 87 branch; #591-#601, #509, #510, #523 closed by the merge, none open; Sprint 87 plan, retrospective and summary present; Sprint 88 stub present; CI run 2 green (49057935856); shipped cards pruned at close-out (F365, F367, F369, F371-F374, F349, F67a, F304, F67b; F366 and F370 trimmed); gaps found and fixed in this pass: the 0.26.1 release notes were still PROVISIONAL (re-derived from the final CHANGELOG), no Sprint 88 stub, `sprint_status.json` not rolled, no v0.26.1 tag.) Previous: November 29, 2026 (Sprint 86 cycle, Phase 8.2 pass-1 COMPLETENESS SWEEP -- no scope selected: PR #577 merged to develop (3a6870a7) and main (#589, c5786cab); Sprint 87 branch opened from the Sprint 86 branch; #568 and #578-#588 closed by the merge and #509, #510, #523 (Apple) stayed open as intended; Sprint 86 plan, retrospective and summary present; Sprint 87 stub present; the merges recorded in the plan and summary; shipped cards were pruned at close-out (F307, F336, F340, F344, F346, F347, F359, F361, F362, F363, F364).) Previous: November 22, 2026 (Sprint 85 cycle, Phase 8.2 pass-1 COMPLETENESS SWEEP -- no scope selected: PR #559 merged to develop (328f6e29) and main (#576, 8f2e6f5c); Sprint 86 branch opened from the Sprint 85 branch; #560-#567 and #569-#575 closed by the merge and #568 (F307, Sprint 86 by Harold q1), #509, #510, #523 (Apple) stayed open as intended; Sprint 85 plan, retrospective and summary present; Sprint 86 stub present; CI run 2 green (44887869324) and the merges recorded in the plan and summary; shipped cards were pruned at close-out (F329-F335, F341, F350, F352, F354, F355, F357); F362 added (Harold, 2026-11-22).) Previous: November 8, 2026 (Sprint 84 cycle, Phase 8.2 pass-1 COMPLETENESS SWEEP -- no scope selected: PR #548 merged to develop (cc251012) and main (#558, 962a1b25), tagged v0.24.1; Sprint 85 branch opened from the Sprint 84 branch; #549-#557 closed by the merge and #509, #510, #523 stayed open as intended (Apple); Sprint 84 plan, retrospective and summary present; Sprint 85 stub present; shipped cards were pruned at close-out (F280, F326, F327, F328, F342, F345).) Previous: November 5, 2026 (Sprint 83 cycle, Phase 8.2 pass-1 COMPLETENESS SWEEP -- no scope selected: PR #534 merged to develop (8bee2ce0) and main (#547, 0a65fd22), tagged v0.24.0; Sprint 84 branch opened from the Sprint 83 branch; #535-#546 closed by the merge and #509, #510, #523 stayed open as intended (Apple); Sprint 83 plan, retrospective and summary present; Sprint 84 stub present; shipped cards were pruned at close-out (F237, F270, F303, F305, F308-F310, F315, F321-F325).) Previous: October 31, 2026 (Sprint 82 cycle, Phase 8.2 pass-1 COMPLETENESS SWEEP -- no scope selected: PR #521 merged to develop (f34be0d7) and main (#533, 8f588043), tagged v0.23.0; Sprint 83 branch opened from the Sprint 82 branch; #522, #525, #526, #528-#532 closed by the merge and #509, #510, #523, #524, #527 stayed open as intended (PR body "Part of"); Sprint 82 plan, retrospective and summary present; Sprint 83 stub present; shipped cards were pruned at close-out (F306, F312, F314, F317-F320); F67c and F67d targets corrected to "after Apple approval", because both need the F67b device check, which waits on enrollment `R6QG2A9SHS`.) Previous: October 27, 2026 (Sprint 81 cycle, Phase 8.2 pass-1 COMPLETENESS SWEEP -- no scope selected: PR #507 merged to develop (b79fa361) and main (#520, 763753be); Sprint 82 branch opened from the Sprint 81 branch; #508 and #511-#519 closed by the merge and #509/#510 stayed open as intended (PR body "Part of"); Sprint 81 plan, retrospective and summary present; Sprint 82 stub present; shipped cards pruned: F302, F259, F278, F271, F300, F301; F303, F67a, F67b trimmed to their remainders.) Previous: October 23, 2026 (Sprint 80 cycle, Phase 8.2 pass-1 COMPLETENESS SWEEP -- no scope selected: PR #490 merged to develop (f301cdee) and main (#506, 2d81264a), tagged v0.21.0; Sprint 81 branch opened from the Sprint 80 branch; only #491 closed on merge -- the PR body used 'Closes #491, #492, ...', and GitHub applies the keyword to the first issue only, so the template now uses one keyword per card and the other 18 are closed by hand; Sprint 80 plan, retrospective and summary present; Sprint 81 stub present; F205 pruned (classified in Sprint 80 Task 1 R-7); F300's acceptance criterion moved back from F301; F246 and F259 given effort, Phase and Platform.)
 
 All incomplete items in relative priority order. Priority in increments of 10; items that can sprint together in increments of 2. HOLD items grouped at bottom. See [Feature and Bug Details](#feature-and-bug-details) for deep-dive specs. See [BACKLOG_REFINEMENT.md](BACKLOG_REFINEMENT.md) for presentation format rules.
 
@@ -501,12 +503,200 @@ Source: `docs/research/R76-3_HEURISTICS_ML_GENAI_SPAM_IDENTIFICATION.md` (Issue 
 **F385. Xcode 27 SDK requirement for App Store uploads (~30-60m plus the toolchain update, estimate unverified) Priority 40 -- NEW 2026-12-12 (Sprint 87 retro q30 = a)**
 - Phase: iOS build
 - Platform: iPhone (the macOS build machine and the `ios.yml` workflow).
-- Why: UNVERIFIED -- Apple has required the newest Xcode SDK for uploads each April; if it does again, uploads built
-  with the current Xcode stop being accepted around April 2027.
+- Why: CONFIRMED by Apple's upload warning on TestFlight 27.0.1 (Harold read it 2026-12-30): "ITMS-90725: SDK
+  version issue... must be built with the IOS 27 SDK or later, included in Xcode 27 or later". The effective date
+  is not in the text Harold quoted; read it from the full warning or Apple's "Upcoming requirements" page.
+  `ios.yml` builds on `runs-on: macos-26` (checked 2026-12-30). ASSIGNED TO SPRINT 89 (Harold's standing
+  instruction 2026-12-29: issues found go to the backlog and the next sprint).
 - Do: read Apple's "Upcoming requirements" page first and record the date and wording; then size the update of the
   CI runner image and the local Xcode, and run a TestFlight upload with it.
 - AC: the requirement and its date are quoted from Apple's page; the upload path builds with the required SDK
   before that date.
+
+**F386. Refresh store listing screenshots (~60-90m, estimate unverified) Priority 30 -- NEW 2026-12-13 (register q34 = a, Harold)**
+- Phase: Store listings
+- Platform: Windows Desktop and Android (the store listings; the iPhone set stays with F67d).
+- Why: the 7 Microsoft Store images are from 0.5.7 (2026-07-25) and the 5 Play phone images from 2026-09-08. The
+  0.26.1 app opens on the cross-account Review No Rule Items screen, which no listing image shows, and
+  `phone_03_review_no_rule.png` shows a screen changed since (suspicious-email signals, the rule pop-up, the
+  "Create rule" page removed in Issue #568).
+- Do: Windows -- capture 7 images from a prod-mode build in Demo Mode, light theme, 1920 x 1080, no `[DEV]`, no real
+  mail; back up the prod data folder before and restore it after. Android -- capture 5 images from a signed
+  release build on the `pixel34_updated` AVD (1080 x 2340) in Demo Mode, light theme (the source of the accepted
+  2026-09-08 set). Re-check each slot against `docs/store-assets/android/ASSET_SPEC.md` and the Windows slot list,
+  and update both where a screen changed. Claude captures both sets; no phone time for Harold.
+- AC: every image passes `play_listing_assets_test.dart` and the Windows size rules; no real address, subject or
+  `[DEV]` appears in any image; Harold uploads both sets (listing-only change, no new package).
+
+**F387. Review the iOS background slice design with N sprints of measurements (~60-90m, estimate unverified) Priority 50 -- NEW 2026-12-15 (F67c R-11; register q35 = a, Harold 2026-12-14)**
+- Phase: iOS background scanning
+- Platform: iPhone and iPad only (ADR-0050 Exception 1). Windows and Android are not affected.
+- Why: q35 = a, *"to be measured and we may decide later after measure for a couple of sprints"*. F67c (Sprint 88)
+  ships one BGAppRefreshTask, one account per run by turns, a 25-second time limit, and a second time-limit stop
+  in a row passing the turn on. Those values are starting points, not measured ones.
+- Do: after at least two sprints of iPad (and, once available, iPhone) diagnostic logs, tabulate the `worker/ios`
+  lines: launches per day, completed scans, time-limit stops per account, failures, emails per completed scan, and
+  the real gap between runs against "Scan every". Then decide, with Harold: keep the design, change the time limit,
+  scan more than one account per run, or change the turn rule. Record the decision in ADR-0050.
+- Depends on: F67c (Sprint 88) shipped to TestFlight; the F67c AC-3 7-day table as the first data set.
+- AC: the table is in the card with its log dates; the decision is in ADR-0050 with Harold's answer quoted.
+
+**F388. A rule added from Review No Rule Items does not act on that email until the next scan (~120-240m, estimate unverified) Priority 20 -- NEW 2026-12-29 (Harold's Fold report; assigned to Sprint 89 by Harold)**
+- Phase: Bug fix (rule quick actions)
+- Platform: All. The screen is shared Dart code (ADR-0042). Android acts on mail; Windows DEV and Prod are configured
+  read-only, so there the fix shows the read-only preview; iPhone and iPad follow the account's saved scan mode.
+- Harold, 2026-12-29: *"background task is running every 5 or so minutes, adding rules (delete and safe-senders) as
+  expected, but is not deleting emails related to new delete rules when the rules are added. It appears to be delaying
+  deletion until the next background task runs."*
+- Evidence (Fold, 0.26.1, `validation-screenshots/sprint-88/diag_v0.26.1_2026-12-29.log`): at 07:53 five block rules
+  were added from Review No Rule Items (`F245/no-rule ... marked addressed: popupAction (blockRule entireDomain)`)
+  and two more rows were covered by them. No `F38/re-process` line follows. The next background scan, 07:56, logged
+  `deleted=7`. The same pattern repeats at 12:17, 14:03, 16:19 and 16:59 on 12-29 and at 14:08 and 18:48 on 12-28.
+  By contrast, a rule added from a scan's results screen on 12-28 07:43 was followed at 07:44 by
+  `F38/re-process acted on 1 of 1 (failed 0): delete=1`.
+- Defect (code, verified): `NoRuleReviewScreen` quick action (`lib/ui/screens/no_rule_review_screen.dart:659-736`)
+  saves the rule (`RuleQuickActionService.createBlockRule` / `addSafeSender`), marks the row addressed and reloads.
+  It never deletes, moves or files the email, and neither do the rows its sweep marks "covered". The results screen
+  does (`_reProcessAffectedEmails`, `results_display_screen.dart:2853`). What the user sees: the message
+  'Created rule to block entire domain "*.<domain>"' and the row leaves the list, which reads as "dealt with", while
+  the email stays in the mailbox for up to one background interval (10 minutes on the Fold; never, if background
+  scanning is off).
+- DECIDED, register q48 = a (Harold, 2026-12-29, "f388 a"): act at once on the email and the swept rows, per the
+  account's saved scan mode, using the results screen's re-process rules (read-only accounts get the preview text).
+  Not chosen: b (start an immediate background scan) and c (keep the delay, change the message).
+- Existing abstraction to check first: `_reProcessAffectedEmails` / `classifyForReProcess` and
+  `SettingsStore.getEffectiveScanMode` (CLAUDE.md IMP-5); the stored row has a provider id
+  (`item.email.providerIdentifierValue`) but no live scan result.
+- AC: on the Fold (configured to act), adding a block rule from Review No Rule Items deletes that email and the rows
+  it covers, and the screen message says what happened (counts); on Windows DEV it shows the read-only preview; the
+  diagnostic log records an `F38/re-process`-style outcome line; a widget test drives the screen's quick action, not a
+  test seam (CLAUDE.md IMP-2).
+
+**F389. phone-log-health.py flags a scan Android stopped for lost network as "never reached an outcome" (~20-40m, estimate unverified) Priority 46 -- NEW 2026-12-29 (Fold log pull; assigned to Sprint 89 by Harold)**
+- Phase: Tooling (Manual Validation evidence)
+- Platform: Android only (WorkManager stop reasons). The script is Windows-side tooling.
+- Evidence: the 2026-12-29 pull printed `FLAG: k***@aol.com has 1 scan(s) that started and never reached an outcome
+  (first: 12-27 16:55:14)`. The log shows the app handled it correctly: at 16:56:08
+  `worker/android stopped by WorkManager before it finished: reason=constraintConnectivity` and
+  `closed 1 in-progress scan row(s) as interrupted`.
+- Defect (code, verified): `scripts/phone-log-health.py:142-160` pairs each `start` only with an `outcome` line; a
+  WorkManager stop line does not close the open start, so it is counted as unfinished. A false FLAG on every pull that
+  spans a network drop trains the reader to ignore the FLAG lines.
+- Do: count `stopped by WorkManager ... reason=<r>` (followed by `closed N in-progress scan row(s) as interrupted`)
+  as an `interrupted` outcome, shown per reason in the summary line, and keep FLAG for a start with neither.
+- AC: the 12-27 log reports `interrupted=1 (constraintConnectivity)` and no "never reached" FLAG; a self-test case
+  with a start and no outcome or stop still FLAGs.
+
+**F390. App bar titles still truncate on a phone: Review No Rule Items ("Re...") and Select Account ("Select Acc...") (~45-90m, estimate unverified) Priority 40 -- NEW 2026-12-29 (Harold's Fold screenshots; assigned to Sprint 89 by Harold)**
+- Phase: Bug fix (UI layout)
+- Platform: All (shared Dart, ADR-0042). Seen on the Galaxy Z Fold cover screen, 0.26.1; the cause is still in
+  0.27.0 code.
+- Evidence: `validation-screenshots/sprint-88/Screenshot_20261229_233130.png` (Review No Rule Items, title "Re...",
+  7 action icons) and `Screenshot_20261229_233139.png` (Select Account, title "Select Acc...", 4 icons; each account
+  title also ends "A..." and repeats the address shown on the line below it).
+- Cause (code, verified): Sprint 88 q45 = a added the opt-in `AppBarWithExit.fitTitle` to 3 screens only
+  (`settings_screen.dart:660`, `rules_management_screen.dart:626`, `safe_senders_management_screen.dart:622`).
+  `no_rule_review_screen.dart:763` and `account_selection_screen.dart:986` and `:1038` use `AppBarWithExit`
+  without it. That is the same class, on screens the fix did not reach (CLAUDE.md "fixing an instance is not fixing
+  a class").
+- Do: list every `AppBarWithExit` and `AppBar` caller (12 files use `AppBarWithExit`), measure each title at phone
+  width (402 logical pixels) with its real action count, and fix every one that truncates: `fitTitle`, or move
+  actions to an overflow menu where scaling would make the title too small to read. Consider the account row title
+  (`account_selection_screen.dart:667`), which repeats the address.
+- AC: a widget test renders every screen with an app bar at 402 x 874 and asserts no title is ellipsized; checked on
+  the Fold screenshots after the build.
+
+**F391. Adopt the Decisions, Improvements and Requests method v2 (~240-420m, estimate unverified) Priority 30 -- NEW 2026-12-29 (Harold, "Minor function updates that need to be added to the backlog and target for next sprint"; assigned to Sprint 89)**
+- Phase: Process (sprint workflow)
+- Platform: N/A (process and tooling; applies to work on every platform)
+- Source: `D:\Data\Temp\Downloads\IMPLEMENT_DECISIONS_AND_IMPROVEMENTS.v2.md` (352 lines, read 2026-12-29). Copied
+  to `docs/process-kit/IMPLEMENT_DECISIONS_AND_IMPROVEMENTS.v2.md` on 2026-12-29.
+- Summary: today questions, decisions and improvements live in `docs/DECISION_REGISTER.md` (F362) with lettered
+  options for retrospective items (2026-11-07). The v2 method adds: Requests (`r<n>`, actions only Harold can take,
+  no options, Requested / Done / Verified), Assumptions shown as Y/N, fixed option-letter meanings (a-l), a
+  cause-and-prevention walk through 9 stages for every defect, value over 20 sprints, prepare-then-ask (30 min cap,
+  uncommitted), "Read as" echoes of replies, a resume display ("Blocks now" / "Blocks later"), end markers, a
+  status index and executable checks.
+- Do: one authoritative method document, pointed to from CLAUDE.md, `SPRINT_EXECUTION_WORKFLOW.md`,
+  `SPRINT_CHECKLIST.md`, the retrospective guide and the startup-check / sprint resume guide; templates and the
+  prompt's worked examples kept outside the live register; the section 10 checks as a script with tests.
+- DECIDED, register q49 (Harold, 2026-12-29): adopt the prompt AS WRITTEN with exceptions E2-E8 only:
+  E2 prompt letter meanings for new items only (old answers keep theirs); E3 value includes the F361 suite / CI
+  time; E4 "natural break" is the auto-advance window, prepare-then-ask clocked and uncommitted; E5 hook-suite
+  cases for the fenced display; E6 end markers and status index from q49 forward, no migration of old entries;
+  E7 checks in `scripts/` + `scripts/tests`, run at 5.2 and close-out; E8 owner via decision-class tag.
+  E1 NOT kept: from Sprint 89 ids restart each sprint (d1, i1, r1, keys S89-d1) in one register file per sprint, as
+  the prompt says; `docs/DECISION_REGISTER.md` stays as the history of q1-q50 and is linked from each new file.
+  CLAUDE.md's F362 text ("each counter runs across all sprints") is updated in the same task.
+  E9 kept (2026-12-30): the section 9 suggestions S1-S3 go to the Sprint 89 retrospective for review and
+  disposition; F391 does not evaluate them.
+- Depends on: none.
+- AC: the method document exists and every entry point links to it; a new item, a Request and an Assumption are
+  stored and displayed per the templates; the check script catches a missing index line, a duplicate key, a missing
+  end marker and each accepted reply form (fixtures); the hook suite passes with fenced-display cases; the section
+  10 demonstration list is run on a disposable example and its results recorded in the sprint plan.
+
+**F392. Adopt the Backlog Refinement process v2 (~180-360m, estimate unverified) Priority 32 -- NEW 2026-12-29 (same instruction as F391; assigned to Sprint 89)**
+- Phase: Process (Phase 8 refinement)
+- Platform: N/A (process and tooling)
+- Source: `D:\Data\Temp\Downloads\IMPLEMENT_BACKLOG_REFINEMENT.v2.md` (247 lines, read 2026-12-29); copied to
+  `docs/process-kit/IMPLEMENT_BACKLOG_REFINEMENT.v2.md` on 2026-12-29.
+- Summary: today refinement follows `docs/BACKLOG_REFINEMENT.md` "Backlog Presentation Format" and the
+  backlog-refinement skill (Candidates at a glance, ON HOLD list, Details, ON HOLD details). The v2 process adds: a
+  Reconciliation section with counts before any candidates, a Recommendation in numbered execution groups with an
+  estimate against last sprint, placement rules named on each moved item, an always-included group, carriers for
+  partly delivered cards, readiness states, premise checks for old evidence, nine fixed detail fields, a saved file
+  equal to the chat display, scope-reply parsing ("approve 1-4", pasted lines, Assumptions for missing items, delta
+  lines for late additions) and an executable display check.
+- Do: update the authoritative format section, the skill and the Phase 8.2 / 8.4 steps; add the check script and
+  tests; run the first refinement with it at the Sprint 89 Phase 8 refinement (F392 is Sprint 89 work, so the Sprint
+  88 refinement still uses the current format).
+- DECIDED, register q50 (Harold, 2026-12-29): adopt the prompt AS WRITTEN with exceptions E2-E10: E2
+  always-included group is security findings and dated deadlines (no dependency bot); E3 nine fields replace the
+  current card template, storage stays grouped by phase, no bulk rewrite of old cards; E4 platform values Windows /
+  Android / iPhone / iPad / All; E5 estimate anchors in `CODING_VELOCITY.md` from the task clock; E6 saved file
+  `SPRINT_<N>_REFINEMENT.md`; E7 most items "Issue: none", every open issue reconciled; E8 check in `scripts/`;
+  E9 uses F391 for Decisions; E10 additional recommendations to the retro.
+  E1 answered 2026-12-30: ONE refinement session per sprint, held after the store release images are built
+  (replaces Phase 8.2 pass 1 and 8.4 pass 2; the Reconciliation section takes over pass 1's completeness checks).
+  Update `SPRINT_EXECUTION_WORKFLOW.md` Phase 8, `SPRINT_CHECKLIST.md`, the backlog-refinement skill's "which pass"
+  section and CLAUDE.md's F170 lines in the same task.
+- Depends on: F391 (its Decisions and Requests format).
+- AC: a pass 2 display produced from the master plan passes the check script; the script catches each case in the
+  prompt's "prove the checks catch" list (fixtures); the saved file equals the chat display; the skill and
+  `BACKLOG_REFINEMENT.md` describe the same format with no copy of it elsewhere.
+
+**F393. iOS background scan with "Scan all emails" never finishes on a normal-size Inbox (~90-180m, estimate unverified) Priority 26 -- NEW 2026-12-30 (iPad 0.27.0 log; assigned to Sprint 89)**
+- Phase: iOS background scanning (F67c follow-on)
+- Platform: iPhone / iPad (platform exception under ADR-0042 / ADR-0050; Windows and Android have no 25 s limit)
+- Evidence: `validation-screenshots/sprint-88/ipad/MyEmailSpamFilter/diagnostics/diag_v0.27.0_2026-12-29.log` and
+  `_2026-12-30.log`: with Background Scan Range = "Scan all emails" (daysBack=0), 20 of 20 background launches
+  (2026-12-29 20:27 to 2026-12-30 01:12) stopped at the time limit. Each re-read the whole Inbox (213-229 emails,
+  21-33 s for the fetch alone; budget 25 s, `platform_capabilities.dart:181`), so no run carried progress to the
+  next. With 1 day (daysBack=1, backlog re-scan from a UID cursor) the 07:59 test run completed in 16.2 s.
+- User impact: background scanning on iOS does nothing, indefinitely, and the only sign is a "Not finished" row
+  per run in Scan History. Nothing tells the user that the range setting is the cause.
+- Options to decide (Class 1/2, at Sprint 89 planning): a) cap or default the iOS background range (e.g. 1 day)
+  with Settings text naming why; b) carry a resume cursor across time-limited runs so a full scan finishes over
+  several launches; c) Settings > Background warning when "Scan all emails" is on for an iOS account; d) a + c.
+- Signal fires on (for option c): an iOS account with background on and Background daysBack = 0; DEV data count
+  to be taken at planning.
+- Depends on: F387 (slice design review) may absorb option b.
+
+**F394. Settings icon does nothing on Select Account when no account is saved (~30-60m, estimate unverified) Priority 28 -- NEW 2026-12-30 (Sprint 88 5.1.9 rehearsal, Android emulator release build; assigned to Sprint 89)**
+- Phase: Bug fix (navigation)
+- Platform: All (shared Dart code: Windows, Android, iPhone / iPad)
+- Defect (code, verified): `account_selection_screen.dart:748-758` `_openSettings` pushes Settings only when
+  `_resolveAccountForScopedDestination()` returns an account; with no saved account it returns nothing and the tap
+  is a silent no-op. Seen on the emulator (0.27.0+27 release, 2026-12-30 11:00): the No Accounts Yet screen,
+  Settings icon tapped, screen unchanged, no message.
+- User impact: a new user cannot open Settings (privacy policy row, Help links, General options) until an account
+  exists, and nothing says why. App Review is NOT blocked: Settings opens from inside Demo Mode (account
+  `demo@example.com`) and its "Privacy policy" row opened the policy in Chrome (same rehearsal).
+- Options to decide at Sprint 89 planning: a) open Settings with only the General tab when no account exists;
+  b) show a message ("Add an account or try Demo Mode to open Settings"); c) hide the icon until an account exists.
+- Signal fires on: every install with 0 saved accounts (each fresh install; DEV Windows has 5 accounts, so 0 there).
+- Depends on: none.
 
 **F376. Prod start-up task clean-up can match the DEV background tasks (~45-75m, estimate unverified) Priority 40 -- NEW 2026-11-30 (found while reading Harold's Windows Prod 0.26.0 screenshot)**
 - Phase: Bug fix (Windows background scanning)

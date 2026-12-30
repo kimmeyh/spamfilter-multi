@@ -42,9 +42,9 @@ stores.
 
 ## Short description (80 character limit)
 
-> Filter spam in Gmail and AOL with rules you control. Runs entirely offline.
+> Filter spam in Gmail, AOL, Yahoo, iCloud and IMAP mail with rules you control.
 
-**Character count: 75** (measured with the exact text above; `test/policy/
+**Character count: 78** (measured with the exact text above; `test/policy/
 play_listing_assets_test.dart` re-measures this mechanically against the parsed section
 below, not this prose restatement).
 
@@ -67,6 +67,18 @@ filtered out of the UI entirely and never appear.
 Lesson for the next listing edit: a store claim about what the app DOES must be traced to
 the code path a user reaches, not to a data structure that merely contains the capability.
 
+**UPDATED 2026-12-17 (Sprint 88, F386).** Yahoo, iCloud and Custom IMAP have since moved to
+phase 1, so the provider screen offers AOL, Gmail, Yahoo, iCloud and Custom IMAP on every
+platform (`platform_registry.dart` `getSupportedPlatforms()`, read 2026-12-16; the new
+`phone_01_choose_provider.png` shows them). Copy naming only Gmail and AOL under-claimed and
+contradicted that screenshot. The wording now matches the App Store copy
+(`docs/store-assets/ios/LISTING_COPY.md` "Connect Your Account"). Gmail offers two methods to
+every user (`account_setup_screen.dart:854-880`): an app password (IMAP), open to anyone, and
+Google Sign-In, open to invited testers only because the Google consent screen is in Testing
+mode and limited to 100 listed users (ADR-0029). "Offline" was dropped from the short
+description to fit Gmail in 80 characters; the full description still states that nothing
+is sent to any server.
+
 Traced to the actually-registered providers only (`mobile-app/lib/adapters/
 email_providers/platform_registry.dart` `_factories`: `aol`, `gmail`, `gmail-imap`,
 `yahoo`, `icloud`, `imap`, `demo`) -- Outlook is commented out and unimplemented
@@ -83,8 +95,10 @@ traffic is to the user's own provider.
 > analytics, and no advertising of any kind.
 >
 > Connect Your Account
-> Connect a Gmail account with Google Sign-In, or an AOL Mail account with an app
-> password. Manage your accounts in one place and scan them for spam.
+> Connect Gmail, AOL, Yahoo, iCloud or any other IMAP mail account with an app password
+> from your provider. Manage your accounts in one place and scan them for spam. Gmail can
+> also sign in through Google; that option is open to invited testers while Google's
+> review of the app is in progress.
 >
 > Customizable Rules
 > The built-in default rules work for most spam out of the box. Build your own rules to
@@ -130,7 +144,7 @@ traffic is to the user's own provider.
 > No Subscription
 > MyEmailSpamFilter is free, with no account, subscription, or in-app purchase required.
 
-**Character count: 2672** (measured with the exact text above, blockquote markers
+**Character count: 2815** (2672 before the 2026-12-17 provider edit, which adds 143; measured with the exact text above, blockquote markers
 stripped, paragraph line-wraps counted as single spaces the way Play's text field would
 join them; well under the 4000 limit -- deliberately, so Harold has headroom to add
 Google Play's own required disclosures such as the Families policy answer or the Data
@@ -207,8 +221,8 @@ deliberately differs, why.
 | Publisher | Kimmey Consulting LLC | Kimmey Consulting LLC (Play Console "Developer name (public)") | Same identity; punctuation is each console's own convention. |
 | Category | Productivity / Utilities & Tools | Productivity | Same substance -- Play's category taxonomy has no combined "Utilities & Tools" leaf; the closest single Play category is used. |
 | Privacy policy | https://myemailspamfilter.com/privacy | https://myemailspamfilter.com/legal/PRIVACY_POLICY.html | Deliberate difference: the Windows listing predates the GP-5 (Sprint 64) publication of the canonical `/legal/` path. The Windows Store entry is stale and should be updated to the canonical URL at the next Windows listing edit -- recorded here as a follow-up, not silently left inconsistent. |
-| Providers supported | "multiple email providers... including AOL Mail and Gmail" (short description names AOL/Gmail only; long description does not enumerate further) | Gmail and AOL | Agree. **This row previously claimed Play supported "Gmail, AOL, Yahoo, iCloud, and any IMAP account" and argued Play's copy was "more precise" than Windows'. That was backwards** -- the Windows copy naming only AOL and Gmail was the accurate one, and this comparison talked itself into the error by reasoning from the provider registry rather than the provider screen (see the CORRECTED note under Short description). Corrected 2026-09-08. |
-| Local/offline processing | "All processing happens locally on your device with no data sent to external servers"; "Works offline" | "rules that run entirely on your device"; "Offline" | Same claim. |
+| Providers supported | Gmail, AOL, Yahoo, iCloud and IMAP by app password; Google Sign-In for invited testers (`docs/STORE_LISTING_ASSETS.md`, updated 2026-12-17) | the same | Agree, and the same as the App Store copy. Updated 2026-12-17 (F386): all five providers are phase 1 on every platform. History: **This row previously claimed Play supported "Gmail, AOL, Yahoo, iCloud, and any IMAP account" and argued Play's copy was "more precise" than Windows'. That was backwards** -- the Windows copy naming only AOL and Gmail was the accurate one, and this comparison talked itself into the error by reasoning from the provider registry rather than the provider screen (see the CORRECTED note under Short description). Corrected 2026-09-08. |
+| Local/offline processing | "All processing happens locally on your device with no data sent to external servers"; "Works offline" | "rules that run entirely on your device"; "Nothing is sent to any server" (the short description's "Offline" was dropped 2026-12-17 to fit Gmail) | Same claim. |
 | Customizable rules | "define your own spam filtering rules using powerful regular expression patterns... Match against sender addresses, subject lines, and email content" | "match sender addresses, domains, or a phrase anywhere in the message body... Advanced users can write full regular expression patterns" | Same substance. Play's copy additionally names the plain-language Body Phrase assist (F186, shipped after the Windows copy was last written) -- an addition, not a contradiction. |
 | Safe sender whitelist | "adding trusted senders to your safe sender list... bypass all spam rules" | "trusted senders... bypassing every block rule" | Same claim. |
 | Background scanning | "automatic background scans... Configure scan frequency from every 5 minutes to once daily" | "Schedule automatic background scans... Set the frequency that fits how much mail you get" | Same capability. Play's copy omits the specific 5-minutes-to-daily range because Android's WorkManager delivers periodic work approximately rather than on an exact schedule (documented in F161, CHANGELOG 2026-08-18) -- stating an exact range Android cannot guarantee would itself be a false claim, so the wording is deliberately looser. This is the one place platform mechanics genuinely constrain the claim, not a caveat about a missing feature. |

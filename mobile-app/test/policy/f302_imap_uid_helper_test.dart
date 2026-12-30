@@ -62,6 +62,10 @@ const Map<String, Map<String, int>> _reviewed = {
   },
   // YAML integer field.
   'lib/core/models/rule_set.dart': {'int.tryParse(value)': 1},
+  // iOS time-limit streak count ("id|count" setting, F67c).
+  'lib/core/services/background_scan_ios_worker.dart': {
+    'int.tryParse(raw.substring(bar + 1))': 1,
+  },
   // Epoch millis in a deferral record.
   'lib/core/services/background_deferral_ingest.dart': {
     'int.tryParse(parts[0].trim())': 1,

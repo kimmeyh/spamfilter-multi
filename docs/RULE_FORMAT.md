@@ -142,7 +142,7 @@ All YAML exports enforce these invariants to maintain consistency:
 3. **De-duplication**: Duplicate patterns removed
 4. **Alphabetical Sorting**: Patterns sorted alphabetically within lists
 5. **Single Quotes**: Use single quotes to avoid backslash escaping issues
-6. **Timestamped Backups**: Create backup in `Archive/` before overwriting
+6. **Timestamped Backups**: `YamlService` file writes create a backup in `Archive/` before overwriting. The user's Export from the Import / Export screen saves through the system save dialog, which asks before replacing a file, and makes no backup copy (Sprint 88, F384)
 
 **Example**:
 ```yaml

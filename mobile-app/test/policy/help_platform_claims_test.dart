@@ -36,6 +36,7 @@ library;
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:my_email_spam_filter/core/storage/settings_store.dart';
 
 void main() {
   group('F167: Help content platform claims (ADR-0042)', () {
@@ -142,6 +143,24 @@ void main() {
       expect(review.contains('Skip'), isTrue, reason: 'the pop-up (F6)');
       expect(review.contains('the account the email belongs to'), isTrue,
           reason: 'MV-Q17: the pop-up names the account');
+    });
+
+    test(
+        'F386: Scan History Help states the retention default the code '
+        'uses', () {
+      // F114 (Sprint 47) raised the default from 7 to 90 days and the Help
+      // text kept "default 7 days" for 40 sprints; the F386 Store screenshot
+      // of Help showed it. The number is read from SettingsStore, so a
+      // future change to the default fails here until Help is updated.
+      // What this does NOT catch: a retention number in any other Help file.
+      final history =
+          File('assets/content/help/scan_history.md').readAsStringSync();
+      final days = SettingsStore.defaultScanHistoryRetentionDays;
+      expect(history.contains('default $days days'), isTrue,
+          reason: 'Help must state the real default ($days days)');
+      final stated = RegExp(r'default (\d+) days').allMatches(history);
+      expect(stated.map((m) => m.group(1)).toSet(), {'$days'},
+          reason: 'no other default may be stated');
     });
   });
 }

@@ -47,7 +47,6 @@ void main() {
       expect(windows.renewsGmailWithStoredRefreshToken, isFalse);
       expect(windows.reusesStoredGmailAccessToken, isTrue);
       expect(windows.canUpgradeGmailScopesInteractively, isTrue);
-      expect(windows.usesSystemFileSheet, isFalse);
       expect(windows.exportLocation, ExportLocation.documentsFolder);
       expect(windows.hasBatteryOptimizationSetting, isFalse);
       expect(windows.requestsNotificationPermissionAtRuntime, isFalse);
@@ -77,7 +76,6 @@ void main() {
       expect(android.renewsGmailWithStoredRefreshToken, isTrue);
       expect(android.reusesStoredGmailAccessToken, isFalse);
       expect(android.canUpgradeGmailScopesInteractively, isFalse);
-      expect(android.usesSystemFileSheet, isTrue);
       expect(android.exportLocation, ExportLocation.sharedStorageDocumentUri);
       expect(android.hasBatteryOptimizationSetting, isTrue);
       expect(android.requestsNotificationPermissionAtRuntime, isTrue);
@@ -105,7 +103,6 @@ void main() {
       expect(ios.renewsGmailWithStoredRefreshToken, isFalse);
       expect(ios.reusesStoredGmailAccessToken, isFalse);
       expect(ios.canUpgradeGmailScopesInteractively, isFalse);
-      expect(ios.usesSystemFileSheet, isTrue);
       expect(ios.exportLocation, ExportLocation.appDocumentsInFilesApp);
       expect(ios.hasBatteryOptimizationSetting, isFalse);
       expect(ios.requestsNotificationPermissionAtRuntime, isTrue);
@@ -128,6 +125,24 @@ void main() {
             reason: host.name);
       }
     });
+  });
+
+  // F67c T-3 (Sprint 88): the four iOS background exceptions, each host's
+  // answer. What this does NOT catch: a caller that ignores a getter and
+  // branches on the host itself (the worker and scheduler tests cover the
+  // callers this sprint adds).
+  group('F67c: iOS background exceptions on every host', () {
+    for (final host in HostPlatform.values) {
+      test(host.name, () {
+        final c = PlatformCapabilities(host);
+        final ios = host == HostPlatform.ios;
+        expect(c.backgroundScanUsesOneTaskForAllAccounts, ios);
+        expect(c.backgroundIntervalIsEarliestStart, ios);
+        expect(c.hasBackgroundRefreshSetting, ios);
+        expect(c.backgroundRunTimeLimit,
+            ios ? const Duration(seconds: 25) : isNull);
+      });
+    }
   });
 
   group('PlatformPolicy', () {

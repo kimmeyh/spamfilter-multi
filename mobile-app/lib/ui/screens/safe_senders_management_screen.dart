@@ -619,6 +619,7 @@ class _SafeSendersManagementScreenState
       child: Scaffold(
         appBar: AppBarWithExit(
           title: const Text('Manage Safe Senders'),
+          fitTitle: true,
           // F134 (Sprint 52): canonical order via the ONE shared builder. Help
           // was FIRST, ahead of the screen-specific actions; it is now LAST, and
           // Refresh / Export keep their existing relative order as `leading`.

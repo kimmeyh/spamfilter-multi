@@ -99,6 +99,16 @@ void main() {
     final stored =
         await tester.runAsync(() => SettingsStore().getCsvExportDirectory());
     expect(stored, isNull);
+    // The handler's setState follows the store write; under full-suite load it
+    // can land after the fixed 200 ms wait above (Sprint 88: failed once in
+    // the suite, passed alone). Wait for the rebuild, bounded to 2 s.
+    for (var i = 0;
+        i < 40 && find.byKey(const Key('export_folder_reset')).evaluate().isNotEmpty;
+        i++) {
+      await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 50)));
+      await tester.pump();
+    }
     expect(find.byKey(const Key('export_folder_reset')), findsNothing,
         reason: 'nothing to reset once the default applies');
 

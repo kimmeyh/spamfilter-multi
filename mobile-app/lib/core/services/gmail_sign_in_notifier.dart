@@ -26,13 +26,9 @@
 ///   existing [minInterval] check comes due one hour from now.
 ///
 /// ADR-0042: one code path for Windows, Android and iOS. Delivery goes through
-/// [ScanCompleteNotifier.postSignInNeeded] (Windows toast, Android channel);
-/// the only platform difference is inside that class and is chosen by
-/// `PlatformCapabilities`. iOS: `NotificationDelivery.iosAlert` is declared
-/// but NOT wired yet -- `ScanCompleteNotifier` has no Darwin settings, so on
-/// iOS `initialize` throws ArgumentError (flutter_local_notifications 22.3.2,
-/// `flutter_local_notifications_plugin.dart:143`) and `_deliver` logs it (not
-/// silent). Wiring is F67c (Sprint 82).
+/// [ScanCompleteNotifier.postSignInNeeded] (Windows toast, Android channel,
+/// iOS alert since F383, Sprint 88); the only platform difference is inside
+/// that class and is chosen by `PlatformCapabilities`.
 library;
 
 import 'package:flutter/foundation.dart' show visibleForTesting;

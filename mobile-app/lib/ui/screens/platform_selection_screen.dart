@@ -170,14 +170,17 @@ class _PlatformSelectionScreenState extends State<PlatformSelectionScreen> {
                           .map((p) => _buildPlatformCard(p))
                           .toList(),
 
-                      // Phase 2 platforms
-                      const SizedBox(height: 24),
-                      _buildPhaseHeader('Coming Soon', 2),
-                      const SizedBox(height: 12),
-                      ...platforms
-                          .where((p) => p.phase == 2)
-                          .map((p) => _buildPlatformCard(p))
-                          .toList(),
+                      // Phase 2 platforms. The header is drawn only when a
+                      // phase 2 provider exists (Sprint 88 q45: with none, an
+                      // empty "Coming Soon" header showed in the store images).
+                      if (platforms.any((p) => p.phase == 2)) ...[
+                        const SizedBox(height: 24),
+                        _buildPhaseHeader('Coming Soon', 2),
+                        const SizedBox(height: 12),
+                        ...platforms
+                            .where((p) => p.phase == 2)
+                            .map((p) => _buildPlatformCard(p)),
+                      ],
 
                       // Info section
                       const SizedBox(height: 32),
@@ -250,7 +253,9 @@ class _PlatformSelectionScreenState extends State<PlatformSelectionScreen> {
         ),
         title: Row(
           children: [
-            Text(platformInfo.displayName),
+            // Flexible: a long name at a phone width or a large system font
+            // size wraps instead of overflowing the row (Sprint 88 q45 test).
+            Flexible(child: Text(platformInfo.displayName)),
             if (isPhase2)
               Padding(
                 padding: const EdgeInsets.only(left: 8),

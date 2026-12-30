@@ -14,6 +14,7 @@ library;
 
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart' show visibleForTesting;
 
@@ -39,54 +40,79 @@ import '../widgets/standard_app_bar_actions.dart';
 import '../widgets/screen_version_line.dart'; // F229 (Sprint 73)
 import '../widgets/system_inset_wrapper.dart'; // F209 (Sprint 69)
 
-/// Sprint 74 MV (Harold Q5): save an exported YAML file.
+/// The plugin's save dialog: [FilePicker.saveFile] in production, a fake in
+/// tests (`FilePicker` is a final class of static methods since 11.0.0).
+typedef SaveFileDialog = Future<Uri?> Function({
+  required String fileName,
+  required Uint8List bytes,
+  String? dialogTitle,
+  String? initialDirectory,
+  DarwinOptions darwinOptions,
+  WindowsOptions windowsOptions,
+  LinuxOptions linuxOptions,
+});
+
+Future<Uri?> _pluginSaveFile({
+  required String fileName,
+  required Uint8List bytes,
+  String? dialogTitle,
+  String? initialDirectory,
+  DarwinOptions darwinOptions = const DarwinOptions(),
+  WindowsOptions windowsOptions = const WindowsOptions(),
+  LinuxOptions linuxOptions = const LinuxOptions(),
+}) =>
+    FilePicker.saveFile(
+      fileName: fileName,
+      bytes: bytes,
+      mimeType: 'application/yaml',
+      dialogTitle: dialogTitle,
+      initialDirectory: initialDirectory,
+      darwinOptions: darwinOptions,
+      windowsOptions: windowsOptions,
+      linuxOptions: linuxOptions,
+    );
+
+/// The YAML extensions the save dialog offers (Windows, macOS, Linux; the
+/// Android and iOS sheets take the typed name).
+const List<String> yamlSaveExtensions = ['yaml', 'yml'];
+
+/// Sprint 74 MV (Harold Q5) / Sprint 88 F384: save an exported YAML file.
 ///
-/// **ADR-0042 platform exception, declared.** The file_picker plugin (8.3.7,
-/// `file_picker_io.dart` `saveFile`) has two contracts. On Android and iOS it
-/// REQUIRES the file's bytes and writes the file itself through the system
-/// save dialog -- without them it throws "Bytes are required on Android & iOS
-/// when saving a file", which is what every Android YAML export did (Fold8,
-/// 0.16.0). On desktop it returns a path and writes nothing, so the app
-/// writes the file (with its timestamped backup). One conditional, because
-/// the plugin contract differs; the exported TEXT is identical on every
-/// platform ([YamlService.renderRules] / [YamlService.renderSafeSenders]).
+/// Since `file_picker` 12.0.0, `saveFile` REQUIRES the bytes on every platform
+/// and writes the file itself, returning its location as a [Uri]
+/// (`windows_file_picker` 2.2.0 `file_picker_windows.dart:293-296`). Before
+/// the upgrade (8.3.7) the desktop dialog returned a path and the app wrote
+/// the file with a timestamped `Archive/` backup of a replaced file; that
+/// backup is not possible now (the plugin replaces the file before the app
+/// sees the path) -- register q42. The Windows dialog still asks before
+/// replacing a file. ONE path on every platform; the exported TEXT is
+/// identical ([YamlService.renderRules] / [YamlService.renderSafeSenders]).
 ///
 /// [initialDirectory] (Sprint 75, Harold Q5): where the dialog opens -- the
 /// export folder, from [ExportDirectories.saveDialogStart] (a path on Windows,
 /// a document URI on Android). Null keeps the dialog's own last folder.
 ///
-/// Returns what the dialog returned (null = cancelled).
+/// Returns where the file was saved, for the status line (a file path for a
+/// `file:` URI, else the URI text), or null when the user cancelled.
 @visibleForTesting
 Future<String?> saveYamlExport({
-  required FilePicker picker,
-  required bool isMobile,
+  SaveFileDialog save = _pluginSaveFile,
   required String dialogTitle,
   required String fileName,
   required String yaml,
-  required Future<void> Function(String path) writeDesktopFile,
   String? initialDirectory,
 }) async {
-  if (isMobile) {
-    // The plugin writes these bytes; the app must NOT write afterwards (the
-    // returned value is not guaranteed to be a writable filesystem path).
-    return picker.saveFile(
-      dialogTitle: dialogTitle,
-      fileName: fileName,
-      initialDirectory: initialDirectory,
-      type: FileType.custom,
-      allowedExtensions: ['yaml', 'yml'],
-      bytes: utf8.encode(yaml),
-    );
-  }
-  final path = await picker.saveFile(
-    dialogTitle: dialogTitle,
+  final saved = await save(
     fileName: fileName,
+    bytes: utf8.encode(yaml),
+    dialogTitle: dialogTitle,
     initialDirectory: initialDirectory,
-    type: FileType.custom,
-    allowedExtensions: ['yaml', 'yml'],
+    darwinOptions: const DarwinOptions(saveExtensions: yamlSaveExtensions),
+    windowsOptions: const WindowsOptions(saveExtensions: yamlSaveExtensions),
+    linuxOptions: const LinuxOptions(saveExtensions: yamlSaveExtensions),
   );
-  if (path != null) await writeDesktopFile(path);
-  return path;
+  if (saved == null) return null;
+  return saved.isScheme('file') ? saved.toFilePath() : saved.toString();
 }
 
 /// F297 (Sprint 79, #488): commit an imported rules file -- replace the rules
@@ -621,25 +647,13 @@ class _YamlImportExportScreenState extends State<YamlImportExportScreen> {
       // Get app version for the export header
       final appVersion = await AppVersion.get();
 
-      // Let user pick save location
-      // F208: saveFile is deliberately LEFT as FileType.custom. The Android
-      // MIME failure is in the OPEN path, where the picker must resolve a
-      // filter against existing files; a save dialog takes a typed name and
-      // has nothing to match.
-      //
-      // Sprint 74 MV correction: the F208 note also said export was
-      // "verified working on the S24+". It could not have been -- the plugin
-      // was 8.3.7 then as now, and 8.3.7 throws on Android when no bytes are
-      // passed. Fixed in [saveYamlExport].
+      // Let user pick save location; the plugin writes the bytes on every
+      // platform (see [saveYamlExport]).
       final outputPath = await saveYamlExport(
-        picker: FilePicker.platform,
-        isMobile: PlatformCapabilities.current.usesSystemFileSheet,
         dialogTitle: 'Export Rules YAML',
         fileName: 'rules.yaml',
         initialDirectory: await ExportDirectories.saveDialogStart(),
         yaml: _yamlService.renderRules(ruleSet, appVersion: appVersion),
-        writeDesktopFile: (path) =>
-            _yamlService.exportRules(ruleSet, path, appVersion: appVersion),
       );
 
       if (outputPath == null) {
@@ -679,18 +693,12 @@ class _YamlImportExportScreenState extends State<YamlImportExportScreen> {
       // Get app version for the export header
       final appVersion = await AppVersion.get();
 
-      // Let user pick save location (see [saveYamlExport] for the platform
-      // difference).
+      // Let user pick save location (see [saveYamlExport]).
       final outputPath = await saveYamlExport(
-        picker: FilePicker.platform,
-        isMobile: PlatformCapabilities.current.usesSystemFileSheet,
         dialogTitle: 'Export Safe Senders YAML',
         fileName: 'rules_safe_senders.yaml',
         initialDirectory: await ExportDirectories.saveDialogStart(),
         yaml: _yamlService.renderSafeSenders(safeSenders, appVersion: appVersion),
-        writeDesktopFile: (path) =>
-            _yamlService.exportSafeSenders(safeSenders, path,
-                appVersion: appVersion),
       );
 
       if (outputPath == null) {
@@ -746,12 +754,16 @@ class _YamlImportExportScreenState extends State<YamlImportExportScreen> {
   /// Returns the chosen path, or null when the user cancelled or picked a file
   /// that is not YAML (the status message is shown here in that case).
   Future<String?> _pickYamlFile(String dialogTitle) async {
-    final result = await FilePicker.platform.pickFiles(
+    // F384 (13.x): pickFile is the single-file call. With the default
+    // AndroidOptions no SAF options are sent, so Android copies the file to
+    // the cache and returns a file path, as 8.3.7 did
+    // (android_file_picker 2.4.1 `file_picker_android.dart:119-122`).
+    final picked = await FilePicker.pickFile(
       dialogTitle: dialogTitle,
       type: FileType.any,
     );
 
-    if (result == null || result.files.isEmpty) {
+    if (picked == null) {
       // Say so. Before F208 the caller showed this; folding the picker into a
       // helper dropped it, leaving a tap on Import with no acknowledgement at
       // all. F203 in this same sprint is about exactly that -- an app that
@@ -761,7 +773,7 @@ class _YamlImportExportScreenState extends State<YamlImportExportScreen> {
       return null;
     }
 
-    final path = result.files.single.path;
+    final path = picked.path;
     if (path == null) {
       _showStatus('Could not read the selected file.', isError: true);
       return null;

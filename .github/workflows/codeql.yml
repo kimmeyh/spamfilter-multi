@@ -1,0 +1,56 @@
+# CodeQL advanced setup (Sprint 87 Phase 8, register q31 = a, Harold 2026-12-12).
+#
+# Scans PRs into develop, pushes to develop and develop weekly. It does NOT scan PRs into main:
+# a develop -> main PR carries only code develop already scanned. Default setup could not be
+# limited this way -- it scans PRs into the default branch AND every protected branch, and its only
+# settings are languages, query suite and threat models
+# (https://docs.github.com/en/code-security/concepts/code-scanning/setup-types).
+#
+# Mirrors the default setup it replaced (run 49057925939, 2026-12-13): languages actions, c-cpp,
+# javascript-typescript, python; build mode none for all four; default query suite;
+# github/codeql-action@v4.
+#
+# Pairs with two repository settings changed in the same step: default setup turned off (with it on,
+# GitHub blocks this workflow's uploads), and main moved out of the ruleset's code_scanning rule
+# (main keeps deletion and non-fast-forward in its own ruleset).
+name: CodeQL
+
+on:
+  push:
+    branches: [develop]
+  pull_request:
+    branches: [develop]
+  schedule:
+    - cron: '27 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    name: Analyze (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      security-events: write
+      contents: read
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [actions, c-cpp, javascript-typescript, python]
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v4
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+          # No `queries:` input: the default suite, as default setup used.
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v4
+        with:
+          category: '/language:${{ matrix.language }}'

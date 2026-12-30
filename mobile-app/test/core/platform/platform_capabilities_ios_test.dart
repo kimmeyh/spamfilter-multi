@@ -53,13 +53,18 @@ void main() {
     'reusesStoredGmailAccessToken': (c) => c.reusesStoredGmailAccessToken,
     'canUpgradeGmailScopesInteractively': (c) =>
         c.canUpgradeGmailScopesInteractively,
-    'usesSystemFileSheet': (c) => c.usesSystemFileSheet,
     'exportLocation': (c) => c.exportLocation,
     'hasBatteryOptimizationSetting': (c) => c.hasBatteryOptimizationSetting,
     'requestsNotificationPermissionAtRuntime': (c) =>
         c.requestsNotificationPermissionAtRuntime,
     'notificationDelivery': (c) => c.notificationDelivery,
     'pathSeparator': (c) => c.pathSeparator,
+    'backgroundScanUsesOneTaskForAllAccounts': (c) =>
+        c.backgroundScanUsesOneTaskForAllAccounts,
+    'backgroundRunTimeLimit': (c) => c.backgroundRunTimeLimit,
+    'backgroundIntervalIsEarliestStart': (c) =>
+        c.backgroundIntervalIsEarliestStart,
+    'hasBackgroundRefreshSetting': (c) => c.hasBackgroundRefreshSetting,
   };
 
   /// The ADR-0050 answer for each iOS member.
@@ -82,12 +87,16 @@ void main() {
     'renewsGmailWithStoredRefreshToken': false,
     'reusesStoredGmailAccessToken': false,
     'canUpgradeGmailScopesInteractively': false,
-    'usesSystemFileSheet': true,
     'exportLocation': ExportLocation.appDocumentsInFilesApp,
     'hasBatteryOptimizationSetting': false,
     'requestsNotificationPermissionAtRuntime': true,
     'notificationDelivery': NotificationDelivery.iosAlert,
     'pathSeparator': '/',
+    // F67c (Sprint 88): ADR-0050 Exception 1.
+    'backgroundScanUsesOneTaskForAllAccounts': true,
+    'backgroundRunTimeLimit': Duration(seconds: 25),
+    'backgroundIntervalIsEarliestStart': true,
+    'hasBackgroundRefreshSetting': true,
   };
 
   /// Enum values that mean "no answer for this host".

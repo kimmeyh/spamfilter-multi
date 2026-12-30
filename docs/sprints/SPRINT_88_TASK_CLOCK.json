@@ -1,0 +1,220 @@
+{
+  "agents": {},
+  "sprint": 88,
+  "tasks": {
+    "1": {
+      "finished": "2026-12-16T21:17:05",
+      "segments": [
+        {
+          "agent_id": null,
+          "by": "main",
+          "end": "2026-12-15T08:58:32",
+          "start": "2026-12-15T08:43:55"
+        }
+      ]
+    },
+    "2": {
+      "finished": null,
+      "segments": [
+        {
+          "agent_id": null,
+          "by": "main",
+          "end": "2026-12-16T21:17:21",
+          "start": "2026-12-15T08:58:36"
+        },
+        {
+          "agent_id": null,
+          "by": "main",
+          "end": "2026-12-29T18:21:07",
+          "start": "2026-12-29T18:18:36"
+        },
+        {
+          "agent_id": null,
+          "by": "main",
+          "end": "2026-12-29T20:14:53",
+          "start": "2026-12-29T20:14:33"
+        },
+        {
+          "agent_id": null,
+          "by": "main",
+          "end": "2026-12-29T20:36:27",
+          "start": "2026-12-29T20:22:13"
+        },
+        {
+          "agent_id": null,
+          "by": "main",
+          "end": "2026-12-30T00:37:31",
+          "start": "2026-12-30T00:37:05"
+        },
+        {
+          "agent_id": null,
+          "by": "main",
+          "end": "2026-12-30T10:06:30",
+          "start": "2026-12-30T09:26:42"
+        },
+        {
+          "agent_id": null,
+          "by": "main",
+          "end": "2026-12-30T11:18:49",
+          "start": "2026-12-30T10:21:49"
+        }
+      ]
+    },
+    "3": {
+      "finished": null,
+      "segments": [
+        {
+          "agent_id": null,
+          "by": "main",
+          "end": "2026-12-16T21:46:33",
+          "start": "2026-12-16T21:22:43"
+        },
+        {
+          "agent_id": null,
+          "by": "main",
+          "end": "2026-12-30T08:17:12",
+          "start": "2026-12-30T08:10:09"
+        },
+        {
+          "agent_id": null,
+          "by": "main",
+          "end": "2026-12-30T08:18:17",
+          "start": "2026-12-30T08:17:47"
+        },
+        {
+          "agent_id": null,
+          "by": "main",
+          "end": "2026-12-30T08:58:24",
+          "start": "2026-12-30T08:53:39"
+        }
+      ]
+    },
+    "4": {
+      "finished": "2026-12-30T11:21:02",
+      "segments": [
+        {
+          "agent_id": null,
+          "by": "main",
+          "end": "2026-12-16T22:20:26",
+          "start": "2026-12-16T21:46:50"
+        },
+        {
+          "agent_id": null,
+          "by": "main",
+          "end": "2026-12-16T23:07:16",
+          "start": "2026-12-16T22:33:41"
+        }
+      ]
+    },
+    "5": {
+      "finished": null,
+      "segments": [
+        {
+          "agent_id": null,
+          "by": "main",
+          "end": "2026-12-16T22:33:40",
+          "start": "2026-12-16T22:20:27"
+        },
+        {
+          "agent_id": null,
+          "by": "main",
+          "end": "2026-12-29T18:39:57",
+          "start": "2026-12-29T18:38:55"
+        },
+        {
+          "agent_id": null,
+          "by": "main",
+          "end": "2026-12-30T00:45:33",
+          "start": "2026-12-30T00:37:33"
+        },
+        {
+          "agent_id": null,
+          "by": "main",
+          "end": "2026-12-30T08:39:00",
+          "start": "2026-12-30T08:37:22"
+        }
+      ]
+    },
+    "6": {
+      "finished": null,
+      "segments": [
+        {
+          "agent_id": null,
+          "by": "main",
+          "end": "2026-12-26T22:50:10",
+          "start": "2026-12-16T23:25:31"
+        },
+        {
+          "agent_id": null,
+          "by": "main",
+          "end": "2026-12-27T00:30:42",
+          "start": "2026-12-26T23:11:13"
+        },
+        {
+          "agent_id": null,
+          "by": "main",
+          "end": "2026-12-27T00:31:31",
+          "start": "2026-12-27T00:31:15"
+        },
+        {
+          "agent_id": null,
+          "by": "main",
+          "end": "2026-12-27T01:28:19",
+          "start": "2026-12-27T01:27:39"
+        }
+      ]
+    },
+    "7": {
+      "finished": null,
+      "segments": [
+        {
+          "agent_id": null,
+          "by": "main",
+          "end": "2026-12-27T00:31:13",
+          "start": "2026-12-27T00:30:44"
+        },
+        {
+          "agent_id": null,
+          "by": "main",
+          "end": "2026-12-29T23:27:37",
+          "start": "2026-12-29T23:25:13"
+        },
+        {
+          "agent_id": null,
+          "by": "main",
+          "end": "2026-12-29T23:34:22",
+          "start": "2026-12-29T23:31:59"
+        },
+        {
+          "agent_id": null,
+          "by": "main",
+          "end": "2026-12-29T23:42:18",
+          "start": "2026-12-29T23:40:19"
+        },
+        {
+          "agent_id": null,
+          "by": "main",
+          "end": "2026-12-29T23:54:13",
+          "start": "2026-12-29T23:53:14"
+        },
+        {
+          "agent_id": null,
+          "by": "main",
+          "end": "2026-12-30T00:31:45",
+          "start": "2026-12-30T00:30:18"
+        }
+      ]
+    },
+    "8": {
+      "finished": "2026-12-16T23:23:26",
+      "segments": [
+        {
+          "agent_id": null,
+          "by": "main",
+          "end": "2026-12-16T23:23:26",
+          "start": "2026-12-16T23:07:17"
+        }
+      ]
+    }
+  }
+}

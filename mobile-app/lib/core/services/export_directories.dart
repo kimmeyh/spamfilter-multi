@@ -126,8 +126,9 @@ class ExportDirectories {
   /// uses ([resolve]: Settings > General folder, else the platform default).
   ///
   /// Windows takes a filesystem path. Android's system save dialog takes a
-  /// DOCUMENT URI (file_picker 8.3.7 passes `initialDirectory` through
-  /// `Uri.parse` into `DocumentsContract.EXTRA_INITIAL_URI`), so the path is
+  /// DOCUMENT URI (file_picker 13.6.3 / android_file_picker 2.4.1 passes
+  /// `initialDirectory` through `toUri()` into
+  /// `DocumentsContract.EXTRA_INITIAL_URI`, `FileUtils.kt:376-378`), so the path is
   /// converted by [androidDocumentUri]. Null -- the dialog's own last folder,
   /// today's behavior -- when there is nothing usable. Never throws: where the
   /// dialog opens must never be the reason an export fails. The hint is the

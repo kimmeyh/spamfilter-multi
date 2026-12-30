@@ -4,6 +4,144 @@ Copilot review - see 0Claudedev_prompts.txt
 ---------------------------------------------------------------------------------------------------------
 Sprint 87 improvements
 
+  i7. Every fix task added after 5.1.2 is named in the own-diff check, checked at close-out
+b
+  i8. Run the Python script tests in the local 5.2 suite
+e
+  i9. A fix on a live-mode-only path names it and tests that path
+a
+  i10. Run the comment-analyzer agent on changed code at 5.1.2
+c
+  i11. The task clock stops during waits and starts for work done beside another task
+a
+  i12. Each Manual Validation step names the code it reaches, on its platform
+a
+  q30. Claude's Category 13 and 14 candidates
+a
+
+  i7. Every fix task added after 5.1.2 is named in the own-diff check, checked at close-out
+  - What it is: a close-out check (verify-closeout-complete.py) that every task card with **Added after 5.1.2**: yes is named in the plan's Own-diff check line with
+    its result.
+  - Source: 7.7.1 class "a failure the user does not see" (SF M1); Claude team Category 9.
+  - What it prevents and/or catches: a fix added during Manual Validation that skips the 5.1.2 questions.
+    - Last sprint's i3 rule was in force, but the own-diff line names only Task 14. Tasks 15, 16 and 17 changed app code and were never checked.
+    - In Task 16, a failed platform write reached only the log (SF M1).
+    - Task 17 left a live-mode sibling (H1, found by all three reviewers).
+  - Prevention or control: control (blocks close-out). The card field is a prevention prompt at the card.
+  - Extends: Sprint 86 i3 and the close-out card checks (3d-2, 3d-3).
+  - Long-term value: late fixes get the same questions as planned work.
+  - Evidence: i3 was skipped for 3 of 4 eligible tasks in its first sprint. Those two findings cost about 45 minutes of fixes in Phase 7.
+  - Effort: about 60-90 min, 2 code files plus 2 hook cases. Test time added: hook suite about +1-2 s (estimated). CI +0.
+  - Options:
+    - a. (Recommendation) Build it now. Pro: enforced from Sprint 88. Con: one more check and one more field.
+    - b. Backlog card for Sprint 88. Pro: no Phase 7 code. Con: Sprint 88's MV fixes are not checked.
+    - c. Checklist line only (10 min). Pro: cheap. Con: the same kind of rule that was just skipped.
+    - e. Skip for this sprint, track. f. Skip.
+
+  i8. Run the Python script tests in the local 5.2 suite
+  - What it is: Phase 5.2 runs python -I -m pytest scripts/tests -q beside flutter test, in the checklist, the workflow and /full-test.
+  - Source: Claude team Categories 2 and 9.
+  - What it prevents and/or catches: a red script test that nobody sees until 7.7.1.
+    - Task 4 turned the AAB self-test test red. It stayed red through 5.2 and Manual Validation.
+    - CI runs these tests (ci.yml:58), but its first run is only at the improvement review.
+  - Prevention or control: control (four phases earlier).
+  - Extends: the 5.2 "Full test suite passing" line and /full-test.
+  - Long-term value: script changes are tested in the same phase as app code.
+  - Evidence: 1 instance (2 tests); about 20 min of diagnosis in Phase 7.
+  - Effort: about 15 min, 3 docs. Test time added: local +75 s per run (measured today: 71.5 s and 74.9 s). CI +0.
+  - Options:
+    - a. (Recommendation) Run it at every 5.2. Pro: catches the regression at 5.2. Con: +75 s per run.
+    - c. Run it only when the sprint changed scripts. Pro: +0 in most sprints. Con: needs judgment, and a helper change can break a script test without touching
+      scripts/.
+    - e. Track. f. Skip.
+
+  i9. A fix on a live-mode-only path names it and tests that path
+  - What it is: the card template gains Scan-mode reach: <read-only | live only | both>.
+    - A "live only" path needs a test that drives it, because Manual Validation on the read-only Windows accounts cannot reach it.
+    - When the sibling walk finds a site and leaves it unchanged, the card gives the reason with the file:line of the condition that makes it safe.
+  - Source: 7.7.1 sibling class (CR H-1 = SF H1 = Copilot 1); Claude team Categories 1, 2 and 10.
+  - What it prevents and/or catches:
+    - In Task 17, the grep found the "Re-processed" SnackBar but dismissed it as "one per run". In live mode it fires once per action.
+    - The tests ran the helper alone.
+    - Your re-check used read-only accounts, so it passed.
+    - The Android closed test, the only build that acts on mail, would have shipped the bug.
+  - Prevention or control: prevention.
+  - Extends: CLAUDE.md Sprint 72 IMP-1 and the Sprint 73 rule on fixing a class.
+  - Long-term value: the read-only/live split that Manual Validation cannot cover is named on each card that touches it.
+  - Evidence: the sibling class has recurred in Sprints 73, 75, 86 and 87. This instance cost one extra fix round.
+  - Effort: about 15 min, 1-2 docs. Test time added: +0.
+  - Options:
+    - a. (Recommendation) Add both template lines now. Pro: prevention, cheap. Con: no mechanical check.
+    - c. Add only the sibling-reason line. Pro: smaller. Con: the read-only gap stays unnamed.
+    - e. Track. f. Skip.
+
+  i10. Run the comment-analyzer agent on changed code at 5.1.2
+  - What it is: 5.1.2 class 3 runs pr-review-toolkit:comment-analyzer on the changed code files, and its findings are fixed before Manual Validation.
+  - Source: 7.7.1 class "docs or comments that state what the code does not do"; Claude team Category 8.
+  - What it prevents and/or catches: five statements that reached 7.7.1 this sprint:
+    - "Nothing is lost"
+    - "every color"
+    - "the app's compileSdk"
+    - "exact names as listed there"
+    - the version rows still at +25
+  - Prevention or control: control, one phase earlier.
+  - Extends: 5.1.2 class 3 and Sprint 86 i4.
+  - Long-term value: comment rot is caught before Manual Validation.
+  - Evidence: recurred in Sprints 84, 85, 86 (6 findings) and 87 (5).
+  - Effort: about 10 min, 2 docs, plus about 5-10 min of agent time per sprint. Test time added: +0.
+  - Options:
+    - a. (Recommendation) Add it at 5.1.2. Pro: comments get an independent read before Manual Validation. Con: agent time, and some noise.
+    - c. Add it at 7.7.1 as a third reviewer. Pro: one review pass. Con: the findings still land in Phase 7.
+    - e. Track. f. Skip.
+
+  i11. The task clock stops during waits and starts for work done beside another task
+  - What it is:
+    - task-clock.py finish prints a [WARN] when the open segment is longer than 6 hours.
+    - Workflow 3.2.2.3 says: run finish when a task starts waiting on you or a vendor, and start the task whose work you are doing, even while another task is open.
+  - Source: Claude team Category 3.
+  - What it prevents and/or catches: effort numbers that cannot be used.
+    - Task 13 recorded 1 min.
+    - Task 12 recorded 131 min across 10 days.
+    - Tasks 3 and 4 recorded 1004 and 929 min with an overnight idle span.
+  - Prevention or control: both.
+  - Extends: the F363 task clock and Sprint 86 i6.
+  - Long-term value: estimates are fed by true numbers.
+  - Evidence: 4 of 19 tasks this sprint have unusable numbers.
+  - Effort: about 30 min, 2 code files plus 1 doc. Test time added: about +1 s (estimated).
+  - Options:
+    - a. (Recommendation) The warning and the rule now. Pro: catches the large errors at finish. Con: a small hook change in Phase 7.
+    - c. The rule only (10 min). Pro: no code. Con: nothing catches a miss.
+    - e. Track. f. Skip.
+
+  i12. Each Manual Validation step names the code it reaches, on its platform
+  - What it is: each MV step, including one marked "not rehearsable", carries Reaches: <file:line> on <platform>. A step with no code on that platform is removed or
+    rewritten before handover.
+  - Source: Claude team Category 4.
+  - What it prevents and/or catches: MV-4 step 8 asked for a notification prompt on the iPad. The iPhone build has no notification code, so the step could not pass.
+    It was never traced because it was marked "not rehearsable".
+  - Prevention or control: prevention.
+  - Extends: CLAUDE.md Sprint 75 IMP-5 and Sprint 77 IMP-1.
+  - Long-term value: device-only steps, the costliest to repeat, get traced like the rest.
+  - Evidence: recurred in Sprints 75, 77 and 87.
+  - Effort: about 10 min, 2 docs. Test time added: +0.
+  - Options:
+    - a. (Recommendation) Add the field now. Pro: prevention, cheap. Con: no mechanical check.
+    - b. The field now, plus a backlog check in the F193 evidence gate (about 45 min, about +1 s, estimated). Pro: enforced. Con: more work.
+    - e. Track. f. Skip.
+
+  q30. Claude's Category 13 and 14 candidates
+  - What it decides: whether these five items, seen this sprint and not on the backlog, become backlog cards. You answered "none" for Categories 13 and 14, so I am
+    asking rather than adding them. iOS background scanning is already card F67c, so it is not listed.
+    a. The Settings text for "Pin Google OAuth certificates" mentions only Android (seen on the iPad).
+    b. The default Gmail folder list includes "Unwanted". A new Gmail account does not have that folder, so the first scan shows "Folder not found: Unwanted".
+    c. iOS notifications: the iPhone build has no notification code.
+    d. Replace file_picker on iOS: it forces the camera and photo library purpose strings (q22).
+    e. Xcode 27 SDK before April 2027. UNVERIFIED: this comes from Apple's yearly pattern. Apple's "Upcoming requirements" page would confirm it.
+  - Options:
+    - a. (Recommendation) Add all five (about 20 min). Pro: nothing seen is lost. Con: five more cards to rank.
+    - b. Add only the ones you name, for example "q30. b 1 3". Pro: a shorter backlog. Con: the others are dropped.
+    - f. Add none.
+
 Manual Validation complete
 Sprint 88 Review/Retrospective - Combined Product Owner, Scrum Master and Lead Developer feedback
 - Effective while as Efficient as Reasonably Possible

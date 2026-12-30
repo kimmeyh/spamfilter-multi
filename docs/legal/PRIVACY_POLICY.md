@@ -1,15 +1,17 @@
 # MyEmailSpamFilter Privacy Policy
 
-**Effective date**: August 28, 2026
+**Effective date**: December 26, 2026
 **Canonical URL**: https://myemailspamfilter.com/legal/PRIVACY_POLICY.html
-**Applies to**: the MyEmailSpamFilter application on all platforms (Windows, Android).
+**Applies to**: the MyEmailSpamFilter application on all platforms (Windows, Android, iPhone
+and iPad).
 
 ## The short version
 
 MyEmailSpamFilter runs entirely on your device. We do not operate any server. We do not
 collect, transmit, receive, sell, or share any of your data. Your email is accessed only by
 the app running on your own device, using credentials you provide, solely to filter spam
-according to rules you control. Uninstalling the app removes everything.
+according to rules you control. Removing your accounts in the app, then uninstalling it,
+removes everything.
 
 ## Who we are
 
@@ -23,7 +25,11 @@ messages against spam-filtering rules that live on your device:
 
 - **Gmail accounts** connect through Google sign-in (OAuth). The app requests Gmail
   permissions solely to read message headers and content for rule evaluation and to move or
-  delete messages according to your rules.
+  delete messages according to your rules. Sign-in uses Google's sign-in software, which is
+  built into the app and exchanges sign-in information with Google under the
+  [Google Privacy Policy](https://policies.google.com/privacy). The App Store privacy label
+  lists the data types that Google's sign-in software declares. The developer receives none
+  of this information.
 - **Other providers (for example AOL)** connect over IMAP using an app password you supply.
 
 Message evaluation is header-first: most messages are evaluated from their headers (sender,
@@ -35,7 +41,9 @@ and is discarded after evaluation.
 Everything the app stores lives ONLY on your device:
 
 - **Credentials** (OAuth tokens, app passwords): stored in your operating system's protected
-  credential storage.
+  credential storage (Windows: Data Protection API; Android: encrypted with a key held in the
+  Android Keystore; iPhone and iPad: the iOS keychain, readable only on this device after it
+  is first unlocked).
 - **Your filtering rules and safe-sender lists**: stored in a local database, fully under
   your control.
 - **Scan results and history**: stored in a local database. This includes, per evaluated
@@ -66,7 +74,9 @@ provider (Google, or your IMAP provider) to read and act on your mailbox at your
 
 - **Remove an account in the app**: deletes that account's credentials, scan history, and
   settings from your device.
-- **Uninstall the app**: your operating system removes all app data.
+- **Uninstall the app**: your operating system removes the app's data. On iPhone and iPad,
+  iOS can keep keychain entries after an app is deleted, so remove your accounts in the app
+  first; that deletes their credentials from the keychain.
 
 Because no data ever leaves your device, there is nothing for us to delete on any server.
 

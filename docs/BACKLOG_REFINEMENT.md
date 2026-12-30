@@ -52,14 +52,18 @@ Runs immediately after the sprint PR merges to `develop`, in parallel with Harol
 - **Purpose**: confirm every sprint-close step was actually captured and completed -- cards closed,
   docs triad present, master plan rolled, status file current, shipped items pruned from candidates.
 - **Output**: corrections and gap-fills, so the backlog reflects reality.
+- **Ends by showing the slate** (register q32 = b, Harold 2026-12-13): Claude's recommendation for the next sprint
+  first, then the full presentation in the "Backlog Presentation Format" below (all items). Harold reads it while
+  the store releases run.
 - **Does NOT select scope.** Selecting the next sprint's scope here is premature: the Store release
   has not happened, and close-out gaps may still be open.
 
 #### Pass 2 -- Scope Selection (Phase 8.4)
 
-Runs once the Store submission is in process.
+Runs once the store submissions are in process.
 
-- **Purpose**: present the candidate slate and capture the Product Owner's selection.
+- **Purpose**: capture the Product Owner's selection from the slate shown at the end of pass 1. The slate is not
+  presented again unless Harold asks; new or changed items since pass 1 are named in one short list.
 - **Output**: the selected scope, feeding Phase 3 planning.
 - **This is the ONLY pass that selects scope.**
 
@@ -466,7 +470,10 @@ the items listed in the first part."* This replaces the F293 limit of 20.
   order, split only between cards, and each message starts with `Part <n> of <m>: <first id> to <last id>`. Nothing
   is summarized or left out.
 - **The generated presentation is committed (register q5 = 1)** as `docs/sprints/SPRINT_<N>_BACKLOG_SLATE.md`, the
-  record of what pass 2 showed. The master plan stays the source; the file is not edited after the selection.
+  record of what pass 1 showed. The master plan stays the source; the file is not edited after the selection.
+- **Recommendation first (register q32 = b, Harold 2026-12-13)**: the message that opens the presentation starts with
+  `## Recommendation for Sprint <N>`: the recommended ids, the total estimate, and one line of reason per id. Then
+  the index lists and the details follow, unchanged. The recommendation is also the first section of the slate file.
 
 **Summary Index (REQUIRED at the top of every presentation -- Harold, Sprint 50)**: before the detailed cards, list the header line only (no bullets) of every open active item, in presentation order, then every HOLD item, so the Product Owner can scan the slate at a glance:
 
@@ -633,6 +640,7 @@ Request refinement if:
 **Status**: Active
 
 **Updates**:
+- 1.8 (2026-12-13): The slate is shown at the end of pass 1 with the recommendation first; pass 2 is selection only; the all-items rule (1.6) is kept -- Harold, register q32 = b
 - 1.7 (2026-11-23): A presentation too long for one message is split across consecutive messages (index first, details split between cards, "Part n of m"); the generated slate is committed as `SPRINT_<N>_BACKLOG_SLATE.md` -- Harold, register q3 = 2 and q5 = 1
 - 1.6 (2026-11-23): The presentation shows ALL open items, not the next 20: every active item in priority order, then every HOLD item; details for every item in both lists, in the same order (`## Details`, then `## ON HOLD Details`) -- Harold, for this and all future sprints
 - 1.5 (2026-10-13): The presentation shows the NEXT 20 active candidates in one priority order, index and details in the same order, no phase-group headers; HOLD items in the index only; the master plan's storage stays grouped by phase (F293, Harold; Sprint 79 Q5 = 1)

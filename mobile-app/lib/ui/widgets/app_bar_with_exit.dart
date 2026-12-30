@@ -17,6 +17,13 @@ class AppBarWithExit extends StatelessWidget implements PreferredSizeWidget {
   final IconThemeData? iconTheme;
   final double? elevation;
 
+  /// Scale a short fixed title down to fit beside the actions, instead of
+  /// cutting it with an ellipsis ("Settin..."). Sprint 88 q45: phone-width
+  /// store screenshots showed "Settin..." and "Manage Rul...". Use only for a
+  /// fixed title (a Text); a search field or a long dynamic title keeps the
+  /// default ellipsis. The same on every platform: a wide window never scales.
+  final bool fitTitle;
+
   const AppBarWithExit({
     super.key,
     this.title,
@@ -27,6 +34,7 @@ class AppBarWithExit extends StatelessWidget implements PreferredSizeWidget {
     this.backgroundColor,
     this.iconTheme,
     this.elevation,
+    this.fitTitle = false,
   });
 
   @override
@@ -43,7 +51,13 @@ class AppBarWithExit extends StatelessWidget implements PreferredSizeWidget {
     ];
 
     return AppBar(
-      title: title,
+      title: fitTitle && title != null
+          ? FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerStart,
+              child: title,
+            )
+          : title,
       actions: allActions,
       leading: leading,
       automaticallyImplyLeading: automaticallyImplyLeading,
