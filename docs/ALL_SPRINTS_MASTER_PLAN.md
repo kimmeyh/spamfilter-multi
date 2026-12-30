@@ -189,7 +189,7 @@ Historical sprint information lives in individual documents in `docs/sprints/` a
 
 ## Next Sprint Candidates
 
-**Sprint 89 -- assigned so far (Harold, 2026-12-29, "add any issues found to the backlog and assign to next sprint")**: F388 (decided q48 = a), F389, F390 (found on the Fold 0.26.1 logs and screenshots pulled 2026-12-29), F391 and F392 (process updates from Harold's v2 prompts; exceptions decided as q49 and q50), F385 (Xcode 27 SDK, confirmed by Apple's ITMS-90725 warning on 27.0.1), F393 (iOS "Scan all emails" background runs never finish; iPad log 2026-12-30). Moved from Sprint 88 by Harold 2026-12-30: F386 AC-3 (Harold uploads the three store screenshot sets and listing text; Claude re-presents them at the Sprint 89 upload) and F366 (#609, the two Play Console screenshots; deadline 2027-02-01). The scope is still selected at Phase 8.4.
+**Sprint 89 -- assigned so far (Harold, 2026-12-29, "add any issues found to the backlog and assign to next sprint")**: F388 (decided q48 = a), F389, F390 (found on the Fold 0.26.1 logs and screenshots pulled 2026-12-29), F391 and F392 (process updates from Harold's v2 prompts; exceptions decided as q49 and q50), F385 (Xcode 27 SDK, confirmed by Apple's ITMS-90725 warning on 27.0.1), F393 (iOS "Scan all emails" background runs never finish; iPad log 2026-12-30), F394 (Settings icon does nothing with no saved account; 5.1.9 rehearsal 2026-12-30). Carry-in from the Sprint 88 5.1.5 sweep: add WinWright coverage for Settings > General privacy link, platform selection, YAML export, and the Rules / Safe Senders titles (no script covers them). Moved from Sprint 88 by Harold 2026-12-30: F386 AC-3 (Harold uploads the three store screenshot sets and listing text; Claude re-presents them at the Sprint 89 upload) and F366 (#609, the two Play Console screenshots; deadline 2027-02-01). The scope is still selected at Phase 8.4.
 
 **Sprint 87 scope -- COMPLETE 2026-12-12 (PR #590)**: version (#591), F365 (#592), F366 (#593), F373 (#594), F367 (#595), F371 (#596), F349 (#597), F372 (#598), F370 (#599), F369 (#600), F374 (#601), F67a (#509), F304 (#510), F67b (#523), plus Tasks 14-21 (no card: 5.1.2 fix, Manual Validation fixes, 7.7.1 fixes and answers q25-q29, retrospective improvements i7-i12, improvement-review fixes). Open: F366 re-read (deadline 2027-02-01), F370 q28 remainder. New from the sprint: F373 follow-ups F377-F379, F380-F385 (F375 and F376 were found at planning, 2026-11-30). Plan: `docs/sprints/SPRINT_87_PLAN.md`.
 
@@ -682,6 +682,21 @@ Source: `docs/research/R76-3_HEURISTICS_ML_GENAI_SPAM_IDENTIFICATION.md` (Issue 
 - Signal fires on (for option c): an iOS account with background on and Background daysBack = 0; DEV data count
   to be taken at planning.
 - Depends on: F387 (slice design review) may absorb option b.
+
+**F394. Settings icon does nothing on Select Account when no account is saved (~30-60m, estimate unverified) Priority 28 -- NEW 2026-12-30 (Sprint 88 5.1.9 rehearsal, Android emulator release build; assigned to Sprint 89)**
+- Phase: Bug fix (navigation)
+- Platform: All (shared Dart code: Windows, Android, iPhone / iPad)
+- Defect (code, verified): `account_selection_screen.dart:748-758` `_openSettings` pushes Settings only when
+  `_resolveAccountForScopedDestination()` returns an account; with no saved account it returns nothing and the tap
+  is a silent no-op. Seen on the emulator (0.27.0+27 release, 2026-12-30 11:00): the No Accounts Yet screen,
+  Settings icon tapped, screen unchanged, no message.
+- User impact: a new user cannot open Settings (privacy policy row, Help links, General options) until an account
+  exists, and nothing says why. App Review is NOT blocked: Settings opens from inside Demo Mode (account
+  `demo@example.com`) and its "Privacy policy" row opened the policy in Chrome (same rehearsal).
+- Options to decide at Sprint 89 planning: a) open Settings with only the General tab when no account exists;
+  b) show a message ("Add an account or try Demo Mode to open Settings"); c) hide the icon until an account exists.
+- Signal fires on: every install with 0 saved accounts (each fresh install; DEV Windows has 5 accounts, so 0 there).
+- Depends on: none.
 
 **F376. Prod start-up task clean-up can match the DEV background tasks (~45-75m, estimate unverified) Priority 40 -- NEW 2026-11-30 (found while reading Harold's Windows Prod 0.26.0 screenshot)**
 - Phase: Bug fix (Windows background scanning)

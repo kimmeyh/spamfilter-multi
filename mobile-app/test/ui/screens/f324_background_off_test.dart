@@ -167,15 +167,23 @@ void main() {
         await Future<void>.delayed(const Duration(milliseconds: 600));
       });
       await tester.pump();
-      await tester.runAsync(
-          () => Future<void>.delayed(const Duration(milliseconds: 600)));
-      await tester.pump();
-      // The row re-reads its data on real async time; give it two rounds.
-      for (var i = 0; i < 3; i++) {
+      // Sprint 88 5.2: wait for the END STATE (scheduled, line gone), not a
+      // fixed delay. The fixed 600 + 3 x 500 ms passed alone and failed once
+      // under full-suite load: the Turn on work finished late, so its
+      // SnackBar (account_selection_screen.dart:858) started its display
+      // timer after the last fake-time pump and was still pending at
+      // teardown. Same class as r76_4 (fixed wait under load).
+      final deadline = DateTime.now().add(const Duration(seconds: 15));
+      while (DateTime.now().isBefore(deadline) &&
+          (scheduler.calls.isEmpty || find.text(_offText).evaluate().isNotEmpty)) {
         await tester.runAsync(
-            () => Future<void>.delayed(const Duration(milliseconds: 500)));
-        await tester.pump(const Duration(milliseconds: 300));
+            () => Future<void>.delayed(const Duration(milliseconds: 100)));
+        await tester.pump(const Duration(milliseconds: 100));
       }
+      // Let the SnackBar's display time (4 s) run out in fake time so no
+      // timer outlives the widget tree.
+      await tester.pump(const Duration(seconds: 5));
+      await tester.pump(const Duration(seconds: 1));
 
       final saved = await tester
           .runAsync(() => SettingsStore().getAccountBackgroundEnabled(_icloud));

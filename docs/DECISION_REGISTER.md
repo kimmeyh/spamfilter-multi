@@ -21,7 +21,9 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### Open
 
-- (none, 2026-12-30)
+- q52. iOS "Scan every" is per account in Settings but one value for all accounts on iPhone and iPad (Sprint 88 5.1.2 F2)
+- q53. iOS background failures that reach only the diagnostic log (Sprint 88 5.1.2 F10)
+- q54. The open-a-link code is copied in 3 screens (Sprint 88 5.1.2 F13)
 
 ### Tracked (answered "e": checked against each sprint's findings at Phase 7.5)
 
@@ -320,6 +322,70 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 - **Recommendation**: 1.
 - **Answer (Harold, 2026-11-28)**: "q16. a". Read as the first option, 1: backlog card F370 added to
   `docs/ALL_SPRINTS_MASTER_PLAN.md`.
+
+### q52. iOS "Scan every" is per account in Settings but one value for all accounts on iPhone and iPad
+- **Asked**: 2026-12-30, at the Sprint 88 Manual Validation handover (5.1.2 F-PRECHECK finding F2). Class 2
+  (development decision: it changes what a saved setting means on one platform). **Status**: OPEN.
+- **What the user sees today**: Settings > Background shows "Scan every" for each account, on every platform. On
+  Windows and Android each account runs on its own interval. On iPhone and iPad there is one background task
+  (Info.plist allows one identifier). Its earliest start is the SMALLEST "Scan every" among the accounts with
+  background scanning on, and each run scans ONE account, the accounts taking turns.
+- **Evidence**: `background_scan_scheduler.dart:589-597` (one task, smallest interval);
+  `background_scan_ios_worker.dart` turns; ADR-0050 R-6a/R-6c. Example: AOL at 10 minutes and Gmail at 24 hours
+  -> the task asks for every 10 minutes and Gmail gets every second turn, so about every 20 minutes or more, not
+  daily. Today only the AOL account is on (q46 = b), so Harold's iPad is not affected yet.
+- **Options**:
+  - a. Declare it as an iOS exception and say so on screen: keep the behavior; add one line under "Scan every" on
+    iOS ("On iPhone and iPad, all accounts share the shortest interval"). Pro: small (1 code file plus Help); true
+    text. Con: the per-account control still reads as per-account; a 24-hour account is scanned far more often.
+  - b. Honor each account's interval in the worker: at each run, take the next account in turn whose own "Scan
+    every" has passed since its last completed scan; skip the others. Pro: same meaning as Windows and Android
+    (ADR-0042 parity). Con: about 2 code files plus tests; a run may scan nothing when no account is due.
+  - c. Show one app-wide "Scan every" on iOS only. Pro: the control matches the mechanism. Con: a UI difference
+    between platforms; more UI work and a settings migration.
+  - d. a now (one line of text this sprint), b as a Sprint 89 backlog card. Pro: true text today, parity next
+    sprint. Con: two changes to the same area.
+  - e. Backlog only (Sprint 89), no change now. Pro: no work this sprint. Con: the screen stays misleading for a
+    multi-account iPad user until then.
+- **Recommendation**: d.
+
+### q53. iOS background failures that reach only the diagnostic log
+- **Asked**: 2026-12-30, at the Sprint 88 Manual Validation handover (5.1.2 F-PRECHECK finding F10). Class 2 (adds a
+  user-facing status). **Status**: OPEN.
+- **What the user sees today**: nothing. The background switch stays on and no scan happens, or a scan fails, and
+  the only record is a diagnostic log line (which is off by default).
+- **Evidence**: three sites: `main.dart:381-392` (start-up task setup failed: no background runs at all until the
+  next app start); `background_scan_ios_worker.dart:255` (one account's scan failed, new in 5d9f2495);
+  `background_scan_ios_worker.dart:303` (the whole run failed). Windows and Android have the same gap for a failed
+  background run (Scan History shows only the runs that wrote a row).
+- **Options**:
+  - a. A "Last background run" line on Settings > Background, every platform: time and result ("Completed",
+    "Stopped by the time limit", "Failed: <reason>", "Not scheduled"). Pro: one place the user can check; parity.
+    Con: a new store value plus UI, about 3-4 code files.
+  - b. A notification on a failed run (iOS and Android; Windows toast). Pro: the user learns without looking. Con:
+    noisy if the failure repeats every run; needs a rate limit.
+  - c. Backlog card for Sprint 89 with option a. Pro: no new UI this late in Sprint 88. Con: the gap stays until
+    then.
+  - d. No change; the diagnostic log is enough. Pro: no work. Con: against the Sprint 81 retro rule ("where does
+    the USER learn of this?").
+- **Recommendation**: c.
+
+### q54. The open-a-link code is copied in 3 screens
+- **Asked**: 2026-12-30, at the Sprint 88 Manual Validation handover (5.1.2 F-PRECHECK finding F13). Class 2.
+  **Status**: OPEN. Asked because a shared helper is 4 code files (the size rule).
+- **What the user sees today**: nothing wrong; each copy works. The risk is drift: the copies already differ in
+  what they show when the browser cannot open.
+- **Evidence**: `help_screen.dart:488`, `settings_screen.dart:2584` (the new privacy link), and
+  `app_password_instructions.dart:181`, each calling `launchUrl(..., LaunchMode.externalApplication)` with its own
+  failure text. (`gmail_windows_oauth_handler.dart:152` is the sign-in flow and stays separate.) Existing
+  abstraction checked: none found.
+- **Options**:
+  - a. Add one helper now (`openExternalLink(context, url)`, shows the address on failure) and use it in the 3
+    screens: 4 code files, tests updated. Pro: one failure text everywhere. Con: touches 2 screens outside this
+    sprint's scope just before Manual Validation.
+  - b. Backlog card for Sprint 89. Pro: no late change. Con: copies stay one more sprint.
+  - c. No change; record "none exists" on the card. Pro: no work. Con: the next link adds a fourth copy.
+- **Recommendation**: b.
 
 ### q51. App Review sign-in: Demo Mode only, or a dedicated reviewer mail account
 - **Asked**: 2026-12-30 08:28 (Sprint 88 Phase 4, Task 5), after Harold asked: "there is no demo account address or

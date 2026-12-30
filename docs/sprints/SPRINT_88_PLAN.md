@@ -1195,6 +1195,10 @@ shared), so no hand-off brief was needed; sub-agents do not commit.
     its task ("ensure ok ... task cancelled"). New `SecureCredentialsStore.getSavedAccountsOrThrow`, used by the
     scheduler and the iOS worker, so the error reaches `_apply`'s catch (ok false, task kept) / the worker's
     "failed: <reason>". Test `test/unit/storage/saved_accounts_or_throw_test.dart` (3); mutation 2 of 2 KILLED.
+    Callers (IMP-1 grep): the strict read has 2 callers, both iOS only (`IosSchedulerAdapter._readEnabledAccounts`
+    `background_scan_scheduler.dart:634-639`, the iOS worker `_Env` `background_scan_ios_worker.dart:375`). The
+    Windows and Android adapters do not call it. The lenient `getSavedAccounts()` is unchanged for its 10 caller
+    files.
   - F4 MEDIUM fixed: Help > Background Scanning said each account has its own scheduled entry, Off removes that
     account's task, 15 minutes or less runs exactly on time, Test verifies the scheduler: false on iOS. Reworded
     to OS-scheduler-neutral text (ADR-0050:43); the Background App Refresh warning row named in the tab order.
@@ -1220,7 +1224,122 @@ shared), so no hand-off brief was needed; sub-agents do not commit.
   - F2 (per-account interval not honored on iOS; may be decision-class), F10 (three iOS failures reach only the
     log while the switch stays on; adds a Settings status line), F13 (open-link code copied in 3 files; a shared
     helper is 4 code files): questions at the Manual Validation handover (register q52-q54).
+- **5.1.5 WinWright sweep**: 2026-12-30 10:20, `run-winwright-tests.ps1` on the DEV build of 5d9f2495 (built
+  10:09): 3 scripts, 3 passed, 0 failed (test_f124_rule_labels, test_f320_no_rule_review, test_s75_new_controls;
+  test_f37 and the two test_f56 scripts excluded by the runner, as documented in its header); tray icon PASS; input
+  desktop unlocked; mouse steps skipped 0; DB drift none. An earlier run at bca86bf3 also passed 3 of 3 (test_f124 on
+  retry). Coverage gap: the sprint changed `settings_screen.dart` (privacy link, iOS warning row),
+  `platform_selection_screen.dart`, `yaml_import_export_screen.dart` (F384 export), `app_bar_with_exit.dart` and the
+  Rules / Safe Senders titles, and no script exercises them. Sprint 89 carry-in: "Add WinWright coverage for
+  Settings > General privacy link, platform selection, YAML export, and the Rules / Safe Senders titles".
+  sweep-head: 5d9f2495
+- **Targeted test run after the fixes (2026-12-30, before 5d9f2495 was committed)**: `flutter test` over 7 test
+  folders at once had 2 failures, `f266_unmatchable_pattern_test` ("DB v13: the REAL upgrade repairs ...") and
+  `notification_tap_handler_test` ("7.7.1 H-2: a failed raise ..."). Run alone, both files passed (38 tests). Cause
+  unknown: neither file is touched by this sprint's last commit; the run was not on an idle machine and was not the
+  repo runner. What would settle it: the same failure in the 5.2 runner on an idle machine. Retro item.
+- **5.2 full suite**: `run-full-suite.py` on an idle machine (emulator stopped, no build). Run 1 `s88-5.2-5d9f`
+  (11:03, 5 min): 3847 passed, 15 skipped, 1 failed, 0 load failures: `f324_background_off_test` "A Timer is still
+  pending even after the widget tree was disposed" (passed alone, 9 of 9). Cause: fixed waits (600 + 3 x 500 ms)
+  after Turn on; under load the work ended late and its SnackBar (`account_selection_screen.dart:858`) started its
+  4 s display timer after the last fake-time pump. Fixed: the test waits for the end state (scheduled, line gone, up
+  to 15 s real time), then runs fake time past the SnackBar. Mutation "Turn on does nothing" KILLED
+  (`scratchpad/mut_f324.json`). Same class as r76_4 earlier today (fixed wait under load): retro item, recurring
+  class. Run 2 `s88-5.2-f324fix` (4 min): RESULT exit=0, 3848 passed, 15 skipped, 0 failed, 0 load failures.
+- **5.1.6 runtime launch gate**: 2026-12-30 10:58, AndroidManifest.xml changed this sprint. Release APK built from
+  5d9f2495 by `build-with-secrets.py --build-type release` (10:46, 67.1 MB), installed on the `pixel34_updated`
+  emulator (`adb install -r`, Success; versionName 0.27.0, versionCode 27). `logcat -c`, launch, 10 s: pid 4989
+  alive (and still alive after the rehearsal); 0 `FATAL EXCEPTION`, 0 `E AndroidRuntime` lines. The workflow's grep
+  `FATAL EXCEPTION|AndroidRuntime: ` counted 5, all from the `monkey` launcher process (uid 2000, "VM exiting with
+  result code 0"), not the app: retro item (the pattern needs the E level or the app's pid).
+  - Emulator start, found on the way: `pixel34_updated` hung before adb saw it, 3 times (qemu stayed at about 180 MB;
+    the log ended after "Storing crashdata"), with host and with software GPU. A crash report from 2026-12-29 17:13
+    was still pending in `%TEMP%\AndroidEmulator\emu-crash-36.2.12.db`. With that folder renamed to `.bak` (not
+    deleted) and the window not minimized, the emulator booted in 30 s. The exact mechanism (a hidden prompt about
+    the pending report) was not observed: inference. Retro item, with the 12-29 "emulator lost system services".
+- **5.1.9 MV rehearsal**: 2026-12-30, 7 steps handed over (MV-1 to MV-7). 2 rehearsed on Harold's build (MV-1,
+  MV-2: WinWright on DEV 5d9f2495); 1 more rehearsed on the emulator release build of 5d9f2495 and not handed over
+  (Demo Mode 59 / 26); MV-4 rehearsed on the Android emulator as its closest case; 5 not rehearsable on device (MV-3
+  to MV-7: iPadOS, no iOS device for Claude), each naming its closest test. Guard tests and verdicts:
+  `background_scan_ios_worker_test` (2 new tests + order assertion) KILLED 3 of 3 (`scratchpad/mut_f1.json`);
+  `saved_accounts_or_throw_test` KILLED 2 of 2 (`scratchpad/mut_f3.json`); `f67c_time_limit_test` skip text KILLED
+  (`scratchpad/mut_f3.json` item 3); `scan_complete_notifier_ios_test` KILLED 2 of 2 (`scratchpad/mut_tap.json`);
+  `r76_4_scanner_capture_test` wait KILLED; `settings_background_refresh_warning_test` not mutated: a test-name and
+  constant-text change only.
+- **iOS upload 3 (27.0.3)**: dispatched 2026-12-30 at 16:02 UTC from 5d9f2495, run 52787135560 (`testflight=true`,
+  `build_number=27.0.3`), so the iPad Manual Validation steps run on the build that holds the 5.1.2 fixes. 27.0.2
+  (run 52761429897, from 8c5f5702) holds the tap fix but not F1, F3, F4, F11 or F12. Its TestFlight upload succeeded;
+  its "iOS Simulator screens" job failed ("Unable to find a device matching the provided destination specifier",
+  the simulator was gone when the build finished) and was re-run.
 
 ## Manual Validation (Phase 5.3) -- written at Phase 5
 
-- **Standing facts (Harold)**: none yet this sprint.
+- **Standing facts (Harold)**: iPad Background Scan Range is 1 day ("already told you it was set to one day",
+  2026-12-30); export compliance is done; App Review uses Demo Mode only (q51 = a); 27.0.1 is in TestFlight external
+  review ("waiting for Review", 2026-12-30).
+- **Builds**: Windows DEV 0.27.0 built from 5d9f2495 (running). iPad: TestFlight 27.0.3 (run 52787135560), installed
+  only AFTER MV-3. Android: rehearsed by Claude on the emulator release build of 5d9f2495; no phone step (0.27.0 is
+  not on the Play closed test until the release upload).
+- **Anti-starvation bound (q35 = a, named here as promised)**: on iOS, an account whose scan is stopped by the time
+  limit is retried first on the next run, once; a second stop in a row passes the turn to the next account.
+
+- **MV-1 (Windows) Privacy link**: in the DEV app, Select Account > pick any account > Settings (gear) > General tab
+  > scroll to "Privacy & Logging" > tap "Privacy policy" (subtitle "Opens myemailspamfilter.com in your browser").
+  Expect: your browser opens a page titled "MyEmailSpamFilter Privacy Policy".
+  Reaches: `settings_screen.dart:2584` (`launchUrl`, external browser) on Windows.
+  Rehearsed: 2026-12-30 between 10:20 and 10:58, WinWright `ww_invoke` on the row in DEV 5d9f2495; Chrome's window
+  title became "MyEmailSpamFilter Privacy Policy | spamfilter-multi - Google Chrome" (the tab is still open).
+  Precondition: an account exists (with none, the Settings icon does nothing: F394, Sprint 89): DEV has 5 accounts,
+  read from Select Account in the 5.1.5 sweep.
+- **MV-2 (Windows) Help text**: in Settings, tap Help (?). Expect: (a) under "Background Scanning", the "Scan every"
+  bullet ends "The operating system decides the exact moment a background scan runs, so treat the interval as a
+  target, not a promise. On iPhone and iPad, iOS runs background work when it chooses ..."; (b) under "General >
+  Privacy & Logging", a line starting 'The "Privacy policy" row opens the app's privacy policy'.
+  Reaches: `assets/content/help/background_scanning.md:8`, `assets/content/help/general_privacy_logging.md:7`,
+  shown by `help_screen.dart` on Windows.
+  Rehearsed: 2026-12-30, WinWright tree read in DEV 5d9f2495: both texts found as Text elements; screenshot
+  `C:\Users\kimme\AppData\Local\Temp\claude\b424cccfff3dbe28\02bde5dd-834b-413c-8fca-1d4562734c62\scratchpad\s88_mv_help_background.png`.
+- **MV-3 (iPad, current build, before installing 27.0.3) Day-2 log copy**: on 2026-12-31 after 20:17, connect the
+  iPad and copy the whole `MyEmailSpamFilter` folder (Files > On My iPad) to
+  `validation-screenshots\sprint-88\ipad\` as on 2026-12-30. Do not install 27.0.3 before this, so the 2-day table
+  (Task 2 AC-3) is one build. Expect: Claude reads it and fills the AC-3 table and AC-1 (a COMPLETED run launched by
+  iOS, not by Test).
+  Reaches: `background_scan_ios_worker.dart:156` (the R-8 `worker/ios` line) and `:307` on iPadOS.
+  Rehearsed: not rehearsable (no iOS device for Claude). Closest: the day-1 read of 2026-12-30 (20 launches, 0
+  completed) and `background_scan_ios_worker_test.dart` (18 pass; mutations 3 of 3 KILLED).
+- **MV-4 (iPad 27.0.3) Privacy link**: Settings (gear) > General > "Privacy & Logging" > "Privacy policy". Expect:
+  Safari opens the MyEmailSpamFilter Privacy Policy page.
+  Reaches: `settings_screen.dart:2584` on iPadOS.
+  Rehearsed: not on iPad. Closest: the same row on the Android emulator release build of 5d9f2495, from inside
+  Demo Mode, opened Chrome at `myemailspamfilter.com/legal/...` showing "Who we are" (screenshot
+  `C:\Users\kimme\AppData\Local\Temp\claude\b424cccfff3dbe28\02bde5dd-834b-413c-8fca-1d4562734c62\scratchpad\emu_privacy.png`);
+  `settings_privacy_link_test.dart` 4 pass (mutations 7 of 7 KILLED, Task 5).
+- **MV-5 (iPad 27.0.3) Test Background Scan, twice**: Settings > Background > (your AOL account) > "Test Background
+  Scan". Expect: the first run completes and a notification banner appears. Tap the button again within 5 minutes.
+  Expect: "Test scan did not run: the last scan of this account finished less than 5 minutes ago. Try again in N
+  minutes." (N is 1 to 5).
+  Reaches: `background_scan_core.dart:252-263` (reason text) shown by `settings_screen.dart:2007` on iPadOS.
+  Rehearsed: not on iPad. `f67c_time_limit_test.dart` "a spacing wait becomes a skip" asserts "Try again in 5
+  minutes." and no "no wait" (mutation KILLED). The first-run notification was seen on 27.0.1 at 07:59 (IMG_0065).
+  Precondition: no scan of this account in the 5 minutes before the first tap (else the first tap shows the skip
+  text); Scan Range 1 day (standing fact; with "Scan all emails" the run cannot finish in 25 s, F393).
+- **MV-6 (iPad 27.0.3) Tap from Notification Center**: right after MV-5's first run, swipe down from the top of the
+  screen to open Notification Center and tap the MyEmailSpamFilter scan notification. Expect: the app opens on
+  Review No Rule Items.
+  Reaches: `scan_complete_notifier.dart:170-176` (iOS registration) and `notification_tap_handler.dart:226`
+  (`popUntil` first route) on iPadOS.
+  Rehearsed: not on iPad. `scan_complete_notifier_ios_test.dart` with the plugin's real NO return (20 pass, mutations
+  2 of 2 KILLED); the defect it fixes was found in the iPad day-1 log.
+- **MV-7 (iPad 27.0.3) A notification from a run iOS started**: leave the app closed, Background on, for several
+  hours (overnight is best). Then open Notification Center. Expect: a MyEmailSpamFilter scan notification you did not
+  cause with Test; tap it: Review No Rule Items opens. Then copy the diagnostics folder as in MV-3 so Claude can
+  confirm the run was launched by iOS (F5/F6: until this is seen, the CHANGELOG and store text promising a
+  background notification are not proven, and the copy is narrowed before the App Store submission).
+  Reaches: `background_scan_ios_worker.dart:156,307` and `scan_complete_notifier.dart:420-434` on iPadOS.
+  Rehearsed: not rehearsable (iOS decides when it runs). Closest: the 07:59 test run posted its notification.
+- **Not handed over (rehearsed by Claude, nothing for Harold to do)**: Demo Mode review path on the Android emulator
+  release build of 5d9f2495: No Accounts Yet > "Try Demo Mode instead" > "Start Demo Scan (Testing)" > Processed 59,
+  Deleted (not processed) 26, Safe 21, No rule 12 (uiautomator read, 2026-12-30 about 11:01 emulator clock;
+  screenshot `C:\Users\kimme\AppData\Local\Temp\claude\b424cccfff3dbe28\02bde5dd-834b-413c-8fca-1d4562734c62\scratchpad\emu_demo_results.png`).
+  Matches the App Review notes in `docs/store-assets/ios/LISTING_COPY.md` (59 / 26). Same Dart code on iPadOS
+  (`account_selection_screen.dart:1050`, `empty_state.dart:124`).
