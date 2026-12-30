@@ -21,7 +21,7 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### Open
 
-- (none, 2026-12-30)
+- q51. App Review sign-in: Demo Mode only, or a dedicated reviewer mail account (Sprint 88, asked 2026-12-30)
 
 ### Tracked (answered "e": checked against each sprint's findings at Phase 7.5)
 
@@ -319,6 +319,34 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 - **Recommendation**: 1.
 - **Answer (Harold, 2026-11-28)**: "q16. a". Read as the first option, 1: backlog card F370 added to
   `docs/ALL_SPRINTS_MASTER_PLAN.md`.
+
+### q51. App Review sign-in: Demo Mode only, or a dedicated reviewer mail account
+- **Asked**: 2026-12-30 08:28 (Sprint 88 Phase 4, Task 5), after Harold asked: "there is no demo account address or
+  demo account password and no sign-in is "required" -- am I missing somehting?"
+- **Status**: OPEN.
+- **Why it is asked**: Harold is right. No reviewer mail account exists. The iOS review notes in
+  `docs/store-assets/ios/LISTING_COPY.md` ("sign in with the demo account in the Sign-In Information fields") and
+  Claude's TestFlight field list of 2026-12-30 08:20 assumed one; that was never verified and is wrong. Play's
+  GP-18 decision (`docs/GOOGLE_PLAY_ACCOUNT_SETUP.md` "App access", R-2) chose Demo Mode with no login and rejected
+  a dedicated account. Apple Guideline 2.1(a), as quoted in LISTING_COPY.md: "include demo account info ... if your
+  app includes a login. If you are unable to provide a demo account due to legal or security obligations, you may
+  include a built-in demo mode in lieu of a demo account with prior approval by Apple." The app needs no sign-in to
+  use Demo Mode (first screen, "Try Demo Mode instead").
+- **What it decides**: what TestFlight external review (now) and App Store review (Sprint 89) get for sign-in.
+- **Options**:
+  - a. Demo Mode only (Recommendation for TestFlight now): leave "Sign-in required" unchecked; review notes give the
+    Demo Mode path and say the app signs in only to the user's own mail provider. Pro: same as Play's GP-18
+    decision; no credential to create or maintain; Demo Mode shows real filtering (59 messages, 26 deleted). Con:
+    Apple's 2.1(a) text asks for prior approval to use a demo mode instead of an account, so review may reject and
+    ask for an account (cost: one resubmission).
+  - b. Create a dedicated reviewer mail account now (for example a new AOL account with an app password) and enter
+    it in Sign-In Information. Pro: meets 2.1(a) as written; reviewers can test a real mailbox. Con: a real
+    credential outside the repo that must not expire; Harold's time to create and seed it; the reviewer acts on
+    that mailbox.
+  - c. a now for TestFlight; b before the App Store submission in Sprint 89. Pro: no delay today; the App Store
+    path gets the stronger answer. Con: the account work still comes, in Sprint 89.
+- **Recommendation**: c (a now; decide b for the App Store at Sprint 89 planning, or earlier if TestFlight review
+  rejects for sign-in).
 
 ### q50. F392: exceptions to the Backlog Refinement v2 prompt for this repository
 - **Asked**: 2026-12-29 23:40, with backlog card F392 (Harold: "with minor exceptions you propose for differences
