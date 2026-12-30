@@ -127,18 +127,12 @@ list was not read in this task (unverified); answer from the form itself.
 ## App Review notes (4000 byte limit)
 
 > MyEmailSpamFilter filters spam in the user's own mailbox. It has no server and no account of its own: the user
-> signs in to their mail provider directly.
+> signs in to their own mail provider (Gmail, AOL, Yahoo, iCloud or any IMAP account) directly, so no demo login is
+> needed to review it.
 >
-> Fastest path, no sign-in needed: on the first screen tap "Try Demo Mode instead". It loads a sample inbox of 59
-> messages. Tap "Start Demo Scan (Testing)"; the demo rules match 26 of them for deletion. Open the results, then
-> Settings > Scan Mode to switch to active mode and see matched spam deleted from the sample inbox.
->
-> Real mailbox: choose "AOL Mail" and sign in with the demo account in the Sign-In Information fields. AOL uses an
-> app password, which is what the password field holds.
->
-> Gmail: any Gmail user can connect with a Google app password. Sign-in through Google uses a consent screen in
-> Testing mode while Google's review is in progress, so only invited test users can use that option. Please use
-> Demo Mode or the AOL account.
+> Review path, no sign-in needed: on the first screen tap "Try Demo Mode instead". It loads a built-in sample inbox
+> of 59 messages. Tap "Start Demo Scan (Testing)" (not "Start Live Scan", which needs a real account). The demo
+> rules match 26 messages for deletion; the results screen shows the rule that matched each one.
 >
 > Background scanning: Settings > Background > turn on, then allow notifications. iOS decides when background
 > tasks run, so a result may take hours to appear.
@@ -150,16 +144,16 @@ Traced:
 - Guideline 2.1(a) (https://developer.apple.com/app-store/review/guidelines/, last updated October 16, 2026): "include
   demo account info ... if your app includes a login. If you are unable to provide a demo account due to legal or
   security obligations, you may include a built-in demo mode in lieu of a demo account with prior approval by
-  Apple." So the AOL demo account is the primary path; Demo Mode is offered as the quicker look, not as a
-  replacement. Apple's field text: "The demo account is used during the App Review process and must not expire."
-  An AOL app password does not expire unless revoked.
+  Apple." No reviewer mail account exists (the first version of these notes, 2026-12-16, assumed an AOL demo
+  account that was never created). Register q51 = a (Harold, 2026-12-30): Demo Mode only, "Sign-in required"
+  unchecked, the same as Play's GP-18 decision. If App Review asks for an account, q51 option b (a dedicated
+  reviewer account) is the fallback.
 - Guideline 4.8 exception, quoted: "Your app is a client for a specific third-party service and users are required
   to sign in to their mail, social media, or other third-party account directly to access their content."
 - Demo counts (59 messages, 26 matched): the GP-18 traced path in `docs/GOOGLE_PLAY_ACCOUNT_SETUP.md`. Re-check on
-  the iPad before submission (Task 5 AC-4); the Demo Mode path and the Scan Mode location are rehearsed in Phase
-  5.1.9.
-- The AOL demo account credentials are NEVER written in this repository. Harold enters them in App Store Connect
-  "Sign-In Information" only.
+  the iPad before submission (Task 5 AC-4); the Demo Mode path is rehearsed in Phase 5.1.9.
+- The same text was entered in TestFlight > Test Information > Review Notes for the external group (Harold,
+  2026-12-30; build 27.0.1 submitted, "Waiting for Review").
 
 ## Screenshots
 

@@ -21,7 +21,7 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### Open
 
-- q51. App Review sign-in: Demo Mode only, or a dedicated reviewer mail account (Sprint 88, asked 2026-12-30)
+- (none, 2026-12-30)
 
 ### Tracked (answered "e": checked against each sprint's findings at Phase 7.5)
 
@@ -34,6 +34,7 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 - q49. F391 Decisions and Improvements v2 -- as written, keep E2-E8, E1 dropped (per-sprint ids); E9: section 9 to the Sprint 89 retro (Harold, 2026-12-29/30)
 - q47. iPad background observation length -- answered b, 2 days (Harold, 2026-12-30)
 - q50. F392 Backlog Refinement v2 -- as written, keep E2-E10; E1: one refinement after the store release images are built (Harold, 2026-12-29/30)
+- q51. App Review sign-in -- a: Demo Mode only, no reviewer account (Harold, 2026-12-30)
 - q48. F388, rule added from Review No Rule Items -- answered a, act on the email at once per the saved scan mode (Harold, 2026-12-29)
 - q46. 7-day iPad run with AOL only -- answered b, AOL only, Gmail not measured (Harold, 2026-12-29)
 - q41. Mid-sprint TestFlight build numbers -- answered d, 27.0.k mid-sprint, 27.1 release upload (Harold, 2026-12-29)
@@ -323,7 +324,11 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 ### q51. App Review sign-in: Demo Mode only, or a dedicated reviewer mail account
 - **Asked**: 2026-12-30 08:28 (Sprint 88 Phase 4, Task 5), after Harold asked: "there is no demo account address or
   demo account password and no sign-in is "required" -- am I missing somehting?"
-- **Status**: OPEN.
+- **Status**: CLOSED.
+- **Answer (Harold, 2026-12-30)**: "q51. a". Read as: Demo Mode only, "Sign-in required" unchecked, for TestFlight
+  and the App Store; option b only if App Review asks for an account. Harold then saved Test Information, added
+  27.0.1 to the external group and submitted it ("waiting for Review").
+- **Done**: `docs/store-assets/ios/LISTING_COPY.md` review notes changed to the Demo Mode text (no AOL account).
 - **Why it is asked**: Harold is right. No reviewer mail account exists. The iOS review notes in
   `docs/store-assets/ios/LISTING_COPY.md` ("sign in with the demo account in the Sign-In Information fields") and
   Claude's TestFlight field list of 2026-12-30 08:20 assumed one; that was never verified and is wrong. Play's

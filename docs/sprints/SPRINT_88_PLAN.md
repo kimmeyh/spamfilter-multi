@@ -827,6 +827,11 @@ row on three platforms.
   `test/policy/platform_permissions_test.dart` ("ITSAppUsesNonExemptEncryption is declared false"): 3 of 3 tests
   pass, `flutter analyze` clean; `scripts/mutation-test.py` 2 of 2 KILLED (key removed, key set true). First build
   with it: upload 2 (27.0.2).
+- App Review sign-in (register q51 = a, Harold 2026-12-30): no reviewer mail account exists; Demo Mode only,
+  "Sign-in required" unchecked. `docs/store-assets/ios/LISTING_COPY.md` review notes rewritten (the AOL demo
+  account text removed). TestFlight external: Harold saved Test Information, added 27.0.1 to the external group and
+  submitted; status "Waiting for Review" (2026-12-30, time not recorded). Upload 2 (27.0.2) dispatched 2026-12-30
+  08:37, run 52761429897.
 _**Risk & rollback**_: App Review rejects -> the rejection text decides a fix card; manual release means nothing goes
 public until Harold releases.
 
