@@ -21,8 +21,7 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### Open
 
-- q49. F391 Decisions and Improvements v2 -- partly answered (as written, keep E2-E8, E1 dropped); E9 (section 9 suggestions) still open
-- q47. Length of the iPad background observation: 7 days, or shorter (Sprint 88 Task 2)
+- (none, 2026-12-30)
 
 ### Tracked (answered "e": checked against each sprint's findings at Phase 7.5)
 
@@ -32,6 +31,8 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### Closed
 
+- q49. F391 Decisions and Improvements v2 -- as written, keep E2-E8, E1 dropped (per-sprint ids); E9: section 9 to the Sprint 89 retro (Harold, 2026-12-29/30)
+- q47. iPad background observation length -- answered b, 2 days (Harold, 2026-12-30)
 - q50. F392 Backlog Refinement v2 -- as written, keep E2-E10; E1: one refinement after the store release images are built (Harold, 2026-12-29/30)
 - q48. F388, rule added from Review No Rule Items -- answered a, act on the email at once per the saved scan mode (Harold, 2026-12-29)
 - q46. 7-day iPad run with AOL only -- answered b, AOL only, Gmail not measured (Harold, 2026-12-29)
@@ -446,6 +447,9 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
     retrospective. Pro: the two cheap ones start at once. Con: adds rules without the value comparison.
   - e. Name the S numbers to adopt now, evaluate, or drop.
   - l. Do not adopt section 9 at all. Pro: least work. Con: loses the three ideas.
+- **Answer to E9 (Harold, 2026-12-30, received by 00:37)**: "q49 e9 - send all to retrospective or review and
+  disposition". Read as: E9 kept as first proposed: S1-S3 go to the Sprint 89 retrospective, each reviewed and
+  dispositioned there; F391 does not evaluate or adopt them. **Status**: q49 CLOSED.
 
 ### q48. F388: what a rule added from Review No Rule Items does to that email
 - **Asked**: Sprint 88, 2026-12-29 23:27, in chat with the F388 card (written to this register late, at the answer).
@@ -489,6 +493,9 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
     one overnight period; Task 2 closes about 5 days sooner. Con: less pattern data for the design review.
   - c. Stop after day 1. Pro: fastest. Con: one night is weak evidence of iOS behavior.
 - **Recommendation**: b.
+- **Answer (Harold, 2026-12-30, received by 00:37)**: "q47 b". 2-day observation: Claude reads the iPad log after
+  day 1 and day 2 of the run started 2026-12-29 about 20:17 and writes the AC-3 table from those 2 days; the longer
+  pattern is F387's measurement. Recorded in the Task 2 card. **Status**: CLOSED.
 
 ### q46. The 7-day iPad background run with the AOL account only: add a Gmail account or not
 - **Asked**: Sprint 88 Task 2, 2026-12-29 20:22 (written when found, from Harold's iPad report).

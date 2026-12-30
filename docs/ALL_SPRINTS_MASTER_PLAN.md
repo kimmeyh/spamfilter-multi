@@ -189,7 +189,7 @@ Historical sprint information lives in individual documents in `docs/sprints/` a
 
 ## Next Sprint Candidates
 
-**Sprint 89 -- assigned so far (Harold, 2026-12-29, "add any issues found to the backlog and assign to next sprint")**: F388 (decided q48 = a), F389, F390 (found on the Fold 0.26.1 logs and screenshots pulled 2026-12-29), F391 and F392 (process updates from Harold's v2 prompts; exceptions asked as q49 and q50). The scope is still selected at Phase 8.4.
+**Sprint 89 -- assigned so far (Harold, 2026-12-29, "add any issues found to the backlog and assign to next sprint")**: F388 (decided q48 = a), F389, F390 (found on the Fold 0.26.1 logs and screenshots pulled 2026-12-29), F391 and F392 (process updates from Harold's v2 prompts; exceptions decided as q49 and q50), F385 (Xcode 27 SDK, confirmed by Apple's ITMS-90725 warning on 27.0.1). Moved from Sprint 88 by Harold 2026-12-30: F386 AC-3 (Harold uploads the three store screenshot sets and listing text; Claude re-presents them at the Sprint 89 upload) and F366 (#609, the two Play Console screenshots; deadline 2027-02-01). The scope is still selected at Phase 8.4.
 
 **Sprint 87 scope -- COMPLETE 2026-12-12 (PR #590)**: version (#591), F365 (#592), F366 (#593), F373 (#594), F367 (#595), F371 (#596), F349 (#597), F372 (#598), F370 (#599), F369 (#600), F374 (#601), F67a (#509), F304 (#510), F67b (#523), plus Tasks 14-21 (no card: 5.1.2 fix, Manual Validation fixes, 7.7.1 fixes and answers q25-q29, retrospective improvements i7-i12, improvement-review fixes). Open: F366 re-read (deadline 2027-02-01), F370 q28 remainder. New from the sprint: F373 follow-ups F377-F379, F380-F385 (F375 and F376 were found at planning, 2026-11-30). Plan: `docs/sprints/SPRINT_87_PLAN.md`.
 
@@ -503,8 +503,11 @@ Source: `docs/research/R76-3_HEURISTICS_ML_GENAI_SPAM_IDENTIFICATION.md` (Issue 
 **F385. Xcode 27 SDK requirement for App Store uploads (~30-60m plus the toolchain update, estimate unverified) Priority 40 -- NEW 2026-12-12 (Sprint 87 retro q30 = a)**
 - Phase: iOS build
 - Platform: iPhone (the macOS build machine and the `ios.yml` workflow).
-- Why: UNVERIFIED -- Apple has required the newest Xcode SDK for uploads each April; if it does again, uploads built
-  with the current Xcode stop being accepted around April 2027.
+- Why: CONFIRMED by Apple's upload warning on TestFlight 27.0.1 (Harold read it 2026-12-30): "ITMS-90725: SDK
+  version issue... must be built with the IOS 27 SDK or later, included in Xcode 27 or later". The effective date
+  is not in the text Harold quoted; read it from the full warning or Apple's "Upcoming requirements" page.
+  `ios.yml` builds on `runs-on: macos-26` (checked 2026-12-30). ASSIGNED TO SPRINT 89 (Harold's standing
+  instruction 2026-12-29: issues found go to the backlog and the next sprint).
 - Do: read Apple's "Upcoming requirements" page first and record the date and wording; then size the update of the
   CI runner image and the local Xcode, and run a TestFlight upload with it.
 - AC: the requirement and its date are quoted from Apple's page; the upload path builds with the required SDK
@@ -625,8 +628,9 @@ Source: `docs/research/R76-3_HEURISTICS_ML_GENAI_SPAM_IDENTIFICATION.md` (Issue 
   E1 NOT kept: from Sprint 89 ids restart each sprint (d1, i1, r1, keys S89-d1) in one register file per sprint, as
   the prompt says; `docs/DECISION_REGISTER.md` stays as the history of q1-q50 and is linked from each new file.
   CLAUDE.md's F362 text ("each counter runs across all sprints") is updated in the same task.
-  E9 (section 9 suggestions) still OPEN in q49.
-- Depends on: q49 E9 answered.
+  E9 kept (2026-12-30): the section 9 suggestions S1-S3 go to the Sprint 89 retrospective for review and
+  disposition; F391 does not evaluate them.
+- Depends on: none.
 - AC: the method document exists and every entry point links to it; a new item, a Request and an Assumption are
   stored and displayed per the templates; the check script catches a missing index line, a duplicate key, a missing
   end marker and each accepted reply form (fixtures); the hook suite passes with fenced-display cases; the section

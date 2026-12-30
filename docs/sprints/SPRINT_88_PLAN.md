@@ -300,7 +300,10 @@ text (F67d); rollback: the capability getter returns `unsupported` again (one li
 - AC-1 / AC-3 (T-5, 7-day run): started 2026-12-29 (recorded 20:22) with ONE account. Harold: "using aol account
   with imap instead of gmail. Did a manual scan for all days. Added an exact email safe-sender. Enabled background
   scanning every 5 minutes." R-9 asks for two Gmail and one IMAP account -> register q46 = b (AOL only; Gmail
-  renewal "not measured"; Harold 2026-12-29). Length of the run -> register q47.
+  renewal "not measured"; Harold 2026-12-29). Length of the run -> register q47 = b (Harold, 2026-12-30): AC-3's
+  table covers 2 days, not 7 (Class 3 change to AC-3, approved); Claude reads the log after day 1 and day 2; the
+  longer pattern is F387's measurement. Background "Scan every" is now 10 minutes (Harold, 2026-12-30: "every 10
+  minutes", given in answer to the Scan Range request; the Scan Range value itself is still to be read).
 - FIRST iOS BACKGROUND LAUNCH (screenshots IMG_0060, IMG_0061, `validation-screenshots/sprint-88/ipad/`): Scan
   History row "Background, Dec 29 08:27 PM", "In progress" at 8:27, then "Not finished", Found 0, Processed 0,
   "The background time limit ended this scan before it finished. A later background scan tries again." iOS
@@ -583,8 +586,11 @@ URI) that needed the plugin sources read here.
   safe senders to .../Documents/rules_safe_senders.yaml". Import (IMG_0062 to IMG_0064, 08:32-08:33 PM): "Merged
   safe senders: 0 added, 426 skipped as duplicate, 0 skipped as invalid"; Import Rules dialog read "rules 2.yaml"
   from the Files app (1824 rules), "Merged rules: 0 added, 1824 skipped as duplicate, 0 skipped as invalid".
-- AC-2: the 27.0.1 upload warnings (App Store Connect > TestFlight > Build Uploads > Complete) are not read yet;
-  upload 2 is still the AC-2 build.
+- AC-2 PASS on 27.0.1 (recorded 2026-12-30 00:37). 27.0.1 already holds file_picker 13.x, so it is a valid AC-2
+  build in place of upload 2. Harold read Build Uploads > Complete: "ITMS-90725: SDK version issue... must be built
+  with the IOS 27 SDK or later, included in Xcode 27 or later". Read as the only warning, so no ITMS-90683 (Harold
+  can correct). Info.plist: 0 `*UsageDescription` keys (counted 2026-12-30). ITMS-90725 is a separate future
+  requirement, tracked as F385 (assigned to Sprint 89).
 
 **Code-complete evidence (2026-12-16 22:07; the card stays OPEN for AC-2 / AC-3, TestFlight upload 2 and the iPad)**:
 - R-2 dependency facts: every `file_picker` 12.x and 13.x needs `win32` ^6.3.0 (through `windows_file_picker`);
@@ -783,6 +789,12 @@ row on three platforms.
   wrong URL, silent failure, rethrow, subtitle over 30, keywords over 100 bytes, Outlook named). The tap on each
   platform is a Manual Validation step (the Android emulator build at 22:54 predates the row).
 - Full suite with the row: see the Task 4 card, run 4 (3829 passed, 0 failed).
+- Export compliance key (recorded 2026-12-30 00:37): Harold answered yes to adding
+  `ITSAppUsesNonExemptEncryption = false` to `ios/Runner/Info.plist`, so a TestFlight build no longer waits at
+  "Missing Compliance" (he had answered "No" by hand on 27.0.1; the app uses only OS-provided TLS). New test in
+  `test/policy/platform_permissions_test.dart` ("ITSAppUsesNonExemptEncryption is declared false"): 3 of 3 tests
+  pass, `flutter analyze` clean; `scripts/mutation-test.py` 2 of 2 KILLED (key removed, key set true). First build
+  with it: upload 2 (27.0.2).
 _**Risk & rollback**_: App Review rejects -> the rejection text decides a fix card; manual release means nothing goes
 public until Harold releases.
 
@@ -957,6 +969,9 @@ _**Risk & rollback**_: prod data touched by the capture build -> backup verified
   ipad_01 has no "Coming Soon" header; iphone_04 shows "Manage Rules" in full; iphone_05 shows "Settings" and the
   "Background" tab on one line. Same Demo Mode content as the first capture; no real address, subject or name.
 - **Remaining**: AC-3 (Harold uploads the Windows, Play and App Store sets and enters all three copies).
+  MOVED TO SPRINT 89 by Harold (2026-12-30, Class 3, his decision): "Can you re-provide these at the next upload in
+  the next sprint". Claude re-presents the three folders, the listing text and the App Privacy answers at the
+  Sprint 89 store upload; the screenshots may need a recapture if Sprint 89 changes the UI (F390 app bar titles).
 
 ---
 
@@ -987,6 +1002,10 @@ _**Risk & rollback**_: prod data touched by the capture build -> backup verified
 **Tests to write**: N/A -- console reading, no code.
 
 **Definition of Done**: None -- default DoD only (no code).
+
+**MOVED TO SPRINT 89 by Harold (2026-12-30, Class 3, his decision)**: "skip until next sprint". The deadline
+(2027-02-01) still applies; the Sprint 89 card keeps R-1 to R-4. Minutes logged here (9) were Fold-log and backlog
+work charged to this open task, not the vitals check.
 
 **Model**: Haiku -- reading two screenshots and recording numbers.
 **Delegation checklist included in the sub-agent prompt**: N/A (screenshots arrive in the session)

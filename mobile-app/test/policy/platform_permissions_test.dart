@@ -75,5 +75,21 @@ void main() {
           reason: 'Usage-description key not in the allowed set: ${offending.join(', ')}. Adding an iPhone '
               'permission prompt needs Harold approval and an update to allowedIosUsageDescriptionKeys.');
     });
+
+    // Sprint 88 Task 5 (Harold, 2026-12-30): the app uses only the encryption
+    // the OS provides (HTTPS / TLS for IMAP and OAuth), so the export-compliance
+    // answer is "No". Declaring it here stops every TestFlight build waiting at
+    // "Missing Compliance" for the question to be answered by hand.
+    // What this does NOT catch: a later change that adds non-exempt
+    // encryption; the declaration would then be false and must be revisited.
+    test('ITSAppUsesNonExemptEncryption is declared false', () {
+      final plist = File('ios/Runner/Info.plist').readAsStringSync();
+      expect(
+          RegExp(r'<key>ITSAppUsesNonExemptEncryption</key>\s*<false\s*/>')
+              .hasMatch(plist),
+          isTrue,
+          reason: 'ios/Runner/Info.plist must declare ITSAppUsesNonExemptEncryption as <false/> '
+              '(Harold, 2026-12-30); without it each TestFlight build stops at Missing Compliance.');
+    });
   });
 }
