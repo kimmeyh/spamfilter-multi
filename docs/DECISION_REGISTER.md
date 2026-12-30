@@ -21,8 +21,8 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### Open
 
-- q50. F392 Backlog Refinement v2: accept the proposed exceptions E1-E10 (Sprint 89 planning)
-- q49. F391 Decisions and Improvements v2: accept the proposed exceptions E1-E9 (Sprint 89 planning)
+- q50. F392 Backlog Refinement v2 -- partly answered (as written, keep E2-E10); E1 (two refinement passes) still open
+- q49. F391 Decisions and Improvements v2 -- partly answered (as written, keep E2-E8, E1 dropped); E9 (section 9 suggestions) still open
 - q47. Length of the iPad background observation: 7 days, or shorter (Sprint 88 Task 2)
 
 ### Tracked (answered "e": checked against each sprint's findings at Phase 7.5)
@@ -353,6 +353,29 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
     the phase-grouped storage and the missing dependency bot; old cards need a bulk rewrite.
   - e. Change named exceptions: reply with the E numbers and the change.
   - k. Decide at Sprint 89 planning.
+- **Answer (Harold, 2026-12-29, received by 23:53)**: "q50. adopt as written with exceptions: e2, e3,
+  e4, d5, e6, e7, d8, e9, e10 - need better descriptions e1". Read as: adopt the prompt as written, keeping
+  exceptions E2-E10 ("d5" and "d8" read as E5 and E8, the key beside e). E1 is not decided: Harold asked for a
+  better description. **Status**: PARTLY ANSWERED; E1 re-asked in full below and in chat.
+- **E1, re-asked with more detail (2026-12-29)**:
+  - Today Phase 8 runs refinement twice (F170, Sprint 61). Pass 1 (Phase 8.2) runs right after the sprint PR merges
+    to develop. It is a completeness sweep: it checks that close-out happened (cards closed, plan, retrospective
+    and summary present, master plan rolled, sprint_status.json current, shipped items removed). It selects no
+    scope, because the store release has not happened and close-out gaps may still be open. Pass 2 (Phase 8.4)
+    runs once the store submission is in process: Claude presents the full slate and Harold selects the scope.
+  - The prompt as written runs one refinement "on request and after notification that the preceding sprint
+    merged": reconciliation, then the recommendation, all items, details and questions, and Harold's scope reply,
+    all in one session. It has no second pass.
+  - The prompt's Reconciliation section and pass 1 check much the same things, so E1 maps them onto each other.
+  - a. (Recommendation) Keep both passes: pass 1 shows only the prompt's Reconciliation section; pass 2 shows the
+    full display and takes the scope reply. Pro: no scope is picked before the release and close-out are done;
+    pass 1 stays short. Con: two sessions per sprint, as today.
+  - c. One refinement after the merge, as written: full display and scope reply at pass 1 time; Phase 8.4 is
+    removed. Pro: one session; matches the kit. Con: scope is chosen before the store release, so release
+    findings need a late addition (the prompt's delta line handles that).
+  - e. Both passes show the full display; the scope reply is taken only at pass 2. Pro: Harold sees the whole
+    backlog twice. Con: the longest option; pass 1 repeats work pass 2 redoes.
+  - k. Decide at Sprint 89 planning.
 
 ### q49. F391: exceptions to the Decisions and Improvements v2 prompt for this repository
 - **Asked**: 2026-12-29 23:40, with backlog card F391 (same instruction as q50). **Status**: OPEN, answer by Sprint 89
@@ -388,6 +411,35 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
     which reverses F362, and splits the register by sprint.
   - e. Change named exceptions: reply with the E numbers and the change.
   - k. Decide at Sprint 89 planning.
+- **Answer (Harold, 2026-12-29, received by 23:53)**: "q49. adopt the prompt as written with these
+  exceptions: E2, E3, e4, d5, e6, d7, d8 -- need better description for e9". Read as: adopt the prompt as written,
+  keeping exceptions E2-E8 ("d5", "d7", "d8" read as E5, E7, E8). E1 is NOT kept: the prompt's per-sprint ids apply
+  (d1, i1, r1 restart each sprint, keys qualified as S89-d1, one register file per sprint). This replaces the F362
+  rule "each counter runs across all sprints" from Sprint 89 on; old q/d/i ids stay valid as history and remain
+  unique by their file. E9 is not decided: Harold asked for a better description. **Status**: PARTLY ANSWERED; E9
+  re-asked in full below and in chat.
+- **E9, re-asked with more detail (2026-12-29)**: the prompt's section 9 lists three "recommended refinements for
+  long-term repository health" and says to evaluate them and label them suggestions until approved, with no blanket
+  mandatory gates. The three:
+  - S1. For each material choice, name the condition that would reverse the recommendation, the easiest safe
+    rollback and who owns it. In this repository: one more line ("Reverse if") in every Decision and Improvement.
+  - S2. Before replacing a safeguard (a hook, gate, test or check), list what it catches today; give the
+    implementer a pair of nearly identical inputs that should give different results, plus a valid input that must
+    keep working; the coordinator verifies through the real entry point. In this repository: close to the
+    existing CLAUDE.md rules on failure-path testing and mutation tests, but adds the "list what it catches today"
+    step before a gate is changed.
+  - S3. Record first-pass resolution, repeat defects and defects introduced by fixes separately; at the next review
+    compare the cost of the wider analysis with the time it saved; retire a duplicate check only after showing
+    equal protection. In this repository: three new counts in the retrospective (today Category 2 and the 7.7.1
+    finding classes cover part of this).
+  - My E9 proposed sending all three to the Sprint 89 retrospective instead of evaluating them inside F391.
+  - a. (Recommendation) Evaluate S1-S3 inside F391, as the prompt says, and present each as an improvement with its
+    own options at the Sprint 89 retrospective; none becomes a rule until Harold answers. Pro: as written; each
+    gets a real value estimate. Con: about 20-30 more minutes in F391.
+  - c. Adopt S1 and S2 as rules now in the method document (they are small and match existing practice); S3 to the
+    retrospective. Pro: the two cheap ones start at once. Con: adds rules without the value comparison.
+  - e. Name the S numbers to adopt now, evaluate, or drop.
+  - l. Do not adopt section 9 at all. Pro: least work. Con: loses the three ideas.
 
 ### q48. F388: what a rule added from Review No Rule Items does to that email
 - **Asked**: Sprint 88, 2026-12-29 23:27, in chat with the F388 card (written to this register late, at the answer).

@@ -617,11 +617,16 @@ Source: `docs/research/R76-3_HEURISTICS_ML_GENAI_SPAM_IDENTIFICATION.md` (Issue 
 - Do: one authoritative method document, pointed to from CLAUDE.md, `SPRINT_EXECUTION_WORKFLOW.md`,
   `SPRINT_CHECKLIST.md`, the retrospective guide and the startup-check / sprint resume guide; templates and the
   prompt's worked examples kept outside the live register; the section 10 checks as a script with tests.
-- Proposed exceptions: register q49 (E1-E9), in short: keep the one cross-sprint register and ids (F362), add
-  `r<n>`; prompt letter meanings for new items only; value includes the F361 suite / CI time; "natural break" is
-  the auto-advance window; hook-suite cases for the fenced display; end markers and status index from q49 forward,
-  no migration; checks in `scripts/` + `scripts/tests`; owner via decision-class tag; section 9 to the retro.
-- Depends on: q49 answered.
+- DECIDED, register q49 (Harold, 2026-12-29): adopt the prompt AS WRITTEN with exceptions E2-E8 only:
+  E2 prompt letter meanings for new items only (old answers keep theirs); E3 value includes the F361 suite / CI
+  time; E4 "natural break" is the auto-advance window, prepare-then-ask clocked and uncommitted; E5 hook-suite
+  cases for the fenced display; E6 end markers and status index from q49 forward, no migration of old entries;
+  E7 checks in `scripts/` + `scripts/tests`, run at 5.2 and close-out; E8 owner via decision-class tag.
+  E1 NOT kept: from Sprint 89 ids restart each sprint (d1, i1, r1, keys S89-d1) in one register file per sprint, as
+  the prompt says; `docs/DECISION_REGISTER.md` stays as the history of q1-q50 and is linked from each new file.
+  CLAUDE.md's F362 text ("each counter runs across all sprints") is updated in the same task.
+  E9 (section 9 suggestions) still OPEN in q49.
+- Depends on: q49 E9 answered.
 - AC: the method document exists and every entry point links to it; a new item, a Request and an Assumption are
   stored and displayed per the templates; the check script catches a missing index line, a duplicate key, a missing
   end marker and each accepted reply form (fixtures); the hook suite passes with fenced-display cases; the section
@@ -640,13 +645,16 @@ Source: `docs/research/R76-3_HEURISTICS_ML_GENAI_SPAM_IDENTIFICATION.md` (Issue 
   equal to the chat display, scope-reply parsing ("approve 1-4", pasted lines, Assumptions for missing items, delta
   lines for late additions) and an executable display check.
 - Do: update the authoritative format section, the skill and the Phase 8.2 / 8.4 steps; add the check script and
-  tests; run the first refinement with it at the Sprint 88 Phase 8.4 pass.
-- Proposed exceptions: register q50 (E1-E10), in short: pass 1 shows Reconciliation only; always-included group is
-  security findings and dated deadlines (no dependency bot); nine fields replace the current card template, storage
-  stays grouped by phase, no bulk rewrite of old cards; platform values Windows / Android / iPhone / iPad / All;
-  estimate anchors in `CODING_VELOCITY.md` from the task clock; saved file `SPRINT_<N>_REFINEMENT.md`; most items
-  "Issue: none"; check in `scripts/`; uses F391 for Decisions; additional recommendations to the retro.
-- Depends on: F391 (its Decisions and Requests format); q50 answered.
+  tests; run the first refinement with it at the Sprint 89 Phase 8 refinement (F392 is Sprint 89 work, so the Sprint
+  88 refinement still uses the current format).
+- DECIDED, register q50 (Harold, 2026-12-29): adopt the prompt AS WRITTEN with exceptions E2-E10: E2
+  always-included group is security findings and dated deadlines (no dependency bot); E3 nine fields replace the
+  current card template, storage stays grouped by phase, no bulk rewrite of old cards; E4 platform values Windows /
+  Android / iPhone / iPad / All; E5 estimate anchors in `CODING_VELOCITY.md` from the task clock; E6 saved file
+  `SPRINT_<N>_REFINEMENT.md`; E7 most items "Issue: none", every open issue reconciled; E8 check in `scripts/`;
+  E9 uses F391 for Decisions; E10 additional recommendations to the retro.
+  E1 (two refinement passes) still OPEN in q50.
+- Depends on: F391 (its Decisions and Requests format); q50 E1 answered.
 - AC: a pass 2 display produced from the master plan passes the check script; the script catches each case in the
   prompt's "prove the checks catch" list (fixtures); the saved file equals the chat display; the skill and
   `BACKLOG_REFINEMENT.md` describe the same format with no copy of it elsewhere.
