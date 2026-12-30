@@ -304,7 +304,8 @@ text (F67d); rollback: the capability getter returns `unsupported` again (one li
   table covers 2 days, not 7 (Class 3 change to AC-3, approved); Claude reads the log after day 1 and day 2; the
   longer pattern is F387's measurement. "Scan every": Harold wrote "every 10 minutes" (2026-12-30, in answer to the
   Scan Range request), but the log's last schedule change is "every 5m" (2026-12-29 20:19:28) and every later
-  "ensure" line reads 5m, so 10 minutes is NOT verified (re-asked 2026-12-30 08:16). Scan Range: Harold set it to 1
+  "ensure" line reads 5m, so 10 minutes is NOT verified (re-asked 2026-12-30 08:16; Harold: "already told you it
+  was set to one day - consider complete", so closed; the day 2 log shows the interval in use). Scan Range: Harold set it to 1
   day on 2026-12-30 ("set to one day scan range"); before that it was "Scan all emails" (log daysBack=0).
 - DAY 1 READ (log pulled 2026-12-30 08:05, `ipad/MyEmailSpamFilter/diagnostics/diag_v0.27.0_2026-12-29.log` and
   `_2026-12-30.log`), 2026-12-29 20:27 to 2026-12-30 08:01: background launches by iOS 20 (20:27 to 01:12, about
@@ -467,6 +468,10 @@ iOS worker written in Task 2 in this session, and the plugin-source checks below
   2026-12-29 20:35. Needs a run that completes (see Task 2 first launch).
 - 2026-12-30: the 07:59 Test Background Scan completed and the log reads "notification posted"; no screenshot of
   the notification or of a tap yet (asked 2026-12-30 08:16).
+- AC-2 / AC-3 disposition (Harold, 2026-12-30, received after 08:19): "went by too fast to get a screen capture -
+  popped up, then went away - consider complete". Read as: the banner appeared (AC-2 by Harold's sighting plus the
+  log line); AC-3 accepted by Harold without a tap on 27.0.1. The tap fix above ships in 27.0.2; the tap is one
+  Manual Validation step on 27.0.2 (Notification Center keeps the notification after the banner goes away).
 - DEFECT FOUND (iPad log, recorded 2026-12-30 08:16; fixed in the commit after this line): at app start the log
   reads "[notify/tap] did NOT register (plugin returned false)". The real iOS plugin answers NO to `initialize`
   when no permission is requested (flutter_local_notifications 22.3.2 `FlutterLocalNotificationsPlugin.m:554-556`),
