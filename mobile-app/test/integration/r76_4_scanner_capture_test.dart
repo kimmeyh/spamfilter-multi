@@ -200,9 +200,16 @@ void main() {
       await scan();
       await tester.pumpWidget(const MaterialApp(
           home: Scaffold(body: ContentHistoryRow())));
-      await Future<void>.delayed(const Duration(milliseconds: 300));
     });
-    await tester.pump();
+    // The row reads its count from the database after the first frame. A
+    // fixed 300 ms wait failed once under a loaded full-suite run
+    // (2026-12-30, Sprint 88); wait up to 10 s, returning once it shows.
+    for (var i = 0; i < 200; i++) {
+      await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 50)));
+      await tester.pump();
+      if (find.textContaining('2 stored.').evaluate().isNotEmpty) break;
+    }
     expect(find.textContaining('2 stored.'), findsOneWidget);
     expect(
         tester

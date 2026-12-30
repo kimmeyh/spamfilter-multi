@@ -486,6 +486,14 @@ iOS worker written in Task 2 in this session, and the plugin-source checks below
   analyze clean; mutation 2 of 2 KILLED (`scratchpad/mut_tap.json`). What it does NOT catch: whether iOS delivers
   the tap to the callback, and a cold-start tap (T-4 on 27.0.2). Retro item: a mocked plugin channel must return
   what the plugin source returns for our settings ("correct abstraction, wrong mock").
+- Full suite with the tap fix (2026-12-30): plain `flutter test` 3841 passed, 2 failed, both load-only (pass alone):
+  (1) `r76_4_scanner_capture_test` "2 stored." -- mechanism: a fixed 300 ms real-time wait for the row's database
+  count; fixed to wait up to 10 s and return once the text shows (4 of 4 pass, analyze clean, mutation "switch off
+  before the scan" KILLED). (2) `f259_gmail_label_cursor_test` "a folder that is not on the account is skipped",
+  30 s test timeout -- cause unknown (the run kept no per-test timing; the Sprint 85 5.2 line records a sibling in
+  the same file failing under load, also unproven); settles with a timed run of that file under load. Retro item.
+  `python scripts/run-full-suite.py --label s88-tapfix` (08:46-08:52): 3843 passed, 15 skipped, 0 failed, 0 load
+  failures.
 
 **Code-complete evidence (2026-12-16 21:39; the card stays OPEN for T-4 / AC-1 to AC-3 on the iPad with TestFlight
 upload 1)**:
