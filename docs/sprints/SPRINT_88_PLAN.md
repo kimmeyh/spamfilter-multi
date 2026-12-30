@@ -297,7 +297,21 @@ text (F67d); rollback: the capability getter returns `unsupported` again (one li
   opened the app's page in the iPad Settings app, where Harold turned Background App Refresh back on. Harold:
   "turned off, MyEmailSpamFilter Background tab. I see warning. ... Open Settings, turned background app refresh
   back on".
-- AC-1 / AC-3 (T-5, 7-day run): pending.
+- AC-1 / AC-3 (T-5, 7-day run): started 2026-12-29 (recorded 20:22) with ONE account. Harold: "using aol account
+  with imap instead of gmail. Did a manual scan for all days. Added an exact email safe-sender. Enabled background
+  scanning every 5 minutes." R-9 asks for two Gmail and one IMAP account -> register q46 = b (AOL only; Gmail
+  renewal "not measured"; Harold 2026-12-29). Length of the run -> register q47.
+- FIRST iOS BACKGROUND LAUNCH (screenshots IMG_0060, IMG_0061, `validation-screenshots/sprint-88/ipad/`): Scan
+  History row "Background, Dec 29 08:27 PM", "In progress" at 8:27, then "Not finished", Found 0, Processed 0,
+  "The background time limit ended this scan before it finished. A later background scan tries again." iOS
+  launched the task about 10 minutes after background scanning was turned on, and the 25 s budget
+  (`platform_capabilities.dart:181`) ended it before the message list was read. The manual scan at 08:16 PM took
+  40 s (Found 229, all days). AC-1 NOT met yet. Where the 25 s went (connect, login, folder search) needs the
+  `worker/ios` and scan lines from the diagnostic log. The row and reason text are the designed behavior (R-5).
+- Test Background Scan at about 08:20 PM did not run: Harold, "said that a live scan had run within 5 minutes"
+  (`background_scan_core.dart:250-260`, a time-limited run skips instead of waiting out the 5-minute spacing). No
+  notification can come from a skipped or time-limited run (`background_scan_ios_worker.dart:384-393`, posts only
+  in `complete`). Log pulled from Files > On My iPad > MyEmailSpamFilter > MyEmailSpamFilter > diagnostics.
 
 **Code-complete evidence (2026-12-15 09:38; the card stays OPEN for T-5 / AC-1 / AC-3, the iPad run and the 7-day table)**:
 - Built: `IosSchedulerAdapter` (one task, earliest begin = smallest enabled interval, cancel only when none left);
@@ -433,7 +447,10 @@ iOS worker written in Task 2 in this session, and the plugin-source checks below
 - AC-1 PASS (on iPad; q38 = b, no iPhone): turning on "Enable Background Scanning" brought the iOS notification
   prompt, which Harold allowed. Harold: "Enabled Background Scanning, pop-up to send notifications, allowed". It
   did not appear at app start (it came at the toggle).
-- AC-2 / AC-3 (notification text, tap): pending.
+- AC-2 / AC-3 (notification text, tap): NOT MET YET. Harold reported "Task 3 - completed" at 20:22, but his later
+  report (20:35) shows the Test Background Scan was skipped ("a live scan had run within 5 minutes") and the one
+  background run hit the time limit; neither path posts a notification, so no notification was shown. Corrected
+  2026-12-29 20:35. Needs a run that completes (see Task 2 first launch).
 
 **Code-complete evidence (2026-12-16 21:39; the card stays OPEN for T-4 / AC-1 to AC-3 on the iPad with TestFlight
 upload 1)**:
@@ -560,6 +577,14 @@ files). The only change: the iPhone app no longer declares camera and photo acce
 URI) that needed the plugin sources read here.
 **Step-types**: SVC-EDIT, UI-MOVE, TEST-WIDGET
 **Est-Effort**: 90-180m
+
+**iPad evidence (TestFlight 0.27.0 (27.0.1), which already has file_picker 13.x; Harold, recorded 2026-12-29 20:22)**:
+- AC-3 PASS. Export: "did an export or rules and safe senders, replacing the prior files"; IMG_0057 "Exported 426
+  safe senders to .../Documents/rules_safe_senders.yaml". Import (IMG_0062 to IMG_0064, 08:32-08:33 PM): "Merged
+  safe senders: 0 added, 426 skipped as duplicate, 0 skipped as invalid"; Import Rules dialog read "rules 2.yaml"
+  from the Files app (1824 rules), "Merged rules: 0 added, 1824 skipped as duplicate, 0 skipped as invalid".
+- AC-2: the 27.0.1 upload warnings (App Store Connect > TestFlight > Build Uploads > Complete) are not read yet;
+  upload 2 is still the AC-2 build.
 
 **Code-complete evidence (2026-12-16 22:07; the card stays OPEN for AC-2 / AC-3, TestFlight upload 2 and the iPad)**:
 - R-2 dependency facts: every `file_picker` 12.x and 13.x needs `win32` ^6.3.0 (through `windows_file_picker`);
@@ -894,6 +919,12 @@ _**Risk & rollback**_: prod data touched by the capture build -> backup verified
   job, skipping the store steps -> step limits (first-run 40, store 50) and `!cancelled()` on the store steps.
   50017474932: first-run passed; the 13-inch iPad boot hit its 10-minute limit at "Waiting on System App" (first-boot
   data migration), the store capture still passed -> boot limit 20 minutes.
+- **Run 52635760022 (2026-12-29, TestFlight upload 1)**: the screens job failed. BOTH capture steps hung on their
+  first `flutter test` (iPhone 17) after "Xcode build done" (first-run 23:54 -> 40-minute limit at 00:26; store
+  00:41 -> 50-minute limit at 01:19). Same symptom as 49993372421, now on the iPhone. Cause unknown; what would
+  settle it: a `--verbose` run, or a per-test watchdog that dumps `xcrun simctl spawn booted log show` for the app
+  when no test output arrives in 10 minutes. No impact on the committed store set (run 52059534094, all passed).
+  Not re-run (90 minutes of macOS time for images already committed). Retro item: iOS screens job flakiness.
 - **R-4 files committed**: the 10 files from run 50017474932 in `docs/store-assets/ios/`: iPhone 17 1206 x 2622 and
   "iPad Pro 13-inch (M5)" 2064 x 2752, all RGB (PIL decode). `ios_listing_assets_test.dart` passed, no PENDING line.
 - **R-6 review, per file** (real address / real subject / `[DEV]` / personal name: none in any file; all rows are

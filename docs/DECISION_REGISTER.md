@@ -21,7 +21,7 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### Open
 
-None.
+- q47. Length of the iPad background observation: 7 days, or shorter (Sprint 88 Task 2)
 
 ### Tracked (answered "e": checked against each sprint's findings at Phase 7.5)
 
@@ -31,6 +31,7 @@ None.
 
 ### Closed
 
+- q46. 7-day iPad run with AOL only -- answered b, AOL only, Gmail not measured (Harold, 2026-12-29)
 - q41. Mid-sprint TestFlight build numbers -- answered d, 27.0.k mid-sprint, 27.1 release upload (Harold, 2026-12-29)
 - q45. Store screenshot UI flaws -- answered a, fix both and capture again (Harold, 2026-12-26)
 - q44. App Privacy answer -- answered a, declare GoogleSignIn's list, remove msal_auth (Harold, 2026-12-26)
@@ -314,6 +315,61 @@ None.
 - **Recommendation**: 1.
 - **Answer (Harold, 2026-11-28)**: "q16. a". Read as the first option, 1: backlog card F370 added to
   `docs/ALL_SPRINTS_MASTER_PLAN.md`.
+
+### q47. Length of the iPad background observation (Task 2 R-9): 7 days, or shorter
+- **Asked**: Sprint 88 Task 2, 2026-12-29 20:35 (written when found, from Harold's remark with the q46 answer).
+  **Status**: OPEN. Class 3 (changes an approved acceptance criterion, AC-3 "7-day table").
+- **What it decides**: how long the iPad runs before Claude writes the background table and Task 2 can close.
+- **Facts**:
+  - Harold, 2026-12-29: "Not sure 7 days is needed if it is running background scans every 5 minutes."
+  - "Scan every 5 minutes" is only the earliest start time passed to iOS. iOS picks the real launch times from its
+    own budget for the app, which changes with how often the app is used and the time of day (Apple,
+    BGTaskScheduler / BGAppRefreshTaskRequest earliestBeginDate; the launch pattern itself is not documented).
+  - Seen so far: ONE background launch, at 08:27 PM, about 10 minutes after background scanning was turned on. It
+    ended at the 25-second time limit with Found 0 ("The background time limit ended this scan before it
+    finished"). The manual scan of the same account at 08:16 PM took 40 s (Found 229, scan range all days).
+  - So the open question is no longer only "how often does iOS launch", it is also "can one run finish an AOL scan
+    in 25 s". That second answer may come in the first day.
+  - The 7 days were chosen to see the overnight and day-to-day pattern for the design review after a couple of
+    sprints (q35 = a). Task 2 and Phase 5.3 wait on this table.
+- **Options**:
+  - a. Keep 7 days. Pro: the full pattern, as planned. Con: Task 2 and Manual Validation wait about a week.
+  - b. (Recommendation) 2 days: Claude reads the log after day 1 and day 2 and writes the table from 2 days; the
+    longer pattern is a backlog measurement for the design review. Pro: answers the 25-second question and shows
+    one overnight period; Task 2 closes about 5 days sooner. Con: less pattern data for the design review.
+  - c. Stop after day 1. Pro: fastest. Con: one night is weak evidence of iOS behavior.
+- **Recommendation**: b.
+
+### q46. The 7-day iPad background run with the AOL account only: add a Gmail account or not
+- **Asked**: Sprint 88 Task 2, 2026-12-29 20:22 (written when found, from Harold's iPad report).
+  **Status**: CLOSED. Class 3 (changes how an approved acceptance criterion is measured).
+- **Answer (Harold, 2026-12-29 20:35)**: "4. b Not sure 7 days is needed if it is running background scans every 5
+  minutes". AOL only; the Gmail renewal column is recorded "not measured (AOL only, Harold 2026-12-29)"; the Gmail
+  measurement is a backlog item for a later TestFlight build. The remark on 7 days is q47.
+- **What it decides**: whether the Task 2 7-day measurement (R-9, AC-3) includes a Gmail account.
+- **Facts**:
+  - R-9 asks for two Gmail accounts and one IMAP account, and records per day whether Gmail renewed its sign-in
+    while the iPad was locked (`renewsGmailWithStoredRefreshToken`, ADR-0050 lines 66-69). The card's DoD says a
+    failed renewal while locked goes to Harold as a Class 2 decision.
+  - Harold, 2026-12-29: "using aol account with imap instead of gmail. Did a manual scan for all days. Added an exact
+    email safe-sender. Enabled background scanning every 5 minutes."
+  - With AOL only: the Gmail renewal column cannot be filled, and the round-robin order over several accounts (R-5)
+    is not exercised. Launch counts, completions, time-limit stops and failures are still measured.
+  - "Scan every 5 minutes" is passed to iOS as the earliest start time only; iOS decides when the task really runs
+    (Apple, BGTaskRequest earliestBeginDate). Fewer launches than every 5 minutes is expected, and that count is
+    part of the measurement.
+  - The iPad build is a prod build. A Gmail account added there for the run should use read-only scan mode, so the
+    run does not move mail.
+- **Options**:
+  - a. (Recommendation) Add one Gmail account on the iPad now, read-only, beside the AOL account, for the rest of
+    the 7 days. Pro: measures Gmail renewal while locked (the one open ADR-0050 question this run exists to answer)
+    and the round-robin with two accounts. Con: about 5 minutes of setup on the iPad.
+  - b. AOL only. The Gmail column is recorded "not measured (AOL only, Harold 2026-12-29)" and the Gmail
+    measurement becomes a backlog item for a later TestFlight build. Pro: no setup. Con: the design review after a
+    couple of sprints (q35 = a) has no Gmail data; a renewal failure would only show when a user hits it.
+  - c. AOL now, add Gmail later in the 7 days. Pro: no setup today. Con: fewer Gmail days; the table mixes one- and
+    two-account days.
+- **Recommendation**: a.
 
 ### q45. Store screenshots show two old UI flaws: fix and recapture now, or ship as is
 - **Asked**: Sprint 88 Task 6, 2026-12-17 (found in the R-6 review of the App Store images from run 50017474932).
