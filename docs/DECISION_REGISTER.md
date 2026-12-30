@@ -31,6 +31,7 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### Closed
 
+- q48. F388, rule added from Review No Rule Items -- answered a, act on the email at once per the saved scan mode (Harold, 2026-12-29)
 - q46. 7-day iPad run with AOL only -- answered b, AOL only, Gmail not measured (Harold, 2026-12-29)
 - q41. Mid-sprint TestFlight build numbers -- answered d, 27.0.k mid-sprint, 27.1 release upload (Harold, 2026-12-29)
 - q45. Store screenshot UI flaws -- answered a, fix both and capture again (Harold, 2026-12-26)
@@ -315,6 +316,25 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 - **Recommendation**: 1.
 - **Answer (Harold, 2026-11-28)**: "q16. a". Read as the first option, 1: backlog card F370 added to
   `docs/ALL_SPRINTS_MASTER_PLAN.md`.
+
+### q48. F388: what a rule added from Review No Rule Items does to that email
+- **Asked**: Sprint 88, 2026-12-29 23:27, in chat with the F388 card (written to this register late, at the answer).
+  **Status**: CLOSED. Class 2 (adds mailbox actions to a screen that has none).
+- **What it decides**: whether the Review No Rule Items quick action deletes (or files) the email when the rule is
+  saved, or leaves it for the next scan.
+- **Facts**: the Fold 0.26.1 log shows rules added from that screen at 07:53 on 12-29 and the next background scan
+  deleting the 7 emails at 07:56; a rule added from a scan's results screen acted in 6 s (`F38/re-process`). The
+  screen code (`no_rule_review_screen.dart:659-736`) saves the rule and marks the row addressed, nothing else.
+- **Options**:
+  - a. Act at once on the email and the rows the rule covers, per the account's saved scan mode, using the results
+    screen's re-process rules (read-only accounts get the preview text). Pro: matches what the user expects and
+    the results screen. Con: the most work; a new mailbox path to test.
+  - b. Start one immediate background scan for that account after the rule is saved. Pro: reuses the scan path.
+    Con: a full scan for one email; the result is not shown on the screen.
+  - c. Keep the behavior; change the message to say the email is handled at the next scan. Pro: least work.
+    Con: the delay stays.
+- **Recommendation**: none was given in chat.
+- **Answer (Harold, 2026-12-29)**: "f388 a". F388 card updated to option a, Sprint 89.
 
 ### q47. Length of the iPad background observation (Task 2 R-9): 7 days, or shorter
 - **Asked**: Sprint 88 Task 2, 2026-12-29 20:35 (written when found, from Harold's remark with the q46 answer).

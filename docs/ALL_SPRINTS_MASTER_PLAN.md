@@ -189,7 +189,7 @@ Historical sprint information lives in individual documents in `docs/sprints/` a
 
 ## Next Sprint Candidates
 
-**Sprint 89 -- assigned so far (Harold, 2026-12-29, "add any issues found to the backlog and assign to next sprint")**: F388, F389. Found on the Fold 0.26.1 logs pulled 2026-12-29. The scope is still selected at Phase 8.4.
+**Sprint 89 -- assigned so far (Harold, 2026-12-29, "add any issues found to the backlog and assign to next sprint")**: F388 (decided q48 = a), F389, F390. Found on the Fold 0.26.1 logs and screenshots pulled 2026-12-29. The scope is still selected at Phase 8.4.
 
 **Sprint 87 scope -- COMPLETE 2026-12-12 (PR #590)**: version (#591), F365 (#592), F366 (#593), F373 (#594), F367 (#595), F371 (#596), F349 (#597), F372 (#598), F370 (#599), F369 (#600), F374 (#601), F67a (#509), F304 (#510), F67b (#523), plus Tasks 14-21 (no card: 5.1.2 fix, Manual Validation fixes, 7.7.1 fixes and answers q25-q29, retrospective improvements i7-i12, improvement-review fixes). Open: F366 re-read (deadline 2027-02-01), F370 q28 remainder. New from the sprint: F373 follow-ups F377-F379, F380-F385 (F375 and F376 were found at planning, 2026-11-30). Plan: `docs/sprints/SPRINT_87_PLAN.md`.
 
@@ -558,11 +558,9 @@ Source: `docs/research/R76-3_HEURISTICS_ML_GENAI_SPAM_IDENTIFICATION.md` (Issue 
   'Created rule to block entire domain "*.<domain>"' and the row leaves the list, which reads as "dealt with", while
   the email stays in the mailbox for up to one background interval (10 minutes on the Fold; never, if background
   scanning is off).
-- Decision for Harold at planning (Class 2, it adds mailbox actions to a screen that has none):
-  a. act at once on the email and the swept rows, per the account's saved scan mode, using the results screen's
-     re-process rules (read-only accounts get the preview text);
-  b. start one immediate background scan for that account after the rule is saved;
-  c. keep the behavior and change the message to say the email is handled at the next scan.
+- DECIDED, register q48 = a (Harold, 2026-12-29, "f388 a"): act at once on the email and the swept rows, per the
+  account's saved scan mode, using the results screen's re-process rules (read-only accounts get the preview text).
+  Not chosen: b (start an immediate background scan) and c (keep the delay, change the message).
 - Existing abstraction to check first: `_reProcessAffectedEmails` / `classifyForReProcess` and
   `SettingsStore.getEffectiveScanMode` (CLAUDE.md IMP-5); the stored row has a provider id
   (`item.email.providerIdentifierValue`) but no live scan result.
@@ -585,6 +583,25 @@ Source: `docs/research/R76-3_HEURISTICS_ML_GENAI_SPAM_IDENTIFICATION.md` (Issue 
   as an `interrupted` outcome, shown per reason in the summary line, and keep FLAG for a start with neither.
 - AC: the 12-27 log reports `interrupted=1 (constraintConnectivity)` and no "never reached" FLAG; a self-test case
   with a start and no outcome or stop still FLAGs.
+
+**F390. App bar titles still truncate on a phone: Review No Rule Items ("Re...") and Select Account ("Select Acc...") (~45-90m, estimate unverified) Priority 40 -- NEW 2026-12-29 (Harold's Fold screenshots; assigned to Sprint 89 by Harold)**
+- Phase: Bug fix (UI layout)
+- Platform: All (shared Dart, ADR-0042). Seen on the Galaxy Z Fold cover screen, 0.26.1; the cause is still in
+  0.27.0 code.
+- Evidence: `validation-screenshots/sprint-88/Screenshot_20261229_233130.png` (Review No Rule Items, title "Re...",
+  7 action icons) and `Screenshot_20261229_233139.png` (Select Account, title "Select Acc...", 4 icons; each account
+  title also ends "A..." and repeats the address shown on the line below it).
+- Cause (code, verified): Sprint 88 q45 = a added the opt-in `AppBarWithExit.fitTitle` to 3 screens only
+  (`settings_screen.dart:660`, `rules_management_screen.dart:626`, `safe_senders_management_screen.dart:622`).
+  `no_rule_review_screen.dart:763` and `account_selection_screen.dart:986` and `:1038` use `AppBarWithExit`
+  without it. That is the same class, on screens the fix did not reach (CLAUDE.md "fixing an instance is not fixing
+  a class").
+- Do: list every `AppBarWithExit` and `AppBar` caller (12 files use `AppBarWithExit`), measure each title at phone
+  width (402 logical pixels) with its real action count, and fix every one that truncates: `fitTitle`, or move
+  actions to an overflow menu where scaling would make the title too small to read. Consider the account row title
+  (`account_selection_screen.dart:667`), which repeats the address.
+- AC: a widget test renders every screen with an app bar at 402 x 874 and asserts no title is ellipsized; checked on
+  the Fold screenshots after the build.
 
 **F376. Prod start-up task clean-up can match the DEV background tasks (~45-75m, estimate unverified) Priority 40 -- NEW 2026-11-30 (found while reading Harold's Windows Prod 0.26.0 screenshot)**
 - Phase: Bug fix (Windows background scanning)
