@@ -292,6 +292,13 @@ interval defects, no iOS scheduler, and no slice cursor) plus the 7-day window
 _**Risk & rollback**_: iOS may launch rarely or never in 7 days -> the result is still recorded and decides the help
 text (F67d); rollback: the capability getter returns `unsupported` again (one line), restoring today's behavior.
 
+**iPad evidence (TestFlight 0.27.0 (27.0.1), Harold, recorded 2026-12-29 20:14)**:
+- AC-4 PASS: with Background App Refresh off for the app, Settings > Background showed the warning; "Open Settings"
+  opened the app's page in the iPad Settings app, where Harold turned Background App Refresh back on. Harold:
+  "turned off, MyEmailSpamFilter Background tab. I see warning. ... Open Settings, turned background app refresh
+  back on".
+- AC-1 / AC-3 (T-5, 7-day run): pending.
+
 **Code-complete evidence (2026-12-15 09:38; the card stays OPEN for T-5 / AC-1 / AC-3, the iPad run and the 7-day table)**:
 - Built: `IosSchedulerAdapter` (one task, earliest begin = smallest enabled interval, cancel only when none left);
   `background_scan_ios_worker.dart` (dispatcher, resubmit first, one account per run by turns, `worker/ios` line per
@@ -421,6 +428,12 @@ services with platform branches.
 iOS worker written in Task 2 in this session, and the plugin-source checks below needed that context.
 **Step-types**: SVC-EDIT, TEST-UNIT
 **Est-Effort**: 120-240m
+
+**iPad evidence (TestFlight 0.27.0 (27.0.1), Harold, recorded 2026-12-29 20:14)**:
+- AC-1 PASS (on iPad; q38 = b, no iPhone): turning on "Enable Background Scanning" brought the iOS notification
+  prompt, which Harold allowed. Harold: "Enabled Background Scanning, pop-up to send notifications, allowed". It
+  did not appear at app start (it came at the toggle).
+- AC-2 / AC-3 (notification text, tap): pending.
 
 **Code-complete evidence (2026-12-16 21:39; the card stays OPEN for T-4 / AC-1 to AC-3 on the iPad with TestFlight
 upload 1)**:
