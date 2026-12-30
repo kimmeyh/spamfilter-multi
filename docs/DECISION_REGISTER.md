@@ -21,7 +21,6 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### Open
 
-- q50. F392 Backlog Refinement v2 -- partly answered (as written, keep E2-E10); E1 (two refinement passes) still open
 - q49. F391 Decisions and Improvements v2 -- partly answered (as written, keep E2-E8, E1 dropped); E9 (section 9 suggestions) still open
 - q47. Length of the iPad background observation: 7 days, or shorter (Sprint 88 Task 2)
 
@@ -33,6 +32,7 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
 
 ### Closed
 
+- q50. F392 Backlog Refinement v2 -- as written, keep E2-E10; E1: one refinement after the store release images are built (Harold, 2026-12-29/30)
 - q48. F388, rule added from Review No Rule Items -- answered a, act on the email at once per the saved scan mode (Harold, 2026-12-29)
 - q46. 7-day iPad run with AOL only -- answered b, AOL only, Gmail not measured (Harold, 2026-12-29)
 - q41. Mid-sprint TestFlight build numbers -- answered d, 27.0.k mid-sprint, 27.1 release upload (Harold, 2026-12-29)
@@ -376,6 +376,12 @@ here and not in `SPRINT_N_PLAN.md`. Source: Harold, 2026-11-22 and 2026-11-23 (d
   - e. Both passes show the full display; the scope reply is taken only at pass 2. Pro: Harold sees the whole
     backlog twice. Con: the longest option; pass 1 repeats work pass 2 redoes.
   - k. Decide at Sprint 89 planning.
+- **Answer to E1 (Harold, 2026-12-30, received by 00:30)**: "q50 e1 - one refinement after the store images have
+  been built". Read as: Harold's own choice, not a/c/e: ONE refinement session per sprint (the prompt's single
+  session, with Reconciliation, Recommendation, all items, details, questions and the scope reply), held after the
+  store release images (MSIX, AAB, iOS build) are built, not right after the merge. Pass 1 (8.2) and pass 2 (8.4)
+  become that one session; the Reconciliation section takes over pass 1's completeness checks. If "store images"
+  meant the store screenshots, Harold corrects it at F392 start. **Status**: q50 CLOSED.
 
 ### q49. F391: exceptions to the Decisions and Improvements v2 prompt for this repository
 - **Asked**: 2026-12-29 23:40, with backlog card F391 (same instruction as q50). **Status**: OPEN, answer by Sprint 89

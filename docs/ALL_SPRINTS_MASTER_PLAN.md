@@ -653,8 +653,11 @@ Source: `docs/research/R76-3_HEURISTICS_ML_GENAI_SPAM_IDENTIFICATION.md` (Issue 
   Android / iPhone / iPad / All; E5 estimate anchors in `CODING_VELOCITY.md` from the task clock; E6 saved file
   `SPRINT_<N>_REFINEMENT.md`; E7 most items "Issue: none", every open issue reconciled; E8 check in `scripts/`;
   E9 uses F391 for Decisions; E10 additional recommendations to the retro.
-  E1 (two refinement passes) still OPEN in q50.
-- Depends on: F391 (its Decisions and Requests format); q50 E1 answered.
+  E1 answered 2026-12-30: ONE refinement session per sprint, held after the store release images are built
+  (replaces Phase 8.2 pass 1 and 8.4 pass 2; the Reconciliation section takes over pass 1's completeness checks).
+  Update `SPRINT_EXECUTION_WORKFLOW.md` Phase 8, `SPRINT_CHECKLIST.md`, the backlog-refinement skill's "which pass"
+  section and CLAUDE.md's F170 lines in the same task.
+- Depends on: F391 (its Decisions and Requests format).
 - AC: a pass 2 display produced from the master plan passes the check script; the script catches each case in the
   prompt's "prove the checks catch" list (fixtures); the saved file equals the chat display; the skill and
   `BACKLOG_REFINEMENT.md` describe the same format with no copy of it elsewhere.
